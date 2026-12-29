@@ -130,14 +130,11 @@ jobs:
         with:
           name: bench-results
           path: bench-results.json
-      - name: Accessibility checks (WCAG 2.2 AA, shell pages, synthetic data)
-        env: { PUPPETEER_CORE: /tmp/pt/node_modules/puppeteer-core, CHROME: /usr/bin/google-chrome }
-        run: node docs/dev/a11y/audit.mjs app/dist a11y-report.json
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        if: always()
+      # New faults fail; known ones are in docs/dev/a11y/a11y-baseline.json, each with its bug. Stores the report as a11y-report.
+      - name: Accessibility (WCAG 2.2 AA, keyboard focus, 320 px; synthetic data)
+        uses: rutkala-lab/spec-engine-template/accessibility@3a2b9425455a7cc723e1b863e1aa2684ad59d5c4 # v1.0.0 of the accessibility check
         with:
-          name: a11y-report
-          path: a11y-report.json
+          config: docs/dev/a11y/a11y.config.mjs
 
   # E38-F03-S03 end-to-end flows (PDF start, phone capture, R07-like replay, option switch, canvas keyboard) on the
   # desktop and phone viewports – synthetic data only, Chrome from the runner image. SVG display-list snapshots run in
