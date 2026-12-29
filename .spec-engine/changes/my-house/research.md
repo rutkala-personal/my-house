@@ -1,6 +1,5 @@
 <!-- Research behind the specification (LIFECYCLE.md). Format: templates/research.md in the framework.
-     Done so far: module Building. The other 12 modules follow. -->
-
+     All 13 modules. -->
 - R-1 | Building | product | "Each change in the 2D plan is simultaneously updated in the 3D view" | https://www.sweethome3d.com/userGuide.jsp | 2026-12-29
 - R-2 | Building | product | "Don't take doors and windows into account while drawing walls, because Sweet Home 3D will automatically compute the holes in the walls where you will place openings." | https://www.sweethome3d.com/userGuide.jsp | 2026-12-29
 - R-3 | Building | product | "If your home has more than one story, add levels and staircases joining them" | https://www.sweethome3d.com/userGuide.jsp | 2026-12-29
@@ -74,6 +73,127 @@
   Limit: § 394: a project filed, permitted, notified or under legalisation before 1 December 2026 follows the 2002 rules as of 20 September 2026.
 - R-49 | Building | standard | "dopuszcza się stosowanie przepisów niniejszego rozporządzenia, w przypadku gdy inwestor złoży organowi prowadzącemu postępowanie wniosek o ich stosowanie" | https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf | 2026-12-29
   Limit: § 394 ust. 2: the new rules apply to such a project only if the investor asks.
+- R-50 | Workspace | product | "Keep track of changes you've made to your files with version history." | https://help.figma.com/hc/en-us/articles/360038006754 | 2026-12-29
+- R-51 | Workspace | product | "Restore previous versions" | https://help.figma.com/hc/en-us/articles/360038006754 | 2026-12-29
+- R-52 | Workspace | product | "Share a link to a specific version with other people." | https://help.figma.com/hc/en-us/articles/360038006754 | 2026-12-29
+- R-53 | Workspace | practice | "Figma records a new checkpoint every 30 minutes" | https://help.figma.com/hc/en-us/articles/360038006754 | 2026-12-29
+  Limit: One product's choice, not a rule.
+- R-55 | Workspace | layout | "Add names and descriptions to autosaved versions." | https://help.figma.com/hc/en-us/articles/360038006754 | 2026-12-29
+- R-56 | Ideas | product | "Draw on top of images, PDFs, maps, photos, drawing sets, DWGs, 3D models, background templates, and more TO SCALE" | https://apps.apple.com/us/app/id547274918 | 2026-12-29
+  Limit: Vendor's own claim.
+- R-58 | Ideas | practice | "The first thing to define is why the project is happening." | https://milanote.com/templates/interior-design/interior-design-brief | 2026-12-29
+  Limit: Advice of a tool vendor, not a profession's standard.
+- R-59 | Ideas | practice | "you should start by documenting the most important objectives" | https://milanote.com/templates/interior-design/interior-design-brief | 2026-12-29
+  Limit: As above.
+- R-60 | Ideas | standard | "All functionality that uses a dragging movement for operation can be achieved by a single pointer without dragging" | https://www.w3.org/TR/WCAG22/ | 2026-12-29
+  Limit: Our reading: freehand sketching is the essential-path exception; dragging shapes or nodes still needs a non-drag way.
+- R-61 | Ideas | layout | "Add images, sketches, notes, and more and assemble all the pieces you need" | https://milanote.com/templates/diy-home-renovations/renovation-moodboard | 2026-12-29
+- R-62 | Land | product | "Define property boundaries, manage setbacks, and place the building footprint on the lot" | https://cedreo.com/site-plan-software/ | 2026-12-29
+  Limit: Vendor's own claim.
+- R-63 | Land | product | "Manage natural versus finished grades" | https://cedreo.com/site-plan-software/ | 2026-12-29
+  Limit: Vendor's own claim.
+- R-64 | Land | product | "Geolocating a model or adding terrain puts your SketchUp design into real-world surroundings." | https://help.sketchup.com/en/sketchup/modeling-terrain-and-other-rounded-shapes | 2026-12-29
+- R-65 | Land | practice | "Distances to property lines (setbacks)." | https://cedreo.com/site-plan-software/ | 2026-12-29
+  Limit: A vendor's list of what a site plan shows.
+- R-66 | Land | standard | "budynek na działce budowlanej sytuuje się w odległości niemniejszej niż 3 m od granicy tej działki do jego ściany" | https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf | 2026-12-29
+  Limit: § 11 ust. 1: the wall at least 3 m from the boundary, unless other rules or the local plan say otherwise. Ust. 2: 4 m to the outer edge of a window, door or light element facing the boundary, 1.5 m to eaves, cornices, balconies, terraces and stairs. Further exceptions in ust. 3 onward.
+- R-67 | Land | standard | "4 m do zewnętrznej krawędzi okna, drzwi lub elementu doświetlającego w ścianie zwróconej w stronę tej granicy" | https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf | 2026-12-29
+  Limit: § 11 ust. 2 pkt 1.
+- R-68 | Land | standard | "Odległość budynku z pomieszczeniem przeznaczonym na stały pobyt ludzi od innych obiektów ma umożliwiać naturalne oświetlenie tego pomieszczenia" | https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf | 2026-12-29
+  Limit: § 12, shading distance. § 56 also asks for 3 hours of sun at the equinox in at least one room of a multi-room dwelling.
+- R-69 | Land | layout | "Exact property boundaries and perimeter. Building placement with dimensions and orientation." | https://cedreo.com/site-plan-software/ | 2026-12-29
+  Limit: Vendor's list.
+- R-70 | Installations | product | "place 250+ symbols, and generate a layout that's easy to edit and share" | https://www.roomsketcher.com/floor-plans/electrical-drawing-software/ | 2026-12-29
+  Limit: Vendor's own claim. Weak: vendor description, little on behaviour.
+- R-71 | Installations | product | "Outlet tools, a Light tool, a Switch tool, a Rope Light tool, and an Electrical Connection tool" | https://chiefarchitect.com/support/article/KB-00608/adding-electrical-objects-and-circuits-to-a-plan.html | 2026-12-29
+  Limit: Weak: vendor description, little on behaviour.
+- R-72 | Installations | practice | "Keep separate plans for HVAC, lighting, or evacuation within the same project" | https://www.roomsketcher.com/floor-plans/electrical-drawing-software/ | 2026-12-29
+  Limit: One vendor's way.
+- R-73 | Installations | standard | "Instalacja wodociągowa ma zapewniać zaopatrzenie w wodę budynku zgodnie z jego przeznaczeniem oraz spełniać co najmniej wymagania określone w Polskiej Normie" | https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf | 2026-12-29
+  Limit: § 110; the named Polish Norm was not read.
+- R-74 | Installations | standard | "wyposaża się w instalację ogrzewczą lub inne urządzenia ogrzewcze, niebędące piecami, trzonami kuchennymi, miejscowymi ogrzewaczami pomieszczeń lub kominkami" | https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf | 2026-12-29
+  Limit: § 130 ust. 1; ust. 3-4 allow fireplaces in a single-family house on conditions.
+- R-75 | Installations | layout | "if you click along a wall while the Light tool is selected, it will place whatever object is specified for the Light - Wall option" | https://chiefarchitect.com/support/article/KB-00608/adding-electrical-objects-and-circuits-to-a-plan.html | 2026-12-29
+- R-78 | Interior | practice | "What do you want to keep? What needs to change?" | https://milanote.com/templates/interior-design/interior-design-brief | 2026-12-29
+  Limit: Vendor advice.
+- R-79 | Interior | standard | "Powierzchnia kabiny natryskowej zamkniętej, wydzielonej ściankami na całą wysokość pomieszczenia, ma wynosić co najmniej 1,5 m2" | https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf | 2026-12-29
+  Limit: § 75: only an enclosed shower cabin walled to full height: at least 1.5 m2 and 0.9 m wide, with mechanical exhaust.
+- R-82 | Products | practice | "make sure to specify the schema.org properties price, priceCurrency, availability, and condition" | https://support.google.com/merchants/answer/6386198 | 2026-12-29
+  Limit: Written for shop feeds; useful for reading a product page.
+- R-83 | Products | standard | "for the unambiguous grouping and specification of products in the technical sector through a uniform classification system" | https://en.wikipedia.org/wiki/ETIM_(standard) | 2026-12-29
+  Limit: ETIM; secondary source (Wikipedia).
+- R-87 | Analysis | practice | "iloczynów liczby jednostek przedmiarowych robót podstawowych i cen jednostkowych" | https://eli.gov.pl/api/acts/DU/2021/2458/text.html | 2026-12-29
+  Limit: Method for public-procurement estimates (quantity times unit price); not binding for a private house.
+- R-88 | Analysis | standard | "ceny jednostkowe robót podstawowych określone na podstawie danych rynkowych" | https://eli.gov.pl/api/acts/DU/2021/2458/text.html | 2026-12-29
+  Limit: Same regulation, same limit: public procurement.
+- R-90 | Documents | product | "Display one or more scaled views of your design on a standard-size drawing sheet called a layout." | https://help.autodesk.com/cloudhelp/ENU/AutoCAD-Web-Help/files/Hitchhikers-guide-0home/AutoCAD_Web_Help_Hitchhikers_guide_8output.html | 2026-12-29
+- R-91 | Documents | product | "export your results to CAD, PDF or JPG" | https://apps.apple.com/us/app/id1361178866 | 2026-12-29
+  Limit: Vendor's own claim.
+- R-92 | Documents | practice | "After you finish creating a model at full size, you can switch to a paper space layout to create scaled views of the model." | https://help.autodesk.com/cloudhelp/ENU/AutoCAD-Web-Help/files/Hitchhikers-guide-0home/AutoCAD_Web_Help_Hitchhikers_guide_8output.html | 2026-12-29
+- R-93 | Documents | standard | "1:100 dla pozostałych obiektów budowlanych i ich wydzielonych części" | https://api.sejm.gov.pl/eli/acts/DU/2022/1679/text.html | 2026-12-29
+  Limit: Permit drawings only; later amendments not read.
+- R-94 | Documents | layout | "On each layout, you can create one or more layout viewports." | https://help.autodesk.com/cloudhelp/ENU/AutoCAD-Web-Help/files/Hitchhikers-guide-0home/AutoCAD_Web_Help_Hitchhikers_guide_8output.html | 2026-12-29
+- R-96 | Files | product | "Simply use your fingers to sketch on your smartphone or tablet, then assign measurements to the relevant lines." | https://apps.apple.com/us/app/id1361178866 | 2026-12-29
+  Limit: Vendor's own claim.
+- R-97 | Files | practice | "List allowed extensions. Only allow safe and critical extensions for business functionality" | https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html | 2026-12-29
+- R-98 | Files | standard | "Validate the file type, don't trust the Content-Type header as it can be spoofed" | https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html | 2026-12-29
+  Limit: Guidance, not law.
+- R-100 | Shell | product | "the fixed UI provides access to shape libraries, data tools, and other features not already on the canvas" | https://lucid.co/techblog/2023/08/25/design-for-canvas-based-applications | 2026-12-29
+- R-101 | Shell | practice | "The design should always keep users informed about what is going on" | https://www.nngroup.com/articles/ten-usability-heuristics/ | 2026-12-29
+- R-102 | Shell | practice | "the limited size of the mobile screen makes that goal quite unpractical" | https://www.nngroup.com/articles/mobile-ux/ | 2026-12-29
+  Limit: Old article; about showing several windows on a phone.
+- R-103 | Shell | standard | "All functionality of the content is operable through a keyboard interface" | https://www.w3.org/TR/WCAG22/ | 2026-12-29
+  Limit: Exception: input that depends on the path of movement.
+- R-104 | Shell | standard | "Content can be presented without loss of information or functionality, and without requiring scrolling in two dimensions" | https://www.w3.org/TR/WCAG22/ | 2026-12-29
+  Limit: Content that needs two dimensions, such as drawings, is excepted.
+- R-105 | Shell | standard | "The default human language of each web page can be programmatically determined." | https://www.w3.org/TR/WCAG22/ | 2026-12-29
+- R-106 | Shell | layout | "Contextual UI: This is a layer of UI available based on the user's selection." | https://lucid.co/techblog/2023/08/25/design-for-canvas-based-applications | 2026-12-29
+- R-107 | Platform | product | "we treat the copy of the data on your local device" | https://www.inkandswitch.com/essay/local-first/ | 2026-12-29
+  Limit: A proposal by its authors, not a standard.
+- R-108 | Platform | practice | "The data stored in the browser by an origin is best-effort by default." | https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria | 2026-12-29
+  Limit: Persistent storage has to be requested.
+- R-109 | Platform | standard | "by a natural person in the course of a purely personal or household activity" | https://gdpr-info.eu/art-2-gdpr/ | 2026-12-29
+  Limit: GDPR art. 2 excludes household use by the person; it does not exempt a service that processes data for others.
+- R-110 | Platform | standard | "2.5 seconds is a reasonable "good" threshold" | https://web.dev/articles/defining-core-web-vitals-thresholds?hl=en | 2026-12-29
+  Limit: Threshold for Largest Contentful Paint. Google's, not a legal standard; INP good is 200 ms or less.
+- R-111 | Platform | practice | "Both IndexedDB and the Cache API throw a DOMError named QuotaExceededError when you've exceeded the quota available." | https://web.dev/articles/storage-for-the-web?hl=en | 2026-12-29
+  Limit: The app must tell the user when saving fails.
+- R-112 | Neighbourhood plan | product | "compare massing options, and test early building performance" | https://www.autodesk.com/blogs/design-with-forma/what-is-forma-site-design/ | 2026-12-29
+  Limit: Professional urban tool; vendor's claim. Weak: vendor description, little on behaviour.
+- R-113 | Neighbourhood plan | product | "move a street or change the code and every block re-masses" | https://testfit.io/product/urban-planner | 2026-12-29
+  Limit: Vendor's own claim.
+- R-116 | Neighbourhood plan | layout | "Roads, zoning, easements and massing live in one model" | https://testfit.io/product/urban-planner | 2026-12-29
+  Limit: Vendor's own claim. Weak: vendor description, little on behaviour.
+- R-117 | Workspace | standard | "The controller shall implement appropriate technical and organisational measures for ensuring that, by default, only personal data which are necessary for each specific purpose of the processing are processed." | https://gdpr-info.eu/art-25-gdpr/ | 2026-12-29
+  Limit: GDPR art. 25 ust. 2; applies once the service holds other people's data as a controller.
+- R-118 | Installations | standard | "Kominek lub miejscowy ogrzewacz pomieszczeń opalany biomasą drzewną, z otwartym paleniskiem" | https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf | 2026-12-29
+  Limit: § 130 ust. 3; conditions on room volume, ventilation, chimney and air supply.
+- R-119 | Interior | standard | "Drzwi do łazienki, umywalni i wydzielonego ustępu mają otwierać się na zewnątrz pomieszczenia" | https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf | 2026-12-29
+  Limit: § 74 ust. 1-2: 0.8 m x 2 m clear; sliding or folding doors allowed except in public toilets.
+- R-120 | Land | standard | "Pomieszczenie mieszkalne w lokalu mieszkalnym ma mieć zapewniony czas nasłonecznienia co najmniej 3 godziny" | https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf | 2026-12-29
+  Limit: § 56; at the equinox; one room is enough in a multi-room dwelling.
+- R-121 | Products | product | "integrated tools for uploading content to Google Earth and to the Google 3D Warehouse" | https://en.wikipedia.org/wiki/SketchUp | 2026-12-29
+  Limit: Shows a shared model library exists; historical, secondary source.
+- R-122 | Analysis | product | "If you change the size of the room, you can immediately see the updated materials list to estimate your costs." | https://www.homedesignersoftware.com/remodeling | 2026-12-29
+  Limit: Vendor's own claim.
+- R-123 | Files | layout | "dimension objects in photos" | https://apps.apple.com/us/app/id1361178866 | 2026-12-29
+  Limit: Vendor's own claim; a measurement shown on the photo itself.
+- R-124 | Interior | product | "add furniture, fixtures, appliances, outlets, switches, and other important details" | https://www.roomsketcher.com/homedesigner | 2026-12-29
+  Limit: Vendor's own claim.
+- R-125 | Interior | layout | "Set navigation camera views to automatically hide the backs of walls that prevent seeing into a small room." | https://chiefarchitect.com/products/features | 2026-12-29
+  Limit: One vendor's way of showing a room.
+- R-126 | Products | layout | "Use this versatile GUI tool to support users when they need" | https://www.nngroup.com/articles/comparison-tables/ | 2026-12-29
+  Limit: General guidance on comparing products side by side.
+- R-127 | Analysis | layout | "find records that fit specific criteria, compare data" | https://www.nngroup.com/articles/data-tables/ | 2026-12-29
+  Limit: General guidance for schedules and cost tables.
+- R-128 | Neighbourhood plan | practice | "compare massing options" | https://www.autodesk.com/blogs/design-with-forma/what-is-forma-site-design/ | 2026-12-29
+  Limit: Vendor's own claim.
+- R-129 | Neighbourhood plan | standard | "co najmniej jedna działka sąsiednia, dostępna z tej samej drogi publicznej, jest zabudowana w sposób pozwalający na określenie wymagań dotyczących nowej zabudowy" | https://api.sejm.gov.pl/eli/acts/DU/2026/538/text.pdf | 2026-12-29
+  Limit: Planning act art. 61 ust. 1 pkt 1, condition for a "warunki zabudowy" decision; text of March 2026, later amendments (Dz.U. 2026 poz. 781) not read.
+- none | Platform | layout | it has no screen of its own; what the user sees of saving and sync is in Shell
 
 <!-- Checked 2026-12-29: script for web pages; PDF quotes checked separately against pdftotext output. A second AI session tried to disprove the findings; R-19 and R-20 (reseller blog) were dropped.
-Gaps: no product or practice finding on roofs, slabs or structure beyond vendor claims; Polish drawing norms (PN) not read. -->
+Gaps: no product or practice finding on roofs, slabs or structure beyond vendor claims; Polish Norms (PN) not read anywhere; the planning law amended in 2026, NKBA guidelines and most Polish installation rules not read;
+product claims are mostly vendors' own pages. Second review of the other 12 modules dropped slogans and menu labels.
+Open gaps: variants, comments and roles; how cost estimates and order lists work for a private house; underlay scaling and on-site measuring; phone and touch drawing;
+Polish Norms, planning law, WT ventilation and electrical rules (§ 46, § 48, § 183) not read. -->
