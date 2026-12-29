@@ -72,7 +72,13 @@ export function checkBundle(bundle: ProjectBundle): void {
       const ws = p.startsWith(WS_PREFIX) ? p.split('/')[1] : undefined;
       if (ws !== undefined && !workspaces.includes(ws)) throw new Error(`${p}: workspace.yaml of ${ws} is missing`);
     }
-    for (const ws of workspaces) deserializeState(ws, bundle.files);
+    for (const ws of workspaces) {
+      for (const { component, parts } of Object.values(deserializeState(ws, bundle.files).components)) {
+        // item data is always a map or a list: an emptied or overwritten file reads as nothing or as plain text
+        const bad = Object.entries(parts).find(([, v]) => v === null || typeof v !== 'object');
+        if (bad) throw new Error(`${component.id}: ${bad[0]} is empty or damaged`);
+      }
+    }
     if (bundle.files[BLOB_MANIFEST]) BlobManifestSchema.parse(parseYaml(bundle.files[BLOB_MANIFEST]));
     for (const b of Object.values(bundle.blobs)) fromBase64(b.base64);
   } catch (e) {

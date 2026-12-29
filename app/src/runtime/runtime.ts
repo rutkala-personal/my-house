@@ -239,23 +239,53 @@ export function upstreamConflict(oldBase: ProjectState, head: ProjectState, cs: 
   return undefined;
 }
 
-/** A draft that undid past a saved version carries `revert` patches. On a moved head they may only be applied where
- *  the saved values are still the ones they were made against: applied blindly they replaced whole lists and dropped
- *  what another tab had saved. Returns why the undo cannot be applied, or undefined when it is safe. */
+type Path = (string | number)[];
+const valueAt = (st: ProjectState, path: Path) => path.reduce<unknown>((v, k) => (v as Record<string | number, unknown> | undefined)?.[k], st);
+/** A state without timestamps and the engine cache: they move with every save and are not somebody's work. */
+const content = (st: ProjectState): ProjectState => ({ ...st, components: Object.fromEntries(Object.entries(st.components).map(([id, c]) => {
+  const { state: _s, lifecycle: { modified: _m, ...lifecycle }, ...component } = c.component;
+  return [id, { ...c, component: { ...component, lifecycle } as LoadedComponent['component'] }];
+})) });
+
+/** The named field a patch writes outside item data (a name, one setting, the folder list, a whole item). Item data
+ *  is compared per element above; timestamps, caches and part references are nobody's edit. */
+function fieldOf([root, ...rest]: Path): Path | undefined {
+  if (root === 'workspace') return [root, ...rest.slice(0, rest[0] === 'settings' ? 2 : 1)];
+  if (rest.length < 3) return [root, ...rest];
+  const [id, kind, key, sub] = rest;
+  if (kind !== 'component' || key === 'parts' || key === 'state' || (key === 'lifecycle' && sub === 'modified')) return undefined;
+  return [root, id, kind, key, ...((key === 'settings' || key === 'lifecycle') && sub !== undefined ? [sub] : [])];
+}
+
+/** Why a draft changeset conflicts: it writes a name, setting, connection or folder list that the saved version
+ *  changed meanwhile. `state` is what the changeset is about to be replayed on. */
+function fieldConflict(oldBase: ProjectState, head: ProjectState, state: ProjectState, cs: Changeset, ctx: BusContext, locale: 'pl' | 'en'): string | undefined {
+  let patches: Patch[];
+  try { patches = applyChangeset(state, cs, ctx).applied.forward; } catch { return undefined; }   // the replay reports it
+  const a = content(oldBase), b = content(head);
+  for (const p of patches) {
+    const f = fieldOf(p.path);
+    if (!f || deepEqual(valueAt(a, f), valueAt(b, f))) continue;
+    const what = f[0] === 'workspace' ? `${f.slice(1).join('.')}` : `${f[1]} › ${f.slice(3).join('.') || 'item'}`;
+    return locale === 'en'
+      ? `Changed meanwhile in the saved version: ${what} – choose: keep mine / take theirs / edit by hand`
+      : `Zmienione równolegle w zapisanej wersji: ${what} – wybierz: zachowaj moje / przyjmij zapisane / edytuj`;
+  }
+  return undefined;
+}
+
+/** A draft that undid past a saved version carries `revert` patches, which address list entries by position. On a
+ *  moved head they may only be applied when every item (or the project record) they touch is exactly as it was.
+ *  Returns why the undo cannot be applied, or undefined when it is safe. */
 export function revertConflict(revert: Patch[], oldBase: ProjectState | undefined, head: ProjectState, locale: 'pl' | 'en' = 'pl'): string | undefined {
-  const at = (st: ProjectState, path: (string | number)[]) => path.reduce<unknown>((v, k) => (v as Record<string | number, unknown> | undefined)?.[k], st);
-  // timestamps and the engine cache move with every save and are not somebody's work
-  const content = (st: ProjectState): ProjectState => ({ ...st, components: Object.fromEntries(Object.entries(st.components).map(([id, c]) => {
-    const { state: _s, lifecycle: { modified: _m, ...lifecycle }, ...component } = c.component;
-    return [id, { ...c, component: { ...component, lifecycle } as LoadedComponent['component'] }];
-  })) });
   if (oldBase) {
     const a = content(oldBase), b = content(head);
-    if (revert.every(p => deepEqual(at(a, p.path), at(b, p.path)))) return undefined;
+    const owner = (path: Path) => path.slice(0, path[0] === 'components' ? 2 : 1);
+    if (revert.every(p => deepEqual(valueAt(a, owner(p.path)), valueAt(b, owner(p.path))))) return undefined;
   }
   return locale === 'en'
-    ? 'The saved version changed meanwhile, so your undo was not applied and the saved version is kept. Undo again if you still want to.'
-    : 'Zapisana wersja zmieniła się w międzyczasie, więc cofnięcie nie zostało zastosowane i zostaje wersja zapisana. Cofnij ponownie, jeśli nadal chcesz.';
+    ? 'The saved version changed meanwhile, so your undo was not applied and the saved version is kept. Earlier versions are in History.'
+    : 'Zapisana wersja zmieniła się w międzyczasie, więc cofnięcie nie zostało zastosowane i zostaje wersja zapisana. Wcześniejsze wersje są w Historii.';
 }
 
 /** The part of a draft that is not in `head` yet (#912). The draft was made on `oldBase`; if replaying its revert and
@@ -506,7 +536,7 @@ export function createRuntime(deps: RuntimeDeps): Runtime {
         if (live !== draft) oldBase = base;   // the head is the draft's own saved prefix: nothing changed upstream of the rest
         const moved = live.baseVersion !== head && live.revert?.length;
         const r = replayDraft(base, head, live, bus, {
-          touchedChanged: cs => (oldBase ? upstreamConflict(oldBase, base, cs, locale) : undefined),
+          touchedChanged: (cs, at) => (oldBase ? upstreamConflict(oldBase, base, cs, locale) ?? fieldConflict(oldBase, base, at, cs, bus, locale) : undefined),
           revertBlocked: moved ? revertConflict(live.revert!, oldBase, base, locale) : undefined,
         });
         state = r.state; mid = r.mid; undo = r.applied; conflicted = r.conflicted;

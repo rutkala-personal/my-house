@@ -86,7 +86,7 @@ export interface ReplayResult {
 }
 
 /** Replay a draft on `base` loaded at `head`. Rebase = replay on a moved head; failures are marked conflicted. */
-export function replayDraft(base: ProjectState, head: CommitId, draft: Draft, ctx: BusContext, opts: { touchedChanged?: (cs: Changeset) => string | undefined; revertBlocked?: string } = {}): ReplayResult {
+export function replayDraft(base: ProjectState, head: CommitId, draft: Draft, ctx: BusContext, opts: { touchedChanged?: (cs: Changeset, state: ProjectState) => string | undefined; revertBlocked?: string } = {}): ReplayResult {
   let state = base;
   const applied: Applied[] = [], conflicted = [...(draft.conflicted ?? [])];
   if (draft.revert?.length) {
@@ -99,7 +99,7 @@ export function replayDraft(base: ProjectState, head: CommitId, draft: Draft, ct
   const rebased = draft.baseVersion !== head;
   for (const cs of draft.changesets) {
     // E07-F03-S02: on a rebase, commands touching elements that changed upstream are conflicted even if they apply
-    const upstream = rebased ? opts.touchedChanged?.(cs) : undefined;
+    const upstream = rebased ? opts.touchedChanged?.(cs, state) : undefined;
     if (upstream) { conflicted.push({ changeset: cs, error: upstream }); continue; }
     try { const r = applyChangeset(state, cs, ctx); state = r.state; applied.push(r.applied); }
     catch (e) { conflicted.push({ changeset: cs, error: (e as Error).message }); }
