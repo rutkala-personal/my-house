@@ -7,16 +7,28 @@
     "app/src/commands",
     "app/src/flows",
     "app/src/types/decision",
-    "worker/api/workspace"
+    "worker/api/workspace",
+    "app/src/shell/pages/project.tsx",
+    "app/src/shell/pages/workspace.tsx",
+    "app/src/shell/pages/hubs.tsx",
+    "app/src/shell/pages/newWorkspace.tsx",
+    "app/src/shell/pages/Dependencies.tsx",
+    "app/src/shell/share",
+    "app/src/shell/stages",
+    "app/src/shell/flows",
+    "app/src/shell/i18n/project.ts"
    ],
    "mayImport": [
-    "Platform"
+    "Platform",
+    "Shell"
    ]
   },
   {
    "name": "Shell",
    "paths": [
-    "app/src/shell"
+    "app/src/shell",
+    "app/src/boot.ts",
+    "app/src/main.tsx"
    ],
    "mayImport": [
     "Workspace",
