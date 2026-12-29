@@ -2431,6 +2431,1657 @@
    ]
   },
   {
+   "ticket_id": "SHELL-012",
+   "title": "Move the editing lock out of the editor frame",
+   "release": 1,
+   "objective": "Move the rule that makes an item read-only (past version, phone, lock, shared view) and the pane-open rule from app/src/shell/editor/EditorHost.tsx into app/src/shell/editor/editorLock.ts. No behaviour changes.",
+   "module": "Shell",
+   "feature": "Every screen size",
+   "requirements": [
+    "SH-032"
+   ],
+   "depends_on": [
+    "CORE-007"
+   ],
+   "target_files": [
+    "app/src/shell/editor/EditorHost.tsx",
+    "app/src/shell/editor/editorLock.ts"
+   ],
+   "new_files": [
+    "app/src/shell/editor/editorLock.ts"
+   ],
+   "started_by": [
+    "app/src/shell/editor/EditorHost.tsx"
+   ],
+   "remove": [],
+   "divide": [
+    "app/src/shell/editor/EditorHost.tsx"
+   ],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-012-1",
+     "given": "EditorHost.tsx decides inline when an item is read-only",
+     "when": "the rule is moved",
+     "then": "it is one function in editorLock.ts and tests pass unchanged",
+     "examples": [
+      {
+       "input": "npx vitest run src/shell",
+       "result": "all pass"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-013",
+   "title": "A phone is no longer view only",
+   "release": 1,
+   "objective": "In app/src/shell/editor/editorLock.ts a phone no longer makes an item read-only; in app/src/shell/main.tsx undo and redo from a keyboard work on a phone too.",
+   "module": "Shell",
+   "feature": "Every screen size",
+   "requirements": [
+    "SH-032"
+   ],
+   "depends_on": [
+    "SHELL-012",
+    "SHELL-005"
+   ],
+   "target_files": [
+    "app/src/shell/editor/editorLock.ts",
+    "app/src/shell/main.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-013-1",
+     "given": "an item opened with a 390 px wide screen",
+     "when": "its state is read",
+     "then": "it can be edited",
+     "examples": [
+      {
+       "input": "readOnly on a phone, current version, not locked",
+       "result": "false"
+      },
+      {
+       "input": "the same in a past version",
+       "result": "true"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-014",
+   "title": "Open the real editor on a phone",
+   "release": 1,
+   "objective": "In app/src/shell/phone/routes.ts and PhoneShell.tsx an item route shows the editor (with a way back), not the view-only viewer.",
+   "module": "Shell",
+   "feature": "Every screen size",
+   "requirements": [
+    "SH-032"
+   ],
+   "depends_on": [
+    "SHELL-013"
+   ],
+   "target_files": [
+    "app/src/shell/phone/routes.ts",
+    "app/src/shell/phone/PhoneShell.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-014-1",
+     "given": "a floor plan on a phone",
+     "when": "it is opened",
+     "then": "the editor with its drawing tools is shown",
+     "examples": [
+      {
+       "input": "phoneScreen({page: \"component\"})",
+       "result": "\"page\""
+      },
+      {
+       "input": "the screen",
+       "result": "canvas, tool buttons, Save and Back"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-015",
+   "title": "Editor toolbar fits a phone",
+   "release": 1,
+   "objective": "In app/src/shell/css/phone.css lay the editor ribbon out as one row that scrolls sideways, with Undo, Redo and Save always visible and every button at least 44 px high.",
+   "module": "Shell",
+   "feature": "Every screen size",
+   "requirements": [
+    "SH-032"
+   ],
+   "depends_on": [
+    "SHELL-014"
+   ],
+   "target_files": [
+    "app/src/shell/css/phone.css"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-015-1",
+     "given": "the floor plan editor on a phone",
+     "when": "the screen is 390 x 844",
+     "then": "every command can be reached",
+     "examples": [
+      {
+       "input": "the toolbar",
+       "result": "no button outside the screen that cannot be scrolled to; Undo, Redo, Save visible"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-016",
+   "title": "Editor panes open as a bottom sheet",
+   "release": 1,
+   "objective": "In app/src/shell/css/phone.css show Properties, List, Catalog, Issues and Comments as a bottom sheet of at most 70 % of the height, closable, leaving the drawing visible above.",
+   "module": "Shell",
+   "feature": "Every screen size",
+   "requirements": [
+    "SH-032"
+   ],
+   "depends_on": [
+    "SHELL-015"
+   ],
+   "target_files": [
+    "app/src/shell/css/phone.css"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-016-1",
+     "given": "an element selected on a phone",
+     "when": "the screen is 390 x 844",
+     "then": "its properties can be edited while it stays visible",
+     "examples": [
+      {
+       "input": "open Properties",
+       "result": "sheet at the bottom; the selected element still visible above"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-017",
+   "title": "Type measurements on a phone",
+   "release": 1,
+   "objective": "Keep the floating length box above the on-screen keyboard with a numeric keypad and an \"OK\" button (app/src/sdk/ui/FloatingValueBox.tsx styling in app/src/shell/css/phone.css).",
+   "module": "Shell",
+   "feature": "Every screen size",
+   "requirements": [
+    "SH-032"
+   ],
+   "depends_on": [
+    "SHELL-016"
+   ],
+   "target_files": [
+    "app/src/shell/css/phone.css"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-017-1",
+     "given": "drawing a wall on a phone",
+     "when": "a length is typed",
+     "then": "the box stays visible and OK places the wall",
+     "examples": [
+      {
+       "input": "keyboard open",
+       "result": "the box is above it; inputmode decimal"
+      },
+      {
+       "input": "press OK",
+       "result": "the wall has the typed length"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "PLAT-010",
+   "title": "Finish and cancel a drawing by touch",
+   "release": 1,
+   "objective": "In app/src/sdk/ui/CanvasView.tsx, while a drawing tool is active on a touch screen, show the buttons \"Done\", \"Undo point\" and \"Cancel\" that act as Enter, Backspace and Escape.",
+   "module": "Platform",
+   "feature": "Commands and changesets",
+   "requirements": [
+    "SH-032",
+    "SH-033"
+   ],
+   "depends_on": [
+    "CORE-015"
+   ],
+   "target_files": [
+    "app/src/sdk/ui/CanvasView.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PLAT-010-1",
+     "given": "the wall tool on a phone with three points placed",
+     "when": "\"Done\" is tapped",
+     "then": "the chain ends as with Enter",
+     "examples": [
+      {
+       "input": "tool",
+       "result": "finished, two walls kept"
+      },
+      {
+       "input": "\"Cancel\" during a new chain",
+       "result": "nothing added"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "PLAT-011",
+   "title": "Select several objects by touch",
+   "release": 1,
+   "objective": "In app/src/sdk/ui/CanvasView.tsx add on touch screens a \"Select several\" switch that makes a tap add to or remove from the selection, as Shift does.",
+   "module": "Platform",
+   "feature": "Commands and changesets",
+   "requirements": [
+    "SH-032"
+   ],
+   "depends_on": [
+    "PLAT-010"
+   ],
+   "target_files": [
+    "app/src/sdk/ui/CanvasView.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PLAT-011-1",
+     "given": "two walls on a phone",
+     "when": "\"Select several\" is on and both are tapped",
+     "then": "both are selected",
+     "examples": [
+      {
+       "input": "pointer info of a tap",
+       "result": "shift true"
+      },
+      {
+       "input": "switch off and tap",
+       "result": "only that wall"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-018",
+   "title": "Use workspace editing on a phone",
+   "release": 1,
+   "objective": "Let a phone rename, move to folders, duplicate and delete items on the workspace page: in app/src/shell/phone/routes.ts show the page instead of \"Open on a computer\", and in app/src/shell/css/phone.css fit it to 390 px.",
+   "module": "Shell",
+   "feature": "Every screen size",
+   "requirements": [
+    "SH-032"
+   ],
+   "depends_on": [
+    "SHELL-014",
+    "SHELL-017"
+   ],
+   "target_files": [
+    "app/src/shell/phone/routes.ts",
+    "app/src/shell/css/phone.css"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-018-1",
+     "given": "the page on a phone",
+     "when": "it is opened",
+     "then": "it works as on a computer",
+     "examples": [
+      {
+       "input": "phoneScreen for this route",
+       "result": "\"page\""
+      },
+      {
+       "input": "the item menu",
+       "result": "Rename, Move, Duplicate, Delete work"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-019",
+   "title": "Use adding an item on a phone",
+   "release": 1,
+   "objective": "Let a phone add an item from New item: in app/src/shell/phone/routes.ts show the page instead of \"Open on a computer\", and in app/src/shell/css/phone.css fit it to 390 px.",
+   "module": "Shell",
+   "feature": "Every screen size",
+   "requirements": [
+    "SH-032"
+   ],
+   "depends_on": [
+    "SHELL-018"
+   ],
+   "target_files": [
+    "app/src/shell/phone/routes.ts",
+    "app/src/shell/css/phone.css"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-019-1",
+     "given": "the page on a phone",
+     "when": "it is opened",
+     "then": "it works as on a computer",
+     "examples": [
+      {
+       "input": "phoneScreen for this route",
+       "result": "\"page\""
+      },
+      {
+       "input": "New item, choose \"Schedules\"",
+       "result": "the item is created and opened"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-020",
+   "title": "Use Dependencies diagram on a phone",
+   "release": 1,
+   "objective": "Let a phone see the Dependencies diagram and open a node: in app/src/shell/phone/routes.ts show the page instead of \"Open on a computer\", and in app/src/shell/css/phone.css fit it to 390 px.",
+   "module": "Shell",
+   "feature": "Every screen size",
+   "requirements": [
+    "SH-032"
+   ],
+   "depends_on": [
+    "SHELL-019"
+   ],
+   "target_files": [
+    "app/src/shell/phone/routes.ts",
+    "app/src/shell/css/phone.css"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-020-1",
+     "given": "the page on a phone",
+     "when": "it is opened",
+     "then": "it works as on a computer",
+     "examples": [
+      {
+       "input": "phoneScreen for this route",
+       "result": "\"page\""
+      },
+      {
+       "input": "tap a node",
+       "result": "its details open"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-021",
+   "title": "Use Dependencies table on a phone",
+   "release": 1,
+   "objective": "Let a phone read and change what an item uses in the Dependencies table: in app/src/shell/phone/routes.ts show the page instead of \"Open on a computer\", and in app/src/shell/css/phone.css fit it to 390 px.",
+   "module": "Shell",
+   "feature": "Every screen size",
+   "requirements": [
+    "SH-032"
+   ],
+   "depends_on": [
+    "SHELL-020"
+   ],
+   "target_files": [
+    "app/src/shell/phone/routes.ts",
+    "app/src/shell/css/phone.css"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-021-1",
+     "given": "the page on a phone",
+     "when": "it is opened",
+     "then": "it works as on a computer",
+     "examples": [
+      {
+       "input": "phoneScreen for this route",
+       "result": "\"page\""
+      },
+      {
+       "input": "change what Schedule uses",
+       "result": "the link is changed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-022",
+   "title": "Use editing connections on a phone",
+   "release": 1,
+   "objective": "Let a phone connect two items in Edit connections without dragging: in app/src/shell/phone/routes.ts show the page instead of \"Open on a computer\", and in app/src/shell/css/phone.css fit it to 390 px.",
+   "module": "Shell",
+   "feature": "Every screen size",
+   "requirements": [
+    "SH-032"
+   ],
+   "depends_on": [
+    "SHELL-021"
+   ],
+   "target_files": [
+    "app/src/shell/phone/routes.ts",
+    "app/src/shell/css/phone.css"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-022-1",
+     "given": "the page on a phone",
+     "when": "it is opened",
+     "then": "it works as on a computer",
+     "examples": [
+      {
+       "input": "phoneScreen for this route",
+       "result": "\"page\""
+      },
+      {
+       "input": "choose \"Connect to…\", pick a target",
+       "result": "the link exists"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-023",
+   "title": "Use workspace history on a phone",
+   "release": 1,
+   "objective": "Let a phone view and restore versions in History: in app/src/shell/phone/routes.ts show the page instead of \"Open on a computer\", and in app/src/shell/css/phone.css fit it to 390 px.",
+   "module": "Shell",
+   "feature": "Every screen size",
+   "requirements": [
+    "SH-032"
+   ],
+   "depends_on": [
+    "SHELL-022"
+   ],
+   "target_files": [
+    "app/src/shell/phone/routes.ts",
+    "app/src/shell/css/phone.css"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-023-1",
+     "given": "the page on a phone",
+     "when": "it is opened",
+     "then": "it works as on a computer",
+     "examples": [
+      {
+       "input": "phoneScreen for this route",
+       "result": "\"page\""
+      },
+      {
+       "input": "tap a version, Restore",
+       "result": "the version is restored"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-024",
+   "title": "Use Settings on a phone",
+   "release": 1,
+   "objective": "Let a phone change every setting: in app/src/shell/phone/routes.ts show the page instead of \"Open on a computer\", and in app/src/shell/css/phone.css fit it to 390 px.",
+   "module": "Shell",
+   "feature": "Every screen size",
+   "requirements": [
+    "SH-032"
+   ],
+   "depends_on": [
+    "SHELL-023"
+   ],
+   "target_files": [
+    "app/src/shell/phone/routes.ts",
+    "app/src/shell/css/phone.css"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-024-1",
+     "given": "the page on a phone",
+     "when": "it is opened",
+     "then": "it works as on a computer",
+     "examples": [
+      {
+       "input": "phoneScreen for this route",
+       "result": "\"page\""
+      },
+      {
+       "input": "change the unit to cm",
+       "result": "saved and applied"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-025",
+   "title": "Use Data sources on a phone",
+   "release": 1,
+   "objective": "Let a phone view and switch data sources in Settings: in app/src/shell/phone/routes.ts show the page instead of \"Open on a computer\", and in app/src/shell/css/phone.css fit it to 390 px.",
+   "module": "Shell",
+   "feature": "Every screen size",
+   "requirements": [
+    "SH-032"
+   ],
+   "depends_on": [
+    "SHELL-024"
+   ],
+   "target_files": [
+    "app/src/shell/phone/routes.ts",
+    "app/src/shell/css/phone.css"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-025-1",
+     "given": "the page on a phone",
+     "when": "it is opened",
+     "then": "it works as on a computer",
+     "examples": [
+      {
+       "input": "phoneScreen for this route",
+       "result": "\"page\""
+      },
+      {
+       "input": "switch a source off",
+       "result": "it stays off after reload"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-026",
+   "title": "Use Catalog on a phone",
+   "release": 1,
+   "objective": "Let a phone browse the Catalog, open a product and add one: in app/src/shell/phone/routes.ts show the page instead of \"Open on a computer\", and in app/src/shell/css/phone.css fit it to 390 px.",
+   "module": "Shell",
+   "feature": "Every screen size",
+   "requirements": [
+    "SH-032"
+   ],
+   "depends_on": [
+    "SHELL-025"
+   ],
+   "target_files": [
+    "app/src/shell/phone/routes.ts",
+    "app/src/shell/css/phone.css"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-026-1",
+     "given": "the page on a phone",
+     "when": "it is opened",
+     "then": "it works as on a computer",
+     "examples": [
+      {
+       "input": "phoneScreen for this route",
+       "result": "\"page\""
+      },
+      {
+       "input": "add a product",
+       "result": "it appears in the list"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-027",
+   "title": "Use people and sharing on a phone",
+   "release": 1,
+   "objective": "Let a phone open the people and share settings of a workspace: in app/src/shell/phone/routes.ts show the page instead of \"Open on a computer\", and in app/src/shell/css/phone.css fit it to 390 px.",
+   "module": "Shell",
+   "feature": "Every screen size",
+   "requirements": [
+    "SH-032"
+   ],
+   "depends_on": [
+    "SHELL-026"
+   ],
+   "target_files": [
+    "app/src/shell/phone/routes.ts",
+    "app/src/shell/css/phone.css"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-027-1",
+     "given": "the page on a phone",
+     "when": "it is opened",
+     "then": "it works as on a computer",
+     "examples": [
+      {
+       "input": "phoneScreen for this route",
+       "result": "\"page\""
+      },
+      {
+       "input": "open Share",
+       "result": "the same choices as on a computer"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-028",
+   "title": "Edit a floor plan on a phone",
+   "release": 1,
+   "objective": "In app/src/shell/css/phone.css make the floor plan editor usable at 390 x 844: nothing needed to draw a wall, add a door and name a room is hidden, overlapped or smaller than 44 px.",
+   "module": "Shell",
+   "feature": "Every screen size",
+   "requirements": [
+    "SH-032"
+   ],
+   "depends_on": [
+    "SHELL-016",
+    "SHELL-027"
+   ],
+   "target_files": [
+    "app/src/shell/css/phone.css"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-028-1",
+     "given": "the floor plan editor on a phone",
+     "when": "the person tries to draw a wall, add a door and name a room",
+     "then": "it can be done by touch",
+     "examples": [
+      {
+       "input": "after Save",
+       "result": "wall, door and room name stored"
+      },
+      {
+       "input": "the page",
+       "result": "no sideways scroll of the whole page"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-029",
+   "title": "Edit a building model on a phone",
+   "release": 1,
+   "objective": "In app/src/shell/css/phone.css make the building model editor usable at 390 x 844: nothing needed to change the roof shape and a level height is hidden, overlapped or smaller than 44 px.",
+   "module": "Shell",
+   "feature": "Every screen size",
+   "requirements": [
+    "SH-032"
+   ],
+   "depends_on": [
+    "SHELL-028"
+   ],
+   "target_files": [
+    "app/src/shell/css/phone.css"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-029-1",
+     "given": "the building model editor on a phone",
+     "when": "the person tries to change the roof shape and a level height",
+     "then": "it can be done by touch",
+     "examples": [
+      {
+       "input": "after Save",
+       "result": "both changes stored"
+      },
+      {
+       "input": "the page",
+       "result": "no sideways scroll of the whole page"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-030",
+   "title": "Edit a plot on a phone",
+   "release": 1,
+   "objective": "In app/src/shell/css/phone.css make the plot editor usable at 390 x 844: nothing needed to set the plot boundary and place the house is hidden, overlapped or smaller than 44 px.",
+   "module": "Shell",
+   "feature": "Every screen size",
+   "requirements": [
+    "SH-032"
+   ],
+   "depends_on": [
+    "SHELL-029"
+   ],
+   "target_files": [
+    "app/src/shell/css/phone.css"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-030-1",
+     "given": "the plot editor on a phone",
+     "when": "the person tries to set the plot boundary and place the house",
+     "then": "it can be done by touch",
+     "examples": [
+      {
+       "input": "after Save",
+       "result": "boundary and position stored"
+      },
+      {
+       "input": "the page",
+       "result": "no sideways scroll of the whole page"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-031",
+   "title": "Edit a map and surroundings on a phone",
+   "release": 1,
+   "objective": "In app/src/shell/css/phone.css make the map and surroundings editor usable at 390 x 844: nothing needed to turn layers on and off and pick a parcel is hidden, overlapped or smaller than 44 px.",
+   "module": "Shell",
+   "feature": "Every screen size",
+   "requirements": [
+    "SH-032"
+   ],
+   "depends_on": [
+    "SHELL-030"
+   ],
+   "target_files": [
+    "app/src/shell/css/phone.css"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-031-1",
+     "given": "the map and surroundings editor on a phone",
+     "when": "the person tries to turn layers on and off and pick a parcel",
+     "then": "it can be done by touch",
+     "examples": [
+      {
+       "input": "after Save",
+       "result": "layers and parcel stored"
+      },
+      {
+       "input": "the page",
+       "result": "no sideways scroll of the whole page"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-032",
+   "title": "Edit a garden and terrain on a phone",
+   "release": 1,
+   "objective": "In app/src/shell/css/phone.css make the garden and terrain editor usable at 390 x 844: nothing needed to add a path and a height point is hidden, overlapped or smaller than 44 px.",
+   "module": "Shell",
+   "feature": "Every screen size",
+   "requirements": [
+    "SH-032"
+   ],
+   "depends_on": [
+    "SHELL-031"
+   ],
+   "target_files": [
+    "app/src/shell/css/phone.css"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-032-1",
+     "given": "the garden and terrain editor on a phone",
+     "when": "the person tries to add a path and a height point",
+     "then": "it can be done by touch",
+     "examples": [
+      {
+       "input": "after Save",
+       "result": "both stored"
+      },
+      {
+       "input": "the page",
+       "result": "no sideways scroll of the whole page"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-033",
+   "title": "Edit a lighting on a phone",
+   "release": 1,
+   "objective": "In app/src/shell/css/phone.css make the lighting editor usable at 390 x 844: nothing needed to add a light and a switch and link them is hidden, overlapped or smaller than 44 px.",
+   "module": "Shell",
+   "feature": "Every screen size",
+   "requirements": [
+    "SH-032"
+   ],
+   "depends_on": [
+    "SHELL-032"
+   ],
+   "target_files": [
+    "app/src/shell/css/phone.css"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-033-1",
+     "given": "the lighting editor on a phone",
+     "when": "the person tries to add a light and a switch and link them",
+     "then": "it can be done by touch",
+     "examples": [
+      {
+       "input": "after Save",
+       "result": "circuit stored"
+      },
+      {
+       "input": "the page",
+       "result": "no sideways scroll of the whole page"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-034",
+   "title": "Edit a plumbing on a phone",
+   "release": 1,
+   "objective": "In app/src/shell/css/phone.css make the plumbing editor usable at 390 x 844: nothing needed to add a basin point and a pipe run is hidden, overlapped or smaller than 44 px.",
+   "module": "Shell",
+   "feature": "Every screen size",
+   "requirements": [
+    "SH-032"
+   ],
+   "depends_on": [
+    "SHELL-033"
+   ],
+   "target_files": [
+    "app/src/shell/css/phone.css"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-034-1",
+     "given": "the plumbing editor on a phone",
+     "when": "the person tries to add a basin point and a pipe run",
+     "then": "it can be done by touch",
+     "examples": [
+      {
+       "input": "after Save",
+       "result": "both stored"
+      },
+      {
+       "input": "the page",
+       "result": "no sideways scroll of the whole page"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-035",
+   "title": "Edit a room on a phone",
+   "release": 1,
+   "objective": "In app/src/shell/css/phone.css make the room editor usable at 390 x 844: nothing needed to change the room finish and height is hidden, overlapped or smaller than 44 px.",
+   "module": "Shell",
+   "feature": "Every screen size",
+   "requirements": [
+    "SH-032"
+   ],
+   "depends_on": [
+    "SHELL-034"
+   ],
+   "target_files": [
+    "app/src/shell/css/phone.css"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-035-1",
+     "given": "the room editor on a phone",
+     "when": "the person tries to change the room finish and height",
+     "then": "it can be done by touch",
+     "examples": [
+      {
+       "input": "after Save",
+       "result": "both stored"
+      },
+      {
+       "input": "the page",
+       "result": "no sideways scroll of the whole page"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-036",
+   "title": "Edit a furnishing on a phone",
+   "release": 1,
+   "objective": "In app/src/shell/css/phone.css make the furnishing editor usable at 390 x 844: nothing needed to add a sofa and move it is hidden, overlapped or smaller than 44 px.",
+   "module": "Shell",
+   "feature": "Every screen size",
+   "requirements": [
+    "SH-032"
+   ],
+   "depends_on": [
+    "SHELL-035"
+   ],
+   "target_files": [
+    "app/src/shell/css/phone.css"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-036-1",
+     "given": "the furnishing editor on a phone",
+     "when": "the person tries to add a sofa and move it",
+     "then": "it can be done by touch",
+     "examples": [
+      {
+       "input": "after Save",
+       "result": "new position stored"
+      },
+      {
+       "input": "the page",
+       "result": "no sideways scroll of the whole page"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-037",
+   "title": "Edit a kitchen on a phone",
+   "release": 1,
+   "objective": "In app/src/shell/css/phone.css make the kitchen editor usable at 390 x 844: nothing needed to add a unit and change its width is hidden, overlapped or smaller than 44 px.",
+   "module": "Shell",
+   "feature": "Every screen size",
+   "requirements": [
+    "SH-032"
+   ],
+   "depends_on": [
+    "SHELL-036"
+   ],
+   "target_files": [
+    "app/src/shell/css/phone.css"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-037-1",
+     "given": "the kitchen editor on a phone",
+     "when": "the person tries to add a unit and change its width",
+     "then": "it can be done by touch",
+     "examples": [
+      {
+       "input": "after Save",
+       "result": "width stored"
+      },
+      {
+       "input": "the page",
+       "result": "no sideways scroll of the whole page"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-038",
+   "title": "Edit a bathroom on a phone",
+   "release": 1,
+   "objective": "In app/src/shell/css/phone.css make the bathroom editor usable at 390 x 844: nothing needed to add a toilet and move it is hidden, overlapped or smaller than 44 px.",
+   "module": "Shell",
+   "feature": "Every screen size",
+   "requirements": [
+    "SH-032"
+   ],
+   "depends_on": [
+    "SHELL-037"
+   ],
+   "target_files": [
+    "app/src/shell/css/phone.css"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-038-1",
+     "given": "the bathroom editor on a phone",
+     "when": "the person tries to add a toilet and move it",
+     "then": "it can be done by touch",
+     "examples": [
+      {
+       "input": "after Save",
+       "result": "new position stored"
+      },
+      {
+       "input": "the page",
+       "result": "no sideways scroll of the whole page"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-039",
+   "title": "Edit a finishes on a phone",
+   "release": 1,
+   "objective": "In app/src/shell/css/phone.css make the finishes editor usable at 390 x 844: nothing needed to choose a tile and set the start point is hidden, overlapped or smaller than 44 px.",
+   "module": "Shell",
+   "feature": "Every screen size",
+   "requirements": [
+    "SH-032"
+   ],
+   "depends_on": [
+    "SHELL-038"
+   ],
+   "target_files": [
+    "app/src/shell/css/phone.css"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-039-1",
+     "given": "the finishes editor on a phone",
+     "when": "the person tries to choose a tile and set the start point",
+     "then": "it can be done by touch",
+     "examples": [
+      {
+       "input": "after Save",
+       "result": "tile and start stored"
+      },
+      {
+       "input": "the page",
+       "result": "no sideways scroll of the whole page"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-040",
+   "title": "Edit a catalog item on a phone",
+   "release": 1,
+   "objective": "In app/src/shell/css/phone.css make the catalog item editor usable at 390 x 844: nothing needed to edit a product name and price is hidden, overlapped or smaller than 44 px.",
+   "module": "Shell",
+   "feature": "Every screen size",
+   "requirements": [
+    "SH-032"
+   ],
+   "depends_on": [
+    "SHELL-039"
+   ],
+   "target_files": [
+    "app/src/shell/css/phone.css"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-040-1",
+     "given": "the catalog item editor on a phone",
+     "when": "the person tries to edit a product name and price",
+     "then": "it can be done by touch",
+     "examples": [
+      {
+       "input": "after Save",
+       "result": "both stored"
+      },
+      {
+       "input": "the page",
+       "result": "no sideways scroll of the whole page"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-041",
+   "title": "Edit a room schedule on a phone",
+   "release": 1,
+   "objective": "In app/src/shell/css/phone.css make the room schedule editor usable at 390 x 844: nothing needed to add a column and edit a label is hidden, overlapped or smaller than 44 px.",
+   "module": "Shell",
+   "feature": "Every screen size",
+   "requirements": [
+    "SH-032"
+   ],
+   "depends_on": [
+    "SHELL-040"
+   ],
+   "target_files": [
+    "app/src/shell/css/phone.css"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-041-1",
+     "given": "the room schedule editor on a phone",
+     "when": "the person tries to add a column and edit a label",
+     "then": "it can be done by touch",
+     "examples": [
+      {
+       "input": "after Save",
+       "result": "both stored"
+      },
+      {
+       "input": "the page",
+       "result": "no sideways scroll of the whole page"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-042",
+   "title": "Edit a cost estimate on a phone",
+   "release": 1,
+   "objective": "In app/src/shell/css/phone.css make the cost estimate editor usable at 390 x 844: nothing needed to change a unit price is hidden, overlapped or smaller than 44 px.",
+   "module": "Shell",
+   "feature": "Every screen size",
+   "requirements": [
+    "SH-032"
+   ],
+   "depends_on": [
+    "SHELL-041"
+   ],
+   "target_files": [
+    "app/src/shell/css/phone.css"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-042-1",
+     "given": "the cost estimate editor on a phone",
+     "when": "the person tries to change a unit price",
+     "then": "it can be done by touch",
+     "examples": [
+      {
+       "input": "after Save",
+       "result": "the total changes"
+      },
+      {
+       "input": "the page",
+       "result": "no sideways scroll of the whole page"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-043",
+   "title": "Edit a section on a phone",
+   "release": 1,
+   "objective": "In app/src/shell/css/phone.css make the section editor usable at 390 x 844: nothing needed to place a section line is hidden, overlapped or smaller than 44 px.",
+   "module": "Shell",
+   "feature": "Every screen size",
+   "requirements": [
+    "SH-032"
+   ],
+   "depends_on": [
+    "SHELL-042"
+   ],
+   "target_files": [
+    "app/src/shell/css/phone.css"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-043-1",
+     "given": "the section editor on a phone",
+     "when": "the person tries to place a section line",
+     "then": "it can be done by touch",
+     "examples": [
+      {
+       "input": "after Save",
+       "result": "section drawn"
+      },
+      {
+       "input": "the page",
+       "result": "no sideways scroll of the whole page"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-044",
+   "title": "Edit a sheet on a phone",
+   "release": 1,
+   "objective": "In app/src/shell/css/phone.css make the sheet editor usable at 390 x 844: nothing needed to place a view on a sheet and move it is hidden, overlapped or smaller than 44 px.",
+   "module": "Shell",
+   "feature": "Every screen size",
+   "requirements": [
+    "SH-032"
+   ],
+   "depends_on": [
+    "SHELL-043"
+   ],
+   "target_files": [
+    "app/src/shell/css/phone.css"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-044-1",
+     "given": "the sheet editor on a phone",
+     "when": "the person tries to place a view on a sheet and move it",
+     "then": "it can be done by touch",
+     "examples": [
+      {
+       "input": "after Save",
+       "result": "position stored"
+      },
+      {
+       "input": "the page",
+       "result": "no sideways scroll of the whole page"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-045",
+   "title": "Edit a render on a phone",
+   "release": 1,
+   "objective": "In app/src/shell/css/phone.css make the render editor usable at 390 x 844: nothing needed to pick a view and start a picture is hidden, overlapped or smaller than 44 px.",
+   "module": "Shell",
+   "feature": "Every screen size",
+   "requirements": [
+    "SH-032"
+   ],
+   "depends_on": [
+    "SHELL-044"
+   ],
+   "target_files": [
+    "app/src/shell/css/phone.css"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-045-1",
+     "given": "the render editor on a phone",
+     "when": "the person tries to pick a view and start a picture",
+     "then": "it can be done by touch",
+     "examples": [
+      {
+       "input": "after Save",
+       "result": "the request is made"
+      },
+      {
+       "input": "the page",
+       "result": "no sideways scroll of the whole page"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-046",
+   "title": "Edit a documents on a phone",
+   "release": 1,
+   "objective": "In app/src/shell/css/phone.css make the documents editor usable at 390 x 844: nothing needed to upload a photo and use it as underlay is hidden, overlapped or smaller than 44 px.",
+   "module": "Shell",
+   "feature": "Every screen size",
+   "requirements": [
+    "SH-032"
+   ],
+   "depends_on": [
+    "SHELL-045"
+   ],
+   "target_files": [
+    "app/src/shell/css/phone.css"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-046-1",
+     "given": "the documents editor on a phone",
+     "when": "the person tries to upload a photo and use it as underlay",
+     "then": "it can be done by touch",
+     "examples": [
+      {
+       "input": "after Save",
+       "result": "underlay created"
+      },
+      {
+       "input": "the page",
+       "result": "no sideways scroll of the whole page"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-047",
+   "title": "Edit a underlay on a phone",
+   "release": 1,
+   "objective": "In app/src/shell/css/phone.css make the underlay editor usable at 390 x 844: nothing needed to set the scale from two points is hidden, overlapped or smaller than 44 px.",
+   "module": "Shell",
+   "feature": "Every screen size",
+   "requirements": [
+    "SH-032"
+   ],
+   "depends_on": [
+    "SHELL-046"
+   ],
+   "target_files": [
+    "app/src/shell/css/phone.css"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-047-1",
+     "given": "the underlay editor on a phone",
+     "when": "the person tries to set the scale from two points",
+     "then": "it can be done by touch",
+     "examples": [
+      {
+       "input": "after Save",
+       "result": "scale stored"
+      },
+      {
+       "input": "the page",
+       "result": "no sideways scroll of the whole page"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-048",
+   "title": "Edit a survey on a phone",
+   "release": 1,
+   "objective": "In app/src/shell/css/phone.css make the survey editor usable at 390 x 844: nothing needed to add a reading is hidden, overlapped or smaller than 44 px.",
+   "module": "Shell",
+   "feature": "Every screen size",
+   "requirements": [
+    "SH-032"
+   ],
+   "depends_on": [
+    "SHELL-047"
+   ],
+   "target_files": [
+    "app/src/shell/css/phone.css"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-048-1",
+     "given": "the survey editor on a phone",
+     "when": "the person tries to add a reading",
+     "then": "it can be done by touch",
+     "examples": [
+      {
+       "input": "after Save",
+       "result": "reading stored"
+      },
+      {
+       "input": "the page",
+       "result": "no sideways scroll of the whole page"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-049",
+   "title": "Edit a photos on a phone",
+   "release": 1,
+   "objective": "In app/src/shell/css/phone.css make the photos editor usable at 390 x 844: nothing needed to add a photo with a note is hidden, overlapped or smaller than 44 px.",
+   "module": "Shell",
+   "feature": "Every screen size",
+   "requirements": [
+    "SH-032"
+   ],
+   "depends_on": [
+    "SHELL-048"
+   ],
+   "target_files": [
+    "app/src/shell/css/phone.css"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-049-1",
+     "given": "the photos editor on a phone",
+     "when": "the person tries to add a photo with a note",
+     "then": "it can be done by touch",
+     "examples": [
+      {
+       "input": "after Save",
+       "result": "both stored"
+      },
+      {
+       "input": "the page",
+       "result": "no sideways scroll of the whole page"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "ticket_id": "BUILD-001",
    "title": "Move the keyboard handling out of the plan editor",
    "release": 1,
@@ -6719,6 +8370,154 @@
       {
        "input": "node app/scripts/untranslated.mjs app/src/types/site/editor.tsx app/src/types/site/siteStrings.ts",
        "result": "no output; exit 0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "INT-009",
+   "title": "Move a piece of furniture without dragging",
+   "release": 1,
+   "objective": "In app/src/types/furnishing/editor.tsx give a piece of furniture arrow buttons that move it by 50 mm and fields for its position.",
+   "module": "Interior",
+   "feature": "Furniture placement",
+   "requirements": [
+    "SH-033"
+   ],
+   "depends_on": [
+    "INT-002"
+   ],
+   "target_files": [
+    "app/src/types/furnishing/editor.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-INT-009-1",
+     "given": "a piece of furniture selected",
+     "when": "the alternative control is used",
+     "then": "it moves as a drag would",
+     "examples": [
+      {
+       "input": "press once or type a value",
+       "result": "the position changes by that amount; one undo restores it"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "INT-010",
+   "title": "Move a kitchen unit without dragging",
+   "release": 1,
+   "objective": "In app/src/types/kitchen/editor.tsx give a kitchen unit \"Move left\" and \"Move right\" buttons and a position field.",
+   "module": "Interior",
+   "feature": "Built-in joinery",
+   "requirements": [
+    "SH-033"
+   ],
+   "depends_on": [
+    "INT-005"
+   ],
+   "target_files": [
+    "app/src/types/kitchen/editor.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-INT-010-1",
+     "given": "a kitchen unit selected",
+     "when": "the alternative control is used",
+     "then": "it moves as a drag would",
+     "examples": [
+      {
+       "input": "press once or type a value",
+       "result": "the position changes by that amount; one undo restores it"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "INT-011",
+   "title": "Move the tile start point without dragging",
+   "release": 1,
+   "objective": "In app/src/types/cladding/editor/views.tsx give the tile start point fields X and Y for the start point.",
+   "module": "Interior",
+   "feature": "Room start",
+   "requirements": [
+    "SH-033"
+   ],
+   "depends_on": [
+    "INT-004"
+   ],
+   "target_files": [
+    "app/src/types/cladding/editor/views.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-INT-011-1",
+     "given": "the tile start point selected",
+     "when": "the alternative control is used",
+     "then": "it moves as a drag would",
+     "examples": [
+      {
+       "input": "press once or type a value",
+       "result": "the position changes by that amount; one undo restores it"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "DOCS-006",
+   "title": "Move a view on a sheet without dragging",
+   "release": 1,
+   "objective": "In app/src/types/sheet/editor/SheetEditor.tsx give a view on a sheet arrow buttons and position fields.",
+   "module": "Documents",
+   "feature": "Sheets and print",
+   "requirements": [
+    "SH-033"
+   ],
+   "depends_on": [
+    "DOCS-001"
+   ],
+   "target_files": [
+    "app/src/types/sheet/editor/SheetEditor.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-DOCS-006-1",
+     "given": "a view on a sheet selected",
+     "when": "the alternative control is used",
+     "then": "it moves as a drag would",
+     "examples": [
+      {
+       "input": "press once or type a value",
+       "result": "the position changes by that amount; one undo restores it"
       }
      ]
     }
