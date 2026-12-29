@@ -1,6 +1,6 @@
 # Software requirements specification: my-house
 
-29 December 2026. Step 5 of `LIFECYCLE.md`, from [input.md](input.md), [research.md](research.md) and [questions.md](questions.md). Not yet approved.
+29 December 2026. Step 5 of `LIFECYCLE.md`, reviewed once by a second AI and corrected. Built from [input.md](input.md), [research.md](research.md) and [questions.md](questions.md). Not yet approved.
 
 ## 1. Introduction
 
@@ -19,7 +19,7 @@ Modules: Ideas, Land, Building, Installations, Interior, Products, Analysis, Doc
 
 ### 1.5 User characteristics
 First: creative people and couples designing their own home, with no drawing training. They get plain screens with professional depth behind them.
-Also: architects, interior designers and others who deliver real projects with it. Roles in a project: owner, editor, commenter, viewer.
+Also: architects, interior designers and others who deliver real projects with it. Roles in a project: owner, editor, viewer.
 
 ### 1.6 Limitations
 Polish building law: two rule sets, the regulation in force since 1 December 2026 and the 2002 rules for earlier proceedings. Personal data law (GDPR) once the service holds other people's data. Browser storage can be removed by the browser. AI and servers cost money for every user. Map and product data belong to their providers.
@@ -51,225 +51,217 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/shell/pages/newWorkspace.tsx, issue #632
 
-- WS-002 New item gallery. New item opens a gallery with Favourites/All, a keyword filter, Recents and categories Land, Building, Interior, Drawings and lists, Files and measurements, Library.
-  Status: built
-  Source: existing app/src/shell/NewItemGallery.tsx, issue #633
-
-- WS-003 Trade-word search finds the right item. Search maps the words people type (tiles, kafelki, price…) to the item that does the job, from three letters.
+- WS-002 Trade-word search finds the right item. Search maps the words people type (tiles, kafelki, price…) to the item that does the job, from three letters.
   Status: built
   Source: existing app/src/shell/searchWords.test.ts, issue #634
 
-- WS-004 Search across workspaces. Search finds items and elements in every workspace, not only the open one.
+- WS-003 Search across workspaces. Search finds items and elements in every workspace, not only the open one.
   Status: new
   Source: issue #635
 
-- WS-005 Folders in a workspace. Items can be grouped in folders.
+- WS-004 Folders in a workspace. Items can be grouped in folders.
   Status: change
   Source: issue #636
 
-- WS-006 Asking for one item does not silently create many. When an item needs helper items, the user is told what will be created before or as it happens. Some details wait for an owner decision, recorded in the issue.
+- WS-005 Asking for one item does not silently create many. When an item needs helper items, the user is told what will be created before or as it happens. Some details wait for an owner decision, recorded in the issue.
   Status: change
   Source: issue #637
 
-- WS-007 Home "Upload a file" works. The Upload a file card on Home opens a file picker and starts a workspace from the file (PDF → underlay).
+- WS-006 Home "Upload a file" works. The Upload a file card on Home opens a file picker and starts a workspace from the file (PDF → underlay).
   Status: new
   Source: issue #638
 
-- WS-008 Workspace facts on the workspace page. The workspace page shows Net area, Rooms, Estimated cost, To fix, the stage strip and the Next step.
+- WS-007 Workspace facts on the workspace page. The workspace page shows Net area, Rooms, Estimated cost, To fix, the stage strip and the Next step.
   Status: built
   Source: existing app/src/shell/pages/dependencies.test.ts, issue #639
 
-- WS-009 Roles beyond owner. A workspace can be shared with roles (viewer, editor, reviewer).
+- WS-008 Roles are enforced by the server for a shared workspace and each of its items.
   Status: new
   Source: issue #641
 
-- WS-010 First open of a dependent item offers: use existing, start blank, build new. Any item that needs another item as input (for example Interior design or an installation, which target a Space) can always be created. On first open it offers three choices: use an existing room or space, start blank, or build new.
+- WS-009 First open of a dependent item offers: use existing, start blank, build new. Any item that needs another item as input (for example Interior design or an installation, which target a Space) can always be created. On first open it offers three choices: use an existing room or space, start blank, or build new.
   Status: built
   Source: existing app/src/shell/rooms/rooms.test.ts, issue #751
 
-- WS-011 Every item type declares its inputs and outputs. Each item type declares which items it reads (inputs) and what it provides to others (outputs). The item's details show both, so a user can see what an item needs and what uses it.
+- WS-010 Every item type declares its inputs and outputs. Each item type declares which items it reads (inputs) and what it provides to others (outputs). The item's details show both, so a user can see what an item needs and what uses it.
   Status: built
   Source: existing issue-753, issue #753
 
-- WS-012 New item gallery uses the agreed item categories. The New item gallery groups item types into the categories Ideas, Land, Building, Installations, Interior, Products, Analysis, Documents, Files.
+- WS-011 New item gallery uses the agreed item categories. The New item gallery groups item types into the categories Ideas, Land, Building, Installations, Interior, Products, Analysis, Documents, Files.
   Status: built
   Source: existing issue-754, issue #754
 
-- WS-013 New item gallery lists tools, the workspace lists saved work. The New item gallery offers one card per item type (a tool). It never offers one card per thing you design (a kitchen, a bathroom, a bedroom). What you make with a tool is saved in the workspace under its own name (for example "Kitchen", "Bathroom R07"), with the item type's icon.
+- WS-012 New item gallery lists tools, the workspace lists saved work. The New item gallery offers one card per item type (a tool). It never offers one card per thing you design (a kitchen, a bathroom, a bedroom). What you make with a tool is saved in the workspace under its own name (for example "Kitchen", "Bathroom R07"), with the item type's icon.
   Status: new
   Source: issue #960
 
-- WS-014 A person duplicates a whole workspace, with its items and their links.
+- WS-013 A person duplicates a whole workspace, with its items and their links.
   Status: new
   Source: issue #860
 
 ##### Feature: Sharing and collaboration
 
-- WS-015 Accounts and cloud sync. Local-first with a sync backend; accounts by invite (phases B0 hosting … B5 live). Some details wait for an owner decision, recorded in the issue.
+- WS-014 Accounts and sync. Work stays on the device first and syncs with the person's account; anyone can sign up.
   Status: new
-  Source: issue #640
+  Source: issue #640, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV
 
-- WS-016 Share a workspace by link. A link carries one workspace (no binaries) in the URL fragment; opening it imports it and clears the address bar.
-  Status: built
-  Source: existing app/src/shell/share/share.test.ts, issue #665
+- WS-015 Share a workspace by link. A link carries one workspace (no binaries) in the URL fragment; opening it imports it and clears the address bar. Whether a link may give access to a person who was not invited is an open owner decision.
+  Status: change
+  Source: existing app/src/shell/share/share.test.ts, issue #665, proposal
 
-- WS-017 Owner's house link. The owner's house opens from a private link once per version; the link is taken out of the address bar.
-  Status: built
-  Source: existing app/src/shell/owner/house.test.ts, issue #666
+- WS-016 Owner's house link. The owner's house opens from a private link once per version; the link is taken out of the address bar. To be retired in the public product: it serves one person.
+  Status: change
+  Source: existing app/src/shell/owner/house.test.ts, issue #666, proposal
 
-- WS-018 Share by short code. A short code instead of a long link.
-  Status: new
-  Source: issue #667
+- WS-017 Share by short code. A short code instead of a long link. Whether a link may give access to a person who was not invited is an open owner decision.
+  Status: change
+  Source: issue #667, proposal
 
-- WS-019 Comments with a new-comment box. Comments can be read and written on items and elements.
+- WS-018 Comments with a new-comment box. Comments can be read and written on items and elements.
   Status: change
   Source: issue #668
 
-- WS-020 Comments pinned to elements or to items. A comment is pinned either to an element or spot inside an item (a wall, an opening, a connection point) or to the item as a whole. Each item lists its comments, and the workspace shows all open ones.
+- WS-019 Comments pinned to elements or to items. A comment is pinned either to an element or spot inside an item (a wall, an opening, a connection point) or to the item as a whole. Each item lists its comments, and the workspace shows all open ones.
   Status: new
   Source: issue #822
 
 ##### Feature: Templates and workflows
 
-- WS-021 Workspace templates. Templates (new house, one room, blank plot…) plan a workspace without id clashes and record the starting point.
+- WS-020 Workspace templates. Templates (new house, one room, blank plot…) plan a workspace without id clashes and record the starting point.
   Status: built
   Source: existing app/src/shell/templates.test.ts, issue #642
 
-- WS-022 What are you working on? (workflow entry presets). A new workspace asks the workflow (land only, building, installations, interior, single room); the gallery orders and folds groups by it.
-  Status: built
-  Source: existing issue-643, issue #643
-
-- WS-023 Next step. The Next step goes to the top "To fix" remark, then an empty part of the first unfinished stage, then a stale part.
+- WS-021 Next step. The Next step goes to the top "To fix" remark, then an empty part of the first unfinished stage, then a stale part.
   Status: built
   Source: existing app/src/flows/stages.test.ts, issue #644
 
-- WS-024 Custom workflows. A workflow of tasks can be defined, imported/exported as YAML, and items are auto-assigned to tasks.
+- WS-022 Custom workflows. A workflow of tasks can be defined, imported/exported as YAML, and items are auto-assigned to tasks.
   Status: built
   Source: existing app/src/flows/flows.test.ts, issue #645
 
-- WS-025 New workspace opens as an empty sandbox. Creating a workspace opens it straight away, empty. No question about what the user is working on is asked first. The user adds items and decides the structure.
+- WS-023 New workspace opens as an empty sandbox. Creating a workspace opens it straight away, empty. No question about what the user is working on is asked first. The user adds items and decides the structure.
   Status: built
   Source: existing docs/dev/e2e/run.mjs, issue #749
 
-- WS-026 Task flows are optional starters. Next to New workspace there is an optional row of task flows (for example "New house on a plot", "Single room", "Installations only"), like Fabric's predesigned task flows. A task flow only creates a few empty items; it never forces an order or a step. "New house on a plot" is one of them and is no longer the default start.
+- WS-024 Task flows are optional starters. Next to New workspace there is an optional row of task flows (for example "New house on a plot", "Single room", "Installations only"), like Fabric's predesigned task flows. A task flow only creates a few empty items; it never forces an order or a step. "New house on a plot" is one of them and is no longer the default start.
   Status: built
   Source: existing docs/dev/e2e/run.mjs, issue #750
 
 ##### Feature: Stages
 
-- WS-027 Design stages strip. Six stages for a new house, three for a renovation; each stage is Done / remarks / In progress / Not started.
+- WS-025 Design stages strip. Six stages for a new house, three for a renovation; each stage is Done / remarks / In progress / Not started.
   Status: built
   Source: existing app/src/flows/stages.test.ts, issue #646
 
-- WS-028 Construction stages overview. A "Construction stages" tab lists items per stage, quantities by element stage and cost by item stage, and what is missing.
+- WS-026 Construction stages overview. A "Construction stages" tab lists items per stage, quantities by element stage and cost by item stage, and what is missing.
   Status: built
   Source: existing app/src/shell/stages/overview.test.ts, issue #647
 
-- WS-029 Construction stage slicer. A top-bar slicer per workspace filters views, quantities and costs by construction stage; the plan fades other stages.
-  Status: built
-  Source: existing app/src/sdk/stageFilter.ts, issue #648
+- WS-027 Construction stage slicer. A top-bar slicer per workspace filters views, quantities and costs by construction stage; the plan fades other stages. Known fault: issue #883.
+  Status: change
+  Source: existing app/src/sdk/stageFilter.ts, issue #648, issue #883
 
-- WS-030 One word for design stage vs construction stage. The old design-stage strip and the construction stages do not compete for the word "Stage". Some details wait for an owner decision, recorded in the issue.
+- WS-028 One word for design stage vs construction stage. The old design-stage strip and the construction stages do not compete for the word "Stage". Some details wait for an owner decision, recorded in the issue.
   Status: new
   Source: issue #649
 
 ##### Feature: Dependencies
 
-- WS-031 Dependencies diagram and table. Items are placed in Sources → Base drawings → Made automatically → Results; a table lists Uses / Affects.
+- WS-029 Dependencies diagram and table. Items are placed in Sources → Base drawings → Made automatically → Results; a table lists Uses / Affects.
   Status: built
   Source: existing app/src/shell/pages/dependencies.test.ts, issue #650
 
-- WS-032 Diagram and table agree. The lineage diagram and the table show the same links; loops are never drawn.
+- WS-030 Diagram and table agree. The lineage diagram and the table show the same links; loops are never drawn.
   Status: new
   Source: issue #651
 
-- WS-033 Connections never close a loop. A connection that would close a loop is refused and names the path.
+- WS-031 Connections never close a loop. A connection that would close a loop is refused and names the path.
   Status: built
   Source: existing app/src/flows/sources.test.ts, issue #652
 
-- WS-034 Effects of the last change. After a change, the affected items are listed with element counts.
+- WS-032 Effects of the last change. After a change, the affected items are listed with element counts.
   Status: built
   Source: existing app/src/shell/pages/dependencies.test.ts, issue #653
 
-- WS-035 Quiet impact banner. The "Important consequences / pinned dependents fall behind" banner appears only when it needs a decision, never stacked three deep. Some details wait for an owner decision, recorded in the issue.
+- WS-033 Quiet impact banner. The "Important consequences / pinned dependents fall behind" banner appears only when it needs a decision, never stacked three deep. Some details wait for an owner decision, recorded in the issue.
   Status: new
   Source: issue #654
 
-- WS-036 Cross-workspace references. An item can read another workspace's output, pinned by default, never written back.
+- WS-034 Cross-workspace references. An item can read another workspace's output, pinned by default, never written back.
   Status: built
   Source: existing app/src/runtime/crossws.test.ts, issue #655
 
-- WS-037 Creating an item never creates links on its own. Items are standalone. Links between items are logical and set by the user (or by the first-open choice in PRJ-WS-010). Creating an item never connects it to other items silently. The dependencies diagram (#650) only shows links; it is not where they are made.
+- WS-035 Creating an item never creates links on its own. Items are standalone. Links between items are logical and set by the user (or by the first-open choice in PRJ-WS-010). Creating an item never connects it to other items silently. The dependencies diagram (#650) only shows links; it is not where they are made.
   Status: built
   Source: existing docs/dev/e2e/run.mjs, issue #752
 
 ##### Feature: Options and variants
 
-- WS-038 Options per item. An item can hold options; duplicate, edit, activate; only optioned parts swap.
+- WS-036 Options per item. An item can hold options; duplicate, edit, activate; only optioned parts swap.
   Status: built
   Source: existing app/src/sdk/options.test.ts, issue #656
 
-- WS-039 Compare two options or versions. Compare lists added/removed/changed records and measure deltas.
+- WS-037 Compare two options or versions. Compare lists added/removed/changed records and measure deltas.
   Status: built
   Source: existing app/src/shell/editor/compare.test.ts, issue #657
 
-- WS-040 Compare shows names, not code. The compare and duplicate views show element names and plain words.
+- WS-038 Compare shows names, not code. The compare and duplicate views show element names and plain words.
   Status: new
   Source: issue #658
 
-- WS-041 Scenarios pick one variant per item. Every item has one or more variants (1.. ). A scenario picks exactly one variant per item and can be compared with another. Some details wait for an owner decision, recorded in the issue.
+- WS-039 Scenarios pick one variant per item. Every item has one or more variants (1.. ). A scenario picks exactly one variant per item and can be compared with another. Some details wait for an owner decision, recorded in the issue.
   Status: new
   Source: issue #659
 
 ##### Feature: History and versions
 
-- WS-042 Autosave keeps undo. Autosave every 2.5 s after edits; undo after a save still works and survives a reload.
+- WS-040 Autosave keeps undo. Autosave every 2.5 s after edits; undo after a save still works and survives a reload.
   Status: built
   Source: existing app/src/shell/notify/autosave.test.ts, issue #660
 
-- WS-043 Per-item history and past versions. Each item has a history with attribution; a past version opens read-only and can be restored as a new change.
-  Status: built
-  Source: existing app/src/runtime/versions.test.ts, issue #661
+- WS-041 Per-item history and past versions. Each item has a history with attribution; a past version opens read-only and can be restored as a new change. With two people in a project, saving, discarding and restoring never take away the other person's changes; how this works is decided in design.
+  Status: change
+  Source: existing app/src/runtime/versions.test.ts, issue #661, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV
 
-- WS-044 Named versions. A named version is a labelled marker, also without edits.
+- WS-042 Named versions. A named version is a labelled marker, also without edits.
   Status: built
   Source: existing app/src/runtime/versions.test.ts, issue #662
 
-- WS-045 Workspace export and import (ZIP / .myhouse.json). A workspace exports as a file named after the project and date, and re-imports identically.
+- WS-043 Workspace export and import (ZIP / .myhouse.json). A workspace exports as a file named after the project and date, and re-imports identically.
   Status: built
   Source: existing app/src/runtime/versions.test.ts, issue #663
 
-- WS-046 Delete and restore items. A deleted item goes to the recycle area and can be restored with its wiring.
+- WS-044 Delete and restore items. A deleted item goes to the recycle area and can be restored with its wiring.
   Status: built
   Source: existing app/src/store/store.test.ts, issue #664
 
-- WS-047 Workspace roles plus edit rights per item. How versions, roles (who may change which item) and comments work across items in the item model. Raised by the 2026-12-14 model review; not designed yet.
+- WS-045 A shared workspace has the roles owner, editor and viewer (owner, 14 December). An owner can grant a viewer edit rights on single items; without edit rights an item is read-only.
   Status: new
-  Source: issue #755
+  Source: issue #755, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV
 
-- WS-048 Item history plus workspace milestones. Each variant of an item keeps its own history and named versions; restoring one changes only that item. Workspace milestones (for example "Sent to the office") record which version of every item was current at that moment. A version is a point in time; a variant is an alternative.
+- WS-046 Item history plus workspace milestones. Each variant of an item keeps its own history and named versions; restoring one changes only that item. Workspace milestones (for example "Sent to the office") record which version of every item was current at that moment. A version is a point in time; a variant is an alternative.
   Status: new
   Source: issue #821
 
 ##### Feature: Live work together
 
-- WS-049 Two or more invited people edit the same project at the same time and see each other's changes within 2 seconds on a normal connection.
+- WS-047 Two or more invited people edit the same project at the same time and see each other's changes within 2 seconds on a normal connection.
   Status: new
-  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV
+  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV, proposal
 
-- WS-050 Each person sees who else is there and where they are working.
-  Status: new
-  Source: proposal
-
-- WS-051 When two changes clash, neither is lost silently: both people see the result and can undo their own change.
+- WS-048 Each person sees who else is there and where they are working.
   Status: new
   Source: proposal
 
-- WS-052 Undo takes back the person's own last change, not the other person's.
+- WS-049 When two changes clash, neither is lost silently: both people see the result and can undo their own change.
   Status: new
   Source: proposal
 
-- WS-053 The project owner invites people, gives each a role (edit, comment, view) and can remove them.
+- WS-050 Undo takes back the person's own last change, not the other person's.
+  Status: new
+  Source: proposal
+
+- WS-051 The project owner invites people, gives each a role and can remove them.
   Status: new
   Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV, issue #755
 
@@ -333,13 +325,13 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 ##### Feature: View and Edit mode
 
-- SH-014 Items open in View mode, edits only in Edit. Items open read-only (Review/View/Item tabs); Edit enables editing with Save (Ctrl S); new and empty items open in Edit.
-  Status: built
-  Source: existing app/src/shell/editMode.test.ts, issue #708
+- SH-014 Items open in View mode, edits only in Edit. Items open read-only (Review/View/Item tabs); Edit enables editing with Save (Ctrl S); new and empty items open in Edit. With two people in a project, saving, discarding and restoring never take away the other person's changes; how this works is decided in design.
+  Status: change
+  Source: existing app/src/shell/editMode.test.ts, issue #708, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV
 
-- SH-015 Save / Don't save / Cancel. Leaving, switching to View or closing with unsaved changes asks Save / Don't save / Cancel; Don't save undoes the session.
-  Status: built
-  Source: existing app/src/shell/editMode.test.ts, issue #709
+- SH-015 Save / Don't save / Cancel. Leaving, switching to View or closing with unsaved changes asks Save / Don't save / Cancel; Don't save undoes the session. With two people in a project, saving, discarding and restoring never take away the other person's changes; how this works is decided in design.
+  Status: change
+  Source: existing app/src/shell/editMode.test.ts, issue #709, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV
 
 - SH-016 Return to an item in the mode the user left. Coming back to an item the user was editing does not drop them into View each time; "Unsaved changes" never shows right after saving. Some details wait for an owner decision, recorded in the issue.
   Status: new
@@ -381,8 +373,8 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 ##### Feature: Language and units
 
-- SH-024 English-first UI with plain vocabulary. Every string has English and Polish; no data-platform jargon in UI strings.
-  Status: built
+- SH-024 English-first UI with plain vocabulary. Every string has English and Polish; no data-platform jargon in UI strings. Not every screen has both languages yet (issue #719).
+  Status: change
   Source: existing app/src/shell/i18n.test.ts, issue #718
 
 - SH-025 Complete Polish UI. With Polish chosen, every screen is Polish (one language per screen). Some details wait for an owner decision, recorded in the issue.
@@ -393,51 +385,45 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: change
   Source: issue #720
 
-##### Feature: Phone
-
-- SH-027 Phone does measure, view, comments, overview. The phone has four destinations; everything else shows "Open on a computer".
-  Status: built
-  Source: existing app/src/shell/phone/routes.test.ts, issue #721
-
 ##### Feature: Accessibility and keyboard
 
-- SH-028 WCAG audit with zero violations. The a11y audit runs on every stage with zero violations.
+- SH-027 WCAG audit with zero violations. The a11y audit runs on every stage with zero violations.
   Status: built
   Source: existing docs/dev/a11y/audit.mjs, issue #722
 
-- SH-029 Keyboard tool letters and AutoCAD-like keys. Tools have one-letter keys; chords and sequences are bound; keys never fire while typing.
+- SH-028 Keyboard tool letters and AutoCAD-like keys. Tools have one-letter keys; chords and sequences are bound; keys never fire while typing.
   Status: built
   Source: existing app/src/shell/editor/v2/v2.test.tsx, issue #723
 
-- SH-030 Number fields select on click. Clicking a number field selects its value so typing replaces it.
+- SH-029 Number fields select on click. Clicking a number field selects its value so typing replaces it.
   Status: built
   Source: existing app/src/sdk/ui/kit/form.tsx, issue #724
 
 ##### Feature: Couples first, depth behind
 
-- SH-031 Each screen first shows what a person designing their own home needs; professional settings and values are one step away and lose nothing.
+- SH-030 Each screen first shows what a person designing their own home needs; professional settings and values are one step away and lose nothing.
   Status: new
   Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV, R-43
 
-- SH-032 Professional terms have a plain name beside them or an explanation where they appear.
+- SH-031 Professional terms have a plain name beside them or an explanation where they appear.
   Status: new
   Source: proposal
 
 ##### Feature: Every screen size
 
-- SH-033 Everything that can be done on a computer can be done on a tablet and on a phone, including drawing and editing walls, rooms and fittings.
+- SH-032 Everything that can be done on a computer can be done on a tablet and on a phone, including drawing and editing walls, rooms and fittings.
   Status: new
   Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV
 
-- SH-034 All drawing works with touch and with a stylus, and every drag has a way without dragging.
+- SH-033 All drawing works with touch and with a stylus, and every drag has a way without dragging.
   Status: new
   Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV, R-36
 
-- SH-035 Loading, empty and error states each say what happened and what to do next.
+- SH-034 Loading, empty and error states each say what happened and what to do next.
   Status: new
   Source: R-45
 
-- SH-036 Help is available where a person needs it.
+- SH-035 Each tool screen has a help entry that explains that tool, and there is one page saying how to get support.
   Status: new
   Source: proposal
 
@@ -449,9 +435,9 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/store/store.test.ts, issue #725
 
-- PF-002 Drafts survive a reload. Unsaved drafts survive a reload and are rebased when the version moved; conflicts offer keep mine / take theirs.
-  Status: built
-  Source: existing app/src/runtime/runtime.test.ts, issue #726
+- PF-002 Drafts survive a reload. Unsaved drafts survive a reload and are rebased when the version moved; conflicts offer keep mine / take theirs. With two people in a project, saving, discarding and restoring never take away the other person's changes; how this works is decided in design. Known fault: issue #924.
+  Status: change
+  Source: existing app/src/runtime/runtime.test.ts, issue #726, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV, issue #924
 
 - PF-003 Reload after a failed save never drops data silently. A reload or rebase after a failed save can silently lose an element (a window), a whole item (Finishes) or a whole workspace's contents, and then show "Saved". Split from #843 (Muse sightings 2026-12-14, feature sweep parts 3, 6 and 9).
   Status: built
@@ -505,7 +491,7 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 ##### Feature: Performance budgets
 
-- PF-014 Boot bundle ≤ 310 KB gz, each type ≤ 28 KB. The build fails when the boot bundle or a type folder exceeds its budget.
+- PF-014 Boot bundle at most 320 KB compressed, each item type at most 28 KB; a script checks it on every change (limit raised by the owner, issue #839).
   Status: built
   Source: existing docs/dev/HANDOVER.md, issue #735
 
@@ -523,135 +509,135 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing docs/dev/e2e/run.mjs, issue #737
 
-- PF-018 Backlog is valid and current. CI fails when a backlog item is invalid or the generated CSV/overview is stale.
-  Status: built
-  Source: existing issue-738, issue #738
-
-- PF-019 No project data in the repo or the site. The build fails if house data (YAML projects, PDFs, photos, bundles) lands in dist.
+- PF-018 No project data in the repo or the site. The build fails if house data (YAML projects, PDFs, photos, bundles) lands in dist.
   Status: built
   Source: existing app/scripts/check-dist.mjs, issue #739
 
 ##### Feature: AI features
 
-- PF-020 Owner's own AI keys stay on the device. Anthropic and fal.ai keys are stored only in the browser and used for Describe your room and AI images.
-  Status: built
-  Source: existing app/src/types/render/ai.ts, issue #740
+- PF-019 AI keys that a person enters themselves are stored only on their device and sent only to that AI provider.
+  Status: change
+  Source: existing app/src/types/render/ai.ts, issue #740, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV
 
-- PF-021 AI assistant writes editable facts. An assistant turns requests into normal commands the user can undo.
+- PF-020 AI assistant writes editable facts. An assistant turns requests into normal commands the user can undo.
   Status: new
   Source: issue #741
 
 ##### Feature: Accounts and sign-in
 
-- PF-022 Anyone can sign up and sign in. A person who is not signed in sees only public pages.
+- PF-021 Anyone can sign up with an e-mail address that is confirmed, and sign in with a password that meets current length rules or with a trusted sign-in provider.
+  Status: new
+  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV, proposal
+
+- PF-022 Signing out, or removing an account, ends its access at once on every device.
   Status: new
   Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV
 
-- PF-023 Signing out, or removing an account, ends its access at once on every device.
-  Status: new
-  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV
-
-- PF-024 Each project and each of its parts is open only to its owner and the people they invite, with the rights of their role; the server checks this on every request.
+- PF-023 Each project and each of its parts is open only to its owner and the people they invite, with the rights of their role; the server checks this on every request.
   Status: new
   Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV, issue #755
 
-- PF-025 Every input from a person, a file, a link or another service is checked on the server before it is stored or used; the content of a file is checked, not only its declared type.
+- PF-024 Every input from a person, a file, a link or another service is checked on the server before it is stored or used; the content of a file is checked, not only its declared type.
   Status: new
   Source: R-98, R-97
 
 ##### Feature: Paid extras
 
-- PF-026 Drawing, viewing and keeping a project are free. AI use and other costly use are paid. Which features are paid and the prices are an open owner decision before the paid release.
+- PF-025 Drawing, viewing and keeping a project are free. AI use and other costly use are paid. Which features are paid and the prices are an open owner decision before the paid release.
   Status: new
-  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV
+  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV, proposal
 
-- PF-027 A person sees what is free, what is paid and what they have used before they are charged, and can cancel; a failed or cancelled payment never removes their projects.
+- PF-026 A person sees what is free, what is paid and what they have used before they are charged, and can cancel; a failed or cancelled payment never removes their projects.
   Status: new
   Source: proposal
 
 ##### Feature: AI assistant and images
 
-- PF-028 A person asks the assistant in their own words to draw, change or check something; the result is ordinary items and elements they can edit and undo.
+- PF-027 A person asks the assistant in their own words to draw, change or check something; the result is ordinary items and elements they can edit and undo.
   Status: new
   Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV
 
-- PF-029 The assistant shows what it is going to change and changes nothing until the person accepts.
+- PF-028 The assistant shows what it is going to change and changes nothing until the person accepts.
   Status: new
   Source: proposal
 
-- PF-030 A person makes pictures of their rooms and house with AI from the current design; each picture is marked as AI-made and does not change the design.
+- PF-029 A person makes pictures of their rooms and house with AI from the current design; each picture is marked as AI-made and does not change the design.
   Status: new
   Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV
 
-- PF-031 Each account has a limit on AI use and the service as a whole has a cost limit that stops AI use before it is exceeded.
+- PF-030 Each account has limits on AI use and storage, and the whole service has a monthly cost limit (AI, hosting and storage) with a warning before it is reached; reaching it stops paid use and never loses saved work.
   Status: new
   Source: proposal
 
 ##### Feature: Privacy and personal data
 
-- PF-032 Before signing up a person is told who holds their data, what for, on what legal basis, and which outside services receive it, including AI services.
+- PF-031 Before signing up a person is told who holds their data, what for, on what legal basis, and which outside services receive it, including AI services.
   Status: new
   Source: R-117, proposal
 
-- PF-033 By default only the personal data needed for a purpose is kept, and each kind of data has a stated time after which it is deleted.
+- PF-032 Only the personal data needed for a purpose is kept: an account and its projects until the person deletes them or 24 months after the last sign-in (with a warning first), security records 12 months, copies 35 days.
   Status: new
   Source: R-117
 
-- PF-034 A person can download all their projects and data and can have the account and its data erased.
+- PF-033 A person can download all their projects and data and can have the account and its data erased.
   Status: new
   Source: proposal
 
-- PF-035 Nothing about visitors is stored on their device beyond what the service strictly needs, unless they agree.
+- PF-034 Nothing about visitors is stored on their device beyond what the service strictly needs, unless they agree.
   Status: new
   Source: proposal
 
 ##### Feature: Running the service
 
-- PF-036 All connections are encrypted; none falls back to an unencrypted one.
+- PF-035 All connections are encrypted; none falls back to an unencrypted one.
   Status: new
   Source: proposal
 
-- PF-037 No key is in the program code or the repository; each key has the least rights needed and can be replaced.
+- PF-036 No key is in the program code or the repository; each key has the least rights needed and can be replaced.
   Status: new
   Source: proposal
 
-- PF-038 Test functions, sample accounts and debug output are not available in production.
+- PF-037 Test functions, sample accounts and debug output are not available in production.
   Status: new
   Source: proposal
 
-- PF-039 Every library, picture, font and data set made by others is listed with its version and licence, and one with a known fault is replaced within 14 days.
+- PF-038 Every library, picture, font and data set made by others is listed with its version and licence, and one with a known fault is replaced within 14 days.
   Status: new
   Source: proposal
 
-- PF-040 A public address takes reports of security weaknesses.
+- PF-039 A public address takes reports of security weaknesses.
   Status: new
   Source: proposal
 
-- PF-041 Sign-ins and refused attempts are recorded without secrets or personal content.
+- PF-040 Sign-ins and refused attempts are recorded without secrets or personal content.
   Status: new
   Source: proposal
 
-- PF-042 It is written down who does what after a data leak, so that the authority is told within 72 hours.
+- PF-041 It is written down who does what after a data leak, so that the authority is told within 72 hours.
   Status: new
   Source: proposal
 
-- PF-043 A script notices when the service is down or failing and tells the operator within 5 minutes.
+- PF-042 A script notices when the service is down or failing and tells the operator within 5 minutes.
   Status: new
   Source: proposal
 
-- PF-044 Project data is copied at least daily, and bringing a copy back is tried before release and then every quarter.
+- PF-043 Project data is copied at least daily, and bringing a copy back is tried before release and then every quarter.
   Status: new
   Source: proposal
 
-- PF-045 The previous version of the program can be put back in one step.
+- PF-044 The previous version of the program can be put back in one step.
   Status: new
   Source: proposal
 
-- PF-046 Every change passes scripted tests before it goes live.
+- PF-045 Every change passes scripted tests before it goes live.
   Status: built
   Source: existing .github/workflows/app.yml
 
-- PF-047 Repeated and emergency steps are written down so that another person can do them.
+- PF-046 Repeated and emergency steps are written down so that another person can do them.
+  Status: new
+  Source: proposal
+
+- PF-047 A release happens only when the end-to-end, size and accessibility checks pass.
   Status: new
   Source: proposal
 
@@ -666,6 +652,28 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Source: R-108, R-111
 
 - PF-050 A broken part shows its own error and leaves the rest working; no fault opens access or loses saved work.
+  Status: new
+  Source: proposal
+
+##### Feature: Public service basics
+
+- PF-051 A person who forgot their password recovers the account through their confirmed e-mail address.
+  Status: new
+  Source: proposal
+
+- PF-052 Terms of service, refunds and invoices are available before the first payment.
+  Status: new
+  Source: proposal
+
+- PF-053 Repeated or automated misuse of sign-up, sharing and uploads is limited.
+  Status: new
+  Source: proposal
+
+- PF-054 Projects that already exist in a browser can be moved into an account with nothing lost.
+  Status: new
+  Source: proposal
+
+- PF-055 A published contact answers support requests.
   Status: new
   Source: proposal
 
@@ -765,311 +773,313 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/types/floorplan/editor/plot.test.ts, issue #272
 
-- LD-005 A new house workspace starts on the plot. The "new house" start puts the address in first, then the plot, with "Skip, just draw walls" one click away.
-  Status: built
-  Source: existing docs/dev/e2e/run.mjs, issue #273
-
-- LD-006 Several buildings on one Plot. A Plot holds N building placements, each linked to its own Building item (#796).
+- LD-005 Several buildings on one Plot. A Plot holds N building placements, each linked to its own Building item (#796).
   Status: new
   Source: issue #275
 
 ##### Feature: Building placement and north
 
-- LD-007 Place the building on the map by click. The "Place building" tool puts the footprint centre of the connected floor plan on the clicked map point.
+- LD-006 Place the building on the map by click. The "Place building" tool puts the footprint centre of the connected floor plan on the clicked map point.
   Status: built
   Source: existing app/src/types/site/placement.test.ts, issue #274
 
-- LD-008 Default building bearing follows the parcel's long axis. Without a stored bearing, the house's long axis is aligned with the parcel's long axis.
+- LD-007 Default building bearing follows the parcel's long axis. Without a stored bearing, the house's long axis is aligned with the parcel's long axis.
   Status: built
   Source: existing app/src/types/site/placement.test.ts, issue #288
 
-- LD-009 Move and rotate the placed building. With the building selected, the on-object toolbar offers Move, Rotate ±1°, and a typed rotation; rotation pivots on the footprint centre.
+- LD-008 Move and rotate the placed building. With the building selected, the on-object toolbar offers Move, Rotate ±1°, and a typed rotation; rotation pivots on the footprint centre.
   Status: built
   Source: existing app/src/types/site/ui/chrome.test.tsx, issue #289
 
-- LD-010 Place the building by a typed distance to a boundary. The user types the distance from a chosen wall to a chosen plot side and the building moves to meet it.
+- LD-009 Place the building by a typed distance to a boundary. The user types the distance from a chosen wall to a chosen plot side and the building moves to meet it.
   Status: new
   Source: issue #291
 
-- LD-011 One project north shared by floor plan and plot. The floor plan's north arrow is the single project north; the site placement follows it, and turning the building on the plot writes the plan north.
+- LD-010 One project north shared by floor plan and plot. The floor plan's north arrow is the single project north; the site placement follows it, and turning the building on the plot writes the plan north.
   Status: built
   Source: existing app/src/types/site/north.test.ts, issue #292
 
-- LD-012 The plot is drawn under the walls in the floor plan. A floor plan connected to Land draws plot surfaces, parcels, building lines and trees under the walls and snaps to them.
+- LD-011 The plot is drawn under the walls in the floor plan. A floor plan connected to Land draws plot surfaces, parcels, building lines and trees under the walls and snaps to them.
   Status: built
   Source: existing app/src/types/floorplan/editor/plot.test.ts, issue #293
 
-- LD-013 Building level on the plot. The placement stores the building's ±0.00 level in the national height system, shown in Properties next to rotation.
+- LD-012 Building level on the plot. The placement stores the building's ±0.00 level in the national height system, shown in Properties next to rotation.
   Status: built
   Source: existing app/src/types/site/ui/chrome.test.tsx, issue #294
 
 ##### Feature: Plot and parcels
 
-- LD-014 Find a parcel by its full id. Typing a full parcel id (TERYT) fetches the boundary from the national registry (ULDK).
+- LD-013 Find a parcel by its full id. Typing a full parcel id (TERYT) fetches the boundary from the national registry (ULDK).
   Status: built
   Source: existing app/src/types/site/search.test.ts, issue #276
 
-- LD-015 Find a parcel by precinct and number. Typing "obręb + numer" queries ULDK, and falls back to geocoding the place and picking the parcel at that point.
+- LD-014 Find a parcel by precinct and number. Typing "obręb + numer" queries ULDK, and falls back to geocoding the place and picking the parcel at that point.
   Status: built
   Source: existing app/src/types/site/search.test.ts, issue #277
 
-- LD-016 Find a parcel by address. An address is geocoded (UUG) and the parcel at that point is fetched; approximate hits are flagged.
+- LD-015 Find a parcel by address. An address is geocoded (UUG) and the parcel at that point is fetched; approximate hits are flagged.
   Status: built
   Source: existing app/src/types/site/search.test.ts, issue #278
 
-- LD-017 Parcel search with several hits lets the user pick the own plot. When a search returns several parcels, each is listed with its id and area and only the chosen one becomes "Our plot". Some details wait for an owner decision, recorded in the issue.
+- LD-016 Parcel search with several hits lets the user pick the own plot. When a search returns several parcels, each is listed with its id and area and only the chosen one becomes "Our plot". Some details wait for an owner decision, recorded in the issue.
   Status: new
   Source: issue #279
 
-- LD-018 Pick a parcel on the map. The "Pick parcel" tool fetches the parcel under a clicked map point from ULDK.
+- LD-017 Pick a parcel on the map. The "Pick parcel" tool fetches the parcel under a clicked map point from ULDK.
   Status: built
   Source: existing app/src/external/external.test.ts, issue #280
 
-- LD-019 Draw a plot boundary by hand. The "Plot boundary" tool draws a parcel polygon on the canvas.
+- LD-018 Draw a plot boundary by hand. The "Plot boundary" tool draws a parcel polygon on the canvas.
   Status: built
   Source: existing app/src/types/site/site.test.ts, issue #281
 
-- LD-020 Make a plot by typed sides or as a rectangle. The "Plot by size" tool builds a parcel from typed side lengths (metres, decimal commas, optional direction) or a width × depth rectangle centred on the house.
+- LD-019 Make a plot by typed sides or as a rectangle. The "Plot by size" tool builds a parcel from typed side lengths (metres, decimal commas, optional direction) or a width × depth rectangle centred on the house.
   Status: built
   Source: existing app/src/types/site/manual.test.ts, issue #282
 
-- LD-021 Warn about an implausibly large plot. A residential plot over 5 ha asks for confirmation when made, and a saved own parcel over 5 ha raises a site warning.
+- LD-020 Warn about an implausibly large plot. A residential plot over 5 ha asks for confirmation when made, and a saved own parcel over 5 ha raises a site warning.
   Status: built
   Source: existing app/src/types/site/manual.test.ts, issue #283
 
-- LD-022 Mark a parcel as own or neighbour. Each parcel has a role (own / neighbour) that the user can change.
+- LD-021 Mark a parcel as own or neighbour. Each parcel has a role (own / neighbour) that the user can change.
   Status: built
   Source: existing app/src/types/site/commands.ts, issue #284
 
-- LD-023 Mark each plot side as neighbour or road. Every edge of a parcel can be tagged as a neighbouring-plot side or a road side; the boundary check uses the role.
+- LD-022 Mark each plot side as neighbour or road. Every edge of a parcel can be tagged as a neighbouring-plot side or a road side; the boundary check uses the role.
   Status: built
   Source: existing app/src/types/site/boundary.test.ts, issue #285
 
-- LD-024 Replace and remove imported parcels. Re-importing a parcel with the same id replaces it; removing a parcel drops its orphan setbacks.
+- LD-023 Replace and remove imported parcels. Re-importing a parcel with the same id replaces it; removing a parcel drops its orphan setbacks.
   Status: built
   Source: existing app/src/types/site/site.test.ts, issue #286
 
-- LD-025 Plot from PDF, GeoJSON, SHP or DXF. A parcel boundary can come from a file the user has (surveyor GeoJSON/SHP/DXF/GML, or a PDF map extract).
+- LD-024 Plot from PDF, GeoJSON, SHP or DXF. A parcel boundary can come from a file the user has (surveyor GeoJSON/SHP/DXF/GML, or a PDF map extract).
   Status: change
   Source: issue #287
 
-- LD-026 Plot references and places the workspace's Buildings. Separate buildings (house, garage, shed) stay separate Building items. The Plot references them and places each one; no new item type joins them and walls are never copied.
+- LD-025 Plot references and places the workspace's Buildings. Separate buildings (house, garage, shed) stay separate Building items. The Plot references them and places each one; no new item type joins them and walls are never copied.
   Status: new
   Source: issue #795
 
 ##### Feature: Plot rules and checks
 
-- LD-027 Live distance from each wall to each plot boundary. Distances are measured wall by wall to every boundary edge (both ways, including reflex plot corners) and shown live.
+- LD-026 Live distance from each wall to each plot boundary. Distances are measured wall by wall to every boundary edge (both ways, including reflex plot corners) and shown live.
   Status: built
   Source: existing app/src/types/site/boundary.test.ts, issue #290
 
-- LD-028 Setback (building) lines on selected plot sides. A setback line offsets chosen edges of a parcel by a distance; non-convex parcels keep their notch.
+- LD-027 Setback (building) lines on selected plot sides. A setback line offsets chosen edges of a parcel by a distance; non-convex parcels keep their notch.
   Status: built
   Source: existing app/src/types/site/site.test.ts, issue #295
 
-- LD-029 Local plan notes on the plot. The user records local-plan (MPZP) provisions as titled text with attributes, and reads place info from a WMS feature-info click.
+- LD-028 Local plan notes on the plot. The user records local-plan (MPZP) provisions as titled text with attributes, and reads place info from a WMS feature-info click.
   Status: built
   Source: existing app/src/types/site/commands.ts, issue #296
 
-- LD-030 WT boundary-distance rule with windows (4 m) and blank walls (3 m). A wall with windows or doors closer than 4 m to a neighbour side is "To fix"; a blank wall's minimum is 3 m; the worst wall per side is reported.
+- LD-029 WT boundary-distance rule with windows (4 m) and blank walls (3 m). A wall with windows or doors closer than 4 m to a neighbour side is "To fix"; a blank wall's minimum is 3 m; the worst wall per side is reported.
   Status: built
   Source: existing app/src/types/site/boundary.test.ts, issue #297
 
-- LD-031 Boundary-distance exceptions (local plan allowance, narrow plot, 16×16 square). Blank walls may sit at 1.5 m or on the boundary when the local plan allows it, at 1.5 m on plots up to 16 m wide; the unverified "no 16×16 m square" relaxation gives only "To consider".
+- LD-030 Boundary-distance exceptions (local plan allowance, narrow plot, 16×16 square). Blank walls may sit at 1.5 m or on the boundary when the local plan allows it, at 1.5 m on plots up to 16 m wide; the unverified "no 16×16 m square" relaxation gives only "To consider".
   Status: built
   Source: existing app/src/types/site/boundary.test.ts, issue #298
 
-- LD-032 "Move away" fix for a boundary remark. A boundary remark offers a "Move away" fix only when a simulated move clears the side without creating a new warning.
+- LD-031 "Move away" fix for a boundary remark. A boundary remark offers a "Move away" fix only when a simulated move clears the side without creating a new warning.
   Status: built
   Source: existing app/src/types/site/boundary.test.ts, issue #299
 
-- LD-033 Plot balance against local plan limits. The plot balance shows built-up, paved and green shares of all own plots and compares them with the local plan maximum built-up and minimum green percentages.
+- LD-032 Plot balance against local plan limits. The plot balance shows built-up, paved and green shares of all own plots and compares them with the local plan maximum built-up and minimum green percentages.
   Status: built
   Source: existing app/src/types/site/garden.test.ts, issue #300
 
-- LD-034 Technical plot details hidden in Basic. Properties show plain labels in Basic; CRS, x-axis bearing and height datum appear only in Pro.
+- LD-033 Technical plot details hidden in Basic. Properties show plain labels in Basic; CRS, x-axis bearing and height datum appear only in Pro.
   Status: built
   Source: existing app/src/types/site/ui/chrome.test.tsx, issue #301
 
-- LD-035 Site plan drawing for sheets at 1:500. The Plot publishes a site plan drawing with the plot, the hatched house and one distance per boundary, north-up.
+- LD-034 Site plan drawing for sheets at 1:500. The Plot publishes a site plan drawing with the plot, the hatched house and one distance per boundary, north-up.
   Status: built
   Source: existing app/src/types/site/drawing.test.ts, issue #302
 
-- LD-036 Site plan drawing shows levels and a legend. The site plan drawing adds spot levels (terrain and ±0.00) and a legend of surfaces.
+- LD-035 Site plan drawing shows levels and a legend. The site plan drawing adds spot levels (terrain and ±0.00) and a legend of surfaces.
   Status: new
   Source: issue #304
 
 ##### Feature: Terrain
 
-- LD-037 Terrain heights from the national elevation model. "Terrain heights" fetches a height grid for the plot area plus margin from the GUGiK NMT service within the request budget.
+- LD-036 Terrain heights from the national elevation model. "Terrain heights" fetches a height grid for the plot area plus margin from the GUGiK NMT service within the request budget.
   Status: built
   Source: existing app/src/types/site/plan.test.ts, issue #303
 
-- LD-038 Terrain from a DEM file. GeoTIFF, ASC and XYZ elevation files become the terrain grid, reprojected between Polish grids when needed.
+- LD-037 Terrain from a DEM file. GeoTIFF, ASC and XYZ elevation files become the terrain grid, reprojected between Polish grids when needed.
   Status: built
   Source: existing app/src/types/site/plan.test.ts, issue #311
 
-- LD-039 Contour lines from the terrain. The plan shows contour lines derived from the terrain grid.
+- LD-038 Contour lines from the terrain. The plan shows contour lines derived from the terrain grid.
   Status: built
   Source: existing app/src/types/site/plan.test.ts, issue #312
 
-- LD-040 Terrain in 3D. The view bar switches between Plan and Terrain 3D; the 3D view drapes the terrain and frames the plot.
+- LD-039 Terrain in 3D. The view bar switches between Plan and Terrain 3D; the 3D view drapes the terrain and frames the plot.
   Status: built
   Source: existing app/src/types/site/scene3d.test.ts, issue #313
 
-- LD-041 Level areas (pads) with banks and cut/fill. "Level the ground" creates a flat pad that banks to existing ground at a slope and reports cut and fill volumes.
+- LD-040 Level areas (pads) with banks and cut/fill. "Level the ground" creates a flat pad that banks to existing ground at a slope and reports cut and fill volumes.
   Status: built
   Source: existing app/src/types/site/pads.test.ts, issue #314
 
-- LD-042 Edit terrain with spot heights and break lines. The user adds, moves and deletes spot heights and draws break lines; the terrain grid is recomputed from them.
+- LD-041 Edit terrain with spot heights and break lines. The user adds, moves and deletes spot heights and draws break lines; the terrain grid is recomputed from them.
   Status: new
   Source: issue #315
 
-- LD-043 Terrain from a surveyor's measured points. Measured height points from a survey (or typed points) produce the terrain grid.
+- LD-042 Terrain from a surveyor's measured points. Measured height points from a survey (or typed points) produce the terrain grid.
   Status: new
   Source: issue #316
 
-- LD-044 Paths and drives follow the terrain with a slope check. A drawn path or drive takes its heights from the terrain and warns when its slope exceeds a limit. Some details wait for an owner decision, recorded in the issue.
+- LD-043 Paths and drives follow the terrain with a slope check. A drawn path or drive takes its heights from the terrain and warns when its slope exceeds a limit. Some details wait for an owner decision, recorded in the issue.
   Status: new
   Source: issue #318
 
 ##### Feature: Map and base layers
 
-- LD-045 Map item with live base maps. The Map item holds base map layers (OSM, Geoportal orthophoto WMS, Google 3D tiles as live view) with visibility, opacity and title.
+- LD-044 Map item with live base maps. The Map item holds base map layers (OSM, Geoportal orthophoto WMS, Google 3D tiles as live view) with visibility, opacity and title.
   Status: built
   Source: existing app/src/types/site/site.test.ts, issue #305
 
-- LD-046 Stored map copies only from open data. Map imagery is stored in the project only from open sources (Geoportal, OSM); Google is live view only.
+- LD-045 Stored map copies only from open data. Map imagery is stored in the project only from open sources (Geoportal, OSM); Google is live view only.
   Status: built
   Source: existing app/src/external/external.test.ts, issue #306
 
-- LD-047 Map georeferences a hand-drawn plot. A plot drawn by hand on a raw canvas can be pinned to the map by matching points, so it gets a real position.
+- LD-046 Map georeferences a hand-drawn plot. A plot drawn by hand on a raw canvas can be pinned to the map by matching points, so it gets a real position.
   Status: new
   Source: issue #307
 
-- LD-048 Base map switcher. One control switches the visible base map between the available layers.
+- LD-047 Base map switcher. One control switches the visible base map between the available layers.
   Status: new
   Source: issue #308
 
-- LD-049 Street view live link. From a point on the map, open a live street-level view of that place in a new tab. Some details wait for an owner decision, recorded in the issue.
+- LD-048 Street view live link. From a point on the map, open a live street-level view of that place in a new tab. Some details wait for an owner decision, recorded in the issue.
   Status: new
   Source: issue #309
 
-- LD-050 Go to my location. "My location" centres the map on the device position.
+- LD-049 Go to my location. "My location" centres the map on the device position.
   Status: built
   Source: existing app/src/types/site/ui/chrome.ts, issue #310
 
 ##### Feature: Garden
 
-- LD-051 Draw garden surfaces (driveway, path, terrace, lawn, planting bed). The Garden tab draws paved (driveway, path, terrace) and green (lawn, planting bed) polygons.
+- LD-050 Draw garden surfaces (driveway, path, terrace, lawn, planting bed). The Garden tab draws paved (driveway, path, terrace) and green (lawn, planting bed) polygons.
   Status: built
   Source: existing app/src/types/site/garden.test.ts, issue #317
 
-- LD-052 Draw fences and trees. Fences are drawn as lines and trees as points in the Garden.
+- LD-051 Draw fences and trees. Fences are drawn as lines and trees as points in the Garden.
   Status: built
   Source: existing app/src/types/site/garden.test.ts, issue #324
 
-- LD-053 Change a garden surface's kind. A surface can switch kind within the same geometry (lawn → terrace) but not across geometry (lawn → fence).
+- LD-052 Change a garden surface's kind. A surface can switch kind within the same geometry (lawn → terrace) but not across geometry (lawn → fence).
   Status: built
   Source: existing app/src/types/site/garden.test.ts, issue #325
 
-- LD-054 Plants from a plant database. Trees, shrubs and hedges are placed from a plant database with light, soil, hardiness zone and season attributes. Some details wait for an owner decision, recorded in the issue.
+- LD-053 Plants from a plant database. Trees, shrubs and hedges are placed from a plant database with light, soil, hardiness zone and season attributes. Some details wait for an owner decision, recorded in the issue.
   Status: new
   Source: issue #326
 
-- LD-055 Plant schedule as a spreadsheet. All plants are listed in an editable table (species, count, size) that edits the garden.
+- LD-054 Plant schedule as a spreadsheet. All plants are listed in an editable table (species, count, size) that edits the garden.
   Status: new
   Source: issue #327
 
-- LD-056 Tree too close to a boundary or building. A large tree closer than a limit to a boundary or the house raises "To consider". Some details wait for an owner decision, recorded in the issue.
+- LD-055 Tree too close to a boundary or building. A large tree closer than a limit to a boundary or the house raises "To consider". Some details wait for an owner decision, recorded in the issue.
   Status: new
   Source: issue #328
 
-- LD-057 Paved surfaces with material and edging. Driveways, terraces and paths carry a surface material and an edging, counted in quantities.
+- LD-056 Paved surfaces with material and edging. Driveways, terraces and paths carry a surface material and an edging, counted in quantities.
   Status: new
   Source: issue #329
 
-- LD-058 Decks and terraces with level, steps and balustrade. A terrace has a level relative to ±0.00, optional steps down to the ground and a balustrade.
+- LD-057 Decks and terraces with level, steps and balustrade. A terrace has a level relative to ±0.00, optional steps down to the ground and a balustrade.
   Status: new
   Source: issue #330
 
-- LD-059 Fences and gates with type, height and posts. A fence has a type, height and post spacing, and gates can be inserted into it.
+- LD-058 Fences and gates with type, height and posts. A fence has a type, height and post spacing, and gates can be inserted into it.
   Status: new
   Source: issue #331
 
-- LD-060 Pools and ponds. Pools and ponds with shape, depth and coping.
+- LD-059 Pools and ponds. Pools and ponds with shape, depth and coping.
   Status: new
   Source: issue #332
 
-- LD-061 Garden structures (pergola, carport, shed, raised beds). Standard garden structures placed as objects with size. Some details wait for an owner decision, recorded in the issue.
+- LD-060 Garden structures (pergola, carport, shed, raised beds). Standard garden structures placed as objects with size. Some details wait for an owner decision, recorded in the issue.
   Status: new
   Source: issue #333
 
-- LD-062 Outdoor lighting points and circuits. Garden light points and circuits, like the interior lighting item.
+- LD-061 Outdoor lighting points and circuits. Garden light points and circuits, like the interior lighting item.
   Status: new
   Source: issue #334
 
-- LD-063 Irrigation zones. Irrigation zones with sprinklers and drip lines.
+- LD-062 Irrigation zones. Irrigation zones with sprinklers and drip lines.
   Status: new
   Source: issue #335
 
-- LD-064 Garden growth preview by season and year. Preview the garden by season and after 1, 5 and 10 years.
+- LD-063 Garden growth preview by season and year. Preview the garden by season and after 1, 5 and 10 years.
   Status: new
   Source: issue #336
 
 ##### Feature: Surroundings
 
-- LD-065 Neighbouring buildings from OpenStreetMap. "Neighbouring buildings" imports OSM buildings around the plot with heights from levels and shows them extruded on the terrain.
+- LD-064 Neighbouring buildings from OpenStreetMap. "Neighbouring buildings" imports OSM buildings around the plot with heights from levels and shows them extruded on the terrain.
   Status: built
   Source: existing app/src/external/external.test.ts, issue #319
 
-- LD-066 Set the height of a surrounding object. The height of an imported building or tree can be typed or cleared.
+- LD-065 Set the height of a surrounding object. The height of an imported building or tree can be typed or cleared.
   Status: built
   Source: existing app/src/types/site/commands.ts, issue #320
 
-- LD-067 Surroundings is one item. Neighbour buildings, trees and utilities live in one Surroundings item for now.
+- LD-066 Surroundings is one item. Neighbour buildings, trees and utilities live in one Surroundings item for now.
   Status: built
   Source: existing app/src/types/site/items.ts, issue #321
 
-- LD-068 Surroundings sub-layers. Surroundings groups its features into sub-layers (buildings, trees, utilities) that can be shown and hidden separately.
+- LD-067 Surroundings sub-layers. Surroundings groups its features into sub-layers (buildings, trees, utilities) that can be shown and hidden separately.
   Status: new
   Source: issue #322
 
-- LD-069 Utilities from GESUT. Utility lines (water, sewer, gas, power) near the plot are imported from the national utility register (GESUT). Some details wait for an owner decision, recorded in the issue.
+- LD-068 Utilities from GESUT. Utility lines (water, sewer, gas, power) near the plot are imported from the national utility register (GESUT). Some details wait for an owner decision, recorded in the issue.
   Status: new
   Source: issue #323
 
 ##### Feature: Sun and shadow
 
-- LD-070 Sun position for a date and time. The sun study computes sun elevation and azimuth for a chosen date and local Polish time.
+- LD-069 Sun position for a date and time. The sun study computes sun elevation and azimuth for a chosen date and local Polish time.
   Status: built
   Source: existing app/src/types/site/site.test.ts, issue #337
 
-- LD-071 Shadows of house and neighbours on the plot. The Shadow toggle draws the shadows of the building and neighbours at the study time.
+- LD-070 Shadows of house and neighbours on the plot. The Shadow toggle draws the shadows of the building and neighbours at the study time.
   Status: built
   Source: existing app/src/types/site/site.test.ts, issue #338
 
 ##### Feature: Land file exchange
 
-- LD-072 Import site data files. "From file" imports KML/KMZ, GeoJSON, GeoTIFF/ASC/XYZ, DXF, GML, SHP (also zipped) into parcels, features and terrain.
+- LD-071 Import site data files. "From file" imports KML/KMZ, GeoJSON, GeoTIFF/ASC/XYZ, DXF, GML, SHP (also zipped) into parcels, features and terrain.
   Status: built
   Source: existing app/src/types/site/editor.tsx, issue #339
 
-- LD-073 Export the site to Google Earth (KML/KMZ) and GeoJSON. The site exports as KML/KMZ (parcels, extruded building, neighbours, look-at) and as GeoJSON.
+- LD-072 Export the site to Google Earth (KML/KMZ) and GeoJSON. The site exports as KML/KMZ (parcels, extruded building, neighbours, look-at) and as GeoJSON.
   Status: built
   Source: existing app/src/types/site/plan.test.ts, issue #340
 
-##### Feature: LND-LPLAN
+##### Feature: Local plan
 
-- LD-074 Local plan is its own item. Local plan (MPZP) or zoning decision (WZ) rules are stored in their own Local plan item, not inside the Plot. The Plot and Regulation check read them.
+- LD-073 Local plan is its own item. Local plan (MPZP) or zoning decision (WZ) rules are stored in their own Local plan item, not inside the Plot. The Plot and Regulation check read them.
   Status: new
   Source: issue #794
 
-##### Feature: LND-ALL
+##### Feature: Distances from the boundary
 
-- LD-075 Land as one "Exterior design" item, or Plot + Exterior design. Owner proposal: replace the Land item types (Plot, Local plan, Map, Terrain, Surroundings, Garden, split on 2026-12-10/14) with one item type, renamed from Land to "Exterior design". Some details wait for an owner decision, recorded in the issue.
+- LD-074 The program checks 1.5 m from the boundary for eaves, cornices, balconies, terraces and outside stairs facing it, with the exceptions of the paragraph.
   Status: new
-  Source: issue #964
+  Source: R-66
+
+##### Feature: Sunlight
+
+- LD-075 The program shows whether a living room gets the required 3 hours of sun and whether a neighbouring building shades its daylight.
+  Status: new
+  Source: R-68, R-120
 
 #### Module: Building
 
@@ -1169,9 +1179,9 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/types/floorplan/editor/PropsPane.tsx, issue #363
 
-- BL-024 Wall types have one owner across storeys. The lowest house floor plan owns the wall types; storeys above read them and edits are routed to the owner.
-  Status: built
-  Source: existing app/src/runtime/walltypes-shared.test.ts, issue #364
+- BL-024 Wall types have one owner across storeys. The lowest house floor plan owns the wall types; storeys above read them and edits are routed to the owner. Known fault: issue #894.
+  Status: change
+  Source: existing app/src/runtime/walltypes-shared.test.ts, issue #364, issue #894
 
 - BL-025 Insulation grows outward when thickened. Thickening the insulation of an exterior wall moves its outer face, not the room face.
   Status: new
@@ -1293,9 +1303,9 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/types/floorplan/editor/chrome.test.tsx, issue #392
 
-- BL-054 Room labels on the plan never overlap and wrap long names. Room tags show full when zoomed in, the id only or nothing when zoomed out; long names wrap or shrink.
-  Status: built
-  Source: existing app/src/types/floorplan/editor/editor.test.ts, issue #393
+- BL-054 Room labels on the plan never overlap and wrap long names. Room tags show full when zoomed in, the id only or nothing when zoomed out; long names wrap or shrink. Known fault: issue #847.
+  Status: change
+  Source: existing app/src/types/floorplan/editor/editor.test.ts, issue #393, issue #847
 
 - BL-055 Stable room ids, numbers as labels. Room ids (R07) are stable references; numbers are display labels.
   Status: built
@@ -1619,7 +1629,7 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: new
   Source: issue #479
 
-##### Feature: BLD-BLDG
+##### Feature: Building and storeys
 
 - BL-131 Many Building items per workspace. A workspace can hold many Building items. Each Building has its own levels, walls, openings and roof.
   Status: new
@@ -1637,7 +1647,7 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: new
   Source: issue #962
 
-##### Feature: BLD-ROOMS
+##### Feature: Rooms item
 
 - BL-135 One Rooms item per building. Each Building has exactly one Rooms item holding all its rooms (1 building : N rooms; a room belongs to exactly one building).
   Status: new
@@ -1647,71 +1657,71 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: new
   Source: issue #803
 
-- BL-137 Rooms: own gallery card or only inside Building?. With one Building card (BLD-BLDG-004), the Rooms item (one per building, agreed 2026-12-14) is created and edited inside the Building item. It has no card in the gallery.
-  Status: new
-  Source: issue #963
-
 ##### Feature: Spaces
 
-- BL-138 Spaces are named sets of rooms and may overlap. A space is a named set of rooms in one building (for example "Ground floor", "Wet rooms"). A room can be in several spaces. Each element belongs to the item that placed it; when two items place things in the same room through overlapping spaces, a warning shows, not a block.
+- BL-137 Spaces are named sets of rooms and may overlap. A space is a named set of rooms in one building (for example "Ground floor", "Wet rooms"). A room can be in several spaces. Each element belongs to the item that placed it; when two items place things in the same room through overlapping spaces, a warning shows, not a block.
   Status: new
   Source: issue #804
 
-- BL-139 Whole building and each room are built-in spaces. "Whole building" always exists as a space, and each room is automatically a one-room space. So every installation or interior target is a space, with one exception: utility connections target the Plot (#812).
+- BL-138 Whole building and each room are built-in spaces. "Whole building" always exists as a space, and each room is automatically a one-room space. So every installation or interior target is a space, with one exception: utility connections target the Plot (#812).
   Status: new
   Source: issue #805
 
-- BL-140 Several named space sets per building. A building can hold several sets of spaces (space scenarios), for example two ways of zoning the same rooms.
+- BL-139 Several named space sets per building. A building can hold several sets of spaces (space scenarios), for example two ways of zoning the same rooms.
   Status: new
   Source: issue #806
 
 ##### Feature: View modes
 
-- BL-141 View mode switcher in Building, Installations and Interior. Building, Installations and Interior design items share one view mode switcher with Plan, Plan + wall, Unfolded room, Split 2D/3D, 3D and Dollhouse. Plan is the default. The chosen mode is kept per item.
+- BL-140 View mode switcher in Building, Installations and Interior. Building, Installations and Interior design items share one view mode switcher with Plan, Plan + wall, Unfolded room, Split 2D/3D, 3D and Dollhouse. Plan is the default. The chosen mode is kept per item.
   Status: built
   Source: existing issue-824, issue #824
 
-- BL-142 Plan mode. Today's 2D floor plan with dimensions and rooms, as the default mode.
+- BL-141 Plan mode. Today's 2D floor plan with dimensions and rooms, as the default mode.
   Status: built
   Source: existing issue-825, issue #825
 
-- BL-143 Plan + wall mode. The plan with one wall elevation beside it. The elevation shows the wall picked by clicking it on the plan, or by next and previous buttons that walk around the selected room.
+- BL-142 Plan + wall mode. The plan with one wall elevation beside it. The elevation shows the wall picked by clicking it on the plan, or by next and previous buttons that walk around the selected room.
   Status: built
   Source: existing issue-826, issue #826
 
-- BL-144 Unfolded room mode. The selected room's plan in the middle with all its walls folded out around it, for tiling and kitchen work. Room-scoped only; never for the whole building.
+- BL-143 Unfolded room mode. The selected room's plan in the middle with all its walls folded out around it, for tiling and kitchen work. Room-scoped only; never for the whole building.
   Status: built
   Source: existing issue-827, issue #827
 
-- BL-145 Split 2D/3D mode. The plan and the 3D view side by side with the selection kept in sync. The 3D side runs at lower quality and draws only the current level.
+- BL-144 Split 2D/3D mode. The plan and the 3D view side by side with the selection kept in sync. The 3D side runs at lower quality and draws only the current level.
   Status: built
   Source: existing issue-828, issue #828
 
-- BL-146 3D mode. The full 3D model of the building with walls, openings and ceilings, plus the active item's layers.
+- BL-145 3D mode. The full 3D model of the building with walls, openings and ceilings, plus the active item's layers.
   Status: built
   Source: existing issue-829, issue #829
 
-- BL-147 Dollhouse mode. 3D with the roof and ceilings off, cut at one level, so the rooms can be seen from above at an angle. Meant for interior and installation work.
+- BL-146 Dollhouse mode. 3D with the roof and ceilings off, cut at one level, so the rooms can be seen from above at an angle. Meant for interior and installation work.
   Status: new
   Source: issue #830
 
-- BL-148 View modes stay fast. Performance rules for view modes: the 2D modes (Plan, Plan + wall, Unfolded room) never load the 3D engine; the 3D engine is loaded lazily on first use of a 3D mode; Split runs 3D at lower quality with only the current level.
+- BL-147 View modes stay fast. Performance rules for view modes: the 2D modes (Plan, Plan + wall, Unfolded room) never load the 3D engine; the 3D engine is loaded lazily on first use of a 3D mode; Split runs 3D at lower quality with only the current level.
   Status: built
   Source: existing issue-831, issue #831
 
 ##### Feature: Flats
 
-- BL-149 A person designs a single flat: its outline, walls, openings and rooms, without a plot, roof or stairs, and marks which walls are shared or structural and cannot be removed.
+- BL-148 A person designs a single flat: its outline, walls, openings and rooms, without a plot, roof or stairs, and marks which walls are shared or structural and cannot be removed.
   Status: new
   Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV, proposal
 
-- BL-150 Checks for a flat use the rules that apply to a dwelling in a multi-family building, not those for a single-family house.
+- BL-149 Checks for a flat use the rules that apply to a dwelling in a multi-family building, not those for a single-family house.
   Status: new
   Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV, R-25
 
+- BL-150 A person starts a flat without creating a plot and sees no stages that apply only to a house.
+  Status: new
+  Source: proposal
+
 ##### Feature: Which building rules apply
 
-- BL-151 Each project says which rule set it follows: the regulation in force since 1 December 2026, or the 2002 rules for a project filed, permitted or notified before that date.
+- BL-151 Each project says which rule set it follows. The 2002 rules apply where before 1 December 2026 a permit or approval was applied for or issued, a notification made or legalisation started, unless the investor asks the authority to apply the new rules.
   Status: new
   Source: R-27, R-48, R-49
 
@@ -1720,8 +1730,18 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Source: R-27, R-48
 
 - BL-153 Under the current rules the program checks room height, window area to floor area (at least 1:8), stair step proportion, railing height and window sill height, each with the exceptions of its paragraph.
-  Status: new
+  Status: change
   Source: R-22, R-23, R-24, R-25, R-26, R-47
+
+##### Feature: Checks from the regulation
+
+- BL-154 The program checks that a door leaf and its fittings, and finishes, do not reduce a required clear width.
+  Status: new
+  Source: R-46
+
+- BL-155 The program checks the usable width of stair flights and landings against the value of the regulation for the building type.
+  Status: new
+  Source: R-24, proposal
 
 #### Module: Installations
 
@@ -1747,371 +1767,369 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: new
   Source: issue #548
 
-- IN-006 Service requests from furniture resolved by points. Fixtures needing a socket publish a request; placing a real point resolves it once.
-  Status: built
-  Source: existing app/src/types/furnishing/chain.test.ts, issue #549
-
-- IN-007 Request markers do not cover labels. Open request "?" markers stay clear of labels.
-  Status: new
-  Source: issue #550
-
 ##### Feature: Plumbing
 
-- IN-008 Plumbing outlets from corners. Outlets are placed from named corners on the finished face; water/drain requests are resolved.
+- IN-006 Plumbing outlets from corners. Outlets are placed from named corners on the finished face; water/drain requests are resolved.
   Status: built
   Source: existing app/src/types/plumbing/plumbing.test.ts, issue #551
 
-- IN-009 Plumbing and electrical sheets readable. Sheets for plumbing and electrics are at a readable scale without overlapping labels.
+- IN-007 Plumbing and electrical sheets readable. Sheets for plumbing and electrics are at a readable scale without overlapping labels.
   Status: new
   Source: issue #552
 
-##### Feature: INS-ELEC
+##### Feature: Electrical
 
-- IN-010 Electrical is its own item type. Electrical is a standalone item type with its own toolbox. It targets a space (a room, a set of rooms or the whole building) or starts blank, and is tagged with the developer stage by default.
+- IN-008 Electrical is its own item type. Electrical is a standalone item type with its own toolbox. It targets a space (a room, a set of rooms or the whole building) or starts blank, and is tagged with the developer stage by default.
   Status: new
   Source: issue #807
 
-- IN-011 Lighting item type is offered as Electrical. Installations are separate item types: Electrical, Water and sewage, Heating, Ventilation (agreed 2026-12-14). The old Lighting type holds points, switches, sockets and circuits, so it is offered and named as Electrical; light fittings are placed in Interior design on its points.
+- IN-009 Lighting item type is offered as Electrical. Installations are separate item types: Electrical, Water and sewage, Heating, Ventilation (agreed 2026-12-14). The old Lighting type holds points, switches, sockets and circuits, so it is offered and named as Electrical; light fittings are placed in Interior design on its points.
   Status: new
   Source: issue #968
 
-##### Feature: INS-WATER
+##### Feature: Water and sewage
 
-- IN-012 Water and sewage is its own item type. Water and sewage is a standalone item type with its own toolbox. It targets a space (a room, a set of rooms or the whole building) or starts blank, and is tagged with the developer stage by default.
+- IN-010 Water and sewage is its own item type. Water and sewage is a standalone item type with its own toolbox. It targets a space (a room, a set of rooms or the whole building) or starts blank, and is tagged with the developer stage by default.
   Status: new
   Source: issue #808
 
-##### Feature: INS-HEAT
+##### Feature: Heating
 
-- IN-013 Heating is its own item type. Heating is a standalone item type with its own toolbox. It targets a space (a room, a set of rooms or the whole building) or starts blank, and is tagged with the developer stage by default.
+- IN-011 Heating is its own item type. Heating is a standalone item type with its own toolbox. It targets a space (a room, a set of rooms or the whole building) or starts blank, and is tagged with the developer stage by default.
   Status: new
   Source: issue #809
 
-##### Feature: INS-MVHR
+##### Feature: Ventilation
 
-- IN-014 Ventilation (MVHR) is its own item type. Ventilation (MVHR) is a standalone item type with its own toolbox. It targets a space (a room, a set of rooms or the whole building) or starts blank, and is tagged with the developer stage by default.
+- IN-012 Ventilation (MVHR) is its own item type. Ventilation (MVHR) is a standalone item type with its own toolbox. It targets a space (a room, a set of rooms or the whole building) or starts blank, and is tagged with the developer stage by default.
   Status: new
   Source: issue #810
 
-##### Feature: INS-ALL
+##### Feature: All installations
 
-- IN-015 Installations own connection points. Each installation item defines its connection points (sockets, light points, water outlets, drains, radiator and ventilation points). Interior design places fittings on them; the installation never depends on the interior.
+- IN-013 Installations own connection points. Each installation item defines its connection points (sockets, light points, water outlets, drains, radiator and ventilation points). Interior design places fittings on them; the installation never depends on the interior.
   Status: new
   Source: issue #811
 
-- IN-016 Utility connections are installation items aimed at the Plot. Connections to the grid, water main, sewer and gas are installation items whose target is the Plot, the one exception to "every target is a space".
+- IN-014 Utility connections are installation items aimed at the Plot. Connections to the grid, water main, sewer and gas are installation items whose target is the Plot, the one exception to "every target is a space".
   Status: new
   Source: issue #812
+
+##### Feature: Heating checks
+
+- IN-015 For a fireplace or a wood-burning room heater the program checks the room volume (4 m3 per kW, at least 30 m3), ventilation and air supply conditions.
+  Status: new
+  Source: R-74, R-118
+
+##### Feature: Designing the installations
+
+- IN-016 In Heating a person places the heat source, radiators, underfloor loops and pipe routes (no heat-loss sizing).
+  Status: new
+  Source: issue #809, proposal
+
+- IN-017 In Ventilation a person places the unit, supply and extract points and ducts, gives airflow per room and sees the balance (no duct sizing).
+  Status: new
+  Source: issue #810, proposal
+
+- IN-018 In Water and sewage a person places outlets and drains and draws the pipe routes between them and the connections.
+  Status: new
+  Source: proposal
 
 #### Module: Interior
 
 ##### Feature: Room start
 
-- IR-001 Room-type cards in New item › Interior. New item › Interior lists room types (kitchen, bathroom, bedroom, living, office, hall…); a card creates a folder, the room's own floor plan and the right tool, connected.
-  Status: built
-  Source: existing app/src/shell/rooms/rooms.test.ts, issue #480
-
-- IR-002 A room works without the house plan. A new room starts on its own blank floor; the first floor plan in a room workspace is the ground floor, not a storey.
+- IR-001 A room works without the house plan. A new room starts on its own blank floor; the first floor plan in a room workspace is the ground floor, not a storey.
   Status: built
   Source: existing app/src/shell/rooms/rooms.test.ts, issue #481
 
-- IR-003 Room shape library. The start view offers shapes (rectangle, L, U, T, cut corner) for every room kind, walls lettered A, B, C.
+- IR-002 Room shape library. The start view offers shapes (rectangle, L, U, T, cut corner) for every room kind, walls lettered A, B, C.
   Status: built
   Source: existing app/src/shell/rooms/rooms.test.ts, issue #482
 
-- IR-004 Wall table (length, angle, height, thickness per wall). Editing a wall length or angle makes the shape Custom; the last wall closes the room; height and thickness go to the floor plan walls.
+- IR-003 Wall table (length, angle, height, thickness per wall). Editing a wall length or angle makes the shape Custom; the last wall closes the room; height and thickness go to the floor plan walls.
   Status: built
   Source: existing app/src/shell/rooms/walltable.test.ts, issue #483
 
-- IR-005 Room sizes in cells and as YAML. Room sizes can be typed in cells or edited as YAML text, read by wall letter.
+- IR-004 Room sizes in cells and as YAML. Room sizes can be typed in cells or edited as YAML text, read by wall letter.
   Status: built
   Source: existing app/src/shell/rooms/rooms.test.ts, issue #484
 
-- IR-006 Use a room you already have. A room card can point at an existing room; it rewires the tool and bins the empty own floor plan. On a house room it draws no walls of its own.
+- IR-005 Use a room you already have. A room card can point at an existing room; it rewires the tool and bins the empty own floor plan. On a house room it draws no walls of its own.
   Status: built
   Source: existing app/src/shell/rooms/rooms.test.ts, issue #485
 
-- IR-007 No interior item without a room. Interior and services items need a room; without walls, New item offers "Create room walls" instead.
-  Status: built
-  Source: existing app/src/shell/rooms/rooms.test.ts, issue #486
-
-- IR-008 Join the house. A room designed on its own can join a house room (also from another workspace); furniture moves, the item is rewired and the own walls are binned.
-  Status: built
-  Source: existing app/src/shell/rooms/join.test.ts, issue #487
-
-- IR-009 Room from a trace or an Apple RoomPlan scan. A polygon trace (scaled by two points) or a RoomPlan JSON scan becomes a room with doors and windows.
+- IR-006 Room from a trace or an Apple RoomPlan scan. A polygon trace (scaled by two points) or a RoomPlan JSON scan becomes a room with doors and windows.
   Status: built
   Source: existing app/src/shell/rooms/fromsource.test.ts, issue #488
 
-- IR-010 Room from a photo. A photo of a room becomes an editable room via a vision model. Some details wait for an owner decision, recorded in the issue.
+- IR-007 Room from a photo. A photo of a room becomes an editable room via a vision model. Some details wait for an owner decision, recorded in the issue.
   Status: new
   Source: issue #489
 
-- IR-011 Describe your room (text brief). A Polish or English text brief is parsed offline into a room draft; "Ask AI" uses the owner's own key.
-  Status: built
-  Source: existing app/src/shell/rooms/brief.test.ts, issue #490
+- IR-008 Describe your room (text brief). A Polish or English text brief is parsed offline into a room draft; "Ask AI" uses the owner's own key. In the public product AI runs through the service's account and limits; whether a person may also use their own key is an open owner decision.
+  Status: change
+  Source: existing app/src/shell/rooms/brief.test.ts, issue #490, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV
 
-- IR-012 Inspiration rooms. Locked inspiration rooms can be started from; each has a buildable spec.
+- IR-009 Inspiration rooms. Locked inspiration rooms can be started from; each has a buildable spec.
   Status: built
   Source: existing app/src/shell/rooms/inspirations.test.ts, issue #491
 
-- IR-013 Save a room as an inspiration. The user saves a finished room as an inspiration to start from later.
+- IR-010 Save a room as an inspiration. The user saves a finished room as an inspiration to start from later.
   Status: new
   Source: issue #492
 
-- IR-014 Several rooms in a one-room workspace without drawing. More rooms can be added to a room workspace from cards, without drawing walls. Some details wait for an owner decision, recorded in the issue.
+- IR-011 Several rooms in a one-room workspace without drawing. More rooms can be added to a room workspace from cards, without drawing walls. Some details wait for an owner decision, recorded in the issue.
   Status: new
   Source: issue #493
 
-- IR-015 One Bathroom card in New item. New item shows a single Bathroom card.
-  Status: new
-  Source: issue #494
-
-- IR-016 A room-only workspace does not suggest the Plot as next step. The next-step hint of a room workspace fits the room, not the house.
+- IR-012 A room-only workspace does not suggest the Plot as next step. The next-step hint of a room workspace fits the room, not the house.
   Status: new
   Source: issue #495
 
 ##### Feature: Furniture placement
 
-- IR-017 Place furniture against a wall. A dropped item snaps back-to-wall, edge-to-edge or into a corner and is hosted on the wall.
+- IR-013 Place furniture against a wall. A dropped item snaps back-to-wall, edge-to-edge or into a corner and is hosted on the wall.
   Status: built
   Source: existing app/src/types/furnishing/kit.test.ts, issue #496
 
-- IR-018 Furniture stays inside the room. Free placement near a wall is pushed back inside; an item reaching into a wall gets "To consider".
+- IR-014 Furniture stays inside the room. Free placement near a wall is pushed back inside; an item reaching into a wall gets "To consider".
   Status: built
   Source: existing app/src/types/furnishing/inside.test.ts, issue #497
 
-- IR-019 Placements follow their host wall. Wall-hosted items store wall id + offset; they move with the wall.
+- IR-015 Placements follow their host wall. Wall-hosted items store wall id + offset; they move with the wall.
   Status: built
   Source: existing app/src/types/furnishing/furnishing.test.ts, issue #498
 
-- IR-020 Clearance, clash and door swing checks. Items are checked for door swing, clash, clearance and ceiling height; a basin on a vanity is not a clash.
+- IR-016 Clearance, clash and door swing checks. Items are checked for door swing, clash, clearance and ceiling height; a basin on a vanity is not a clash.
   Status: built
   Source: existing app/src/types/furnishing/furnishing.test.ts, issue #499
 
-- IR-021 Auto-fit stretchable items to the wall. Built-ins, panels, shelves and tall units stretch to the free run of a wall; fixed items say why not.
+- IR-017 Auto-fit stretchable items to the wall. Built-ins, panels, shelves and tall units stretch to the free run of a wall; fixed items say why not.
   Status: built
   Source: existing app/src/types/furnishing/autofit.test.ts, issue #500
 
-- IR-022 Furnish this room. One command places a standard set by room function on free walls, keeping doors and existing items clear.
+- IR-018 Furnish this room. One command places a standard set by room function on free walls, keeping doors and existing items clear.
   Status: built
   Source: existing app/src/types/furnishing/furnish.test.ts, issue #501
 
-- IR-023 Furniture on the floor plan. The floor plan draws furniture of its own rooms with names.
+- IR-019 Furniture on the floor plan. The floor plan draws furniture of its own rooms with names.
   Status: built
   Source: existing app/src/types/floorplan/furniture.test.ts, issue #502
 
-- IR-024 Real plan symbols instead of boxes. Furniture and fixtures show recognisable symbols on the plan and in elevations.
+- IR-020 Real plan symbols instead of boxes. Furniture and fixtures show recognisable symbols on the plan and in elevations.
   Status: change
   Source: issue #503
 
-- IR-025 Nudge furniture with keys. Arrow nudges move items without pushing them through walls.
+- IR-021 Nudge furniture with keys. Arrow nudges move items without pushing them through walls.
   Status: built
   Source: existing app/src/types/furnishing/nudge.test.ts, issue #504
 
-- IR-026 Furniture reachable from the floor plan. Floor plan Insert › Furniture / Kitchen units / Bathroom fixtures opens or creates the item for this plan.
+- IR-022 Furniture reachable from the floor plan. Floor plan Insert › Furniture / Kitchen units / Bathroom fixtures opens or creates the item for this plan.
   Status: built
   Source: existing app/src/types/floorplan/editor/chrome.ts, issue #505
 
-- IR-027 Furniture 3D shapes from product names. Fixtures and furniture show as real shapes in 3D, recognised from catalogue names in English and Polish.
+- IR-023 Furniture 3D shapes from product names. Fixtures and furniture show as real shapes in 3D, recognised from catalogue names in English and Polish.
   Status: built
   Source: existing app/src/types/model/scene/furniture.test.ts, issue #506
 
-- IR-028 Real 3D models (GLB) for products. A product with a GLB model shows that model in 3D.
+- IR-024 Real 3D models (GLB) for products. A product with a GLB model shows that model in 3D.
   Status: new
   Source: issue #507
 
-- IR-029 Wall-mounted generic items carry a mount flag. Generic wall items (wall cabinet, TV, picture) are marked as wall-mounted in the library.
+- IR-025 Wall-mounted generic items carry a mount flag. Generic wall items (wall cabinet, TV, picture) are marked as wall-mounted in the library.
   Status: new
   Source: issue #508
 
 ##### Feature: Built-in joinery
 
-- IR-030 Built-in joinery fits the wall. A built-in (wardrobe, bookcase, TV wall, pantry) fills the free run between corners, doors and other items.
+- IR-026 Built-in joinery fits the wall. A built-in (wardrobe, bookcase, TV wall, pantry) fills the free run between corners, doors and other items.
   Status: built
   Source: existing app/src/types/furnishing/builtin.test.ts, issue #509
 
-- IR-031 Built-in sections (doors, drawers, open). A built-in is split into sections; free widths share what fixed ones leave.
+- IR-027 Built-in sections (doors, drawers, open). A built-in is split into sections; free widths share what fixed ones leave.
   Status: built
   Source: existing app/src/types/furnishing/builtin.test.ts, issue #510
 
-- IR-032 Built-in up to the ceiling, plinth, materials. Height to ceiling follows the room's clear height; a plinth and two materials (carcass, fronts) are counted in quantities.
+- IR-028 Built-in up to the ceiling, plinth, materials. Height to ceiling follows the room's clear height; a plinth and two materials (carcass, fronts) are counted in quantities.
   Status: built
   Source: existing app/src/types/furnishing/builtin.test.ts, issue #511
 
 ##### Feature: Space blocks and real products
 
-- IR-033 Space block is the fact, product fills it. An interior object is a space block; a real product is assigned into it with a size check and can be swapped.
+- IR-029 Space block is the fact, product fills it. An interior object is a space block; a real product is assigned into it with a size check and can be swapped.
   Status: built
   Source: existing app/src/types/furnishing/blocks.test.ts, issue #512
 
-- IR-034 Look switch - block, shape, product. Each item shows as block, generic shape or product in plan, elevation and 3D.
+- IR-030 Look switch - block, shape, product. Each item shows as block, generic shape or product in plan, elevation and 3D.
   Status: built
   Source: existing app/src/types/furnishing/blocks.test.ts, issue #513
 
 ##### Feature: Styles and prices
 
-- IR-035 Style palettes. Six styles with palettes and price levels; 3D colours and Furnish this room follow the style.
+- IR-031 Style palettes. Six styles with palettes and price levels; 3D colours and Furnish this room follow the style.
   Status: built
   Source: existing app/src/types/furnishing/styles.test.ts, issue #514
 
-- IR-036 Live price total of placed items. The price total sums catalogue prices of placed items by category; items without price are listed, not guessed.
+- IR-032 Live price total of placed items. The price total sums catalogue prices of placed items by category; items without price are listed, not guessed.
   Status: built
   Source: existing app/src/types/furnishing/price.test.ts, issue #515
 
 ##### Feature: Kitchen
 
-- IR-037 Kitchen runs with units and worktop. Units are laid along a wall in runs; the worktop is generated between tall units.
+- IR-033 Kitchen runs with units and worktop. Units are laid along a wall in runs; the worktop is generated between tall units.
   Status: built
   Source: existing app/src/types/kitchen/kitchen.test.ts, issue #516
 
-- IR-038 Kitchen front elevation. A front elevation drawing with dimension chains; units over the ceiling in red.
+- IR-034 Kitchen front elevation. A front elevation drawing with dimension chains; units over the ceiling in red.
   Status: built
   Source: existing app/src/types/kitchen/kitchen.test.ts, issue #517
 
-- IR-039 Kitchen corners. Legs snap to the corner; a blind corner unit and overlapping legs are reported.
+- IR-035 Kitchen corners. Legs snap to the corner; a blind corner unit and overlapping legs are reported.
   Status: built
   Source: existing app/src/types/kitchen/corners.test.ts, issue #518
 
-- IR-040 Corner units (blind corner, carousel). The catalogue offers corner units that fill the corner.
+- IR-036 Corner units (blind corner, carousel). The catalogue offers corner units that fill the corner.
   Status: new
   Source: issue #519
 
-- IR-041 Kitchen price and order list. Rates per metre by unit type plus worktop; own rates replace defaults; the order list is priced.
+- IR-037 Kitchen price and order list. Rates per metre by unit type plus worktop; own rates replace defaults; the order list is priced.
   Status: built
   Source: existing app/src/types/kitchen/kitchen.test.ts, issue #520
 
-- IR-042 Kitchen units in 3D. Kitchen units appear in the 3D view as shapes, like other furniture.
+- IR-038 Kitchen units in 3D. Kitchen units appear in the 3D view as shapes, like other furniture.
   Status: new
   Source: issue #521
 
-- IR-043 Hood over the hob. A hood can be placed above the hob.
+- IR-039 Hood over the hob. A hood can be placed above the hob.
   Status: built
   Source: existing app/src/types/kitchen/round10.test.ts, issue #522
 
-- IR-044 The "sink unit blocks window" check fires only for tall items. The window-blocked check ignores base units below the sill.
+- IR-040 The "sink unit blocks window" check fires only for tall items. The window-blocked check ignores base units below the sill.
   Status: built
   Source: existing app/src/types/kitchen/round10.test.ts, issue #523
 
-- IR-045 Kitchen order list scoped to the kitchen. The kitchen order list names the kitchen, not "whole house".
+- IR-041 Kitchen order list scoped to the kitchen. The kitchen order list names the kitchen, not "whole house".
   Status: built
   Source: existing app/src/types/schedule/shopping.test.ts, issue #524
 
-- IR-046 Kitchen run placement does not slide. A run starts where the user puts it; offset from the corner is visible and editable.
+- IR-042 Kitchen run placement does not slide. A run starts where the user puts it; offset from the corner is visible and editable.
   Status: built
   Source: existing app/src/types/kitchen/corners.test.ts, issue #525
 
 ##### Feature: Bathroom
 
-- IR-047 Bathroom set. The bathroom template creates room sheet, tiles, fixtures, plumbing, lighting, 3D view and order list, wired in one changeset, shown as one room in the sidebar.
+- IR-043 Bathroom set. The bathroom template creates room sheet, tiles, fixtures, plumbing, lighting, 3D view and order list, wired in one changeset, shown as one room in the sidebar.
   Status: built
   Source: existing app/src/types/bathroom/bathroom.test.ts, issue #526
 
-- IR-048 WC and fixture clearances. WC axis distance to neighbours (400 mm) and side walls is checked; door-swing overlap is info.
+- IR-044 WC and fixture clearances. WC axis distance to neighbours (400 mm) and side walls is checked; door-swing overlap is info.
   Status: built
   Source: existing app/src/types/bathroom/clearance.test.ts, issue #527
 
-- IR-049 Bathroom order list. One order list of fixtures, tiles and products per room.
+- IR-045 Bathroom order list. One order list of fixtures, tiles and products per room.
   Status: built
   Source: existing docs/dev/e2e/run.mjs, issue #528
 
-- IR-050 Bathroom catalogue gaps. The catalogue has 120×120 tiles, walk-in screens, linear drains, double basins, rain showers.
+- IR-046 Bathroom catalogue gaps. The catalogue has 120×120 tiles, walk-in screens, linear drains, double basins, rain showers.
   Status: new
   Source: issue #529
 
-- IR-051 Place all open plumbing and electrical requests. One command resolves all open "?" requests into real points.
-  Status: new
-  Source: issue #530
-
 ##### Feature: Finishes and tiles
 
-- IR-052 Tile layout per surface. Assigning a tile product to a surface creates a band; pieces, cuts, packs, adhesive and grout are counted.
+- IR-047 Tile layout per surface. Assigning a tile product to a surface creates a band; pieces, cuts, packs, adhesive and grout are counted.
   Status: built
   Source: existing app/src/types/cladding/behaviour.test.ts, issue #531
 
-- IR-053 Optimise the tile start point. One command removes narrow cuts, preferring symmetric edge cuts.
+- IR-048 Optimise the tile start point. One command removes narrow cuts, preferring symmetric edge cuts.
   Status: built
   Source: existing app/src/types/cladding/behaviour.test.ts, issue #532
 
-- IR-054 Finish options A/B. Finishes have options; Duplicate as B copies and activates B; each option has area and cost.
+- IR-049 Finish options A/B. Finishes have options; Duplicate as B copies and activates B; each option has area and cost.
   Status: built
   Source: existing app/src/types/cladding/behaviour.test.ts, issue #533
 
-- IR-055 Every finish family (paint, wallpaper, slats, boards, ceilings). Paint (litres, coats, primer), wallpaper rolls, slats and battens, laminate packs, ceiling systems and floor build-up are computed.
+- IR-050 Every finish family (paint, wallpaper, slats, boards, ceilings). Paint (litres, coats, primer), wallpaper rolls, slats and battens, laminate packs, ceiling systems and floor build-up are computed.
   Status: built
   Source: existing app/src/types/cladding/finishes.test.ts, issue #534
 
-- IR-056 One product on a whole room. applyToSurfaces puts one product on every surface of a room.
+- IR-051 One product on a whole room. applyToSurfaces puts one product on every surface of a room.
   Status: built
   Source: existing app/src/types/cladding/finishes.test.ts, issue #535
 
-- IR-057 Fixtures drawn on tile sheets and joints near fixtures. Tiler sheets show fixtures against each surface and report fixture edges a few mm from a joint.
+- IR-052 Fixtures drawn on tile sheets and joints near fixtures. Tiler sheets show fixtures against each surface and report fixture edges a few mm from a joint.
   Status: built
   Source: existing app/src/types/cladding/fixtures-on.test.ts, issue #536
 
-- IR-058 Floor tiles on the floor plan. Floor tile pieces are drawn on the floor plan of their room.
-  Status: built
-  Source: existing app/src/types/floorplan/finishes.test.ts, issue #537
+- IR-053 Floor tiles on the floor plan. Floor tile pieces are drawn on the floor plan of their room. Known fault: issue #879.
+  Status: change
+  Source: existing app/src/types/floorplan/finishes.test.ts, issue #537, issue #879
 
-- IR-059 Finishes list surfaces by room name. Surfaces are labelled with the room's name, not "Room 1 · Wall S1".
+- IR-054 Finishes list surfaces by room name. Surfaces are labelled with the room's name, not "Room 1 · Wall S1".
   Status: built
   Source: existing app/src/types/cladding/roomname.test.ts, issue #538
 
-- IR-060 Set the floor finish from the room. Selecting a room offers its floor finish directly.
+- IR-055 Set the floor finish from the room. Selecting a room offers its floor finish directly.
   Status: built
   Source: existing app/src/types/floorplan/editor/floorFinish.test.ts, issue #539
 
-- IR-061 Copy to similar surfaces skips tiled surfaces. "Copy to similar surfaces" does not overwrite surfaces that already have tiles. Some details wait for an owner decision, recorded in the issue.
+- IR-056 Copy to similar surfaces skips tiled surfaces. "Copy to similar surfaces" does not overwrite surfaces that already have tiles. Some details wait for an owner decision, recorded in the issue.
   Status: new
   Source: issue #540
 
-- IR-062 Tiles listed by name. Tile products are listed by name, not by code.
+- IR-057 Tiles listed by name. Tile products are listed by name, not by code.
   Status: new
   Source: issue #541
 
-- IR-063 Tiles visible in 3D. Tile bands render with joints visible in 3D.
-  Status: built
-  Source: existing app/src/types/model/r2.test.ts, issue #542
+- IR-058 Tiles visible in 3D. Tile bands render with joints visible in 3D. Known fault: issue #848.
+  Status: change
+  Source: existing app/src/types/model/r2.test.ts, issue #542, issue #848
 
-- IR-064 Client-ready interior materials in 3D. Finishes show textures (marble, wood) in 3D instead of clay colours.
+- IR-059 Client-ready interior materials in 3D. Finishes show textures (marble, wood) in 3D instead of clay colours.
   Status: new
   Source: issue #543
 
 ##### Feature: Room sheet and wall elevations
 
-- IR-065 Room sheet - surfaces, plan and wall unfolding. The room sheet lists surfaces with corners, net areas, finishes, services; plan with cm dimensions; wall unfolding with tiles.
+- IR-060 Room sheet - surfaces, plan and wall unfolding. The room sheet lists surfaces with corners, net areas, finishes, services; plan with cm dimensions; wall unfolding with tiles.
   Status: built
   Source: existing app/src/types/room/room.test.ts, issue #553
 
-- IR-066 Wall elevations show what is on the wall. The unfolding draws wall-hosted furniture, built-ins and their mounting heights.
+- IR-061 Wall elevations show what is on the wall. The unfolding draws wall-hosted furniture, built-ins and their mounting heights.
   Status: built
   Source: existing app/src/types/room/elevation.test.ts, issue #554
 
-- IR-067 Room sheets for all rooms. One action creates room sheets for every room that has none.
+- IR-062 Room sheets for all rooms. One action creates room sheets for every room that has none.
   Status: built
   Source: existing app/src/types/room/room.test.ts, issue #555
 
-- IR-068 Finishes schedule and reflected ceiling plan. The room sheet has a finishes schedule (floor/walls/ceiling), a floor finishes plan and a reflected ceiling plan.
+- IR-063 Finishes schedule and reflected ceiling plan. The room sheet has a finishes schedule (floor/walls/ceiling), a floor finishes plan and a reflected ceiling plan.
   Status: built
   Source: existing app/src/types/room/room.test.ts, issue #556
 
-##### Feature: INT-DESIGN
+##### Feature: Interior design
 
-- IR-069 One Interior design item per room or space. Interior design is one item type with one shared tool. Each item targets one space (a room is a one-room space).
+- IR-064 One Interior design item per room or space. Interior design is one item type with one shared tool. Each item targets one space (a room is a one-room space).
   Status: new
   Source: issue #813
 
-- IR-070 Layers inside an interior design. An Interior design item has layers (furniture, wall coverings, fittings, equipment) that can be shown or hidden. Walls are referenced from the Building, never copied.
+- IR-065 Layers inside an interior design. An Interior design item has layers (furniture, wall coverings, fittings, equipment) that can be shown or hidden. Walls are referenced from the Building, never copied.
   Status: new
   Source: issue #814
 
-- IR-071 Fittings sit on installation connection points. A fitting (socket cover, tap, WC, lamp) is a placement with a product that sits on one connection point of an installation. Interior and installations are not forced to integrate: a fitting without a point shows a warning, and there is no request flow.
+- IR-066 Fittings sit on installation connection points. A fitting (socket cover, tap, WC, lamp) is a placement with a product that sits on one connection point of an installation. Interior and installations are not forced to integrate: a fitting without a point shows a warning, and there is no request flow.
   Status: new
   Source: issue #815
 
-- IR-072 One Interior design card; room and room type are picked inside. The gallery has a single "Interior design" card. On first open the item asks which room to design (a room of an existing Building, or a blank floor) and its room type (kitchen, bathroom, bedroom, living, office, kids, hall, garage, other). The tools for that type (kitchen runs, tiles, furniture, finishes, lighting fittings) are inside the item. The item is saved in the workspace under the room's name.
+- IR-067 One Interior design card; room and room type are picked inside. The gallery has a single "Interior design" card. On first open the item asks which room to design (a room of an existing Building, or a blank floor) and its room type (kitchen, bathroom, bedroom, living, office, kids, hall, garage, other). The tools for that type (kitchen runs, tiles, furniture, finishes, lighting fittings) are inside the item. The item is saved in the workspace under the room's name.
   Status: new
   Source: issue #961
+
+##### Feature: Bathroom checks
+
+- IR-068 The program checks that a fully enclosed shower cabin is at least 1.5 m2 and that bathroom and toilet doors open outwards.
+  Status: new
+  Source: R-79, R-119
 
 #### Module: Products
 
@@ -2155,9 +2173,9 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 ##### Feature: Prices
 
-- PR-010 Dated prices with source. Prices are dated observations with a source; the latest wins; per-m² prices are derived.
-  Status: built
-  Source: existing app/src/types/library/library.test.ts, issue #567
+- PR-010 Dated prices with source. Prices are dated observations with a source; the latest wins; per-m² prices are derived. Known fault: issue #903.
+  Status: change
+  Source: existing app/src/types/library/library.test.ts, issue #567, issue #903
 
 - PR-011 A price entered in furniture is stored in the Catalog. Setting a furniture price of a Catalog product adds a price to the Catalog.
   Status: built
@@ -2221,7 +2239,7 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: new
   Source: issue #581
 
-##### Feature: PRD-PROD
+##### Feature: Products
 
 - PR-025 One Products item holds the workspace's products. A workspace keeps its own products in a Products item that holds many, so a project still works if the source disappears.
   Status: new
@@ -2235,19 +2253,11 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: new
   Source: issue #818
 
-##### Feature: PRD-CAT
+##### Feature: Catalog
 
 - PR-028 Global catalog of all products, always available without a workspace. The sidebar Catalog opens one big catalog of all products (like a building market: OBI, Castorama), independent of any workspace. It never asks the user to pick a workspace first. From any product the user can add it to a workspace.
   Status: new
   Source: issue #965
-
-- PR-029 Names: global catalog and the workspace's product basket. The global catalog (PRD-CAT-001) and the workspace item holding the products taken for the project (#777) need names users understand. Some details wait for an owner decision, recorded in the issue.
-  Status: new
-  Source: issue #966
-
-- PR-030 Shopping list as a view of the workspace's products, not its own item type. Proposal: the Shopping list item type (#781) is dropped; the workspace products item shows a shopping list view (quantities from the design × price, supplier, link, totals, CSV/Excel). Some details wait for an owner decision, recorded in the issue.
-  Status: new
-  Source: issue #967
 
 #### Module: Analysis
 
@@ -2351,9 +2361,9 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/types/schedule/schedule.test.ts, issue #609
 
-- AN-025 Stage slicer on schedules. The construction stage slicer filters schedule rows and recomputes totals.
-  Status: built
-  Source: existing app/src/types/schedule/stage.test.ts, issue #610
+- AN-025 Stage slicer on schedules. The construction stage slicer filters schedule rows and recomputes totals. Known fault: issue #884.
+  Status: change
+  Source: existing app/src/types/schedule/stage.test.ts, issue #610, issue #884
 
 - AN-026 Roof line in schedules. Schedules can list roofs (area, pitch, build-up).
   Status: built
@@ -2383,9 +2393,9 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 ##### Feature: Cost estimate
 
-- AN-032 Cost estimate item. Priced quantities - your price, then catalogue, then the typical price; own lines; VAT; net/VAT/gross; CSV.
-  Status: built
-  Source: existing app/src/types/costs/costs.test.ts, issue #617
+- AN-032 Cost estimate item. Priced quantities - your price, then catalogue, then the typical price; own lines; VAT; net/VAT/gross; CSV. Known fault: issue #903.
+  Status: change
+  Source: existing app/src/types/costs/costs.test.ts, issue #617, issue #903
 
 - AN-033 Estimated cost on the workspace page. The workspace shows "Estimated cost" (gross) from the estimate.
   Status: built
@@ -2419,7 +2429,7 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: new
   Source: issue #625
 
-##### Feature: ANA-ALL
+##### Feature: All analyses
 
 - AN-041 Analysis items read the semantic layer through a scope filter. Schedule, Cost, Regulation check and Shopping list read the automatic semantic layer with a scope filter (items, space, stage, status). They never point at an item directly.
   Status: new
@@ -2529,9 +2539,9 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/types/render/render.test.ts, issue #626
 
-- DC-025 AI image of a render. An AI image is made from a render with the style and the user's words, using the owner's own fal.ai key.
-  Status: built
-  Source: existing app/src/types/render/ai.test.ts, issue #627
+- DC-025 AI image of a render. An AI image is made from a render with the style and the user's words, using the owner's own fal.ai key. In the public product AI runs through the service's account and limits; whether a person may also use their own key is an open owner decision.
+  Status: change
+  Source: existing app/src/types/render/ai.test.ts, issue #627, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV
 
 - DC-026 Depth control for AI renders. The AI render uses a depth map as well as edges.
   Status: new
@@ -2555,37 +2565,37 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: new
   Source: issue #916
 
-##### Feature: DOC-ALL
+##### Feature: All documents
 
 - DC-031 Documents read the semantic layer through a scope filter. Sections, 3D views, sheets and exports read the automatic semantic layer with a scope filter (items, space, stage). They never point at an item directly.
   Status: new
   Source: issue #820
 
-- DC-032 Fewer Documents and Files cards (same rule as Interior). Proposal applying the owner's rule (one tool card, many saved results) to Documents and Files. Some details wait for an owner decision, recorded in the issue.
-  Status: new
-  Source: issue #969
+##### Feature: Export
 
-##### Feature: OUT-EXP
-
-- DC-033 Workspace export carries placed products with name and price. A workspace export carries the products placed in it, with their name and price, so the costs in the file match the in-app estimate. Today a placed sample product travels only as an id (fill: "sample:sofa-lund-3") and costs.yaml is empty, while the app's estimate shows the line. Split from #857 (Muse, live test of PR #833).
+- DC-032 Workspace export carries placed products with name and price. A workspace export carries the products placed in it, with their name and price, so the costs in the file match the in-app estimate. Today a placed sample product travels only as an id (fill: "sample:sofa-lund-3") and costs.yaml is empty, while the app's estimate shows the line. Split from #857 (Muse, live test of PR #833).
   Status: new
   Source: issue #922
 
 ##### Feature: Permit design set
 
-- DC-034 A person produces the drawings of a Polish permit design: plot development plan, and the floor plans, sections and elevations of the architectural design, at 1:100 or larger.
+- DC-033 A person produces the floor plans, sections and elevations of a Polish architectural design at 1:100 or larger.
   Status: new
   Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV, R-28
 
-- DC-035 For alteration work the drawings show existing and designed elements so they can be told apart.
+- DC-034 For alteration work the drawings show existing and designed elements so they can be told apart.
   Status: new
   Source: R-29, R-8
 
-- DC-036 Usable areas in the permit set are calculated by the rule of the regulation on the scope of a building design.
+- DC-035 Usable areas in the permit set are calculated by the rule of the regulation on the scope of a building design.
   Status: new
   Source: R-30
 
-- DC-037 Every sheet of the set has a title block, and a list shows what is still missing for a complete set. A licensed designer prepares and signs the permit design; the program says so.
+- DC-036 Every sheet of the set has a title block, and a list shows what is still missing for a complete set. A licensed designer prepares and signs the permit design; the program says so.
+  Status: new
+  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV, proposal
+
+- DC-037 A person produces the plot development plan drawn on a map, at the scale the regulation requires. Its required content and the descriptive part of the design are not yet researched.
   Status: new
   Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV, proposal
 
@@ -2673,7 +2683,7 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Source: R-103, R-104, existing docs/dev/a11y/audit.mjs
 - QU-002 The whole interface is available in Polish and in English.
   Status: change
-  Source: existing app/src/shell/i18n/pl.ts, R-105
+  Source: issue #719, R-105, proposal
 - QU-003 A first-time user creates a room with a door and a window without outside help within 5 minutes.
   Status: new
   Source: proposal
@@ -2718,16 +2728,20 @@ The program gives remarks, not approval. It says that it may be incomplete or wr
 ### 3.9 Operation, maintenance and retirement
 The service is watched, backed up and costed with a limit (see Platform). Building rules and map and product sources are reviewed every quarter. If the product or a part of it ends, people are told at least 3 months ahead, can download their projects, and their data is then erased.
 
-- QE-001 When the product or a part of it ends, people are told at least 3 months ahead, can download their data, which is then erased.
+- QE-001 When the product or a part of it ends, people are told at least 3 months ahead, can download their data, which is then erased, and the addresses and shared links then say that the service ended.
   Status: new
   Source: proposal
 
 ## 4. Verification
-Built requirements: the existing tests and the closed issues; they were not re-tested for this document. New and changed requirements: scripted tests written before the code (step 11), measurement for speed and availability, tester agents and the owner for use by a first-time user.
+Built requirements: the existing tests and the closed issues; they were not re-tested for this document. Drawing functions are tested on computer, tablet and phone. New and changed requirements: scripted tests written before the code (step 11), measurement for speed and availability, tester agents and the owner for use by a first-time user.
 
 ## 5. Supporting information
-Counts: 596 requirements in 3.2: 348 built, 13 to change, 235 new. 27 name a proposal of the architect among their sources.
+Counts: 596 requirements in 3.2: 321 built, 33 to change, 242 new. 45 name a proposal of the architect among their sources.
 
-How it was made: requirements with an issue number were taken by script from the atomic backlog items (title and behaviour text), so their wording is the issue's and was not rewritten one by one. "Built" means the issue is closed, not that the behaviour was re-checked. 54 open bug issues are faults against these requirements, not requirements; step 7 covers each of them.
+How it was made: requirements with an issue number were taken by script from the atomic backlog items (title and behaviour text), so their wording is the issue's and was not rewritten one by one. "Built" means the issue is closed, not that the behaviour was re-checked. 54 bug issues are open. Those found to contradict a built requirement are named on it; the others were not matched one by one, and step 7 covers each of them.
 
-Weak points: many product findings behind the research are vendors' own claims; variants, comments and roles, cost estimating for a private house, phone drawing, Polish Norms and planning law are thinly researched. The standard list for a browser design tool does not exist yet, so only the list for every product was compared. Open owner decisions recorded in issues stay open.
+Left out as replaced by a newer issue: #273, #480, #486, #487, #494, #530, #549, #550, #633, #643, #721 (the phone limit, replaced by the owner's answer) and #738 (file backlog, replaced by GitHub issues).
+
+Open owner decisions, not written as requirements: one Exterior design item or Plot plus Exterior design (#964); Rooms as its own card or inside Building (#963); names of the catalog and the product list (#966); Shopping list as a view (#967); fewer Documents and Files cards (#969); whether a person may use their own AI keys; whether drawing without an account stays; whether a link may open a project to someone not invited; whether a comment-only role is added.
+
+Weak points: many product findings behind the research are vendors' own claims; variants, comments and roles, cost estimating for a private house, phone drawing, Polish Norms and planning law are thinly researched. The standard list for a browser design tool does not exist yet, so only the list for every product was compared. That is a departure from LIFECYCLE.md, which asks for the type's list first. Open owner decisions recorded in issues stay open.
