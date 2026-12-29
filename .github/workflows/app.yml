@@ -132,7 +132,7 @@ jobs:
           path: bench-results.json
       # New faults fail; known ones are in docs/dev/a11y/a11y-baseline.json, each with its bug. Stores the report as a11y-report.
       - name: Accessibility (WCAG 2.2 AA, keyboard focus, 320 px; synthetic data)
-        uses: rutkala-lab/spec-engine-template/accessibility@3a2b9425455a7cc723e1b863e1aa2684ad59d5c4 # v1.0.0 of the accessibility check
+        uses: rutkala-lab/spec-engine-template/accessibility@c9905770d26ac8ff9dbdcf52e9f449af424c881c # v1.0.0 of the accessibility check
         with:
           config: docs/dev/a11y/a11y.config.mjs
 
