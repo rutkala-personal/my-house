@@ -1,0 +1,292 @@
+{
+ "modules": [
+  {
+   "name": "Workspace",
+   "paths": [
+    "app/src/runtime",
+    "app/src/commands",
+    "app/src/flows",
+    "app/src/types/decision",
+    "worker/api/workspace"
+   ],
+   "mayImport": [
+    "Platform"
+   ]
+  },
+  {
+   "name": "Shell",
+   "paths": [
+    "app/src/shell"
+   ],
+   "mayImport": [
+    "Workspace",
+    "Platform"
+   ]
+  },
+  {
+   "name": "Platform",
+   "paths": [
+    "app/src/core",
+    "app/src/doc",
+    "app/src/engine",
+    "app/src/store",
+    "app/src/contracts",
+    "app/src/kernel",
+    "app/src/external",
+    "app/src/migrate",
+    "app/src/types/assistant",
+    "app/src/sdk/authoring.ts",
+    "app/src/sdk/bootgraph.test.ts",
+    "app/src/sdk/boundaries.test.ts",
+    "app/src/sdk/boundaries.ts",
+    "app/src/sdk/capture.ts",
+    "app/src/sdk/catalog.test.ts",
+    "app/src/sdk/cells.ts",
+    "app/src/sdk/chrome.ts",
+    "app/src/sdk/claims.test.ts",
+    "app/src/sdk/claims.ts",
+    "app/src/sdk/compute.ts",
+    "app/src/sdk/conformance-required-inputs.ts",
+    "app/src/sdk/conformance.test.ts",
+    "app/src/sdk/conformance.ts",
+    "app/src/sdk/define.ts",
+    "app/src/sdk/drawing",
+    "app/src/sdk/expr.ts",
+    "app/src/sdk/frame.ts",
+    "app/src/sdk/fuzz.test.ts",
+    "app/src/sdk/fuzz.ts",
+    "app/src/sdk/host.ts",
+    "app/src/sdk/i18n.test.ts",
+    "app/src/sdk/i18n.ts",
+    "app/src/sdk/image-clean.test.ts",
+    "app/src/sdk/image-clean.ts",
+    "app/src/sdk/importers.ts",
+    "app/src/sdk/index.ts",
+    "app/src/sdk/json.ts",
+    "app/src/sdk/layers.ts",
+    "app/src/sdk/manifest.ts",
+    "app/src/sdk/options.test.ts",
+    "app/src/sdk/options.ts",
+    "app/src/sdk/parseLength.ts",
+    "app/src/sdk/parts.ts",
+    "app/src/sdk/pdfData.ts",
+    "app/src/sdk/pendingFiles.ts",
+    "app/src/sdk/planned.ts",
+    "app/src/sdk/plugin.ts",
+    "app/src/sdk/ports.ts",
+    "app/src/sdk/problems.ts",
+    "app/src/sdk/roomCode.test.ts",
+    "app/src/sdk/roomCode.ts",
+    "app/src/sdk/scaffold.test.ts",
+    "app/src/sdk/schemaDoc.ts",
+    "app/src/sdk/stageFilter.test.ts",
+    "app/src/sdk/stageFilter.ts",
+    "app/src/sdk/storeys.test.ts",
+    "app/src/sdk/storeys.ts",
+    "app/src/sdk/types.ts",
+    "app/src/sdk/ui",
+    "app/src/sdk/upgrade.test.ts",
+    "app/src/sdk/urn.ts",
+    "worker/link-proxy",
+    "worker/api/auth",
+    "worker/api/billing",
+    "worker/api/ai",
+    "worker/api/privacy",
+    "worker/api/migrations"
+   ],
+   "mayImport": []
+  },
+  {
+   "name": "Ideas",
+   "paths": [
+    "app/src/types/brief",
+    "app/src/types/notebook",
+    "app/src/types/mood"
+   ],
+   "mayImport": [
+    "Platform"
+   ]
+  },
+  {
+   "name": "Land",
+   "paths": [
+    "app/src/types/site"
+   ],
+   "mayImport": [
+    "Platform"
+   ]
+  },
+  {
+   "name": "Building",
+   "paths": [
+    "app/src/types/floorplan",
+    "app/src/types/model"
+   ],
+   "mayImport": [
+    "Platform"
+   ]
+  },
+  {
+   "name": "Installations",
+   "paths": [
+    "app/src/types/lighting",
+    "app/src/types/plumbing",
+    "app/src/types/heating",
+    "app/src/types/ventilation"
+   ],
+   "mayImport": [
+    "Platform"
+   ]
+  },
+  {
+   "name": "Interior",
+   "paths": [
+    "app/src/types/room",
+    "app/src/types/kitchen",
+    "app/src/types/bathroom",
+    "app/src/types/furnishing",
+    "app/src/types/cladding"
+   ],
+   "mayImport": [
+    "Platform"
+   ]
+  },
+  {
+   "name": "Products",
+   "paths": [
+    "app/src/types/library"
+   ],
+   "mayImport": [
+    "Platform"
+   ]
+  },
+  {
+   "name": "Analysis",
+   "paths": [
+    "app/src/types/schedule",
+    "app/src/types/costs",
+    "app/src/types/checks"
+   ],
+   "mayImport": [
+    "Platform"
+   ]
+  },
+  {
+   "name": "Documents",
+   "paths": [
+    "app/src/types/section",
+    "app/src/types/sheet",
+    "app/src/types/render",
+    "app/src/types/permit"
+   ],
+   "mayImport": [
+    "Platform"
+   ]
+  },
+  {
+   "name": "Files",
+   "paths": [
+    "app/src/types/documents",
+    "app/src/types/underlay",
+    "app/src/types/survey",
+    "app/src/types/photos"
+   ],
+   "mayImport": [
+    "Platform"
+   ]
+  },
+  {
+   "name": "Neighbourhood plan",
+   "paths": [
+    "app/src/types/neighbourhood"
+   ],
+   "mayImport": [
+    "Platform"
+   ]
+  }
+ ],
+ "uses": {
+  "table": [
+   "user",
+   "account",
+   "session",
+   "verification",
+   "workspace",
+   "member",
+   "item_right",
+   "share_link",
+   "commit_log",
+   "snapshot",
+   "upload",
+   "comment",
+   "product",
+   "ai_usage",
+   "subscription",
+   "security_event"
+  ],
+  "tool": [
+   "vite",
+   "vitest",
+   "tsc",
+   "wrangler",
+   "playwright"
+  ],
+  "package": [
+   "3d-tiles-renderer",
+   "@anthropic-ai/sdk",
+   "@types/js-yaml",
+   "@types/node",
+   "@types/react",
+   "@types/react-dom",
+   "@types/three",
+   "@vitejs/plugin-react",
+   "better-auth",
+   "fake-indexeddb",
+   "js-yaml",
+   "pdfjs-dist",
+   "react",
+   "react-dom",
+   "three",
+   "typescript",
+   "vite",
+   "vitest",
+   "zod"
+  ],
+  "key": [
+   "AUTH_SECRET",
+   "OAUTH_CLIENT_ID",
+   "OAUTH_CLIENT_SECRET",
+   "ANTHROPIC_API_KEY",
+   "FAL_KEY",
+   "PAYMENT_API_KEY",
+   "PAYMENT_WEBHOOK_SECRET",
+   "CLOUDFLARE_API_TOKEN",
+   "CLOUDFLARE_ACCOUNT_ID"
+  ],
+  "format": [
+   "myhouse.*",
+   "yaml",
+   "json",
+   "png",
+   "jpg",
+   "webp",
+   "pdf",
+   "svg",
+   "csv",
+   "dxf",
+   "ifc",
+   "geojson",
+   "gml",
+   "glb",
+   "zip"
+  ]
+ },
+ "storedData": [
+  "worker/api/migrations",
+  "app/src/store",
+  "app/src/migrate"
+ ],
+ "generated": [
+  "app/package-lock.json"
+ ]
+}
