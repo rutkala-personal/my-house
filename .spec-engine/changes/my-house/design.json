@@ -19,6 +19,9 @@
     "app/src/shell/i18n/project.ts",
     "app/src/shell/canvas",
     "app/src/shell/NewItemGallery.tsx",
+    "app/src/shell/NewComponentSheet.tsx",
+    "app/src/shell/pages/WorkspaceScenarios.tsx",
+    "app/src/shell/pages/WorkspaceMilestones.tsx",
     "app/src/shell/itemGallery.test.ts"
    ],
    "mayImport": [
@@ -29,7 +32,6 @@
   {
    "name": "Shell",
    "paths": [
-    "app/src/shell/NewComponentSheet.tsx",
     "app/src/shell/ObjectExplorer.tsx",
     "app/src/shell/TabBar.tsx",
     "app/src/shell/bundleName.test.ts",

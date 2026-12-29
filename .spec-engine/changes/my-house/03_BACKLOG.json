@@ -239,6 +239,54 @@
    ]
   },
   {
+   "ticket_id": "CORE-039",
+   "title": "Move draft saving, undo and redo out of the runtime",
+   "release": 1,
+   "objective": "Move code from app/src/runtime/runtime.ts into the new file app/src/runtime/runtimeDraft.ts, exported as createDraftActions, and use it from runtime.ts. Behaviour, texts and public exports stay exactly as they are. Code to move: persistDraft, undoStep and redoStep and what only they use; pass what they need from createRuntime as one argument.",
+   "module": "Workspace",
+   "feature": "History and versions",
+   "requirements": [
+    "SH-019"
+   ],
+   "depends_on": [
+    "CORE-005"
+   ],
+   "target_files": [
+    "app/src/runtime/runtime.ts",
+    "app/src/runtime/runtimeDraft.ts"
+   ],
+   "new_files": [
+    "app/src/runtime/runtimeDraft.ts"
+   ],
+   "started_by": [
+    "app/src/runtime/runtime.ts"
+   ],
+   "remove": [],
+   "divide": [
+    "app/src/runtime/runtime.ts"
+   ],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-039-1",
+     "given": "runtime.ts holds this code itself",
+     "when": "the code is moved into runtimeDraft.ts",
+     "then": "runtime.ts no longer defines it, imports createDraftActions and the existing tests pass unchanged",
+     "examples": [
+      {
+       "input": "search runtime.ts for \"createDraftActions\"",
+       "result": "found: imported from ./runtimeDraft and used"
+      },
+      {
+       "input": "npx vitest run src/runtime",
+       "result": "every test passes with no test file changed"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "ticket_id": "CORE-006",
    "title": "Move the diagram cards and dialogs out of the canvas",
    "release": 1,
@@ -285,6 +333,91 @@
    ]
   },
   {
+   "ticket_id": "CORE-043",
+   "title": "Move the diagram controls out of the canvas",
+   "release": 1,
+   "objective": "Move code from app/src/shell/canvas/Canvas.tsx into the new file app/src/shell/canvas/CanvasControls.tsx, exported as CanvasControls, and use it from Canvas.tsx. Behaviour, texts and public exports stay exactly as they are. Code to move: the mode switch, find and the other controls hidden behind !isPhone.",
+   "module": "Workspace",
+   "feature": "Dependencies",
+   "requirements": [
+    "SH-032"
+   ],
+   "depends_on": [
+    "CORE-006"
+   ],
+   "target_files": [
+    "app/src/shell/canvas/Canvas.tsx",
+    "app/src/shell/canvas/CanvasControls.tsx"
+   ],
+   "new_files": [
+    "app/src/shell/canvas/CanvasControls.tsx"
+   ],
+   "started_by": [
+    "app/src/shell/canvas/Canvas.tsx"
+   ],
+   "remove": [],
+   "divide": [
+    "app/src/shell/canvas/Canvas.tsx"
+   ],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-043-1",
+     "given": "Canvas.tsx holds this code itself",
+     "when": "the code is moved into CanvasControls.tsx",
+     "then": "Canvas.tsx no longer defines it, imports CanvasControls and the existing tests pass unchanged",
+     "examples": [
+      {
+       "input": "search Canvas.tsx for \"CanvasControls\"",
+       "result": "found: imported from ./CanvasControls and used"
+      },
+      {
+       "input": "npx vitest run",
+       "result": "every test passes with no test file changed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-044",
+   "title": "Show the diagram controls on a phone",
+   "release": 1,
+   "objective": "In app/src/shell/canvas/CanvasControls.tsx show on a phone the connect and edit controls that are hidden behind !isPhone.",
+   "module": "Workspace",
+   "feature": "Dependencies",
+   "requirements": [
+    "SH-032"
+   ],
+   "depends_on": [
+    "CORE-043"
+   ],
+   "target_files": [
+    "app/src/shell/canvas/CanvasControls.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-044-1",
+     "given": "a phone on the diagram",
+     "when": "it is shown",
+     "then": "edit mode can be chosen",
+     "examples": [
+      {
+       "input": "the mode switch",
+       "result": "visible"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "ticket_id": "CORE-007",
    "title": "Move the editor frame out of the editor host",
    "release": 1,
@@ -325,6 +458,45 @@
       {
        "input": "npx vitest run",
        "result": "every test passes with no test file changed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "PLAT-034",
+   "title": "Let any code ask for the current language",
+   "release": 1,
+   "objective": "In app/src/sdk/i18n.ts add setLocale(locale) and currentLocale() (default \"pl\" until set).",
+   "module": "Platform",
+   "feature": "Commands and changesets",
+   "requirements": [
+    "SH-025"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/sdk/i18n.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PLAT-034-1",
+     "given": "the person chose a language",
+     "when": "code with no locale argument asks",
+     "then": "it gets that language",
+     "examples": [
+      {
+       "input": "setLocale(\"en\"); currentLocale()",
+       "result": "\"en\""
+      },
+      {
+       "input": "choose Polish in Settings",
+       "result": "currentLocale() is \"pl\""
       }
      ]
     }
@@ -387,7 +559,7 @@
    "ticket_id": "CORE-011",
    "title": "Offer Duplicate on each workspace in the list",
    "release": 1,
-   "objective": "On the Workspaces list in app/src/shell/pages/hubs.tsx add a row action \"Duplicate\" (key plist.duplicate, en \"Duplicate\", pl \"Powiel\", in app/src/shell/i18n/project.ts) beside Rename and Delete. It calls runtime.duplicateWorkspace(id) and shows the message plist.duplicated: en \"{name} was duplicated.\", pl \"Powielono: {name}.\"",
+   "objective": "On the Workspaces list in app/src/shell/pages/hubs.tsx add a row action \"Duplicate\" (key plist.duplicate in app/src/shell/i18n/project.ts) beside Rename and Delete. It calls runtime.duplicateWorkspace(id) and shows the message plist.duplicated \"{name} was duplicated.\" Add the English key only; the Polish text listed in the SHELL-008 ticket is added there.",
    "module": "Workspace",
    "feature": "Workspaces and items",
    "requirements": [
@@ -523,7 +695,7 @@
    "ticket_id": "CORE-014",
    "title": "Let a person choose light or dark in Settings",
    "release": 1,
-   "objective": "In app/src/shell/pages/misc.tsx add, after the density choice, a segmented control labelled with key set.theme and options set.light and set.dark, using readTheme and setTheme from app/src/shell/css/theme.ts. Add the keys to app/src/shell/i18n/shell.ts: set.theme en \"Screen\" pl \"Ekran\", set.light en \"Light\" pl \"Jasny\", set.dark en \"Dark\" pl \"Ciemny\".",
+   "objective": "In app/src/shell/pages/misc.tsx add, after the density choice, a segmented control labelled with key set.theme and options set.light and set.dark, using readTheme and setTheme from app/src/shell/css/theme.ts. Add the keys to app/src/shell/i18n/shell.ts: set.theme \"Screen\", set.light \"Light\", set.dark \"Dark\". The Polish is added by the SHELL-007 ticket.",
    "module": "Shell",
    "feature": "Design tool basics",
    "requirements": [
@@ -844,7 +1016,7 @@
    "ticket_id": "CORE-017",
    "title": "Group items in folders",
    "release": 1,
-   "objective": "On the workspace page app/src/shell/pages/project.tsx, let the person create, rename and delete folders (with the existing core folder commands) and move an item into one from its menu. Deleting a folder keeps its items.",
+   "objective": "On the workspace page app/src/shell/pages/workspace.tsx (the item list, PartsTab) let the person create, rename and delete folders (with the existing core folder commands) and move an item into one from its menu. Deleting a folder keeps its items.",
    "module": "Workspace",
    "feature": "Workspaces and items",
    "requirements": [
@@ -852,7 +1024,7 @@
    ],
    "depends_on": [],
    "target_files": [
-    "app/src/shell/pages/project.tsx"
+    "app/src/shell/pages/workspace.tsx"
    ],
    "new_files": [],
    "started_by": [],
@@ -895,7 +1067,7 @@
    "ticket_id": "CORE-018",
    "title": "Say what will be created before making helper items",
    "release": 1,
-   "objective": "In app/src/shell/NewItemGallery.tsx, when choosing a card would create more than the one item asked for, show the list of items that will be made with \"Create\" and \"Cancel\" first.",
+   "objective": "In app/src/shell/NewComponentSheet.tsx, when the chosen card (a room, or \"Build new\") would create more than the one item asked for, show the list of items that will be made with \"Create\" and \"Cancel\" before anything is created.",
    "module": "Workspace",
    "feature": "Workspaces and items",
    "requirements": [
@@ -905,7 +1077,7 @@
     "CORE-012"
    ],
    "target_files": [
-    "app/src/shell/NewItemGallery.tsx"
+    "app/src/shell/NewComponentSheet.tsx"
    ],
    "new_files": [],
    "started_by": [],
@@ -948,7 +1120,7 @@
    "ticket_id": "CORE-019",
    "title": "Deleted workspaces are kept for 30 days",
    "release": 1,
-   "objective": "Write app/src/runtime/workspaceTrash.ts and use it in app/src/runtime/runtimeWorkspaces.ts: deleteWorkspace marks the workspace as deleted with the date instead of removing it, listWorkspaces leaves it out, restoreWorkspace(id) brings it back, and it is removed for good after 30 days.",
+   "objective": "Write app/src/runtime/workspaceTrash.ts and use it in app/src/runtime/runtimeWorkspaces.ts: deleteWorkspace marks the workspace as deleted with the date instead of removing it, listWorkspaces leaves it out, listDeletedWorkspaces() returns id, name and deletedAt of the deleted ones, restoreWorkspace(id) brings one back, and it is removed for good after 30 days.",
    "module": "Workspace",
    "feature": "Workspaces and items",
    "requirements": [
@@ -1006,7 +1178,7 @@
    "ticket_id": "CORE-020",
    "title": "Bring back a deleted workspace from the list",
    "release": 1,
-   "objective": "On the Workspaces list in app/src/shell/pages/hubs.tsx add \"Recently deleted\" / \"Ostatnio usunięte\" with the days left and a \"Restore\" button, and say in the delete question that it can be brought back for 30 days (texts in app/src/shell/i18n/project.ts).",
+   "objective": "On the Workspaces list in app/src/shell/pages/hubs.tsx add \"Recently deleted\" / \"Ostatnio usunięte\" with the days left and a \"Restore\" button, and say in the delete question that it can be brought back for 30 days (English keys in app/src/shell/i18n/project.ts; the list comes from runtime.listDeletedWorkspaces(); Polish in the SHELL-008 ticket).",
    "module": "Workspace",
    "feature": "Workspaces and items",
    "requirements": [
@@ -1040,51 +1212,6 @@
       {
        "input": "press Restore",
        "result": "it returns to the list"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "ticket_id": "CORE-021",
-   "title": "A reload never overwrites a newer save",
-   "release": 1,
-   "objective": "In app/src/runtime/runtimeWorkspaces.ts, when a workspace is opened with a stored draft that is based on an older version than the saved one, report the changed items as conflicts before anything is written, as Save does, instead of replaying the draft and saving it. Known fault: issue #924.",
-   "module": "Workspace",
-   "feature": "History and versions",
-   "requirements": [
-    "PF-002"
-   ],
-   "depends_on": [
-    "CORE-019"
-   ],
-   "target_files": [
-    "app/src/runtime/runtimeWorkspaces.ts"
-   ],
-   "new_files": [],
-   "started_by": [],
-   "remove": [],
-   "divide": [],
-   "read": [],
-   "uses": [],
-   "acceptance_criteria_gherkin": [
-    {
-     "id": "S-CORE-021-1",
-     "given": "two tabs on one workspace; tab B saves a schedule title \"T3B\", tab A has an unsaved draft \"T1B\"",
-     "when": "tab A is reloaded",
-     "then": "the conflict is shown and nothing is overwritten",
-     "examples": [
-      {
-       "input": "open the workspace with the older draft",
-       "result": "one conflict for the schedule; saved title still \"T3B\""
-      },
-      {
-       "input": "choose \"keep mine\"",
-       "result": "title \"T1B\""
-      },
-      {
-       "input": "choose \"take theirs\" instead",
-       "result": "title \"T3B\""
       }
      ]
     }
@@ -1133,6 +1260,60 @@
       {
        "input": "npx vitest run src/runtime",
        "result": "every test passes with no test file changed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-021",
+   "title": "A reload never overwrites a newer save",
+   "release": 1,
+   "objective": "A reload must report as conflicts every item changed both in the stored draft and in the newer saved version, as Save does. openWorkspace already asks upstreamConflict; the fault (#924) is that elementDiff in app/src/runtime/history.ts reports only records with an id or key when a part has any, so a changed title beside them is not seen. Make elementDiff report changed plain fields too.",
+   "module": "Workspace",
+   "feature": "History and versions",
+   "requirements": [
+    "PF-002"
+   ],
+   "depends_on": [
+    "CORE-019",
+    "CORE-022"
+   ],
+   "target_files": [
+    "app/src/runtime/history.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-021-1",
+     "given": "a part with keyed columns and a title",
+     "when": "only the title differs",
+     "then": "the difference is reported",
+     "examples": [
+      {
+       "input": "elementDiff of the two",
+       "result": "one change: the title"
+      }
+     ]
+    },
+    {
+     "id": "S-CORE-021-2",
+     "given": "a draft that renames a schedule and a newer save that renames it differently",
+     "when": "the workspace is opened",
+     "then": "a conflict is shown and the newer save is not overwritten",
+     "examples": [
+      {
+       "input": "saved title",
+       "result": "the newer one"
+      },
+      {
+       "input": "conflicts",
+       "result": "1"
       }
      ]
     }
@@ -1195,18 +1376,19 @@
    "ticket_id": "CORE-024",
    "title": "Redo survives a reload",
    "release": 1,
-   "objective": "Store the redo steps with the draft: in app/src/commands/drafts.ts add them to Draft, and in app/src/runtime/runtimeHistory.ts write them on undo and redo and restore them when the draft is loaded on the same saved version.",
+   "objective": "Store the redo steps with the draft: in app/src/commands/drafts.ts add them to Draft, and in app/src/runtime/runtimeDraft.ts write them when the draft is persisted after undo and redo.",
    "module": "Workspace",
    "feature": "History and versions",
    "requirements": [
     "SH-019"
    ],
    "depends_on": [
-    "CORE-001"
+    "CORE-001",
+    "CORE-039"
    ],
    "target_files": [
     "app/src/commands/drafts.ts",
-    "app/src/runtime/runtimeHistory.ts"
+    "app/src/runtime/runtimeDraft.ts"
    ],
    "new_files": [],
    "started_by": [],
@@ -1217,29 +1399,54 @@
    "acceptance_criteria_gherkin": [
     {
      "id": "S-CORE-024-1",
-     "given": "a wall added and then undone",
-     "when": "the page is reloaded and Redo is pressed",
-     "then": "the wall comes back",
+     "given": "two edits and one undo",
+     "when": "the draft is persisted",
+     "then": "it holds the redo step",
      "examples": [
       {
-       "input": "canRedo after reload",
-       "result": "true"
-      },
-      {
-       "input": "redo()",
-       "result": "the wall exists"
+       "input": "stored draft redo steps",
+       "result": "1"
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-040",
+   "title": "Bring the redo steps back after a reload",
+   "release": 1,
+   "objective": "In app/src/runtime/runtimeWorkspaces.ts, when a stored draft is loaded on the same saved version, restore its redo steps.",
+   "module": "Workspace",
+   "feature": "History and versions",
+   "requirements": [
+    "SH-019"
+   ],
+   "depends_on": [
+    "CORE-024"
+   ],
+   "target_files": [
+    "app/src/runtime/runtimeWorkspaces.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
     {
-     "id": "S-CORE-024-2",
-     "given": "the same, but the saved version moved in another tab",
-     "when": "reloaded",
-     "then": "old redo steps are dropped",
+     "id": "S-CORE-040-1",
+     "given": "a reload after two edits and one undo",
+     "when": "Redo is pressed",
+     "then": "the undone edit returns",
      "examples": [
       {
-       "input": "canRedo",
-       "result": "false"
+       "input": "Redo is enabled",
+       "result": "yes"
+      },
+      {
+       "input": "after Redo",
+       "result": "both edits are there"
       }
      ]
     }
@@ -1249,7 +1456,7 @@
    "ticket_id": "SHELL-001",
    "title": "Come back to an item in the mode you left",
    "release": 1,
-   "objective": "In app/src/shell/editMode.ts remember, for this browser session, the items the person left in Edit, and let opensInEdit(ws, id) say so; update its callers only if the signature needs it. A new session opens in View. After Save nothing shows as unsaved.",
+   "objective": "In app/src/shell/editMode.ts remember, for this browser session, the items the person left in Edit, and let opensInEdit(ws, id) say so; change its caller app/src/shell/editor/useEditMode.tsx to pass the item and to keep the memory when the editor closes. A new session opens in View. After Save nothing shows as unsaved.",
    "module": "Shell",
    "feature": "View and Edit mode",
    "requirements": [
@@ -1257,7 +1464,8 @@
    ],
    "depends_on": [],
    "target_files": [
-    "app/src/shell/editMode.ts"
+    "app/src/shell/editMode.ts",
+    "app/src/shell/editor/useEditMode.tsx"
    ],
    "new_files": [],
    "started_by": [],
@@ -1300,7 +1508,7 @@
    "ticket_id": "SHELL-002",
    "title": "Say that unsaved work is kept on this device",
    "release": 1,
-   "objective": "In app/src/shell/chrome.tsx (SaveState) show for an unsaved draft \"Kept on this device · not yet saved\" / \"Zapisane na tym urządzeniu · jeszcze nie jako wersja\", and after a save \"Saved on this device 19:42\" (keys in app/src/shell/i18n/shell.ts).",
+   "objective": "In app/src/shell/chrome.tsx (SaveState) show for an unsaved draft \"Kept on this device · not yet saved\", and after a save \"Saved on this device 19:42\" (English keys in app/src/shell/i18n/shell.ts). The Polish is added by the SHELL-007 ticket.",
    "module": "Shell",
    "feature": "Design tool basics",
    "requirements": [
@@ -1337,10 +1545,47 @@
    ]
   },
   {
+   "ticket_id": "SHELL-054",
+   "title": "Tell the code which language was chosen",
+   "release": 1,
+   "objective": "In app/src/shell/context.tsx call setLocale (sdk/i18n.ts) with the chosen locale before anything is drawn.",
+   "module": "Shell",
+   "feature": "Design tool basics",
+   "requirements": [
+    "SH-025"
+   ],
+   "depends_on": [
+    "PLAT-034"
+   ],
+   "target_files": [
+    "app/src/shell/context.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-054-1",
+     "given": "the person chose Polish",
+     "when": "the app starts",
+     "then": "currentLocale() is Polish",
+     "examples": [
+      {
+       "input": "currentLocale()",
+       "result": "\"pl\""
+      }
+     ]
+    }
+   ]
+  },
+  {
    "ticket_id": "SHELL-003",
    "title": "Tell a person whose browser cannot run the program",
    "release": 1,
-   "objective": "Write app/src/shell/support.ts with checkSupport(env), which lists what is missing of: IndexedDB, ES2022, Web Workers and WebGL 2 (WebGL only warns: plans work, 3D does not). In app/src/boot.ts show a plain page in Polish and English naming the supported browsers when something required is missing.",
+   "objective": "Write app/src/shell/support.ts with checkSupport(env), which lists what is missing of: IndexedDB, ES2022, Web Workers and WebGL 2 (WebGL only warns: plans work, 3D does not). In app/src/main.tsx, before boot is imported, show a plain page in Polish and English naming the supported browsers when something required is missing.",
    "module": "Shell",
    "feature": "Design tool basics",
    "requirements": [
@@ -1348,14 +1593,14 @@
    ],
    "depends_on": [],
    "target_files": [
-    "app/src/boot.ts",
+    "app/src/main.tsx",
     "app/src/shell/support.ts"
    ],
    "new_files": [
     "app/src/shell/support.ts"
    ],
    "started_by": [
-    "app/src/boot.ts"
+    "app/src/main.tsx"
    ],
    "remove": [],
    "divide": [],
@@ -1396,7 +1641,7 @@
    "ticket_id": "SHELL-004",
    "title": "Help for every tool and where to get support",
    "release": 1,
-   "objective": "In app/src/shell/pages/help.tsx add one short section per item type the person can open (what it is for and its three main actions, Polish and English) reachable at help/<type>, and a section \"Get support\" / \"Pomoc\" with the address for reporting problems (the project's GitHub issues).",
+   "objective": "In app/src/shell/pages/help.tsx add one short section per item type the person can open (what it is for and its three main actions, Polish and English) reachable at help/<type> (read the type from the second segment in app/src/shell/router.ts), and a section \"Get support\" / \"Pomoc\" with the address for reporting problems (the project's GitHub issues).",
    "module": "Shell",
    "feature": "Every screen size",
    "requirements": [
@@ -1404,7 +1649,8 @@
    ],
    "depends_on": [],
    "target_files": [
-    "app/src/shell/pages/help.tsx"
+    "app/src/shell/pages/help.tsx",
+    "app/src/shell/router.ts"
    ],
    "new_files": [],
    "started_by": [],
@@ -1438,6 +1684,114 @@
       {
        "input": "section \"Get support\"",
        "result": "a link to report a problem"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-061",
+   "title": "Mark a model built from a room as a room view",
+   "release": 1,
+   "objective": "In app/src/shell/editor/SplitHost.tsx \"build model\" for a room passes settings.roomView, so that the model can start cut open.",
+   "module": "Shell",
+   "feature": "Every screen size",
+   "requirements": [
+    "BL-123"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/shell/editor/SplitHost.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-061-1",
+     "given": "a room with no 3D yet",
+     "when": "its model is built from the split view",
+     "then": "it is marked as a room view",
+     "examples": [
+      {
+       "input": "new component settings",
+       "result": "roomView set"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-060",
+   "title": "Show keyboard focus on the demonstration canvas",
+   "release": 1,
+   "objective": "In app/src/shell/dev/DemoEditor.tsx draw the focus ring of .demo-canvas inside the element, then walk the main screens with the keyboard and write what was checked into docs/dev/a11y/a11y-baseline.json.",
+   "module": "Shell",
+   "feature": "Every screen size",
+   "requirements": [
+    "QU-001"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/shell/dev/DemoEditor.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-060-1",
+     "given": "the demonstration canvas",
+     "when": "it has keyboard focus",
+     "then": "the ring is visible",
+     "examples": [
+      {
+       "input": "focus ring",
+       "result": "inside the element, 2 px"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-055",
+   "title": "Open the help for the tool on screen",
+   "release": 1,
+   "objective": "In app/src/shell/chrome.tsx add to the top bar of an open item a \"Help\" / \"Pomoc\" button that opens help/<its type>.",
+   "module": "Shell",
+   "feature": "Every screen size",
+   "requirements": [
+    "SH-035"
+   ],
+   "depends_on": [
+    "SHELL-004",
+    "SHELL-002"
+   ],
+   "target_files": [
+    "app/src/shell/chrome.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-055-1",
+     "given": "a floor plan is open",
+     "when": "Help is pressed",
+     "then": "its help section is shown",
+     "examples": [
+      {
+       "input": "route",
+       "result": "help/myhouse.floorplan"
       }
      ]
     }
@@ -1498,6 +1852,45 @@
    ]
   },
   {
+   "ticket_id": "CORE-025",
+   "title": "A flat shows only the stages that apply to it",
+   "release": 1,
+   "objective": "In app/src/flows/stages.ts add \"flat\" to the type StartingPoint with the stages that apply to a flat (measure, layout, interiors), without land, shell or roof stages.",
+   "module": "Workspace",
+   "feature": "Stages",
+   "requirements": [
+    "BL-150"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/flows/stages.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-025-1",
+     "given": "a workspace with startingPoint \"flat\"",
+     "when": "its stages are read",
+     "then": "no house-only stage appears",
+     "examples": [
+      {
+       "input": "startingPointOf(state)",
+       "result": "\"flat\""
+      },
+      {
+       "input": "STAGE_SETS.flat stage ids",
+       "result": "no plot, roof or shell stage"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "ticket_id": "SHELL-006",
    "title": "Start a single flat without a plot",
    "release": 1,
@@ -1507,7 +1900,9 @@
    "requirements": [
     "BL-150"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "CORE-025"
+   ],
    "target_files": [
     "app/src/shell/templates.ts"
    ],
@@ -1537,12 +1932,12 @@
    ]
   },
   {
-   "ticket_id": "CORE-025",
-   "title": "A flat shows only the stages that apply to it",
+   "ticket_id": "CORE-042",
+   "title": "Offer \"A flat\" among the start cards",
    "release": 1,
-   "objective": "In app/src/flows/stages.ts add the starting point \"flat\" with the stages that apply to a flat (measure, layout, interiors), without land, shell or roof stages.",
+   "objective": "In app/src/shell/pages/hubs.tsx add to CARDS a card \"A flat\" / \"Mieszkanie\" that creates the flat starting choice of templates.ts.",
    "module": "Workspace",
-   "feature": "Stages",
+   "feature": "Workspaces and items",
    "requirements": [
     "BL-150"
    ],
@@ -1550,7 +1945,7 @@
     "SHELL-006"
    ],
    "target_files": [
-    "app/src/flows/stages.ts"
+    "app/src/shell/pages/hubs.tsx"
    ],
    "new_files": [],
    "started_by": [],
@@ -1560,18 +1955,14 @@
    "uses": [],
    "acceptance_criteria_gherkin": [
     {
-     "id": "S-CORE-025-1",
-     "given": "a workspace with startingPoint \"flat\"",
-     "when": "its stages are read",
-     "then": "no house-only stage appears",
+     "id": "S-CORE-042-1",
+     "given": "Home with no workspace",
+     "when": "the start cards are read",
+     "then": "a flat can be started",
      "examples": [
       {
-       "input": "startingPointOf(state)",
-       "result": "\"flat\""
-      },
-      {
-       "input": "STAGE_SETS.flat stage ids",
-       "result": "no plot, roof or shell stage"
+       "input": "press \"A flat\"",
+       "result": "a workspace with a floor plan and a room schedule opens"
       }
      ]
     }
@@ -1623,7 +2014,7 @@
    "ticket_id": "CORE-027",
    "title": "Call the old design stages \"Project phase\"",
    "release": 1,
-   "objective": "In app/src/shell/i18n/project.ts rename the texts of the design-stage strip from \"Stage\" / \"Etap\" to \"Project phase\" / \"Faza projektu\". The word \"Stage\" then means only a construction stage.",
+   "objective": "In app/src/shell/i18n/project.ts rename the English texts of the design-stage strip from \"Stage\" to \"Project phase\". The word \"Stage\" then means only a construction stage. The Polish \"Faza projektu\" is added by the SHELL-008 ticket.",
    "module": "Workspace",
    "feature": "Stages",
    "requirements": [
@@ -1662,7 +2053,7 @@
    "ticket_id": "CORE-028",
    "title": "Scenarios that pick one variant of every item",
    "release": 1,
-   "objective": "Write app/src/runtime/scenarios.ts: a scenario is a name and, for each item, one of its variants (an item without options has one). applyScenario returns the commands that switch every item to its pick, as one undo step. Make it available from app/src/runtime/runtimeWorkspaces.ts.",
+   "objective": "Write app/src/runtime/scenarios.ts: a scenario is a name and, for each item, one of its variants (an item without options has one). Scenarios are stored in workspace.settings.scenarios, written with core.updateWorkspace; export saveScenario(name), listScenarios() and applyScenario(name). applyScenario returns the commands that switch every item to its pick, as one undo step. Make it available from app/src/runtime/runtimeWorkspaces.ts.",
    "module": "Workspace",
    "feature": "Options and variants",
    "requirements": [
@@ -1720,7 +2111,7 @@
    "ticket_id": "CORE-029",
    "title": "Choose and compare scenarios on the workspace page",
    "release": 1,
-   "objective": "In app/src/shell/pages/project.tsx add \"Scenarios\" / \"Scenariusze\": save the current variants under a name, switch to a scenario, and show two side by side as a list of items with their picks.",
+   "objective": "Write app/src/shell/pages/WorkspaceScenarios.tsx, a section \"Scenarios\" / \"Scenariusze\": save the current variants under a name, switch to a scenario, and show two side by side as a list of items with their picks. Mount it in app/src/shell/pages/workspace.tsx.",
    "module": "Workspace",
    "feature": "Options and variants",
    "requirements": [
@@ -1731,10 +2122,15 @@
     "CORE-017"
    ],
    "target_files": [
-    "app/src/shell/pages/project.tsx"
+    "app/src/shell/pages/workspace.tsx",
+    "app/src/shell/pages/WorkspaceScenarios.tsx"
    ],
-   "new_files": [],
-   "started_by": [],
+   "new_files": [
+    "app/src/shell/pages/WorkspaceScenarios.tsx"
+   ],
+   "started_by": [
+    "app/src/shell/pages/workspace.tsx"
+   ],
    "remove": [],
    "divide": [],
    "read": [],
@@ -1770,7 +2166,7 @@
    "ticket_id": "CORE-030",
    "title": "Workspace milestones record the version of every item",
    "release": 1,
-   "objective": "Write app/src/runtime/milestones.ts and use it from app/src/runtime/runtimeWorkspaces.ts: addMilestone(name) records the current version of every item; restoreItem(milestone, id) restores only that item.",
+   "objective": "Write app/src/runtime/milestones.ts and use it from app/src/runtime/runtimeWorkspaces.ts: addMilestone(name) first saves unsaved changes, then stores in workspace.settings.milestones the name, date and the commit id of the last save of every item; restoreItem(milestone, id) restores only that item.",
    "module": "Workspace",
    "feature": "History and versions",
    "requirements": [
@@ -1813,10 +2209,56 @@
    ]
   },
   {
+   "ticket_id": "CORE-041",
+   "title": "Keep a history for each option of an item",
+   "release": 1,
+   "objective": "Write app/src/runtime/optionHistory.ts and use it from app/src/runtime/runtimeWorkspaces.ts: optionHistory(itemId, optionId) lists the saved versions and named versions in which that option changed, and restoreOption(itemId, optionId, version) restores only that option.",
+   "module": "Workspace",
+   "feature": "History and versions",
+   "requirements": [
+    "WS-046"
+   ],
+   "depends_on": [
+    "CORE-030"
+   ],
+   "target_files": [
+    "app/src/runtime/runtimeWorkspaces.ts",
+    "app/src/runtime/optionHistory.ts"
+   ],
+   "new_files": [
+    "app/src/runtime/optionHistory.ts"
+   ],
+   "started_by": [
+    "app/src/runtime/runtimeWorkspaces.ts"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-041-1",
+     "given": "an item with options A and B, both changed and saved",
+     "when": "an earlier version of A is restored",
+     "then": "B is left as it is",
+     "examples": [
+      {
+       "input": "option A",
+       "result": "as in that version"
+      },
+      {
+       "input": "option B",
+       "result": "unchanged"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "ticket_id": "CORE-031",
    "title": "Add and read milestones on the workspace page",
    "release": 1,
-   "objective": "In app/src/shell/pages/project.tsx add \"Milestones\" / \"Kamienie milowe\": add one with a name, open it to see each item with its version, and restore one item.",
+   "objective": "Write app/src/shell/pages/WorkspaceMilestones.tsx, a section \"Milestones\" / \"Kamienie milowe\": add a milestone with a name, open it to see each item with its version, and restore one item. Mount it in app/src/shell/pages/workspace.tsx.",
    "module": "Workspace",
    "feature": "History and versions",
    "requirements": [
@@ -1827,10 +2269,15 @@
     "CORE-030"
    ],
    "target_files": [
-    "app/src/shell/pages/project.tsx"
+    "app/src/shell/pages/workspace.tsx",
+    "app/src/shell/pages/WorkspaceMilestones.tsx"
    ],
-   "new_files": [],
-   "started_by": [],
+   "new_files": [
+    "app/src/shell/pages/WorkspaceMilestones.tsx"
+   ],
+   "started_by": [
+    "app/src/shell/pages/workspace.tsx"
+   ],
    "remove": [],
    "divide": [],
    "read": [],
@@ -1854,7 +2301,7 @@
    "ticket_id": "PLAT-001",
    "title": "A script that finds text without Polish",
    "release": 1,
-   "objective": "Write app/scripts/untranslated.mjs and add it to app/package.json as \"polish\". For the files given as arguments (or all of app/src) it lists every English text shown to people that has no Polish: literal labels, titles, hints, placeholders, button and message texts that do not choose by locale, and interface catalog keys without an entry in the Polish overlay. It exits 1 when it finds any.",
+   "objective": "Write app/scripts/untranslated.mjs and add it to app/package.json as \"polish\". For the files given as arguments (or all of app/src) it lists every English text shown to people that has no Polish: literal labels, titles, hints, placeholders, button and message texts that do not choose by locale, and interface catalog keys without an entry in the Polish overlay. It also lists every Polish text shown to people without choosing by locale, so that English mode has no Polish. It exits 1 when it finds any.",
    "module": "Platform",
    "feature": "Contracts and plugins",
    "requirements": [
@@ -1885,6 +2332,10 @@
       {
        "input": "node app/scripts/untranslated.mjs a.tsx b.tsx",
        "result": "one line: a.tsx \"Add price\"; exit 1"
+      },
+      {
+       "input": "a file with title=\"Wersja WMS\"",
+       "result": "listed: no English; exit 1"
       }
      ]
     },
@@ -1903,113 +2354,10 @@
    ]
   },
   {
-   "ticket_id": "SHELL-007",
-   "title": "Polish for the general interface texts",
-   "release": 1,
-   "objective": "Write app/src/shell/i18n/pl/shell.ts with the Polish text of every key of shell.ts that has none, and merge it into the Polish overlay in app/src/shell/i18n/index.ts. Use plain everyday Polish and keep {placeholders}.",
-   "module": "Shell",
-   "feature": "Language and units",
-   "requirements": [
-    "SH-024",
-    "SH-025",
-    "QU-002"
-   ],
-   "depends_on": [
-    "PLAT-001"
-   ],
-   "target_files": [
-    "app/src/shell/i18n/index.ts",
-    "app/src/shell/i18n/pl/shell.ts"
-   ],
-   "new_files": [
-    "app/src/shell/i18n/pl/shell.ts"
-   ],
-   "started_by": [
-    "app/src/shell/i18n/index.ts"
-   ],
-   "remove": [],
-   "divide": [],
-   "read": [
-    "app/src/shell/i18n/shell.ts"
-   ],
-   "uses": [],
-   "acceptance_criteria_gherkin": [
-    {
-     "id": "S-SHELL-007-1",
-     "given": "Polish is chosen",
-     "when": "screens using these texts are opened",
-     "then": "they are in Polish",
-     "examples": [
-      {
-       "input": "node app/scripts/untranslated.mjs app/src/shell/i18n/shell.ts",
-       "result": "no key listed"
-      },
-      {
-       "input": "translate(\"pl\", \"save2.saved\")",
-       "result": "Polish, not \"Saved\""
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "ticket_id": "SHELL-008",
-   "title": "Polish for editor, catalog, workspace and phone texts",
-   "release": 1,
-   "objective": "Write app/src/shell/i18n/pl/rest.ts with the Polish text of every key of editor.ts, catalog.ts, project.ts, phone.ts that has none, and merge it into the Polish overlay in app/src/shell/i18n/index.ts. Use plain everyday Polish and keep {placeholders}.",
-   "module": "Shell",
-   "feature": "Language and units",
-   "requirements": [
-    "SH-024",
-    "SH-025",
-    "QU-002"
-   ],
-   "depends_on": [
-    "SHELL-007"
-   ],
-   "target_files": [
-    "app/src/shell/i18n/index.ts",
-    "app/src/shell/i18n/pl/rest.ts"
-   ],
-   "new_files": [
-    "app/src/shell/i18n/pl/rest.ts"
-   ],
-   "started_by": [
-    "app/src/shell/i18n/index.ts"
-   ],
-   "remove": [],
-   "divide": [],
-   "read": [
-    "app/src/shell/i18n/editor.ts",
-    "app/src/shell/i18n/catalog.ts",
-    "app/src/shell/i18n/project.ts",
-    "app/src/shell/i18n/phone.ts"
-   ],
-   "uses": [],
-   "acceptance_criteria_gherkin": [
-    {
-     "id": "S-SHELL-008-1",
-     "given": "Polish is chosen",
-     "when": "screens using these texts are opened",
-     "then": "they are in Polish",
-     "examples": [
-      {
-       "input": "node app/scripts/untranslated.mjs app/src/shell/i18n/editor.ts app/src/shell/i18n/catalog.ts app/src/shell/i18n/project.ts app/src/shell/i18n/phone.ts",
-       "result": "no key listed"
-      },
-      {
-       "input": "translate(\"pl\", \"ph.viewer.line\")",
-       "result": "Polish, not \"Drawing works on a computer or tablet.\""
-      }
-     ]
-    }
-   ]
-  },
-  {
    "ticket_id": "PLAT-024",
    "title": "Polish in sdk/ui/interiors/InteriorsEditor.tsx, external/providers/files.ts",
    "release": 1,
-   "objective": "Show every text of app/src/sdk/ui/interiors/InteriorsEditor.tsx and app/src/external/providers/files.ts in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
+   "objective": "Show every text of app/src/sdk/ui/interiors/InteriorsEditor.tsx and app/src/external/providers/files.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Platform",
    "feature": "Contracts and plugins",
    "requirements": [
@@ -2017,7 +2365,8 @@
     "QU-002"
    ],
    "depends_on": [
-    "PLAT-001"
+    "PLAT-001",
+    "PLAT-034"
    ],
    "target_files": [
     "app/src/sdk/ui/interiors/InteriorsEditor.tsx",
@@ -2052,7 +2401,7 @@
    "ticket_id": "PLAT-025",
    "title": "Polish in external/providers/gugik.ts, external/bindings.ts",
    "release": 1,
-   "objective": "Show every text of app/src/external/providers/gugik.ts and app/src/external/bindings.ts in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
+   "objective": "Show every text of app/src/external/providers/gugik.ts and app/src/external/bindings.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Platform",
    "feature": "Contracts and plugins",
    "requirements": [
@@ -2084,8 +2433,8 @@
        "result": "no output; exit 0"
       },
       {
-       "input": "the text \"Wersja WMS\" with locale \"pl\"",
-       "result": "Polish"
+       "input": "the text \"Wersja WMS\" with locale \"en\"",
+       "result": "English, not \"Wersja WMS\""
       }
      ]
     }
@@ -2095,7 +2444,7 @@
    "ticket_id": "PLAT-026",
    "title": "Polish in sdk/options.ts, sdk/storeys.ts",
    "release": 1,
-   "objective": "Show every text of app/src/sdk/options.ts and app/src/sdk/storeys.ts in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
+   "objective": "Show every text of app/src/sdk/options.ts and app/src/sdk/storeys.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Platform",
    "feature": "Contracts and plugins",
    "requirements": [
@@ -2127,7 +2476,7 @@
        "result": "no output; exit 0"
       },
       {
-       "input": "the text \"Wariant próbny\" with locale \"pl\"",
+       "input": "the text \"Add the storey\" with locale \"pl\"",
        "result": "Polish"
       }
      ]
@@ -2138,7 +2487,7 @@
    "ticket_id": "PLAT-027",
    "title": "Polish in kernel/library.ts, external/http.ts",
    "release": 1,
-   "objective": "Show every text of app/src/kernel/library.ts and app/src/external/http.ts in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
+   "objective": "Show every text of app/src/kernel/library.ts and app/src/external/http.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Platform",
    "feature": "Contracts and plugins",
    "requirements": [
@@ -2170,8 +2519,8 @@
        "result": "no output; exit 0"
       },
       {
-       "input": "the text \"Strop żelbetowy 20 cm\" with locale \"pl\"",
-       "result": "Polish"
+       "input": "the text \"Strop żelbetowy 20 cm\" with locale \"en\"",
+       "result": "English, not \"Strop żelbetowy 20 cm\""
       }
      ]
     }
@@ -2181,7 +2530,7 @@
    "ticket_id": "PLAT-028",
    "title": "Polish in external/registry.ts, sdk/ui/FloatingValueBox.tsx",
    "release": 1,
-   "objective": "Show every text of app/src/external/registry.ts and app/src/sdk/ui/FloatingValueBox.tsx in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
+   "objective": "Show every text of app/src/external/registry.ts and app/src/sdk/ui/FloatingValueBox.tsx in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Platform",
    "feature": "Contracts and plugins",
    "requirements": [
@@ -2213,8 +2562,8 @@
        "result": "no output; exit 0"
       },
       {
-       "input": "the text \"Nie ma takiego źródła\" with locale \"pl\"",
-       "result": "Polish"
+       "input": "the text \"Nie ma takiego źródła\" with locale \"en\"",
+       "result": "English, not \"Nie ma takiego źródła\""
       }
      ]
     }
@@ -2224,7 +2573,7 @@
    "ticket_id": "PLAT-029",
    "title": "Polish in external/providers/osm.ts, external/ogc.ts",
    "release": 1,
-   "objective": "Show every text of app/src/external/providers/osm.ts and app/src/external/ogc.ts in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
+   "objective": "Show every text of app/src/external/providers/osm.ts and app/src/external/ogc.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Platform",
    "feature": "Contracts and plugins",
    "requirements": [
@@ -2256,8 +2605,8 @@
        "result": "no output; exit 0"
       },
       {
-       "input": "the text \"OpenStreetMap – mapa\" with locale \"pl\"",
-       "result": "Polish"
+       "input": "the text \"OpenStreetMap – mapa\" with locale \"en\"",
+       "result": "English, not \"OpenStreetMap – mapa\""
       }
      ]
     }
@@ -2267,7 +2616,7 @@
    "ticket_id": "PLAT-030",
    "title": "Polish in sdk/ui/interiors/chrome.ts, external/providers/google.ts",
    "release": 1,
-   "objective": "Show every text of app/src/sdk/ui/interiors/chrome.ts and app/src/external/providers/google.ts in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
+   "objective": "Show every text of app/src/sdk/ui/interiors/chrome.ts and app/src/external/providers/google.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Platform",
    "feature": "Contracts and plugins",
    "requirements": [
@@ -2307,52 +2656,10 @@
    ]
   },
   {
-   "ticket_id": "PLAT-031",
-   "title": "Polish in sdk/frame.ts",
-   "release": 1,
-   "objective": "Show every text of app/src/sdk/frame.ts in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
-   "module": "Platform",
-   "feature": "Contracts and plugins",
-   "requirements": [
-    "SH-025",
-    "QU-002"
-   ],
-   "depends_on": [
-    "PLAT-030"
-   ],
-   "target_files": [
-    "app/src/sdk/frame.ts"
-   ],
-   "new_files": [],
-   "started_by": [],
-   "remove": [],
-   "divide": [],
-   "read": [],
-   "uses": [],
-   "acceptance_criteria_gherkin": [
-    {
-     "id": "S-PLAT-031-1",
-     "given": "Polish is chosen",
-     "when": "what these files draw is shown",
-     "then": "no English is left",
-     "examples": [
-      {
-       "input": "node app/scripts/untranslated.mjs app/src/sdk/frame.ts",
-       "result": "no output; exit 0"
-      },
-      {
-       "input": "the text \"Click to place a wall.\" with locale \"pl\"",
-       "result": "Polish"
-      }
-     ]
-    }
-   ]
-  },
-  {
    "ticket_id": "SHELL-009",
    "title": "Polish in shell/overlays.tsx, main.tsx",
    "release": 1,
-   "objective": "Show every text of app/src/shell/overlays.tsx and app/src/main.tsx in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
+   "objective": "Show every text of app/src/shell/overlays.tsx and app/src/main.tsx in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Shell",
    "feature": "Language and units",
    "requirements": [
@@ -2360,7 +2667,8 @@
     "QU-002"
    ],
    "depends_on": [
-    "PLAT-001"
+    "PLAT-001",
+    "PLAT-034"
    ],
    "target_files": [
     "app/src/shell/overlays.tsx",
@@ -2384,7 +2692,7 @@
        "result": "no output; exit 0"
       },
       {
-       "input": "the text \"Ctrl K\" with locale \"pl\"",
+       "input": "the text \"Open a workspace to export it.\" with locale \"pl\"",
        "result": "Polish"
       }
      ]
@@ -2395,7 +2703,7 @@
    "ticket_id": "SHELL-010",
    "title": "Polish in shell/sources/SourcesPage.tsx, shell/import/ImportDialog.tsx",
    "release": 1,
-   "objective": "Show every text of app/src/shell/sources/SourcesPage.tsx and app/src/shell/import/ImportDialog.tsx in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
+   "objective": "Show every text of app/src/shell/sources/SourcesPage.tsx and app/src/shell/import/ImportDialog.tsx in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Shell",
    "feature": "Language and units",
    "requirements": [
@@ -2427,8 +2735,8 @@
        "result": "no output; exit 0"
       },
       {
-       "input": "the text \"Skonfigurowane źródła\" with locale \"pl\"",
-       "result": "Polish"
+       "input": "the text \"Skonfigurowane źródła\" with locale \"en\"",
+       "result": "English, not \"Skonfigurowane źródła\""
       }
      ]
     }
@@ -2438,7 +2746,7 @@
    "ticket_id": "SHELL-011",
    "title": "Polish in shell/owner/house.ts",
    "release": 1,
-   "objective": "Show every text of app/src/shell/owner/house.ts in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
+   "objective": "Show every text of app/src/shell/owner/house.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Shell",
    "feature": "Language and units",
    "requirements": [
@@ -2480,7 +2788,7 @@
    "ticket_id": "CORE-032",
    "title": "Polish in commands/core.ts, shell/stages/StageSlicer.tsx",
    "release": 1,
-   "objective": "Show every text of app/src/commands/core.ts and app/src/shell/stages/StageSlicer.tsx in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
+   "objective": "Show every text of app/src/commands/core.ts and app/src/shell/stages/StageSlicer.tsx in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Workspace",
    "feature": "Workspaces and items",
    "requirements": [
@@ -2488,7 +2796,8 @@
     "QU-002"
    ],
    "depends_on": [
-    "PLAT-001"
+    "PLAT-001",
+    "PLAT-034"
    ],
    "target_files": [
     "app/src/commands/core.ts",
@@ -2512,7 +2821,7 @@
        "result": "no output; exit 0"
       },
       {
-       "input": "the text \"CommandError\" with locale \"pl\"",
+       "input": "the text \"Show up to\" with locale \"pl\"",
        "result": "Polish"
       }
      ]
@@ -2523,7 +2832,7 @@
    "ticket_id": "CORE-033",
    "title": "Polish in shell/flows/WorkflowPicker.tsx, shell/stages/StagesPage.tsx",
    "release": 1,
-   "objective": "Show every text of app/src/shell/flows/WorkflowPicker.tsx and app/src/shell/stages/StagesPage.tsx in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
+   "objective": "Show every text of app/src/shell/flows/WorkflowPicker.tsx and app/src/shell/stages/StagesPage.tsx in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Workspace",
    "feature": "Workspaces and items",
    "requirements": [
@@ -2555,8 +2864,8 @@
        "result": "no output; exit 0"
       },
       {
-       "input": "the text \"Dom – …\" with locale \"pl\"",
-       "result": "Polish"
+       "input": "the text \"Dom – …\" with locale \"en\"",
+       "result": "English, not \"Dom – …\""
       }
      ]
     }
@@ -2566,7 +2875,7 @@
    "ticket_id": "CORE-034",
    "title": "Polish in runtime/partUndo.ts, commands/drafts.ts",
    "release": 1,
-   "objective": "Show every text of app/src/runtime/partUndo.ts and app/src/commands/drafts.ts in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
+   "objective": "Show every text of app/src/runtime/partUndo.ts and app/src/commands/drafts.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Workspace",
    "feature": "Workspaces and items",
    "requirements": [
@@ -2694,21 +3003,108 @@
    ]
   },
   {
-   "ticket_id": "SHELL-014",
-   "title": "Open the real editor on a phone",
+   "ticket_id": "SHELL-056",
+   "title": "Move the phone viewer branch out of the editor host",
    "release": 1,
-   "objective": "In app/src/shell/phone/routes.ts and PhoneShell.tsx an item route shows the editor (with a way back), not the view-only viewer.",
+   "objective": "Move code from app/src/shell/editor/EditorHost.tsx into the new file app/src/shell/editor/phoneBranch.tsx, exported as phoneBranch, and use it from EditorHost.tsx. Behaviour, texts and public exports stay exactly as they are. Code to move: the branch that returns PartViewer when isPhone && !secondary, as a function that returns that view or null.",
    "module": "Shell",
    "feature": "Every screen size",
    "requirements": [
     "SH-032"
    ],
    "depends_on": [
-    "SHELL-013"
+    "CORE-007"
+   ],
+   "target_files": [
+    "app/src/shell/editor/EditorHost.tsx",
+    "app/src/shell/editor/phoneBranch.tsx"
+   ],
+   "new_files": [
+    "app/src/shell/editor/phoneBranch.tsx"
+   ],
+   "started_by": [
+    "app/src/shell/editor/EditorHost.tsx"
+   ],
+   "remove": [],
+   "divide": [
+    "app/src/shell/editor/EditorHost.tsx"
+   ],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-056-1",
+     "given": "EditorHost.tsx holds this code itself",
+     "when": "the code is moved into phoneBranch.tsx",
+     "then": "EditorHost.tsx no longer defines it, imports phoneBranch and the existing tests pass unchanged",
+     "examples": [
+      {
+       "input": "search EditorHost.tsx for \"phoneBranch\"",
+       "result": "found: imported from ./phoneBranch and used"
+      },
+      {
+       "input": "npx vitest run",
+       "result": "every test passes with no test file changed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-057",
+   "title": "Stop showing the view-only viewer on a phone",
+   "release": 1,
+   "objective": "In app/src/shell/editor/phoneBranch.tsx phoneBranch returns null for every item, so that a phone gets the editor.",
+   "module": "Shell",
+   "feature": "Every screen size",
+   "requirements": [
+    "SH-032"
+   ],
+   "depends_on": [
+    "SHELL-013",
+    "SHELL-056"
+   ],
+   "target_files": [
+    "app/src/shell/editor/phoneBranch.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-057-1",
+     "given": "a floor plan on a phone",
+     "when": "it is opened",
+     "then": "the editor is mounted, not the viewer",
+     "examples": [
+      {
+       "input": "rendered for isPhone",
+       "result": "the drawing editor"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-014",
+   "title": "Open the real editor on a phone",
+   "release": 1,
+   "objective": "In app/src/shell/phone/routes.ts an item route shows the editor page (phoneScreen returns \"page\"), not the view-only viewer; update the expectation in routes.test.ts.",
+   "module": "Shell",
+   "feature": "Every screen size",
+   "requirements": [
+    "SH-032"
+   ],
+   "depends_on": [
+    "SHELL-013",
+    "SHELL-057"
    ],
    "target_files": [
     "app/src/shell/phone/routes.ts",
-    "app/src/shell/phone/PhoneShell.tsx"
+    "app/src/shell/phone/routes.test.ts"
    ],
    "new_files": [],
    "started_by": [],
@@ -2730,6 +3126,43 @@
       {
        "input": "the screen",
        "result": "canvas, tool buttons, Save and Back"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-058",
+   "title": "Go back from the editor on a phone",
+   "release": 1,
+   "objective": "In app/src/shell/phone/PhoneShell.tsx give the editor page a Back button to the workspace list of items.",
+   "module": "Shell",
+   "feature": "Every screen size",
+   "requirements": [
+    "SH-032"
+   ],
+   "depends_on": [
+    "SHELL-014"
+   ],
+   "target_files": [
+    "app/src/shell/phone/PhoneShell.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-058-1",
+     "given": "an editor open on a phone",
+     "when": "Back is pressed",
+     "then": "the items of the workspace are shown",
+     "examples": [
+      {
+       "input": "route",
+       "result": "the workspace page"
       }
      ]
     }
@@ -2854,7 +3287,7 @@
    "ticket_id": "PLAT-010",
    "title": "Finish and cancel a drawing by touch",
    "release": 1,
-   "objective": "In app/src/sdk/ui/CanvasView.tsx, while a drawing tool is active on a touch screen, show the buttons \"Done\", \"Undo point\" and \"Cancel\" that act as Enter, Backspace and Escape.",
+   "objective": "In app/src/sdk/ui/CanvasView.tsx, on a touch screen, show over every editable canvas the buttons \"Done\", \"Undo point\" and \"Cancel\" that act as Enter, Backspace and Escape.",
    "module": "Platform",
    "feature": "Commands and changesets",
    "requirements": [
@@ -2935,9 +3368,9 @@
   },
   {
    "ticket_id": "SHELL-018",
-   "title": "Use workspace editing on a phone",
+   "title": "Open every management screen on a phone",
    "release": 1,
-   "objective": "Let a phone rename, move to folders, duplicate and delete items on the workspace page: in app/src/shell/phone/routes.ts show the page instead of \"Open on a computer\", and in app/src/shell/css/phone.css fit it to 390 px.",
+   "objective": "In app/src/shell/phone/routes.ts the workspace page (all its tabs, including Stages and Variants), the New item route, the Dependencies diagram and table, History, Settings and the Catalog return \"page\" instead of the overview or \"Open on a computer\", and in routes.test.ts expect that. The fitting of each screen to 390 px is not part of this ticket.",
    "module": "Shell",
    "feature": "Every screen size",
    "requirements": [
@@ -2949,7 +3382,7 @@
    ],
    "target_files": [
     "app/src/shell/phone/routes.ts",
-    "app/src/shell/css/phone.css"
+    "app/src/shell/phone/routes.test.ts"
    ],
    "new_files": [],
    "started_by": [],
@@ -2960,17 +3393,21 @@
    "acceptance_criteria_gherkin": [
     {
      "id": "S-SHELL-018-1",
-     "given": "the page on a phone",
-     "when": "it is opened",
-     "then": "it works as on a computer",
+     "given": "a phone",
+     "when": "a management screen is opened",
+     "then": "it is shown",
      "examples": [
       {
-       "input": "phoneScreen for this route",
+       "input": "phoneScreen for workspace tab \"deps\"",
        "result": "\"page\""
       },
       {
-       "input": "the item menu",
-       "result": "Rename, Move, Duplicate, Delete work"
+       "input": "phoneScreen for settings",
+       "result": "\"page\""
+      },
+      {
+       "input": "phoneScreen for catalog",
+       "result": "\"page\""
       }
      ]
     }
@@ -2980,7 +3417,7 @@
    "ticket_id": "SHELL-019",
    "title": "Use adding an item on a phone",
    "release": 1,
-   "objective": "Let a phone add an item from New item: in app/src/shell/phone/routes.ts show the page instead of \"Open on a computer\", and in app/src/shell/css/phone.css fit it to 390 px.",
+   "objective": "Make adding an item from New item usable on a 390 px phone screen: in app/src/shell/css/phone.css fit it (nothing cut off, controls at least 44 px), and in app/src/shell/main.tsx mount NewComponentSheet in the phone branch too.",
    "module": "Shell",
    "feature": "Every screen size",
    "requirements": [
@@ -2990,8 +3427,8 @@
     "SHELL-018"
    ],
    "target_files": [
-    "app/src/shell/phone/routes.ts",
-    "app/src/shell/css/phone.css"
+    "app/src/shell/css/phone.css",
+    "app/src/shell/main.tsx"
    ],
    "new_files": [],
    "started_by": [],
@@ -3002,17 +3439,17 @@
    "acceptance_criteria_gherkin": [
     {
      "id": "S-SHELL-019-1",
-     "given": "the page on a phone",
-     "when": "it is opened",
-     "then": "it works as on a computer",
+     "given": "a 390 px phone",
+     "when": "adding an item from New item is used",
+     "then": "everything on it can be reached",
      "examples": [
       {
-       "input": "phoneScreen for this route",
-       "result": "\"page\""
+       "input": "page width",
+       "result": "no horizontal scrolling"
       },
       {
-       "input": "New item, choose \"Schedules\"",
-       "result": "the item is created and opened"
+       "input": "each button",
+       "result": "at least 44 px high"
       }
      ]
     }
@@ -3020,9 +3457,9 @@
   },
   {
    "ticket_id": "SHELL-020",
-   "title": "Use Dependencies diagram on a phone",
+   "title": "Use the Dependencies diagram and table on a phone",
    "release": 1,
-   "objective": "Let a phone see the Dependencies diagram and open a node: in app/src/shell/phone/routes.ts show the page instead of \"Open on a computer\", and in app/src/shell/css/phone.css fit it to 390 px.",
+   "objective": "Make the Dependencies diagram and table usable on a 390 px phone screen: in app/src/shell/css/phone.css fit it (nothing cut off, controls at least 44 px).",
    "module": "Shell",
    "feature": "Every screen size",
    "requirements": [
@@ -3032,7 +3469,6 @@
     "SHELL-019"
    ],
    "target_files": [
-    "app/src/shell/phone/routes.ts",
     "app/src/shell/css/phone.css"
    ],
    "new_files": [],
@@ -3044,59 +3480,17 @@
    "acceptance_criteria_gherkin": [
     {
      "id": "S-SHELL-020-1",
-     "given": "the page on a phone",
-     "when": "it is opened",
-     "then": "it works as on a computer",
+     "given": "a 390 px phone",
+     "when": "the Dependencies diagram and table is used",
+     "then": "everything on it can be reached",
      "examples": [
       {
-       "input": "phoneScreen for this route",
-       "result": "\"page\""
+       "input": "page width",
+       "result": "no horizontal scrolling"
       },
       {
-       "input": "tap a node",
-       "result": "its details open"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "ticket_id": "SHELL-021",
-   "title": "Use Dependencies table on a phone",
-   "release": 1,
-   "objective": "Let a phone read and change what an item uses in the Dependencies table: in app/src/shell/phone/routes.ts show the page instead of \"Open on a computer\", and in app/src/shell/css/phone.css fit it to 390 px.",
-   "module": "Shell",
-   "feature": "Every screen size",
-   "requirements": [
-    "SH-032"
-   ],
-   "depends_on": [
-    "SHELL-020"
-   ],
-   "target_files": [
-    "app/src/shell/phone/routes.ts",
-    "app/src/shell/css/phone.css"
-   ],
-   "new_files": [],
-   "started_by": [],
-   "remove": [],
-   "divide": [],
-   "read": [],
-   "uses": [],
-   "acceptance_criteria_gherkin": [
-    {
-     "id": "S-SHELL-021-1",
-     "given": "the page on a phone",
-     "when": "it is opened",
-     "then": "it works as on a computer",
-     "examples": [
-      {
-       "input": "phoneScreen for this route",
-       "result": "\"page\""
-      },
-      {
-       "input": "change what Schedule uses",
-       "result": "the link is changed"
+       "input": "each button",
+       "result": "at least 44 px high"
       }
      ]
     }
@@ -3106,17 +3500,17 @@
    "ticket_id": "SHELL-022",
    "title": "Use editing connections on a phone",
    "release": 1,
-   "objective": "Let a phone connect two items in Edit connections without dragging: in app/src/shell/phone/routes.ts show the page instead of \"Open on a computer\", and in app/src/shell/css/phone.css fit it to 390 px.",
+   "objective": "Make connecting two items (\"Connect to…\", without dragging) usable on a 390 px phone screen: in app/src/shell/css/phone.css fit it (nothing cut off, controls at least 44 px).",
    "module": "Shell",
    "feature": "Every screen size",
    "requirements": [
     "SH-032"
    ],
    "depends_on": [
-    "SHELL-021"
+    "CORE-044",
+    "SHELL-020"
    ],
    "target_files": [
-    "app/src/shell/phone/routes.ts",
     "app/src/shell/css/phone.css"
    ],
    "new_files": [],
@@ -3128,17 +3522,17 @@
    "acceptance_criteria_gherkin": [
     {
      "id": "S-SHELL-022-1",
-     "given": "the page on a phone",
-     "when": "it is opened",
-     "then": "it works as on a computer",
+     "given": "a 390 px phone",
+     "when": "connecting two items (\"Connect to…\", without dragging) is used",
+     "then": "everything on it can be reached",
      "examples": [
       {
-       "input": "phoneScreen for this route",
-       "result": "\"page\""
+       "input": "page width",
+       "result": "no horizontal scrolling"
       },
       {
-       "input": "choose \"Connect to…\", pick a target",
-       "result": "the link exists"
+       "input": "each button",
+       "result": "at least 44 px high"
       }
      ]
     }
@@ -3148,7 +3542,7 @@
    "ticket_id": "SHELL-023",
    "title": "Use workspace history on a phone",
    "release": 1,
-   "objective": "Let a phone view and restore versions in History: in app/src/shell/phone/routes.ts show the page instead of \"Open on a computer\", and in app/src/shell/css/phone.css fit it to 390 px.",
+   "objective": "Make viewing and restoring versions in History usable on a 390 px phone screen: in app/src/shell/css/phone.css fit it (nothing cut off, controls at least 44 px).",
    "module": "Shell",
    "feature": "Every screen size",
    "requirements": [
@@ -3158,7 +3552,6 @@
     "SHELL-022"
    ],
    "target_files": [
-    "app/src/shell/phone/routes.ts",
     "app/src/shell/css/phone.css"
    ],
    "new_files": [],
@@ -3170,17 +3563,17 @@
    "acceptance_criteria_gherkin": [
     {
      "id": "S-SHELL-023-1",
-     "given": "the page on a phone",
-     "when": "it is opened",
-     "then": "it works as on a computer",
+     "given": "a 390 px phone",
+     "when": "viewing and restoring versions in History is used",
+     "then": "everything on it can be reached",
      "examples": [
       {
-       "input": "phoneScreen for this route",
-       "result": "\"page\""
+       "input": "page width",
+       "result": "no horizontal scrolling"
       },
       {
-       "input": "tap a version, Restore",
-       "result": "the version is restored"
+       "input": "each button",
+       "result": "at least 44 px high"
       }
      ]
     }
@@ -3188,9 +3581,9 @@
   },
   {
    "ticket_id": "SHELL-024",
-   "title": "Use Settings on a phone",
+   "title": "Change every setting on a phone",
    "release": 1,
-   "objective": "Let a phone change every setting: in app/src/shell/phone/routes.ts show the page instead of \"Open on a computer\", and in app/src/shell/css/phone.css fit it to 390 px.",
+   "objective": "Make Settings, including data sources usable on a 390 px phone screen: in app/src/shell/css/phone.css fit it (nothing cut off, controls at least 44 px).",
    "module": "Shell",
    "feature": "Every screen size",
    "requirements": [
@@ -3200,7 +3593,6 @@
     "SHELL-023"
    ],
    "target_files": [
-    "app/src/shell/phone/routes.ts",
     "app/src/shell/css/phone.css"
    ],
    "new_files": [],
@@ -3212,59 +3604,17 @@
    "acceptance_criteria_gherkin": [
     {
      "id": "S-SHELL-024-1",
-     "given": "the page on a phone",
-     "when": "it is opened",
-     "then": "it works as on a computer",
+     "given": "a 390 px phone",
+     "when": "Settings, including data sources is used",
+     "then": "everything on it can be reached",
      "examples": [
       {
-       "input": "phoneScreen for this route",
-       "result": "\"page\""
+       "input": "page width",
+       "result": "no horizontal scrolling"
       },
       {
-       "input": "change the unit to cm",
-       "result": "saved and applied"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "ticket_id": "SHELL-025",
-   "title": "Use Data sources on a phone",
-   "release": 1,
-   "objective": "Let a phone view and switch data sources in Settings: in app/src/shell/phone/routes.ts show the page instead of \"Open on a computer\", and in app/src/shell/css/phone.css fit it to 390 px.",
-   "module": "Shell",
-   "feature": "Every screen size",
-   "requirements": [
-    "SH-032"
-   ],
-   "depends_on": [
-    "SHELL-024"
-   ],
-   "target_files": [
-    "app/src/shell/phone/routes.ts",
-    "app/src/shell/css/phone.css"
-   ],
-   "new_files": [],
-   "started_by": [],
-   "remove": [],
-   "divide": [],
-   "read": [],
-   "uses": [],
-   "acceptance_criteria_gherkin": [
-    {
-     "id": "S-SHELL-025-1",
-     "given": "the page on a phone",
-     "when": "it is opened",
-     "then": "it works as on a computer",
-     "examples": [
-      {
-       "input": "phoneScreen for this route",
-       "result": "\"page\""
-      },
-      {
-       "input": "switch a source off",
-       "result": "it stays off after reload"
+       "input": "each button",
+       "result": "at least 44 px high"
       }
      ]
     }
@@ -3274,17 +3624,16 @@
    "ticket_id": "SHELL-026",
    "title": "Use Catalog on a phone",
    "release": 1,
-   "objective": "Let a phone browse the Catalog, open a product and add one: in app/src/shell/phone/routes.ts show the page instead of \"Open on a computer\", and in app/src/shell/css/phone.css fit it to 390 px.",
+   "objective": "Make the Catalog: browse, open a product, add one usable on a 390 px phone screen: in app/src/shell/css/phone.css fit it (nothing cut off, controls at least 44 px).",
    "module": "Shell",
    "feature": "Every screen size",
    "requirements": [
     "SH-032"
    ],
    "depends_on": [
-    "SHELL-025"
+    "SHELL-024"
    ],
    "target_files": [
-    "app/src/shell/phone/routes.ts",
     "app/src/shell/css/phone.css"
    ],
    "new_files": [],
@@ -3296,17 +3645,17 @@
    "acceptance_criteria_gherkin": [
     {
      "id": "S-SHELL-026-1",
-     "given": "the page on a phone",
-     "when": "it is opened",
-     "then": "it works as on a computer",
+     "given": "a 390 px phone",
+     "when": "the Catalog: browse, open a product, add one is used",
+     "then": "everything on it can be reached",
      "examples": [
       {
-       "input": "phoneScreen for this route",
-       "result": "\"page\""
+       "input": "page width",
+       "result": "no horizontal scrolling"
       },
       {
-       "input": "add a product",
-       "result": "it appears in the list"
+       "input": "each button",
+       "result": "at least 44 px high"
       }
      ]
     }
@@ -3316,7 +3665,7 @@
    "ticket_id": "SHELL-027",
    "title": "Use people and sharing on a phone",
    "release": 1,
-   "objective": "Let a phone open the people and share settings of a workspace: in app/src/shell/phone/routes.ts show the page instead of \"Open on a computer\", and in app/src/shell/css/phone.css fit it to 390 px.",
+   "objective": "Make the members list and the Share dialog usable on a 390 px phone screen: in app/src/shell/css/phone.css fit it (nothing cut off, controls at least 44 px), and in app/src/shell/phone/PhoneShell.tsx add a Share button to the workspace screen that opens the same dialog as on a computer.",
    "module": "Shell",
    "feature": "Every screen size",
    "requirements": [
@@ -3326,8 +3675,8 @@
     "SHELL-026"
    ],
    "target_files": [
-    "app/src/shell/phone/routes.ts",
-    "app/src/shell/css/phone.css"
+    "app/src/shell/css/phone.css",
+    "app/src/shell/phone/PhoneShell.tsx"
    ],
    "new_files": [],
    "started_by": [],
@@ -3338,17 +3687,54 @@
    "acceptance_criteria_gherkin": [
     {
      "id": "S-SHELL-027-1",
-     "given": "the page on a phone",
-     "when": "it is opened",
-     "then": "it works as on a computer",
+     "given": "a 390 px phone",
+     "when": "the members list and the Share dialog is used",
+     "then": "everything on it can be reached",
      "examples": [
       {
-       "input": "phoneScreen for this route",
-       "result": "\"page\""
+       "input": "page width",
+       "result": "no horizontal scrolling"
       },
       {
-       "input": "open Share",
-       "result": "the same choices as on a computer"
+       "input": "each button",
+       "result": "at least 44 px high"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-059",
+   "title": "Offer the workspace list actions on a phone",
+   "release": 1,
+   "objective": "In app/src/shell/phone/PhoneShell.tsx the phone list of projects offers the same actions as the Workspaces list on a computer (start cards, duplicate, rename, delete, restore deleted, search) by opening that page.",
+   "module": "Shell",
+   "feature": "Every screen size",
+   "requirements": [
+    "SH-032"
+   ],
+   "depends_on": [
+    "SHELL-027"
+   ],
+   "target_files": [
+    "app/src/shell/phone/PhoneShell.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-059-1",
+     "given": "a phone on the project list",
+     "when": "the person wants to duplicate or restore",
+     "then": "the Workspaces list opens",
+     "examples": [
+      {
+       "input": "button \"All workspaces\"",
+       "result": "opens the Workspaces page"
       }
      ]
     }
@@ -4296,7 +4682,7 @@
    "ticket_id": "SHELL-050",
    "title": "A screen that fails to load says so and offers to retry",
    "release": 1,
-   "objective": "In app/src/shell/main.tsx wrap lazily loaded pages so that a failed load shows \"This page could not be loaded\" with \"Try again\", instead of an empty window.",
+   "objective": "In app/src/shell/main.tsx wrap the lazily loaded pages (help, sources and the others made with lazyPage; not the statically imported Settings page) so that a failed load shows \"This page could not be loaded\" with \"Try again\", instead of an empty window.",
    "module": "Shell",
    "feature": "Every screen size",
    "requirements": [
@@ -4317,7 +4703,7 @@
    "acceptance_criteria_gherkin": [
     {
      "id": "S-SHELL-050-1",
-     "given": "the network is off and Settings is opened for the first time",
+     "given": "the network is off and Help is opened for the first time",
      "when": "its code cannot be loaded",
      "then": "the person is told and can retry",
      "examples": [
@@ -4634,10 +5020,54 @@
    ]
   },
   {
+   "ticket_id": "PLAT-035",
+   "title": "Select several objects in the interior editor at once",
+   "release": 1,
+   "objective": "In app/src/sdk/ui/interiors/InteriorsEditor.tsx Shift+click and a drag box select several objects in the interior editor; moving and Delete act on all of them as one undo step.",
+   "module": "Platform",
+   "feature": "Commands and changesets",
+   "requirements": [
+    "SH-039",
+    "SH-041",
+    "SH-042",
+    "SH-043"
+   ],
+   "depends_on": [
+    "PLAT-024"
+   ],
+   "target_files": [
+    "app/src/sdk/ui/interiors/InteriorsEditor.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PLAT-035-1",
+     "given": "two objects in the interior editor",
+     "when": "Shift+click selects both",
+     "then": "they act together",
+     "examples": [
+      {
+       "input": "Delete",
+       "result": "both gone"
+      },
+      {
+       "input": "one undo",
+       "result": "both back"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "ticket_id": "PLAT-033",
    "title": "Grid, copy, group and align for units and fixtures in the interior editor",
    "release": 1,
-   "objective": "In app/src/sdk/ui/interiors/InteriorsEditor.tsx use the drawing kit (sdk/ui grid, clipboard, groups and align) for units and fixtures in the interior editor: a grid to keep to, Ctrl C / Ctrl V / Ctrl D, Ctrl G and the align buttons.",
+   "objective": "In app/src/sdk/ui/interiors/InteriorsEditor.tsx use the drawing kit (sdk/ui grid, clipboard, groups and align) for units, fixtures, lighting and plumbing points and finishes in the interior editor: a grid to keep to, Ctrl C / Ctrl V / Ctrl D, Ctrl G and the align buttons.",
    "module": "Platform",
    "feature": "Commands and changesets",
    "requirements": [
@@ -4651,7 +5081,8 @@
     "PLAT-021",
     "PLAT-022",
     "PLAT-023",
-    "PLAT-024"
+    "PLAT-024",
+    "PLAT-035"
    ],
    "target_files": [
     "app/src/sdk/ui/interiors/InteriorsEditor.tsx"
@@ -4680,6 +5111,114 @@
       {
        "input": "align left",
        "result": "all start at the same x; one undo restores"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-007",
+   "title": "Polish for the general interface texts",
+   "release": 1,
+   "objective": "Write app/src/shell/i18n/pl/shell.ts with the Polish text of every key of shell.ts that has none, and merge it into the Polish overlay in app/src/shell/i18n/index.ts. Use set.theme \"Ekran\", set.light \"Jasny\", set.dark \"Ciemny\", and for the save state \"Zapisane na tym urządzeniu · jeszcze nie jako wersja\" / \"Zapisane na tym urządzeniu {time}\". Use plain everyday Polish and keep {placeholders}.",
+   "module": "Shell",
+   "feature": "Language and units",
+   "requirements": [
+    "SH-024",
+    "SH-025",
+    "QU-002"
+   ],
+   "depends_on": [
+    "PLAT-001",
+    "CORE-014",
+    "SHELL-002"
+   ],
+   "target_files": [
+    "app/src/shell/i18n/index.ts",
+    "app/src/shell/i18n/pl/shell.ts"
+   ],
+   "new_files": [
+    "app/src/shell/i18n/pl/shell.ts"
+   ],
+   "started_by": [
+    "app/src/shell/i18n/index.ts"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [
+    "app/src/shell/i18n/shell.ts"
+   ],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-007-1",
+     "given": "Polish is chosen",
+     "when": "screens using these texts are opened",
+     "then": "they are in Polish",
+     "examples": [
+      {
+       "input": "node app/scripts/untranslated.mjs app/src/shell/i18n/shell.ts",
+       "result": "no key listed"
+      },
+      {
+       "input": "translate(\"pl\", \"save2.saved\")",
+       "result": "Polish, not \"Saved\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-008",
+   "title": "Polish for editor, catalog, workspace and phone texts",
+   "release": 1,
+   "objective": "Write app/src/shell/i18n/pl/rest.ts with the Polish text of every key of editor.ts, catalog.ts, project.ts, phone.ts that has none, and merge it into the Polish overlay in app/src/shell/i18n/index.ts. Merge it after pl.ts so that its entries win. Use \"Powiel\" and \"Powielono: {name}.\" for duplicating, \"Ostatnio usunięte\" for recently deleted, \"Faza projektu\" wherever the design-stage strip said \"Etap\". Use plain everyday Polish and keep {placeholders}.",
+   "module": "Shell",
+   "feature": "Language and units",
+   "requirements": [
+    "SH-024",
+    "SH-025",
+    "QU-002"
+   ],
+   "depends_on": [
+    "SHELL-007",
+    "CORE-011",
+    "CORE-020",
+    "CORE-027"
+   ],
+   "target_files": [
+    "app/src/shell/i18n/index.ts",
+    "app/src/shell/i18n/pl/rest.ts"
+   ],
+   "new_files": [
+    "app/src/shell/i18n/pl/rest.ts"
+   ],
+   "started_by": [
+    "app/src/shell/i18n/index.ts"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [
+    "app/src/shell/i18n/editor.ts",
+    "app/src/shell/i18n/catalog.ts",
+    "app/src/shell/i18n/project.ts",
+    "app/src/shell/i18n/phone.ts"
+   ],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-008-1",
+     "given": "Polish is chosen",
+     "when": "screens using these texts are opened",
+     "then": "they are in Polish",
+     "examples": [
+      {
+       "input": "node app/scripts/untranslated.mjs app/src/shell/i18n/editor.ts app/src/shell/i18n/catalog.ts app/src/shell/i18n/project.ts app/src/shell/i18n/phone.ts",
+       "result": "no key listed"
+      },
+      {
+       "input": "translate(\"pl\", \"ph.viewer.line\")",
+       "result": "Polish, not \"Drawing works on a computer or tablet.\""
       }
      ]
     }
@@ -5718,7 +6257,7 @@
    "ticket_id": "BUILD-022",
    "title": "Ask for the roof shape when the first storey is drawn",
    "release": 1,
-   "objective": "Write app/src/types/floorplan/editor/roofPrompt.ts with shouldAskRoof(state), true when the lowest storey has a closed outline, the person has just left wall drawing, the house has no roof and has not answered before, and never for a single room's own plan. In app/src/types/floorplan/editor/EditorPanels.tsx show a small prompt \"Dach?\" / \"Roof?\" with Flat, Gable, Hip and \"Not now\". A shape adds that roof to the building model as one undo step; \"Not now\" adds nothing and is remembered for this house.",
+   "objective": "With the house helpers EditorPanels already receives from useHouseActions (show nothing when the workspace has no building model), write app/src/types/floorplan/editor/roofPrompt.ts with shouldAskRoof(state), true when the lowest storey has a closed outline, the person has just left wall drawing, the house has no roof and has not answered before, and never for a single room's own plan. In app/src/types/floorplan/editor/EditorPanels.tsx show a small prompt \"Dach?\" / \"Roof?\" with Flat, Gable, Hip and \"Not now\". A shape adds that roof to the building model as one undo step; \"Not now\" adds nothing and is remembered for this house.",
    "module": "Building",
    "feature": "Roofs",
    "requirements": [
@@ -5883,17 +6422,19 @@
    "ticket_id": "BUILD-025",
    "title": "Dollhouse cuts the model so the rooms show",
    "release": 1,
-   "objective": "In app/src/types/model/editor/useViewMode.ts, dollhouse also cuts the model 1600 mm above the chosen storey's floor, so that the ceiling slab no longer covers the rooms. Leaving dollhouse restores the cut the person had.",
+   "objective": "Dollhouse cuts the view 1600 mm above the chosen storey's floor, so that the ceiling slab no longer covers the rooms. app/src/types/model/editor/useViewMode.ts keeps this as a view-only value in a small store it exports (no model command); app/src/types/model/editor/useModelViewer.ts uses it instead of part.cut_mm while it is set.",
    "module": "Building",
    "feature": "View modes",
    "requirements": [
     "BL-146"
    ],
    "depends_on": [
-    "BUILD-024"
+    "BUILD-024",
+    "BUILD-008"
    ],
    "target_files": [
-    "app/src/types/model/editor/useViewMode.ts"
+    "app/src/types/model/editor/useViewMode.ts",
+    "app/src/types/model/editor/useModelViewer.ts"
    ],
    "new_files": [],
    "started_by": [],
@@ -5998,7 +6539,7 @@
    "ticket_id": "BUILD-027",
    "title": "Show, hide and lock layers from View options",
    "release": 1,
-   "objective": "In app/src/types/floorplan/editor/chrome.ts add to View options a \"Layers\" / \"Warstwy\" group with, for each layer of planLayers.ts, a show toggle and a lock toggle. In app/src/types/floorplan/editor/display.ts, buildPlanDisplay leaves out the hidden layers of that plan, so that printed and exported drawings do not have them either.",
+   "objective": "In app/src/types/floorplan/editor/chrome.ts add to View options a \"Layers\" / \"Warstwy\" group with a show toggle and a lock toggle for each layer of planLayers.ts, keeping the state in a small subscribable store there. In app/src/types/floorplan/editor/display.ts, buildPlanDisplay leaves out the hidden layers, so the screen and the SVG export do not have them.",
    "module": "Building",
    "feature": "Dimensions and annotations",
    "requirements": [
@@ -6032,6 +6573,43 @@
       {
        "input": "switch the layer on and export again",
        "result": "dimension lines are there"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "BUILD-058",
+   "title": "Hidden layers stay out of printed sheets",
+   "release": 1,
+   "objective": "In app/src/types/floorplan/drawing.ts planDrawing leaves out the layers hidden in View options, read from the layer store, so that sheets and PDF match the screen.",
+   "module": "Building",
+   "feature": "Dimensions and annotations",
+   "requirements": [
+    "BL-072"
+   ],
+   "depends_on": [
+    "BUILD-027"
+   ],
+   "target_files": [
+    "app/src/types/floorplan/drawing.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-058-1",
+     "given": "the dimensions layer hidden",
+     "when": "the plan is placed on a sheet",
+     "then": "the sheet has no dimensions",
+     "examples": [
+      {
+       "input": "planDrawing",
+       "result": "no dimension items"
       }
      ]
     }
@@ -6095,7 +6673,7 @@
    "ticket_id": "BUILD-029",
    "title": "Walk through the house in 3D",
    "release": 1,
-   "objective": "In app/src/types/model/editor/ModelOverlays.tsx add the button \"Walk\" / \"Spacer\" that turns on the viewer's walk mode and \"Leave walk\" that returns to the previous view.",
+   "objective": "In app/src/types/model/editor/ModelOverlays.tsx add the button \"Walk\" / \"Spacer\" that turns on the viewer's walk mode through a walkHandle that app/src/types/model/editor/useModelViewer.ts exports and \"Leave walk\" that returns to the previous view.",
    "module": "Building",
    "feature": "3D model view",
    "requirements": [
@@ -6106,7 +6684,8 @@
     "BUILD-028"
    ],
    "target_files": [
-    "app/src/types/model/editor/ModelOverlays.tsx"
+    "app/src/types/model/editor/ModelOverlays.tsx",
+    "app/src/types/model/editor/useModelViewer.ts"
    ],
    "new_files": [],
    "started_by": [],
@@ -6183,7 +6762,7 @@
    "ticket_id": "BUILD-031",
    "title": "Turn the grid on from View options",
    "release": 1,
-   "objective": "In app/src/types/floorplan/editor/chrome.ts add the View options toggles \"Grid\" / \"Siatka\" and \"Keep to grid\" / \"Trzymaj się siatki\", stored on the device and read by planScene.ts.",
+   "objective": "In app/src/types/floorplan/editor/chrome.ts add the View options toggles \"Grid\" / \"Siatka\" and \"Keep to grid\" / \"Trzymaj się siatki\", kept in the layer store of planLayers.ts, saved on the device and read by planScene.ts.",
    "module": "Building",
    "feature": "Dimensions and annotations",
    "requirements": [
@@ -6225,7 +6804,7 @@
    "ticket_id": "BUILD-032",
    "title": "Copy and paste between storeys and plans",
    "release": 1,
-   "objective": "In app/src/types/floorplan/editor/editorKeys.ts, Ctrl C copies the selected walls with their doors and windows and furniture through the drawing kit clipboard, Ctrl V pastes into the plan on screen (same place in another plan, moved 500 mm in the same plan) and Ctrl D duplicates.",
+   "objective": "In app/src/types/floorplan/editor/editorKeys.ts, Ctrl C copies the selected walls with their doors and windows through the drawing kit clipboard, Ctrl V pastes into the plan on screen (same place in another plan, moved 500 mm in the same plan) and Ctrl D duplicates.",
    "module": "Building",
    "feature": "Selection and transforms",
    "requirements": [
@@ -6270,48 +6849,6 @@
       {
        "input": "the plan",
        "result": "two new walls offset 500 mm right and down"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "ticket_id": "BUILD-033",
-   "title": "Line up and space selected furniture on the plan",
-   "release": 1,
-   "objective": "In app/src/types/floorplan/editor/PropsPane.tsx offer the align and space-evenly buttons of the drawing kit (sdk/ui/align.ts) when two or more pieces of furniture are selected. The moves are one undo step.",
-   "module": "Building",
-   "feature": "Selection and transforms",
-   "requirements": [
-    "SH-043"
-   ],
-   "depends_on": [
-    "BUILD-017",
-    "PLAT-022"
-   ],
-   "target_files": [
-    "app/src/types/floorplan/editor/PropsPane.tsx"
-   ],
-   "new_files": [],
-   "started_by": [],
-   "remove": [],
-   "divide": [],
-   "read": [],
-   "uses": [],
-   "acceptance_criteria_gherkin": [
-    {
-     "id": "S-BUILD-033-1",
-     "given": "three pieces of furniture at x 100, 400 and 1000",
-     "when": "\"Align left\" is pressed",
-     "then": "all start at x 100",
-     "examples": [
-      {
-       "input": "positions",
-       "result": "all x 100"
-      },
-      {
-       "input": "one undo",
-       "result": "all back"
       }
      ]
     }
@@ -6418,7 +6955,7 @@
    "ticket_id": "BUILD-035",
    "title": "Heights agree between the plan and 3D",
    "release": 1,
-   "objective": "In app/src/types/model/adapter.ts, a storey that comes from a floor plan takes its clear height and wall top from the plan; a height stored in the building model is used only for storeys without a plan.",
+   "objective": "A storey that comes from a floor plan takes its clear height and wall top from the plan, in app/src/types/model/adapter.ts and in applyLevelDefs of app/src/types/model/scene/levels.ts; a height stored in the building model is used only for storeys without a plan.",
    "module": "Building",
    "feature": "Storeys and heights",
    "requirements": [
@@ -6426,7 +6963,8 @@
    ],
    "depends_on": [],
    "target_files": [
-    "app/src/types/model/adapter.ts"
+    "app/src/types/model/adapter.ts",
+    "app/src/types/model/scene/levels.ts"
    ],
    "new_files": [],
    "started_by": [],
@@ -6527,7 +7065,8 @@
     "BL-064"
    ],
    "depends_on": [
-    "BUILD-033"
+    "BUILD-017",
+    "PLAT-022"
    ],
    "target_files": [
     "app/src/types/floorplan/editor/PropsPane.tsx"
@@ -6566,10 +7105,47 @@
    ]
   },
   {
-   "ticket_id": "BUILD-039",
-   "title": "Walls that cannot be removed",
+   "ticket_id": "BUILD-059",
+   "title": "Say where each roof, slab and stair value comes from",
    "release": 1,
-   "objective": "Write app/src/types/floorplan/keptWalls.ts with the command floorplan.setWallKept(wall, kept), a \"shared or structural, cannot be removed\" mark, and use it in app/src/types/floorplan/commands.impl.ts so that floorplan.deleteElements leaves marked walls and says why.",
+   "objective": "In app/src/types/model/editor/PropsPane.tsx put the existing \"why\" button beside every main value of a roof, slab and stair, saying for that field: default, measured, rule or linked, and the source.",
+   "module": "Building",
+   "feature": "Storeys and heights",
+   "requirements": [
+    "BL-064"
+   ],
+   "depends_on": [
+    "BUILD-038"
+   ],
+   "target_files": [
+    "app/src/types/model/editor/PropsPane.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-059-1",
+     "given": "a selected roof",
+     "when": "its values are read",
+     "then": "each explains itself",
+     "examples": [
+      {
+       "input": "pitch \"why\"",
+       "result": "its origin and source"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "BUILD-060",
+   "title": "Declare the \"wall cannot be removed\" mark",
+   "release": 1,
+   "objective": "In app/src/types/floorplan/model.ts add the optional wall field kept (boolean), and in app/src/types/floorplan/commands.ts declare floorplan.setWallKept(wall, kept).",
    "module": "Building",
    "feature": "Flats",
    "requirements": [
@@ -6577,6 +7153,45 @@
    ],
    "depends_on": [
     "BUILD-021"
+   ],
+   "target_files": [
+    "app/src/types/floorplan/model.ts",
+    "app/src/types/floorplan/commands.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-060-1",
+     "given": "a wall",
+     "when": "the command sets the mark",
+     "then": "the plan stores it",
+     "examples": [
+      {
+       "input": "floorplan.setWallKept(\"W1\", true)",
+       "result": "wall W1 has kept: true"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "BUILD-039",
+   "title": "Walls that cannot be removed",
+   "release": 1,
+   "objective": "Write app/src/types/floorplan/keptWalls.ts with the body of floorplan.setWallKept and the rule that floorplan.deleteElements leaves marked walls and says why; use it from app/src/types/floorplan/commands.impl.ts.",
+   "module": "Building",
+   "feature": "Flats",
+   "requirements": [
+    "BL-148"
+   ],
+   "depends_on": [
+    "BUILD-021",
+    "BUILD-060"
    ],
    "target_files": [
     "app/src/types/floorplan/commands.impl.ts",
@@ -6669,7 +7284,7 @@
    "ticket_id": "ANA-001",
    "title": "Polish in costs/editor.tsx, schedule/labels.ts",
    "release": 1,
-   "objective": "Show every text of app/src/types/costs/editor.tsx and app/src/types/schedule/labels.ts in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
+   "objective": "Show every text of app/src/types/costs/editor.tsx and app/src/types/schedule/labels.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Analysis",
    "feature": "Schedules",
    "requirements": [
@@ -6677,7 +7292,8 @@
     "QU-002"
    ],
    "depends_on": [
-    "PLAT-001"
+    "PLAT-001",
+    "PLAT-034"
    ],
    "target_files": [
     "app/src/types/costs/editor.tsx",
@@ -6712,7 +7328,7 @@
    "ticket_id": "ANA-002",
    "title": "Polish in costs/compute.ts, schedule/model.ts",
    "release": 1,
-   "objective": "Show every text of app/src/types/costs/compute.ts and app/src/types/schedule/model.ts in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
+   "objective": "Show every text of app/src/types/costs/compute.ts and app/src/types/schedule/model.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Analysis",
    "feature": "Schedules",
    "requirements": [
@@ -6752,52 +7368,10 @@
    ]
   },
   {
-   "ticket_id": "ANA-003",
-   "title": "Polish in schedule/commands.ts",
-   "release": 1,
-   "objective": "Show every text of app/src/types/schedule/commands.ts in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
-   "module": "Analysis",
-   "feature": "Schedules",
-   "requirements": [
-    "SH-025",
-    "QU-002"
-   ],
-   "depends_on": [
-    "ANA-002"
-   ],
-   "target_files": [
-    "app/src/types/schedule/commands.ts"
-   ],
-   "new_files": [],
-   "started_by": [],
-   "remove": [],
-   "divide": [],
-   "read": [],
-   "uses": [],
-   "acceptance_criteria_gherkin": [
-    {
-     "id": "S-ANA-003-1",
-     "given": "Polish is chosen",
-     "when": "what these files draw is shown",
-     "then": "no English is left",
-     "examples": [
-      {
-       "input": "node app/scripts/untranslated.mjs app/src/types/schedule/commands.ts",
-       "result": "no output; exit 0"
-      },
-      {
-       "input": "the text \"Zestawienie powierzchni – parter\" with locale \"pl\"",
-       "result": "Polish"
-      }
-     ]
-    }
-   ]
-  },
-  {
    "ticket_id": "BUILD-041",
    "title": "Polish in floorplan/editor/PropsPane.tsx, model/editor/ListPane.tsx",
    "release": 1,
-   "objective": "Show every text of app/src/types/floorplan/editor/PropsPane.tsx and app/src/types/model/editor/ListPane.tsx in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
+   "objective": "Show every text of app/src/types/floorplan/editor/PropsPane.tsx and app/src/types/model/editor/ListPane.tsx in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Building",
    "feature": "Walls",
    "requirements": [
@@ -6806,7 +7380,8 @@
    ],
    "depends_on": [
     "PLAT-001",
-    "BUILD-040"
+    "BUILD-040",
+    "PLAT-034"
    ],
    "target_files": [
     "app/src/types/floorplan/editor/PropsPane.tsx",
@@ -6841,7 +7416,7 @@
    "ticket_id": "BUILD-042",
    "title": "Polish in floorplan/compute.ts, floorplan/editor/CatalogPane.tsx",
    "release": 1,
-   "objective": "Show every text of app/src/types/floorplan/compute.ts and app/src/types/floorplan/editor/CatalogPane.tsx in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
+   "objective": "Show every text of app/src/types/floorplan/compute.ts and app/src/types/floorplan/editor/CatalogPane.tsx in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Building",
    "feature": "Walls",
    "requirements": [
@@ -6884,7 +7459,7 @@
    "ticket_id": "BUILD-043",
    "title": "Polish in model/compute.ts, floorplan/editor/StageProps.tsx",
    "release": 1,
-   "objective": "Show every text of app/src/types/model/compute.ts and app/src/types/floorplan/editor/StageProps.tsx in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
+   "objective": "Show every text of app/src/types/model/compute.ts and app/src/types/floorplan/editor/StageProps.tsx in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Building",
    "feature": "Walls",
    "requirements": [
@@ -6927,7 +7502,7 @@
    "ticket_id": "BUILD-044",
    "title": "Polish in model/editor/PropsPane.tsx, floorplan/editor/ListPane.tsx",
    "release": 1,
-   "objective": "Show every text of app/src/types/model/editor/PropsPane.tsx and app/src/types/floorplan/editor/ListPane.tsx in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
+   "objective": "Show every text of app/src/types/model/editor/PropsPane.tsx and app/src/types/floorplan/editor/ListPane.tsx in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Building",
    "feature": "Walls",
    "requirements": [
@@ -6970,7 +7545,7 @@
    "ticket_id": "BUILD-045",
    "title": "Polish in floorplan/commands.ts, model/editor/objectActions.ts",
    "release": 1,
-   "objective": "Show every text of app/src/types/floorplan/commands.ts and app/src/types/model/editor/objectActions.ts in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
+   "objective": "Show every text of app/src/types/floorplan/commands.ts and app/src/types/model/editor/objectActions.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Building",
    "feature": "Walls",
    "requirements": [
@@ -7002,7 +7577,7 @@
        "result": "no output; exit 0"
       },
       {
-       "input": "the text \"Schowek\" with locale \"pl\"",
+       "input": "the text \"Actions for:\" with locale \"pl\"",
        "result": "Polish"
       }
      ]
@@ -7013,7 +7588,7 @@
    "ticket_id": "BUILD-046",
    "title": "Polish in floorplan/editor/chrome.ts, model/roofplan.ts",
    "release": 1,
-   "objective": "Show every text of app/src/types/floorplan/editor/chrome.ts and app/src/types/model/roofplan.ts in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
+   "objective": "Show every text of app/src/types/floorplan/editor/chrome.ts and app/src/types/model/roofplan.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Building",
    "feature": "Walls",
    "requirements": [
@@ -7057,7 +7632,7 @@
    "ticket_id": "BUILD-047",
    "title": "Polish in model/commands.ts, floorplan/editor/objectActions.ts",
    "release": 1,
-   "objective": "Show every text of app/src/types/model/commands.ts and app/src/types/floorplan/editor/objectActions.ts in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
+   "objective": "Show every text of app/src/types/model/commands.ts and app/src/types/floorplan/editor/objectActions.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Building",
    "feature": "Walls",
    "requirements": [
@@ -7089,7 +7664,7 @@
        "result": "no output; exit 0"
       },
       {
-       "input": "the text \"Parter\" with locale \"pl\"",
+       "input": "the text \"Clear selection\" with locale \"pl\"",
        "result": "Polish"
       }
      ]
@@ -7100,7 +7675,7 @@
    "ticket_id": "BUILD-048",
    "title": "Polish in floorplan/plan-model.ts, model/editor/chrome.ts",
    "release": 1,
-   "objective": "Show every text of app/src/types/floorplan/plan-model.ts and app/src/types/model/editor/chrome.ts in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
+   "objective": "Show every text of app/src/types/floorplan/plan-model.ts and app/src/types/model/editor/chrome.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Building",
    "feature": "Walls",
    "requirements": [
@@ -7132,8 +7707,8 @@
        "result": "no output; exit 0"
       },
       {
-       "input": "the text \"Parter\" with locale \"pl\"",
-       "result": "Polish"
+       "input": "the text \"Parter\" with locale \"en\"",
+       "result": "English, not \"Parter\""
       }
      ]
     }
@@ -7143,7 +7718,7 @@
    "ticket_id": "DOCS-001",
    "title": "Polish in sheet/editor/SheetEditor.tsx, sheet/index.ts",
    "release": 1,
-   "objective": "Show every text of app/src/types/sheet/editor/SheetEditor.tsx and app/src/types/sheet/index.ts in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
+   "objective": "Show every text of app/src/types/sheet/editor/SheetEditor.tsx and app/src/types/sheet/index.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Documents",
    "feature": "Sheets and print",
    "requirements": [
@@ -7151,7 +7726,8 @@
     "QU-002"
    ],
    "depends_on": [
-    "PLAT-001"
+    "PLAT-001",
+    "PLAT-034"
    ],
    "target_files": [
     "app/src/types/sheet/editor/SheetEditor.tsx",
@@ -7186,7 +7762,7 @@
    "ticket_id": "DOCS-002",
    "title": "Polish in sheet/editor/PropsPane.tsx, section/commands.ts",
    "release": 1,
-   "objective": "Show every text of app/src/types/sheet/editor/PropsPane.tsx and app/src/types/section/commands.ts in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
+   "objective": "Show every text of app/src/types/sheet/editor/PropsPane.tsx and app/src/types/section/commands.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Documents",
    "feature": "Sheets and print",
    "requirements": [
@@ -7229,7 +7805,7 @@
    "ticket_id": "DOCS-003",
    "title": "Polish in sheet/compute.ts, render/commands.ts",
    "release": 1,
-   "objective": "Show every text of app/src/types/sheet/compute.ts and app/src/types/render/commands.ts in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
+   "objective": "Show every text of app/src/types/sheet/compute.ts and app/src/types/render/commands.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Documents",
    "feature": "Sheets and print",
    "requirements": [
@@ -7272,7 +7848,7 @@
    "ticket_id": "DOCS-004",
    "title": "Polish in sheet/editor/drawings.ts, sheet/editor/chrome.ts",
    "release": 1,
-   "objective": "Show every text of app/src/types/sheet/editor/drawings.ts and app/src/types/sheet/editor/chrome.ts in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
+   "objective": "Show every text of app/src/types/sheet/editor/drawings.ts and app/src/types/sheet/editor/chrome.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Documents",
    "feature": "Sheets and print",
    "requirements": [
@@ -7315,7 +7891,7 @@
    "ticket_id": "DOCS-005",
    "title": "Polish in sheet/commands.ts, sheet/model.ts",
    "release": 1,
-   "objective": "Show every text of app/src/types/sheet/commands.ts and app/src/types/sheet/model.ts in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
+   "objective": "Show every text of app/src/types/sheet/commands.ts and app/src/types/sheet/model.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Documents",
    "feature": "Sheets and print",
    "requirements": [
@@ -7347,7 +7923,7 @@
        "result": "no output; exit 0"
       },
       {
-       "input": "the text \"Plan dla glazurnika\" with locale \"pl\"",
+       "input": "the text \"Sheet A-01 does not exist\" with locale \"pl\"",
        "result": "Polish"
       }
      ]
@@ -7358,7 +7934,7 @@
    "ticket_id": "FILES-002",
    "title": "Polish in underlay/editor.tsx, survey/compute.ts",
    "release": 1,
-   "objective": "Show every text of app/src/types/underlay/editor.tsx and app/src/types/survey/compute.ts in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface. Length fields follow the chosen unit (mm, cm or m) instead of a fixed \"mm\".",
+   "objective": "Show every text of app/src/types/underlay/editor.tsx and app/src/types/survey/compute.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface. Length fields follow the chosen unit (mm, cm or m) instead of a fixed \"mm\".",
    "module": "Files",
    "feature": "Documents and photos",
    "requirements": [
@@ -7367,7 +7943,8 @@
     "SH-026"
    ],
    "depends_on": [
-    "PLAT-001"
+    "PLAT-001",
+    "PLAT-034"
    ],
    "target_files": [
     "app/src/types/underlay/editor.tsx",
@@ -7414,7 +7991,7 @@
    "ticket_id": "FILES-003",
    "title": "Polish in survey/editor.tsx, underlay/compute.ts",
    "release": 1,
-   "objective": "Show every text of app/src/types/survey/editor.tsx and app/src/types/underlay/compute.ts in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface. Length fields follow the chosen unit (mm, cm or m) instead of a fixed \"mm\".",
+   "objective": "Show every text of app/src/types/survey/editor.tsx and app/src/types/underlay/compute.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface. Length fields follow the chosen unit (mm, cm or m) instead of a fixed \"mm\".",
    "module": "Files",
    "feature": "Documents and photos",
    "requirements": [
@@ -7470,7 +8047,7 @@
    "ticket_id": "FILES-004",
    "title": "Polish in photos/editor.tsx, underlay/commands.ts",
    "release": 1,
-   "objective": "Show every text of app/src/types/photos/editor.tsx and app/src/types/underlay/commands.ts in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface. Length fields follow the chosen unit (mm, cm or m) instead of a fixed \"mm\".",
+   "objective": "Show every text of app/src/types/photos/editor.tsx and app/src/types/underlay/commands.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface. Length fields follow the chosen unit (mm, cm or m) instead of a fixed \"mm\".",
    "module": "Files",
    "feature": "Documents and photos",
    "requirements": [
@@ -7526,7 +8103,7 @@
    "ticket_id": "FILES-005",
    "title": "Polish in documents/editor.tsx",
    "release": 1,
-   "objective": "Show every text of app/src/types/documents/editor.tsx in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
+   "objective": "Show every text of app/src/types/documents/editor.tsx in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Files",
    "feature": "Documents and photos",
    "requirements": [
@@ -7569,7 +8146,7 @@
    "ticket_id": "INST-001",
    "title": "Polish in lighting/compute.ts, lighting/model.ts",
    "release": 1,
-   "objective": "Show every text of app/src/types/lighting/compute.ts and app/src/types/lighting/model.ts in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
+   "objective": "Show every text of app/src/types/lighting/compute.ts and app/src/types/lighting/model.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Installations",
    "feature": "Lighting and electrical",
    "requirements": [
@@ -7577,7 +8154,8 @@
     "QU-002"
    ],
    "depends_on": [
-    "PLAT-001"
+    "PLAT-001",
+    "PLAT-034"
    ],
    "target_files": [
     "app/src/types/lighting/compute.ts",
@@ -7601,8 +8179,8 @@
        "result": "no output; exit 0"
       },
       {
-       "input": "the text \"Pomieszczenia\" with locale \"pl\"",
-       "result": "Polish"
+       "input": "the text \"Pomieszczenia\" with locale \"en\"",
+       "result": "English, not \"Pomieszczenia\""
       }
      ]
     }
@@ -7612,7 +8190,7 @@
    "ticket_id": "INST-002",
    "title": "Polish in lighting/editor.tsx, plumbing/commands.ts",
    "release": 1,
-   "objective": "Show every text of app/src/types/lighting/editor.tsx and app/src/types/plumbing/commands.ts in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
+   "objective": "Show every text of app/src/types/lighting/editor.tsx and app/src/types/plumbing/commands.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Installations",
    "feature": "Lighting and electrical",
    "requirements": [
@@ -7655,7 +8233,7 @@
    "ticket_id": "INST-003",
    "title": "Polish in plumbing/compute.ts, plumbing/editor.tsx",
    "release": 1,
-   "objective": "Show every text of app/src/types/plumbing/compute.ts and app/src/types/plumbing/editor.tsx in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
+   "objective": "Show every text of app/src/types/plumbing/compute.ts and app/src/types/plumbing/editor.tsx in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Installations",
    "feature": "Lighting and electrical",
    "requirements": [
@@ -7687,8 +8265,8 @@
        "result": "no output; exit 0"
       },
       {
-       "input": "the text \"Pomieszczenia\" with locale \"pl\"",
-       "result": "Polish"
+       "input": "the text \"Pomieszczenia\" with locale \"en\"",
+       "result": "English, not \"Pomieszczenia\""
       }
      ]
     }
@@ -7698,7 +8276,7 @@
    "ticket_id": "INST-004",
    "title": "Polish in lighting/commands.ts",
    "release": 1,
-   "objective": "Show every text of app/src/types/lighting/commands.ts in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
+   "objective": "Show every text of app/src/types/lighting/commands.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Installations",
    "feature": "Lighting and electrical",
    "requirements": [
@@ -7729,7 +8307,7 @@
        "result": "no output; exit 0"
       },
       {
-       "input": "the text \"Pralka\" with locale \"pl\"",
+       "input": "the text \"Unknown point P1\" with locale \"pl\"",
        "result": "Polish"
       }
      ]
@@ -7740,7 +8318,7 @@
    "ticket_id": "INT-001",
    "title": "Polish in furnishing/compute.ts, room/commands.ts",
    "release": 1,
-   "objective": "Show every text of app/src/types/furnishing/compute.ts and app/src/types/room/commands.ts in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
+   "objective": "Show every text of app/src/types/furnishing/compute.ts and app/src/types/room/commands.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Interior",
    "feature": "Room start",
    "requirements": [
@@ -7748,7 +8326,8 @@
     "QU-002"
    ],
    "depends_on": [
-    "PLAT-001"
+    "PLAT-001",
+    "PLAT-034"
    ],
    "target_files": [
     "app/src/types/furnishing/compute.ts",
@@ -7783,7 +8362,7 @@
    "ticket_id": "INT-002",
    "title": "Polish in furnishing/editor.tsx, furnishing/elevation.tsx",
    "release": 1,
-   "objective": "Show every text of app/src/types/furnishing/editor.tsx and app/src/types/furnishing/elevation.tsx in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
+   "objective": "Show every text of app/src/types/furnishing/editor.tsx and app/src/types/furnishing/elevation.tsx in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Interior",
    "feature": "Room start",
    "requirements": [
@@ -7826,7 +8405,7 @@
    "ticket_id": "INT-003",
    "title": "Polish in cladding/editor.tsx, cladding/editor/chrome.ts",
    "release": 1,
-   "objective": "Show every text of app/src/types/cladding/editor.tsx and app/src/types/cladding/editor/chrome.ts in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
+   "objective": "Show every text of app/src/types/cladding/editor.tsx and app/src/types/cladding/editor/chrome.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Interior",
    "feature": "Room start",
    "requirements": [
@@ -7869,7 +8448,7 @@
    "ticket_id": "INT-004",
    "title": "Polish in bathroom/editor.tsx, cladding/editor/views.tsx",
    "release": 1,
-   "objective": "Show every text of app/src/types/bathroom/editor.tsx and app/src/types/cladding/editor/views.tsx in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
+   "objective": "Show every text of app/src/types/bathroom/editor.tsx and app/src/types/cladding/editor/views.tsx in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Interior",
    "feature": "Room start",
    "requirements": [
@@ -7912,7 +8491,7 @@
    "ticket_id": "INT-005",
    "title": "Polish in kitchen/editor.tsx, bathroom/compute.ts",
    "release": 1,
-   "objective": "Show every text of app/src/types/kitchen/editor.tsx and app/src/types/bathroom/compute.ts in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
+   "objective": "Show every text of app/src/types/kitchen/editor.tsx and app/src/types/bathroom/compute.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Interior",
    "feature": "Room start",
    "requirements": [
@@ -7955,7 +8534,7 @@
    "ticket_id": "INT-006",
    "title": "Polish in room/editor.tsx, cladding/compute.ts",
    "release": 1,
-   "objective": "Show every text of app/src/types/room/editor.tsx and app/src/types/cladding/compute.ts in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
+   "objective": "Show every text of app/src/types/room/editor.tsx and app/src/types/cladding/compute.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Interior",
    "feature": "Room start",
    "requirements": [
@@ -7998,7 +8577,7 @@
    "ticket_id": "INT-007",
    "title": "Polish in kitchen/compute.ts, furnishing/commands.ts",
    "release": 1,
-   "objective": "Show every text of app/src/types/kitchen/compute.ts and app/src/types/furnishing/commands.ts in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
+   "objective": "Show every text of app/src/types/kitchen/compute.ts and app/src/types/furnishing/commands.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Interior",
    "feature": "Room start",
    "requirements": [
@@ -8030,8 +8609,8 @@
        "result": "no output; exit 0"
       },
       {
-       "input": "the text \"Szafki\" with locale \"pl\"",
-       "result": "Polish"
+       "input": "the text \"Szafki\" with locale \"en\"",
+       "result": "English, not \"Szafki\""
       }
      ]
     }
@@ -8041,7 +8620,7 @@
    "ticket_id": "INT-008",
    "title": "Polish in cladding/commands.ts, cladding/editor/PropsPane.tsx",
    "release": 1,
-   "objective": "Show every text of app/src/types/cladding/commands.ts and app/src/types/cladding/editor/PropsPane.tsx in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface. Length fields follow the chosen unit (mm, cm or m) instead of a fixed \"mm\".",
+   "objective": "Show every text of app/src/types/cladding/commands.ts and app/src/types/cladding/editor/PropsPane.tsx in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface. Length fields follow the chosen unit (mm, cm or m) instead of a fixed \"mm\".",
    "module": "Interior",
    "feature": "Room start",
    "requirements": [
@@ -8074,8 +8653,8 @@
        "result": "no output; exit 0"
       },
       {
-       "input": "the text \"Farba lateksowa biała\" with locale \"pl\"",
-       "result": "Polish"
+       "input": "the text \"Farba lateksowa biała\" with locale \"en\"",
+       "result": "English, not \"Farba lateksowa biała\""
       }
      ]
     },
@@ -8094,10 +8673,47 @@
    ]
   },
   {
+   "ticket_id": "DOCS-010",
+   "title": "Section fields follow the chosen unit",
+   "release": 1,
+   "objective": "In app/src/types/section/editor.tsx the depth, ground, foundation, roof layer and cut fields use the chosen unit (mm, cm or m) instead of a fixed \"mm\".",
+   "module": "Documents",
+   "feature": "Sheets and print",
+   "requirements": [
+    "SH-026"
+   ],
+   "depends_on": [
+    "PLAT-001"
+   ],
+   "target_files": [
+    "app/src/types/section/editor.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-DOCS-010-1",
+     "given": "the unit setting is cm",
+     "when": "a length field of the section is shown",
+     "then": "it uses cm",
+     "examples": [
+      {
+       "input": "a value of 900 mm",
+       "result": "shown as 90 cm; typing 100 stores 1000 mm"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "ticket_id": "LAND-001",
    "title": "Polish in site/ui/PropsPane.tsx, site/ui/ListPane.tsx",
    "release": 1,
-   "objective": "Show every text of app/src/types/site/ui/PropsPane.tsx and app/src/types/site/ui/ListPane.tsx in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
+   "objective": "Show every text of app/src/types/site/ui/PropsPane.tsx and app/src/types/site/ui/ListPane.tsx in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Land",
    "feature": "Land items family",
    "requirements": [
@@ -8105,7 +8721,8 @@
     "QU-002"
    ],
    "depends_on": [
-    "PLAT-001"
+    "PLAT-001",
+    "PLAT-034"
    ],
    "target_files": [
     "app/src/types/site/ui/PropsPane.tsx",
@@ -8140,7 +8757,7 @@
    "ticket_id": "LAND-002",
    "title": "Polish in site/compute.ts, site/ui/balance.ts",
    "release": 1,
-   "objective": "Show every text of app/src/types/site/compute.ts and app/src/types/site/ui/balance.ts in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
+   "objective": "Show every text of app/src/types/site/compute.ts and app/src/types/site/ui/balance.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Land",
    "feature": "Land items family",
    "requirements": [
@@ -8172,8 +8789,8 @@
        "result": "no output; exit 0"
       },
       {
-       "input": "the text \"Otoczenie działki\" with locale \"pl\"",
-       "result": "Polish"
+       "input": "the text \"Otoczenie działki\" with locale \"en\"",
+       "result": "English, not \"Otoczenie działki\""
       }
      ]
     }
@@ -8183,7 +8800,7 @@
    "ticket_id": "LAND-003",
    "title": "Polish in site/commands.ts, site/drawing.ts",
    "release": 1,
-   "objective": "Show every text of app/src/types/site/commands.ts and app/src/types/site/drawing.ts in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
+   "objective": "Show every text of app/src/types/site/commands.ts and app/src/types/site/drawing.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Land",
    "feature": "Land items family",
    "requirements": [
@@ -8215,7 +8832,7 @@
        "result": "no output; exit 0"
       },
       {
-       "input": "the text \"Ortofotomapa\" with locale \"pl\"",
+       "input": "the text \"Site plan\" with locale \"pl\"",
        "result": "Polish"
       }
      ]
@@ -8226,7 +8843,7 @@
    "ticket_id": "LAND-004",
    "title": "Polish in site/View3D.tsx, site/search.ts",
    "release": 1,
-   "objective": "Show every text of app/src/types/site/View3D.tsx and app/src/types/site/search.ts in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
+   "objective": "Show every text of app/src/types/site/View3D.tsx and app/src/types/site/search.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Land",
    "feature": "Land items family",
    "requirements": [
@@ -8269,7 +8886,7 @@
    "ticket_id": "LAND-005",
    "title": "Polish in site/boundary.ts, site/land.ts",
    "release": 1,
-   "objective": "Show every text of app/src/types/site/boundary.ts and app/src/types/site/land.ts in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
+   "objective": "Show every text of app/src/types/site/boundary.ts and app/src/types/site/land.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Land",
    "feature": "Land items family",
    "requirements": [
@@ -8312,7 +8929,7 @@
    "ticket_id": "LAND-006",
    "title": "Polish in site/model.ts, site/checks.ts",
    "release": 1,
-   "objective": "Show every text of app/src/types/site/model.ts and app/src/types/site/checks.ts in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
+   "objective": "Show every text of app/src/types/site/model.ts and app/src/types/site/checks.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Land",
    "feature": "Land items family",
    "requirements": [
@@ -8355,7 +8972,7 @@
    "ticket_id": "LAND-007",
    "title": "Polish in site/ui/chrome.ts, site/split.ts",
    "release": 1,
-   "objective": "Show every text of app/src/types/site/ui/chrome.ts and app/src/types/site/split.ts in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
+   "objective": "Show every text of app/src/types/site/ui/chrome.ts and app/src/types/site/split.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Land",
    "feature": "Land items family",
    "requirements": [
@@ -8398,7 +9015,7 @@
    "ticket_id": "PROD-001",
    "title": "Polish in library/editor/AddFrom.tsx, library/sources/fetchers.ts",
    "release": 1,
-   "objective": "Show every text of app/src/types/library/editor/AddFrom.tsx and app/src/types/library/sources/fetchers.ts in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
+   "objective": "Show every text of app/src/types/library/editor/AddFrom.tsx and app/src/types/library/sources/fetchers.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Products",
    "feature": "Catalogue and products",
    "requirements": [
@@ -8406,7 +9023,8 @@
     "QU-002"
    ],
    "depends_on": [
-    "PLAT-001"
+    "PLAT-001",
+    "PLAT-034"
    ],
    "target_files": [
     "app/src/types/library/editor/AddFrom.tsx",
@@ -8441,7 +9059,7 @@
    "ticket_id": "PROD-002",
    "title": "Polish in library/editor/ProductProps.tsx, library/sources/licence.ts",
    "release": 1,
-   "objective": "Show every text of app/src/types/library/editor/ProductProps.tsx and app/src/types/library/sources/licence.ts in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface. Length fields follow the chosen unit (mm, cm or m) instead of a fixed \"mm\".",
+   "objective": "Show every text of app/src/types/library/editor/ProductProps.tsx and app/src/types/library/sources/licence.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface. Length fields follow the chosen unit (mm, cm or m) instead of a fixed \"mm\".",
    "module": "Products",
    "feature": "Catalogue and products",
    "requirements": [
@@ -8497,7 +9115,7 @@
    "ticket_id": "PROD-003",
    "title": "Polish in library/sources/pageparse.ts, library/editor/chrome.ts",
    "release": 1,
-   "objective": "Show every text of app/src/types/library/sources/pageparse.ts and app/src/types/library/editor/chrome.ts in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
+   "objective": "Show every text of app/src/types/library/sources/pageparse.ts and app/src/types/library/editor/chrome.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Products",
    "feature": "Catalogue and products",
    "requirements": [
@@ -8529,7 +9147,7 @@
        "result": "no output; exit 0"
       },
       {
-       "input": "the text \"Szerokość: 80 cm\" with locale \"pl\"",
+       "input": "the text \"Wall and slab types\" with locale \"pl\"",
        "result": "Polish"
       }
      ]
@@ -8540,7 +9158,7 @@
    "ticket_id": "PROD-004",
    "title": "Polish in library/editor/Editor.tsx, library/assemblies.ts",
    "release": 1,
-   "objective": "Show every text of app/src/types/library/editor/Editor.tsx and app/src/types/library/assemblies.ts in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
+   "objective": "Show every text of app/src/types/library/editor/Editor.tsx and app/src/types/library/assemblies.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Products",
    "feature": "Catalogue and products",
    "requirements": [
@@ -8583,7 +9201,7 @@
    "ticket_id": "PROD-005",
    "title": "Polish in library/commands.ts, library/compute.ts",
    "release": 1,
-   "objective": "Show every text of app/src/types/library/commands.ts and app/src/types/library/compute.ts in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
+   "objective": "Show every text of app/src/types/library/commands.ts and app/src/types/library/compute.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Products",
    "feature": "Catalogue and products",
    "requirements": [
@@ -8615,7 +9233,7 @@
        "result": "no output; exit 0"
       },
       {
-       "input": "the text \"Bloczek demo\" with locale \"pl\"",
+       "input": "the text \"Good practice, not a rule\" with locale \"pl\"",
        "result": "Polish"
       }
      ]
@@ -8626,7 +9244,7 @@
    "ticket_id": "PROD-006",
    "title": "Polish in library/assemblies-editor.tsx, library/starter.ts",
    "release": 1,
-   "objective": "Show every text of app/src/types/library/assemblies-editor.tsx and app/src/types/library/starter.ts in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
+   "objective": "Show every text of app/src/types/library/assemblies-editor.tsx and app/src/types/library/starter.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Products",
    "feature": "Catalogue and products",
    "requirements": [
@@ -8669,7 +9287,7 @@
    "ticket_id": "PROD-007",
    "title": "Polish in library/model.ts, library/legacy.ts",
    "release": 1,
-   "objective": "Show every text of app/src/types/library/model.ts and app/src/types/library/legacy.ts in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
+   "objective": "Show every text of app/src/types/library/model.ts and app/src/types/library/legacy.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Products",
    "feature": "Catalogue and products",
    "requirements": [
@@ -8701,8 +9319,8 @@
        "result": "no output; exit 0"
       },
       {
-       "input": "the text \"Prosto (siatka)\" with locale \"pl\"",
-       "result": "Polish"
+       "input": "the text \"Prosto (siatka)\" with locale \"en\"",
+       "result": "English, not \"Prosto (siatka)\""
       }
      ]
     }
@@ -8712,7 +9330,7 @@
    "ticket_id": "BUILD-049",
    "title": "Polish in floorplan/editor/EditorPanels.tsx, floorplan/editor/houseActions.ts",
    "release": 1,
-   "objective": "Show every text of app/src/types/floorplan/editor/EditorPanels.tsx and app/src/types/floorplan/editor/houseActions.ts in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
+   "objective": "Show every text of app/src/types/floorplan/editor/EditorPanels.tsx and app/src/types/floorplan/editor/houseActions.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Building",
    "feature": "Walls",
    "requirements": [
@@ -8759,7 +9377,7 @@
    "ticket_id": "BUILD-050",
    "title": "Polish in model/editor/ModelOverlays.tsx",
    "release": 1,
-   "objective": "Show every text of app/src/types/model/editor/ModelOverlays.tsx in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface. Length fields follow the chosen unit (mm, cm or m) instead of a fixed \"mm\".",
+   "objective": "Show every text of app/src/types/model/editor/ModelOverlays.tsx in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface. Length fields follow the chosen unit (mm, cm or m) instead of a fixed \"mm\".",
    "module": "Building",
    "feature": "Walls",
    "requirements": [
@@ -9097,9 +9715,9 @@
   },
   {
    "ticket_id": "BUILD-053",
-   "title": "Opening sizes are not kept unless asked",
+   "title": "Opening size fields behave like normal fields",
    "release": 1,
-   "objective": "In app/src/types/floorplan/editor/planTools.ts, leaving the door or window tool returns its sill and height to the chosen catalogue size; in app/src/types/floorplan/editor/PropsPane.tsx the tool options get a switch \"Keep this size\".",
+   "objective": "Size and distance fields of the opening tool behave like normal inputs: typing replaces the content, a click selects the old value, and each value goes to its own field. Fix it in the tool options of app/src/types/floorplan/editor/PropsPane.tsx and in the value box in app/src/types/floorplan/editor/EditorPanels.tsx.",
    "module": "Building",
    "feature": "Doors and windows",
    "requirements": [
@@ -9110,8 +9728,8 @@
     "BUILD-041"
    ],
    "target_files": [
-    "app/src/types/floorplan/editor/planTools.ts",
-    "app/src/types/floorplan/editor/PropsPane.tsx"
+    "app/src/types/floorplan/editor/PropsPane.tsx",
+    "app/src/types/floorplan/editor/EditorPanels.tsx"
    ],
    "new_files": [],
    "started_by": [],
@@ -9122,17 +9740,17 @@
    "acceptance_criteria_gherkin": [
     {
      "id": "S-BUILD-053-1",
-     "given": "a window tool where height 1800 was typed",
-     "when": "the tool is left and chosen again",
-     "then": "the catalogue size is back",
+     "given": "the door tool with width 900",
+     "when": "the width field is clicked and 800 typed",
+     "then": "the value is replaced",
      "examples": [
       {
-       "input": "height field",
-       "result": "the catalogue height"
+       "input": "width field",
+       "result": "800, not 900800"
       },
       {
-       "input": "with \"Keep this size\" on, leave and return",
-       "result": "1800"
+       "input": "height field",
+       "result": "unchanged"
       }
      ]
     }
@@ -9414,6 +10032,54 @@
    ]
   },
   {
+   "ticket_id": "LAND-012",
+   "title": "Move selection and keys out of the plot editor",
+   "release": 1,
+   "objective": "Move code from app/src/types/site/editor.tsx into the new file app/src/types/site/siteSelection.ts, exported as useSiteSelection, and use it from editor.tsx. Behaviour, texts and public exports stay exactly as they are. Code to move: the selected object, the keyboard handling and what only they use.",
+   "module": "Land",
+   "feature": "Land items family",
+   "requirements": [
+    "SH-041"
+   ],
+   "depends_on": [
+    "LAND-008"
+   ],
+   "target_files": [
+    "app/src/types/site/editor.tsx",
+    "app/src/types/site/siteSelection.ts"
+   ],
+   "new_files": [
+    "app/src/types/site/siteSelection.ts"
+   ],
+   "started_by": [
+    "app/src/types/site/editor.tsx"
+   ],
+   "remove": [],
+   "divide": [
+    "app/src/types/site/editor.tsx"
+   ],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-LAND-012-1",
+     "given": "editor.tsx holds this code itself",
+     "when": "the code is moved into siteSelection.ts",
+     "then": "editor.tsx no longer defines it, imports useSiteSelection and the existing tests pass unchanged",
+     "examples": [
+      {
+       "input": "search editor.tsx for \"useSiteSelection\"",
+       "result": "found: imported from ./siteSelection and used"
+      },
+      {
+       "input": "npx vitest run",
+       "result": "every test passes with no test file changed"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "ticket_id": "FILES-006",
    "title": "Survey table has a correct structure",
    "release": 1,
@@ -9454,7 +10120,7 @@
    "ticket_id": "DOCS-007",
    "title": "Sheet move buttons are named as they read",
    "release": 1,
-   "objective": "In app/src/types/sheet/editor/SheetEditor.tsx make the move up and down buttons' spoken names match their visible text (WCAG 2.2 AA; known faults are listed in docs/dev/a11y/a11y-baseline.json).",
+   "objective": "In app/src/types/sheet/editor/PropsPane.tsx make the move up and down buttons' spoken names match their visible text (WCAG 2.2 AA; known faults are listed in docs/dev/a11y/a11y-baseline.json).",
    "module": "Documents",
    "feature": "Sheets and print",
    "requirements": [
@@ -9464,7 +10130,7 @@
     "DOCS-006"
    ],
    "target_files": [
-    "app/src/types/sheet/editor/SheetEditor.tsx"
+    "app/src/types/sheet/editor/PropsPane.tsx"
    ],
    "new_files": [],
    "started_by": [],
@@ -9497,7 +10163,9 @@
    "requirements": [
     "BL-123"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "SHELL-061"
+   ],
    "target_files": [
     "app/src/types/model/index.ts"
    ],
@@ -9527,6 +10195,50 @@
    ]
   },
   {
+   "ticket_id": "DOCS-009",
+   "title": "Select several views on a sheet at once",
+   "release": 1,
+   "objective": "In app/src/types/sheet/editor/SheetEditor.tsx Shift+click and a drag box select several views on a sheet; moving and Delete act on all of them as one undo step.",
+   "module": "Documents",
+   "feature": "Sheets and print",
+   "requirements": [
+    "SH-039",
+    "SH-041",
+    "SH-042",
+    "SH-043"
+   ],
+   "depends_on": [
+    "DOCS-007"
+   ],
+   "target_files": [
+    "app/src/types/sheet/editor/SheetEditor.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-DOCS-009-1",
+     "given": "two views on a sheet",
+     "when": "Shift+click selects both",
+     "then": "they act together",
+     "examples": [
+      {
+       "input": "Delete",
+       "result": "both gone"
+      },
+      {
+       "input": "one undo",
+       "result": "both back"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "ticket_id": "DOCS-008",
    "title": "Grid, copy, group and align for views on a sheet",
    "release": 1,
@@ -9544,7 +10256,8 @@
     "PLAT-021",
     "PLAT-022",
     "PLAT-023",
-    "DOCS-007"
+    "DOCS-007",
+    "DOCS-009"
    ],
    "target_files": [
     "app/src/types/sheet/editor/SheetEditor.tsx"
@@ -9582,7 +10295,7 @@
    "ticket_id": "LAND-011",
    "title": "Grid, copy, group and align for objects on the plot",
    "release": 1,
-   "objective": "In app/src/types/site/ui/PropsPane.tsx use the drawing kit (sdk/ui grid, clipboard, groups and align) for objects on the plot: a grid to keep to, Ctrl C / Ctrl V / Ctrl D, Ctrl G and the align buttons.",
+   "objective": "In app/src/types/site/siteSelection.ts let Shift+click select several objects on the plot and use the drawing kit (sdk/ui grid, clipboard, groups and align) for them: a grid to keep to, Ctrl C / Ctrl V / Ctrl D, Ctrl G and align.",
    "module": "Land",
    "feature": "Land items family",
    "requirements": [
@@ -9596,10 +10309,11 @@
     "PLAT-021",
     "PLAT-022",
     "PLAT-023",
-    "LAND-010"
+    "LAND-010",
+    "LAND-012"
    ],
    "target_files": [
-    "app/src/types/site/ui/PropsPane.tsx"
+    "app/src/types/site/siteSelection.ts"
    ],
    "new_files": [],
    "started_by": [],

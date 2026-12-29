@@ -1612,10 +1612,6 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/types/model/scene/tools.test.ts, issue #454
 
-- BL-123 Section box and cutaway. A section box and cutaway reveal the inside; room 3D views open cut open.
-  Status: change
-  Source: issue #455
-
 - BL-124 Eye-level camera and walk-through. A first-person camera at eye height with walking and collision.
   Status: new
   Source: issue #456
@@ -2767,6 +2763,10 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 - SH-034 Loading, empty and error states each say what happened and what to do next.
   Status: new
   Source: R-45
+
+- BL-123 Section box and cutaway. A section box and cutaway reveal the inside; room 3D views open cut open.
+  Status: change
+  Source: issue #455
 
 ### 3.4 Performance requirements
 - QP-001 On a mid-range phone and connection the first screen is usable within 2.5 seconds and an input answers within 200 milliseconds (75th percentile).
