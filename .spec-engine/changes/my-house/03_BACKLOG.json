@@ -426,6 +426,140 @@
    ]
   },
   {
+   "ticket_id": "CORE-012",
+   "title": "Take the per-room cards out of the New item gallery",
+   "release": 1,
+   "objective": "In app/src/shell/NewItemGallery.tsx remove the room cards (the block with data-testid \"ni-rooms\", its headings, and room entries among the recent items), so the gallery offers one card per item type only. A saved recent entry that starts with \"room:\" is skipped. The roomCards and onPick properties keep working for callers.",
+   "module": "Workspace",
+   "feature": "Workspaces and items",
+   "requirements": [
+    "WS-012"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/shell/NewItemGallery.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-012-1",
+     "given": "a gallery offering the room, kitchen and bathroom types",
+     "when": "it is rendered",
+     "then": "there is one card per type and no card for a kind of room",
+     "examples": [
+      {
+       "input": "render NewItemGallery with every built type",
+       "result": "no element with data-testid \"ni-rooms\"; one element data-testid \"type-myhouse.room\""
+      },
+      {
+       "input": "localStorage recent list [\"room:kitchen\"], then render",
+       "result": "no element data-testid \"ni-recent-room:kitchen\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-013",
+   "title": "Add a dark screen theme",
+   "release": 1,
+   "objective": "Create app/src/shell/css/theme.ts with readTheme() returning \"light\" or \"dark\" (saved in localStorage key \"myhouse.theme\", default \"light\") and setTheme(value), which saves it and sets the attribute data-theme on document.documentElement. The module imports app/src/shell/css/dark.css and applies the saved theme when loaded. dark.css redefines, under [data-theme=\"dark\"], every colour variable of app/src/sdk/ui/kit/tokens.css so that text keeps at least 4.5:1 contrast on its background. The drawing sheet stays white.",
+   "module": "Shell",
+   "feature": "Design tool basics",
+   "requirements": [
+    "SH-048"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/shell/css/theme.ts",
+    "app/src/shell/css/dark.css"
+   ],
+   "new_files": [
+    "app/src/shell/css/theme.ts",
+    "app/src/shell/css/dark.css"
+   ],
+   "started_by": [
+    "CORE-014"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [
+    "app/src/sdk/ui/kit/tokens.css"
+   ],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-013-1",
+     "given": "no theme was chosen",
+     "when": "the theme is read",
+     "then": "it is light",
+     "examples": [
+      {
+       "input": "empty localStorage, readTheme()",
+       "result": "\"light\""
+      }
+     ]
+    },
+    {
+     "id": "S-CORE-013-2",
+     "given": "a person chose dark",
+     "when": "setTheme runs",
+     "then": "the page is marked dark and the choice is kept",
+     "examples": [
+      {
+       "input": "setTheme(\"dark\")",
+       "result": "document.documentElement.getAttribute(\"data-theme\") is \"dark\" and localStorage \"myhouse.theme\" is \"dark\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-014",
+   "title": "Let a person choose light or dark in Settings",
+   "release": 1,
+   "objective": "In app/src/shell/pages/misc.tsx add, after the density choice, a segmented control labelled with key set.theme and options set.light and set.dark, using readTheme and setTheme from app/src/shell/css/theme.ts. Add the keys to app/src/shell/i18n/shell.ts: set.theme en \"Screen\" pl \"Ekran\", set.light en \"Light\" pl \"Jasny\", set.dark en \"Dark\" pl \"Ciemny\".",
+   "module": "Shell",
+   "feature": "Design tool basics",
+   "requirements": [
+    "SH-048"
+   ],
+   "depends_on": [
+    "CORE-013"
+   ],
+   "target_files": [
+    "app/src/shell/pages/misc.tsx",
+    "app/src/shell/i18n/shell.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [
+    "app/src/shell/css/theme.ts"
+   ],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-014-1",
+     "given": "the Settings page in English",
+     "when": "Dark is chosen",
+     "then": "the page turns dark at once",
+     "examples": [
+      {
+       "input": "render the settings page, click \"Dark\"",
+       "result": "document.documentElement.getAttribute(\"data-theme\") is \"dark\""
+      }
+     ]
+    }
+   ]
+  },
+  {
    "ticket_id": "BUILD-001",
    "title": "Move the keyboard handling out of the plan editor",
    "release": 1,
