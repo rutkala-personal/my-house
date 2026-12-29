@@ -1,0 +1,338 @@
+{
+ "tickets": [
+  {
+   "ticket_id": "BUILD-001",
+   "title": "Move the keyboard handling out of the plan editor",
+   "release": 1,
+   "objective": "Move the keyboard handling from app/src/types/floorplan/editor/Editor.tsx into the new file app/src/types/floorplan/editor/editorKeys.ts, exported as useEditorKeys, and call it from the editor. Behaviour, texts and keyboard handling stay exactly as they are. Code to move: the keyboard crosshair (kb, kbPointer, viewCentre, kbMove, kbPlace, onRootFocus) and onKey and onKeyUp.",
+   "module": "Building",
+   "feature": "Selection and transforms",
+   "requirements": [
+    "BL-079"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/types/floorplan/editor/Editor.tsx",
+    "app/src/types/floorplan/editor/editorKeys.ts"
+   ],
+   "new_files": [
+    "app/src/types/floorplan/editor/editorKeys.ts"
+   ],
+   "started_by": [
+    "app/src/types/floorplan/editor/Editor.tsx"
+   ],
+   "remove": [],
+   "divide": [
+    "app/src/types/floorplan/editor/Editor.tsx"
+   ],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-001-1",
+     "given": "the plan editor keeps this code inside its one component",
+     "when": "the code is moved into editorKeys.ts",
+     "then": "Editor.tsx no longer defines it, imports useEditorKeys and the existing tests pass unchanged",
+     "examples": [
+      {
+       "input": "search Editor.tsx for \"useEditorKeys\"",
+       "result": "found: imported from ./editorKeys and called"
+      },
+      {
+       "input": "npx vitest run src/types/floorplan",
+       "result": "every test passes with no test file changed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "BUILD-002",
+   "title": "Move the house-wide actions out of the plan editor",
+   "release": 1,
+   "objective": "Move the house-wide actions from app/src/types/floorplan/editor/Editor.tsx into the new file app/src/types/floorplan/editor/houseActions.ts, exported as useHouseActions, and call it from the editor. Behaviour, texts and keyboard handling stay exactly as they are. Code to move: partOf, opener, fitOut, addStorey, sourceOf and setNorth.",
+   "module": "Building",
+   "feature": "Storeys and heights",
+   "requirements": [
+    "BL-058"
+   ],
+   "depends_on": [
+    "BUILD-001"
+   ],
+   "target_files": [
+    "app/src/types/floorplan/editor/Editor.tsx",
+    "app/src/types/floorplan/editor/houseActions.ts"
+   ],
+   "new_files": [
+    "app/src/types/floorplan/editor/houseActions.ts"
+   ],
+   "started_by": [
+    "app/src/types/floorplan/editor/Editor.tsx"
+   ],
+   "remove": [],
+   "divide": [
+    "app/src/types/floorplan/editor/Editor.tsx"
+   ],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-002-1",
+     "given": "the plan editor keeps this code inside its one component",
+     "when": "the code is moved into houseActions.ts",
+     "then": "Editor.tsx no longer defines it, imports useHouseActions and the existing tests pass unchanged",
+     "examples": [
+      {
+       "input": "search Editor.tsx for \"useHouseActions\"",
+       "result": "found: imported from ./houseActions and called"
+      },
+      {
+       "input": "npx vitest run src/types/floorplan",
+       "result": "every test passes with no test file changed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "BUILD-003",
+   "title": "Move the on-drawing panels out of the plan editor",
+   "release": 1,
+   "objective": "Move the on-drawing panels from app/src/types/floorplan/editor/Editor.tsx into the new file app/src/types/floorplan/editor/EditorPanels.tsx, exported as EditorPanels, and call it from the editor. Behaviour, texts and keyboard handling stay exactly as they are. Code to move: the JSX inside the fp-canvas block after PlanCanvas: the screen-reader counts, both \"add a room by size\" blocks, the value box, the dimension chips, the underlay rescale chips, the height legend, the decision bar, the context menu and the message.",
+   "module": "Building",
+   "feature": "Flats",
+   "requirements": [
+    "BL-148"
+   ],
+   "depends_on": [
+    "BUILD-002"
+   ],
+   "target_files": [
+    "app/src/types/floorplan/editor/Editor.tsx",
+    "app/src/types/floorplan/editor/EditorPanels.tsx"
+   ],
+   "new_files": [
+    "app/src/types/floorplan/editor/EditorPanels.tsx"
+   ],
+   "started_by": [
+    "app/src/types/floorplan/editor/Editor.tsx"
+   ],
+   "remove": [],
+   "divide": [
+    "app/src/types/floorplan/editor/Editor.tsx"
+   ],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-003-1",
+     "given": "the plan editor keeps this code inside its one component",
+     "when": "the code is moved into EditorPanels.tsx",
+     "then": "Editor.tsx no longer defines it, imports EditorPanels and the existing tests pass unchanged",
+     "examples": [
+      {
+       "input": "search Editor.tsx for \"EditorPanels\"",
+       "result": "found: imported from ./EditorPanels and called"
+      },
+      {
+       "input": "npx vitest run src/types/floorplan",
+       "result": "every test passes with no test file changed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "BUILD-004",
+   "title": "Move the links to the plot, stairs and furniture out of the plan editor",
+   "release": 1,
+   "objective": "Move the links to the plot, stairs and furniture from app/src/types/floorplan/editor/Editor.tsx into the new file app/src/types/floorplan/editor/planLinks.ts, exported as usePlanLinks, and call it from the editor. Behaviour, texts and keyboard handling stay exactly as they are. Code to move: the state and effects plot, plotOn, plotShown, plotLink, togglePlot, stairLink and furnLinks.",
+   "module": "Building",
+   "feature": "Flats",
+   "requirements": [
+    "BL-150"
+   ],
+   "depends_on": [
+    "BUILD-003"
+   ],
+   "target_files": [
+    "app/src/types/floorplan/editor/Editor.tsx",
+    "app/src/types/floorplan/editor/planLinks.ts"
+   ],
+   "new_files": [
+    "app/src/types/floorplan/editor/planLinks.ts"
+   ],
+   "started_by": [
+    "app/src/types/floorplan/editor/Editor.tsx"
+   ],
+   "remove": [],
+   "divide": [
+    "app/src/types/floorplan/editor/Editor.tsx"
+   ],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-004-1",
+     "given": "the plan editor keeps this code inside its one component",
+     "when": "the code is moved into planLinks.ts",
+     "then": "Editor.tsx no longer defines it, imports usePlanLinks and the existing tests pass unchanged",
+     "examples": [
+      {
+       "input": "search Editor.tsx for \"usePlanLinks\"",
+       "result": "found: imported from ./planLinks and called"
+      },
+      {
+       "input": "npx vitest run src/types/floorplan",
+       "result": "every test passes with no test file changed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "BUILD-005",
+   "title": "Move the offer to rescale walls with the underlay out of the plan editor",
+   "release": 1,
+   "objective": "Move the offer to rescale walls with the underlay from app/src/types/floorplan/editor/Editor.tsx into the new file app/src/types/floorplan/editor/underlayRescale.ts, exported as useUnderlayRescale, and call it from the editor. Behaviour, texts and keyboard handling stay exactly as they are. Code to move: pagesKey, rescale, Seen, wallLength, readSeen, seenPage, the effect that compares pages, and applyRescale.",
+   "module": "Building",
+   "feature": "Drawing over an underlay",
+   "requirements": [
+    "BL-088"
+   ],
+   "depends_on": [
+    "BUILD-004"
+   ],
+   "target_files": [
+    "app/src/types/floorplan/editor/Editor.tsx",
+    "app/src/types/floorplan/editor/underlayRescale.ts"
+   ],
+   "new_files": [
+    "app/src/types/floorplan/editor/underlayRescale.ts"
+   ],
+   "started_by": [
+    "app/src/types/floorplan/editor/Editor.tsx"
+   ],
+   "remove": [],
+   "divide": [
+    "app/src/types/floorplan/editor/Editor.tsx"
+   ],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-005-1",
+     "given": "the plan editor keeps this code inside its one component",
+     "when": "the code is moved into underlayRescale.ts",
+     "then": "Editor.tsx no longer defines it, imports useUnderlayRescale and the existing tests pass unchanged",
+     "examples": [
+      {
+       "input": "search Editor.tsx for \"useUnderlayRescale\"",
+       "result": "found: imported from ./underlayRescale and called"
+      },
+      {
+       "input": "npx vitest run src/types/floorplan",
+       "result": "every test passes with no test file changed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "BUILD-006",
+   "title": "Move the building of the drawing lists out of the plan editor",
+   "release": 1,
+   "objective": "Move the building of the drawing lists from app/src/types/floorplan/editor/Editor.tsx into the new file app/src/types/floorplan/editor/planScene.ts, exported as usePlanScene, and call it from the editor. Behaviour, texts and keyboard handling stay exactly as they are. Code to move: stageF, outOfStage with its effect, stairs, list, index, traceLines, underlaySnaps and snapEngine.",
+   "module": "Building",
+   "feature": "Dimensions and annotations",
+   "requirements": [
+    "BL-072"
+   ],
+   "depends_on": [
+    "BUILD-005"
+   ],
+   "target_files": [
+    "app/src/types/floorplan/editor/Editor.tsx",
+    "app/src/types/floorplan/editor/planScene.ts"
+   ],
+   "new_files": [
+    "app/src/types/floorplan/editor/planScene.ts"
+   ],
+   "started_by": [
+    "app/src/types/floorplan/editor/Editor.tsx"
+   ],
+   "remove": [],
+   "divide": [
+    "app/src/types/floorplan/editor/Editor.tsx"
+   ],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-006-1",
+     "given": "the plan editor keeps this code inside its one component",
+     "when": "the code is moved into planScene.ts",
+     "then": "Editor.tsx no longer defines it, imports usePlanScene and the existing tests pass unchanged",
+     "examples": [
+      {
+       "input": "search Editor.tsx for \"usePlanScene\"",
+       "result": "found: imported from ./planScene and called"
+      },
+      {
+       "input": "npx vitest run src/types/floorplan",
+       "result": "every test passes with no test file changed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "BUILD-007",
+   "title": "Move the setup of the drawing tools out of the plan editor",
+   "release": 1,
+   "objective": "Move the setup of the drawing tools from app/src/types/floorplan/editor/Editor.tsx into the new file app/src/types/floorplan/editor/planTools.ts, exported as usePlanTools, and call it from the editor. Behaviour, texts and keyboard handling stay exactly as they are. Code to move: wallTypes, the remembered wall tool choice, autoWallType, live, ctx, tools and the effect that prunes the selection.",
+   "module": "Building",
+   "feature": "Rooms",
+   "requirements": [
+    "BL-048"
+   ],
+   "depends_on": [
+    "BUILD-006"
+   ],
+   "target_files": [
+    "app/src/types/floorplan/editor/Editor.tsx",
+    "app/src/types/floorplan/editor/planTools.ts"
+   ],
+   "new_files": [
+    "app/src/types/floorplan/editor/planTools.ts"
+   ],
+   "started_by": [
+    "app/src/types/floorplan/editor/Editor.tsx"
+   ],
+   "remove": [],
+   "divide": [
+    "app/src/types/floorplan/editor/Editor.tsx"
+   ],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-007-1",
+     "given": "the plan editor keeps this code inside its one component",
+     "when": "the code is moved into planTools.ts",
+     "then": "Editor.tsx no longer defines it, imports usePlanTools and the existing tests pass unchanged",
+     "examples": [
+      {
+       "input": "search Editor.tsx for \"usePlanTools\"",
+       "result": "found: imported from ./planTools and called"
+      },
+      {
+       "input": "npx vitest run src/types/floorplan",
+       "result": "every test passes with no test file changed"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
