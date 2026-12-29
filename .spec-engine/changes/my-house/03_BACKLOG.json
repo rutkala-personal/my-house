@@ -1287,6 +1287,253 @@
      ]
     }
    ]
+  },
+  {
+   "ticket_id": "BUILD-016",
+   "title": "Edit the layers of several walls at once",
+   "release": 1,
+   "objective": "In app/src/types/floorplan/editor/PropsPane.tsx, when several selected walls share a layer (same function on the same side, the rows the single-wall panel already builds), show one thickness field per shared layer under the total thickness, with \"— mixed —\" when the values differ. Committing sends floorplan.setLayer once per selected wall that has the layer.",
+   "module": "Building",
+   "feature": "Wall types and layers",
+   "requirements": [
+    "BL-026"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/types/floorplan/editor/PropsPane.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-016-1",
+     "given": "two walls that both have 150 mm insulation outside",
+     "when": "both are selected",
+     "then": "their insulation can be changed in one step",
+     "examples": [
+      {
+       "input": "the Properties panel",
+       "result": "a field \"Insulation\" showing 150"
+      },
+      {
+       "input": "type 200 into it",
+       "result": "two floorplan.setLayer commands, one per wall, value 200"
+      }
+     ]
+    },
+    {
+     "id": "S-BUILD-016-2",
+     "given": "two walls with 150 mm and 200 mm insulation",
+     "when": "both are selected",
+     "then": "the difference is visible",
+     "examples": [
+      {
+       "input": "the \"Insulation\" field",
+       "result": "empty with \"— mixed —\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "BUILD-017",
+   "title": "Select every door or every window at once",
+   "release": 1,
+   "objective": "In app/src/types/floorplan/editor/PropsPane.tsx, add to the properties of one door or window a button pl \"Zaznacz wszystkie tego rodzaju\", en \"Select all of this kind\" that selects every opening of the same kind on the storey, so that the existing several-selection fields set them together.",
+   "module": "Building",
+   "feature": "Storeys and heights",
+   "requirements": [
+    "BL-063"
+   ],
+   "depends_on": [
+    "BUILD-016"
+   ],
+   "target_files": [
+    "app/src/types/floorplan/editor/PropsPane.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-017-1",
+     "given": "a storey with three windows with sill 850 and two doors",
+     "when": "one window is selected and \"Select all of this kind\" is pressed",
+     "then": "all the windows are selected and can be set together",
+     "examples": [
+      {
+       "input": "click the button",
+       "result": "the three windows are selected, no door"
+      },
+      {
+       "input": "type 900 into \"Sill\"",
+       "result": "all three windows have sill 900, the doors are unchanged"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "BUILD-018",
+   "title": "Copy the outer walls when a storey is added",
+   "release": 1,
+   "objective": "Write app/src/types/floorplan/editor/storeyWalls.ts with storeyWallCommands(solution, selection, target), which returns one floorplan.addWall for each selected wall, or for each exterior wall when no wall is selected, with the same kind, type, end points and reference. In app/src/types/floorplan/editor/houseActions.ts, append these commands to the \"Add storey\" change, so that one undo removes the storey and its walls.",
+   "module": "Building",
+   "feature": "Storeys and heights",
+   "requirements": [
+    "BL-058"
+   ],
+   "depends_on": [
+    "BUILD-002"
+   ],
+   "target_files": [
+    "app/src/types/floorplan/editor/houseActions.ts",
+    "app/src/types/floorplan/editor/storeyWalls.ts"
+   ],
+   "new_files": [
+    "app/src/types/floorplan/editor/storeyWalls.ts"
+   ],
+   "started_by": [
+    "app/src/types/floorplan/editor/houseActions.ts"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-018-1",
+     "given": "a ground floor with four outer walls and one partition, nothing selected",
+     "when": "\"Add storey\" is used",
+     "then": "the new storey starts with the four outer walls",
+     "examples": [
+      {
+       "input": "the walls of the new storey",
+       "result": "four exterior walls with the same ends and wall type, no partition"
+      },
+      {
+       "input": "one undo",
+       "result": "the new storey is gone"
+      }
+     ]
+    },
+    {
+     "id": "S-BUILD-018-2",
+     "given": "the same floor with the partition and one outer wall selected",
+     "when": "\"Add storey\" is used",
+     "then": "only the chosen walls are copied",
+     "examples": [
+      {
+       "input": "the walls of the new storey",
+       "result": "two walls: that partition and that outer wall"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "BUILD-019",
+   "title": "Wrap long room names on the plan",
+   "release": 1,
+   "objective": "In app/src/types/floorplan/drawing.ts, when the room name is wider than the room at its tag, break it at a space into two lines and size the tag box for the longer line. A single word stays on one line. Other tag lines move down to make room.",
+   "module": "Building",
+   "feature": "Rooms",
+   "requirements": [
+    "BL-054"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/types/floorplan/drawing.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-019-1",
+     "given": "a room 2000 mm wide on a 1:50 plan",
+     "when": "it is named \"Pokój gościnny z biurkiem\"",
+     "then": "the name fits inside the room",
+     "examples": [
+      {
+       "input": "the room-tag text items of the drawing",
+       "result": "the name is in two items, each a whole number of words, neither wider than the room"
+      }
+     ]
+    },
+    {
+     "id": "S-BUILD-019-2",
+     "given": "a room 4000 mm wide",
+     "when": "it is named \"Salon\"",
+     "then": "nothing changes",
+     "examples": [
+      {
+       "input": "the room-tag text items of the drawing",
+       "result": "one name item \"Salon\", positions as today"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "BUILD-020",
+   "title": "Shorten room labels when zoomed out",
+   "release": 1,
+   "objective": "Write app/src/types/floorplan/editor/tagZoom.ts with tagsForZoom(items, pxPerMm), which keeps all room-tag items while the tag is narrower on screen than its room, keeps only the number circle and number when it is not, and drops them when the circle itself is wider than the room. Use it where app/src/types/floorplan/editor/planScene.ts hands the drawing items to the canvas. Printing and exports are unchanged.",
+   "module": "Building",
+   "feature": "Rooms",
+   "requirements": [
+    "BL-054"
+   ],
+   "depends_on": [
+    "BUILD-006"
+   ],
+   "target_files": [
+    "app/src/types/floorplan/editor/planScene.ts",
+    "app/src/types/floorplan/editor/tagZoom.ts"
+   ],
+   "new_files": [
+    "app/src/types/floorplan/editor/tagZoom.ts"
+   ],
+   "started_by": [
+    "app/src/types/floorplan/editor/planScene.ts"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-020-1",
+     "given": "the plan of a flat on screen",
+     "when": "the person zooms far out",
+     "then": "labels shrink to the room number and then disappear instead of overlapping",
+     "examples": [
+      {
+       "input": "a 3000 mm room with a 1200 mm wide tag at full zoom",
+       "result": "number, name, area and level shown"
+      },
+      {
+       "input": "zoomed so the room is narrower on screen than its tag",
+       "result": "only the number"
+      },
+      {
+       "input": "zoomed so the room is narrower than the number circle",
+       "result": "no tag"
+      }
+     ]
+    }
+   ]
   }
  ]
 }
