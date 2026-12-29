@@ -369,13 +369,7 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: change
   Source: existing app/src/shell/i18n.test.ts, issue #718
 
-- SH-025 Complete Polish UI. With Polish chosen, every screen is Polish (one language per screen). Some details wait for an owner decision, recorded in the issue.
-  Status: change
-  Source: issue #719
 
-- SH-026 Units setting applies everywhere. The mm/cm/m display setting applies to every field and drawing; number formats are consistent.
-  Status: change
-  Source: issue #720
 
 ##### Feature: Accessibility and keyboard
 
@@ -391,23 +385,12 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/sdk/ui/kit/form.tsx, issue #724
 
-##### Feature: Couples first, depth behind
 
-- SH-030 Each screen first shows what a person designing their own home needs; professional settings and values are one step away and lose nothing.
-  Status: new
-  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV, R-43
-
-- SH-031 Professional terms have a plain name beside them or an explanation where they appear.
-  Status: new
-  Source: proposal
 
 ##### Feature: Every screen size
 
 
 
-- SH-034 Loading, empty and error states each say what happened and what to do next.
-  Status: new
-  Source: R-45
 
 - SH-035 Each tool screen has a help entry that explains that tool, and there is one page saying how to get support.
   Status: new
@@ -2769,6 +2752,21 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 - BL-150 A person starts a flat without creating a plot and sees no stages that apply only to a house.
   Status: new
   Source: proposal
+- SH-025 Complete Polish UI. With Polish chosen, every screen is Polish (one language per screen). Some details wait for an owner decision, recorded in the issue.
+  Status: change
+  Source: issue #719
+- SH-026 Units setting applies everywhere. The mm/cm/m display setting applies to every field and drawing; number formats are consistent.
+  Status: change
+  Source: issue #720
+- SH-030 Each screen first shows what a person designing their own home needs; professional settings and values are one step away and lose nothing.
+  Status: new
+  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV, R-43
+- SH-031 Professional terms have a plain name beside them or an explanation where they appear.
+  Status: new
+  Source: proposal
+- SH-034 Loading, empty and error states each say what happened and what to do next.
+  Status: new
+  Source: R-45
 
 ### 3.4 Performance requirements
 - QP-001 On a mid-range phone and connection the first screen is usable within 2.5 seconds and an input answers within 200 milliseconds (75th percentile).

@@ -20,7 +20,6 @@ Not checked: whether another of the owner's products has a part to reuse (this w
 - Shell: Help and onboarding | build | Part of the existing application or follows from it; the logic is our own.
 - Shell: Language and units | build | Part of the existing application or follows from it; the logic is our own.
 - Shell: Accessibility and keyboard | build | Part of the existing application or follows from it; the logic is our own.
-- Shell: Couples first, depth behind | build | Part of the existing application or follows from it; the logic is our own.
 - Shell: Every screen size | build | Part of the existing application or follows from it; the logic is our own.
 - Shell: Design tool basics | build | Part of the existing application or follows from it; the logic is our own.
 - Platform: Storage | build | Part of the existing application or follows from it; the logic is our own.
@@ -121,6 +120,11 @@ Not checked: whether another of the owner's products has a part to reuse (this w
 - QU-002 | build | Met by how the application and its server are built, and checked by script.
 - QU-003 | build | Met by how the application and its server are built, and checked by script.
 - QP-001 | build | Met by how the application and its server are built, and checked by script.
+- SH-034 | build | Built in the existing application; the logic is our own.
+- SH-031 | build | Built in the existing application; the logic is our own.
+- SH-030 | build | Built in the existing application; the logic is our own.
+- SH-026 | build | Built in the existing application; the logic is our own.
+- SH-025 | build | Built in the existing application; the logic is our own.
 - BL-150 | build | Built in the existing application; the logic is our own.
 - BL-134 | build | Built in the existing application; the logic is our own.
 - WS-006 | build | Built in the existing application; the logic is our own.
