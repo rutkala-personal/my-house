@@ -22,6 +22,7 @@ Not checked: whether another of the owner's products has a part to reuse (this w
 - Shell: Accessibility and keyboard | build | Part of the existing application or follows from it; the logic is our own.
 - Shell: Couples first, depth behind | build | Part of the existing application or follows from it; the logic is our own.
 - Shell: Every screen size | build | Part of the existing application or follows from it; the logic is our own.
+- Shell: Design tool basics | build | Part of the existing application or follows from it; the logic is our own.
 - Platform: Storage | build | Part of the existing application or follows from it; the logic is our own.
 - Platform: Commands and changesets | build | Part of the existing application or follows from it; the logic is our own.
 - Platform: Contracts and plugins | build | Part of the existing application or follows from it; the logic is our own.
