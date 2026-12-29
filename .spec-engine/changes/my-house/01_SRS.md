@@ -1,6 +1,6 @@
 # Software requirements specification: my-house
 
-29 December 2026. Step 5 of `LIFECYCLE.md`, reviewed once by a second AI and corrected. Changed after approval: the design tool checklist added the feature Design tool basics, and seven recommended behaviours for accounts, clashes and AI were written in; awaiting approval. Built from [input.md](input.md), [research.md](research.md) and [questions.md](questions.md).
+29 December 2026. Step 5 of `LIFECYCLE.md`, reviewed once by a second AI and corrected. Changed after the first approval (design tool checklist and behaviours for accounts, clashes and AI) and approved again by the owner on 29 December on a card listing them. The card did not spell out: supported browsers, the largest project supported, the items recorded as already built, the left-out third-party add-ons, and that shared projects have no "Don't save".
 
 ## 1. Introduction
 
