@@ -84,7 +84,7 @@
     "app/src/shell/searchWords.test.ts",
     "app/src/shell/searchWords.ts",
     "app/src/shell/sources",
-    "app/src/shell/staleBuild.ts",
+    "app/src/shell/staleBuild.ts", "app/src/shell/support.ts",
     "app/src/shell/tabs.test.ts",
     "app/src/shell/tabs.ts",
     "app/src/shell/templates.test.ts",

@@ -870,6 +870,458 @@
    ]
   },
   {
+   "ticket_id": "CORE-021",
+   "title": "A reload never overwrites a newer save",
+   "release": 1,
+   "objective": "In app/src/runtime/runtimeWorkspaces.ts, when a workspace is opened with a stored draft that is based on an older version than the saved one, report the changed items as conflicts before anything is written, as Save does, instead of replaying the draft and saving it. Known fault: issue #924.",
+   "module": "Workspace",
+   "feature": "History and versions",
+   "requirements": [
+    "PF-002"
+   ],
+   "depends_on": [
+    "CORE-019"
+   ],
+   "target_files": [
+    "app/src/runtime/runtimeWorkspaces.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-021-1",
+     "given": "two tabs on one workspace; tab B saves a schedule title \"T3B\", tab A has an unsaved draft \"T1B\"",
+     "when": "tab A is reloaded",
+     "then": "the conflict is shown and nothing is overwritten",
+     "examples": [
+      {
+       "input": "open the workspace with the older draft",
+       "result": "one conflict for the schedule; saved title still \"T3B\""
+      },
+      {
+       "input": "choose \"keep mine\"",
+       "result": "title \"T1B\""
+      },
+      {
+       "input": "choose \"take theirs\" instead",
+       "result": "title \"T3B\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-022",
+   "title": "Move the conflict finder out of the runtime",
+   "release": 1,
+   "objective": "Move code from app/src/runtime/runtime.ts into the new file app/src/runtime/upstreamConflict.ts, exported as upstreamConflict, and use it from runtime.ts. Behaviour, texts and public exports stay exactly as they are. Code to move: upstreamConflict and changedElements if only it uses it; runtime.ts re-exports upstreamConflict.",
+   "module": "Workspace",
+   "feature": "History and versions",
+   "requirements": [
+    "PF-008"
+   ],
+   "depends_on": [
+    "CORE-005"
+   ],
+   "target_files": [
+    "app/src/runtime/runtime.ts",
+    "app/src/runtime/upstreamConflict.ts"
+   ],
+   "new_files": [
+    "app/src/runtime/upstreamConflict.ts"
+   ],
+   "started_by": [
+    "app/src/runtime/runtime.ts"
+   ],
+   "remove": [],
+   "divide": [
+    "app/src/runtime/runtime.ts"
+   ],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-022-1",
+     "given": "runtime.ts holds this code itself",
+     "when": "the code is moved into upstreamConflict.ts",
+     "then": "runtime.ts no longer defines it, imports upstreamConflict and the existing tests pass unchanged",
+     "examples": [
+      {
+       "input": "search runtime.ts for \"upstreamConflict\"",
+       "result": "found: imported from ./upstreamConflict and used"
+      },
+      {
+       "input": "npx vitest run src/runtime",
+       "result": "every test passes with no test file changed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-023",
+   "title": "Find draft conflicts per field",
+   "release": 1,
+   "objective": "In app/src/runtime/upstreamConflict.ts, a draft change conflicts only when a field it sets was also changed in the saved version, not merely the same element. Deleting an element that was changed, or changing one that was deleted, still conflicts.",
+   "module": "Workspace",
+   "feature": "History and versions",
+   "requirements": [
+    "PF-008"
+   ],
+   "depends_on": [
+    "CORE-022"
+   ],
+   "target_files": [
+    "app/src/runtime/upstreamConflict.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-023-1",
+     "given": "a window W1; saved meanwhile with a new sill, the draft changes its width",
+     "when": "the draft is replayed",
+     "then": "both changes are kept without a question",
+     "examples": [
+      {
+       "input": "upstreamConflict(...)",
+       "result": "undefined"
+      },
+      {
+       "input": "W1 after replay",
+       "result": "new sill and new width"
+      }
+     ]
+    },
+    {
+     "id": "S-CORE-023-2",
+     "given": "the same window; both changed the sill",
+     "when": "the draft is replayed",
+     "then": "the person is asked",
+     "examples": [
+      {
+       "input": "upstreamConflict(...)",
+       "result": "a message naming W1 and sill"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-024",
+   "title": "Redo survives a reload",
+   "release": 1,
+   "objective": "Store the redo steps with the draft: in app/src/commands/drafts.ts add them to Draft, and in app/src/runtime/runtimeHistory.ts write them on undo and redo and restore them when the draft is loaded on the same saved version.",
+   "module": "Workspace",
+   "feature": "History and versions",
+   "requirements": [
+    "SH-019"
+   ],
+   "depends_on": [
+    "CORE-001"
+   ],
+   "target_files": [
+    "app/src/commands/drafts.ts",
+    "app/src/runtime/runtimeHistory.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-024-1",
+     "given": "a wall added and then undone",
+     "when": "the page is reloaded and Redo is pressed",
+     "then": "the wall comes back",
+     "examples": [
+      {
+       "input": "canRedo after reload",
+       "result": "true"
+      },
+      {
+       "input": "redo()",
+       "result": "the wall exists"
+      }
+     ]
+    },
+    {
+     "id": "S-CORE-024-2",
+     "given": "the same, but the saved version moved in another tab",
+     "when": "reloaded",
+     "then": "old redo steps are dropped",
+     "examples": [
+      {
+       "input": "canRedo",
+       "result": "false"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-001",
+   "title": "Come back to an item in the mode you left",
+   "release": 1,
+   "objective": "In app/src/shell/editMode.ts remember, for this browser session, the items the person left in Edit, and let opensInEdit(ws, id) say so; update its callers only if the signature needs it. A new session opens in View. After Save nothing shows as unsaved.",
+   "module": "Shell",
+   "feature": "View and Edit mode",
+   "requirements": [
+    "SH-016"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/shell/editMode.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-001-1",
+     "given": "item A left in Edit (saved), item B opened",
+     "when": "the person goes back to A",
+     "then": "A is still in Edit",
+     "examples": [
+      {
+       "input": "opensInEdit(ws, \"A\")",
+       "result": "true"
+      },
+      {
+       "input": "opensInEdit(ws, \"B\")",
+       "result": "false"
+      }
+     ]
+    },
+    {
+     "id": "S-SHELL-001-2",
+     "given": "item A closed with \"Back to View\"",
+     "when": "it is opened again",
+     "then": "it opens in View",
+     "examples": [
+      {
+       "input": "opensInEdit(ws, \"A\")",
+       "result": "false"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-002",
+   "title": "Say that unsaved work is kept on this device",
+   "release": 1,
+   "objective": "In app/src/shell/chrome.tsx (SaveState) show for an unsaved draft \"Kept on this device · not yet saved\" / \"Zapisane na tym urządzeniu · jeszcze nie jako wersja\", and after a save \"Saved on this device 19:42\" (keys in app/src/shell/i18n/shell.ts).",
+   "module": "Shell",
+   "feature": "Design tool basics",
+   "requirements": [
+    "SH-036"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/shell/chrome.tsx",
+    "app/src/shell/i18n/shell.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-002-1",
+     "given": "an item in Edit with a change",
+     "when": "the status is read",
+     "then": "it says where the change is",
+     "examples": [
+      {
+       "input": "save-state text",
+       "result": "\"Kept on this device · not yet saved\""
+      },
+      {
+       "input": "press Save",
+       "result": "\"Saved on this device \" and the time"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-003",
+   "title": "Tell a person whose browser cannot run the program",
+   "release": 1,
+   "objective": "Write app/src/shell/support.ts with checkSupport(env), which lists what is missing of: IndexedDB, ES2022, Web Workers and WebGL 2 (WebGL only warns: plans work, 3D does not). In app/src/boot.ts show a plain page in Polish and English naming the supported browsers when something required is missing.",
+   "module": "Shell",
+   "feature": "Design tool basics",
+   "requirements": [
+    "SH-049"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/boot.ts",
+    "app/src/shell/support.ts"
+   ],
+   "new_files": [
+    "app/src/shell/support.ts"
+   ],
+   "started_by": [
+    "app/src/boot.ts"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-003-1",
+     "given": "a browser without IndexedDB",
+     "when": "the app is opened",
+     "then": "the person is told why it cannot start",
+     "examples": [
+      {
+       "input": "checkSupport(envWithoutIndexedDB)",
+       "result": "missing: [\"storage\"], blocking"
+      },
+      {
+       "input": "the page",
+       "result": "names Chrome, Edge, Firefox and Safari current versions"
+      }
+     ]
+    },
+    {
+     "id": "S-SHELL-003-2",
+     "given": "a browser without WebGL 2",
+     "when": "opened",
+     "then": "it starts and says 3D is unavailable",
+     "examples": [
+      {
+       "input": "checkSupport(envWithoutWebGL2)",
+       "result": "missing: [\"3d\"], not blocking"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-004",
+   "title": "Help for every tool and where to get support",
+   "release": 1,
+   "objective": "In app/src/shell/pages/help.tsx add one short section per item type the person can open (what it is for and its three main actions, Polish and English) reachable at help/<type>, and a section \"Get support\" / \"Pomoc\" with the address for reporting problems (the project's GitHub issues).",
+   "module": "Shell",
+   "feature": "Every screen size",
+   "requirements": [
+    "SH-035"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/shell/pages/help.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-004-1",
+     "given": "the floor plan is open",
+     "when": "its help entry is chosen",
+     "then": "help about the floor plan is shown",
+     "examples": [
+      {
+       "input": "route help/myhouse.floorplan",
+       "result": "heading \"Floor plan\" with three actions"
+      },
+      {
+       "input": "every installed item type",
+       "result": "has a section"
+      }
+     ]
+    },
+    {
+     "id": "S-SHELL-004-2",
+     "given": "the help page",
+     "when": "it is scrolled to the end",
+     "then": "support is explained",
+     "examples": [
+      {
+       "input": "section \"Get support\"",
+       "result": "a link to report a problem"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-005",
+   "title": "Measure the largest project and warn before memory runs out",
+   "release": 1,
+   "objective": "Add projectSize(state) and LARGEST (items, elements, megabytes) to app/src/shell/support.ts, measured with a generated project and written in docs/dev/perf/largest-project.md. In app/src/shell/main.tsx show one warning when an opened project passes 80 % of it.",
+   "module": "Shell",
+   "feature": "Design tool basics",
+   "requirements": [
+    "SH-050"
+   ],
+   "depends_on": [
+    "SHELL-003"
+   ],
+   "target_files": [
+    "app/src/shell/support.ts",
+    "app/src/shell/main.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-005-1",
+     "given": "a generated project above 80 % of the limit",
+     "when": "it is opened",
+     "then": "the person is warned once",
+     "examples": [
+      {
+       "input": "projectSize(it) / LARGEST",
+       "result": "above 0.8"
+      },
+      {
+       "input": "the notice",
+       "result": "\"This project is close to the largest size the program handles\""
+      }
+     ]
+    },
+    {
+     "id": "S-SHELL-005-2",
+     "given": "the example house",
+     "when": "opened",
+     "then": "no warning",
+     "examples": [
+      {
+       "input": "notices",
+       "result": "none"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "ticket_id": "BUILD-001",
    "title": "Move the keyboard handling out of the plan editor",
    "release": 1,

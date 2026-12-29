@@ -345,9 +345,6 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/runtime/partUndo.test.ts, issue #712
 
-- SH-019 Redo kept across a reload. Redo steps survive a page reload. Some details wait for an owner decision, recorded in the issue.
-  Status: new
-  Source: issue #713
 
 - SH-020 Status bar after undo shows the right state. After an undo the status bar no longer shows the undone action.
   Status: built
@@ -465,9 +462,6 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/store/store.test.ts, issue #725
 
-- PF-002 Drafts survive a reload. Unsaved drafts survive a reload and are rebased when the version moved; conflicts offer keep mine / take theirs. With two people in a project, saving, discarding and restoring never take away the other person's changes; how this works is decided in design. Known fault: issue #924.
-  Status: change
-  Source: existing app/src/runtime/runtime.test.ts, issue #726, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV, issue #924
 
 - PF-003 Reload after a failed save never drops data silently. A reload or rebase after a failed save can silently lose an element (a window), a whole item (Finishes) or a whole workspace's contents, and then show "Saved". Split from #843 (Muse sightings 2026-12-14, feature sweep parts 3, 6 and 9).
   Status: built
@@ -491,9 +485,6 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/sdk/fuzz.test.ts, issue #728
 
-- PF-008 Conflicts detected per field. Draft rebase conflicts are found per field, not per part. Some details wait for an owner decision, recorded in the issue.
-  Status: new
-  Source: issue #729
 
 ##### Feature: Contracts and plugins
 
@@ -2769,6 +2760,15 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 - SH-037 A deleted workspace can be brought back for 30 days.
   Status: new
   Source: proposal
+- SH-019 Redo kept across a reload. Redo steps survive a page reload. Some details wait for an owner decision, recorded in the issue.
+  Status: new
+  Source: issue #713
+- PF-002 Drafts survive a reload. Unsaved drafts survive a reload and are rebased when the version moved; conflicts offer keep mine / take theirs. With two people in a project, saving, discarding and restoring never take away the other person's changes; how this works is decided in design. Known fault: issue #924.
+  Status: change
+  Source: existing app/src/runtime/runtime.test.ts, issue #726, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV, issue #924
+- PF-008 Conflicts detected per field. Draft rebase conflicts are found per field, not per part. Some details wait for an owner decision, recorded in the issue.
+  Status: new
+  Source: issue #729
 
 ### 3.4 Performance requirements
 - QP-001 On a mid-range phone and connection the first screen is usable within 2.5 seconds and an input answers within 200 milliseconds (75th percentile).
