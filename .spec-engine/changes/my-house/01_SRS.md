@@ -1,6 +1,6 @@
 # Software requirements specification: my-house
 
-29 December 2026. Step 5 of `LIFECYCLE.md`, reviewed once by a second AI and corrected. Changed after approval: the design tool checklist added 15 requirements (feature Design tool basics), awaiting approval. Built from [input.md](input.md), [research.md](research.md) and [questions.md](questions.md).
+29 December 2026. Step 5 of `LIFECYCLE.md`, reviewed once by a second AI and corrected. Changed after approval: the design tool checklist added the feature Design tool basics, and seven recommended behaviours for accounts, clashes and AI were written in; awaiting approval. Built from [input.md](input.md), [research.md](research.md) and [questions.md](questions.md).
 
 ## 1. Introduction
 
@@ -105,9 +105,9 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: new
   Source: issue #640, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV
 
-- WS-015 A view-only link opens a project without an invitation or an account; whoever opens it can only look, and the owner can switch the link off at any time.
+- WS-015 A view-only link opens a project without an invitation or an account; whoever opens it can only look, and the owner can switch the link off at any time. The link shows drawings only; files and comments only when the owner switches them on.
   Status: change
-  Source: issue #665, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV
+  Source: issue #665, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV, proposal
 
 - WS-016 Owner's house link. The owner's house opens from a private link once per version; the link is taken out of the address bar. To be retired in the public product: it serves one person.
   Status: change
@@ -253,7 +253,7 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: new
   Source: proposal
 
-- WS-049 When two changes clash, neither is lost silently: both people see the result and can undo their own change.
+- WS-049 When two changes clash, neither is lost silently: both people see the result and can undo their own change. The first change the server accepts stays; the second person is shown both and chooses. Offline changes that no longer fit are listed for the person and never dropped.
   Status: new
   Source: proposal
 
@@ -264,6 +264,10 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 - WS-051 The project owner invites people, gives each a role and can remove them.
   Status: new
   Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV, issue #755
+
+- WS-052 A person removed from a project gets no more updates, and their local copy is deleted when their device next connects.
+  Status: new
+  Source: proposal
 
 #### Core: Shell
 
@@ -329,9 +333,9 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: change
   Source: existing app/src/shell/editMode.test.ts, issue #708, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV
 
-- SH-015 Save / Don't save / Cancel. Leaving, switching to View or closing with unsaved changes asks Save / Don't save / Cancel; Don't save undoes the session. With two people in a project, saving, discarding and restoring never take away the other person's changes; how this works is decided in design.
+- SH-015 Save / Don't save / Cancel. Leaving, switching to View or closing with unsaved changes asks Save / Don't save / Cancel; Don't save undoes the session. With two people in a project, saving, discarding and restoring never take away the other person's changes; how this works is decided in design. A shared project has no Don't save: every accepted change is saved and history is the way back.
   Status: change
-  Source: existing app/src/shell/editMode.test.ts, issue #709, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV
+  Source: existing app/src/shell/editMode.test.ts, issue #709, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV, proposal
 
 - SH-016 Return to an item in the mode the user left. Coming back to an item the user was editing does not drop them into View each time; "Unsaved changes" never shows right after saving. Some details wait for an owner decision, recorded in the issue.
   Status: new
@@ -603,6 +607,10 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: new
   Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV
 
+- PF-057 When the application's address changes, a person moves the projects stored in their browser to the new address in one step; the old address stays for several months.
+  Status: new
+  Source: proposal
+
 ##### Feature: Paid extras
 
 - PF-025 Drawing, viewing and keeping a project are free. AI use and other costly use are paid. Which features are paid and the prices are an open owner decision before the paid release.
@@ -610,6 +618,14 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV, proposal
 
 - PF-026 A person sees what is free, what is paid and what they have used before they are charged, and can cancel; a failed or cancelled payment never removes their projects.
+  Status: new
+  Source: proposal
+
+- PF-058 A free account gets a small one-time trial of the assistant, without AI pictures, within the owner's monthly AI budget of 5 US dollars.
+  Status: new
+  Source: proposal
+
+- PF-059 Paid AI use is bought as credit in packs of at least 5 US dollars.
   Status: new
   Source: proposal
 
@@ -735,7 +751,7 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: new
   Source: proposal
 
-- PF-055 Projects that already exist in a browser can be moved into an account with nothing lost.
+- PF-055 Projects that already exist in a browser can be moved into an account with nothing lost. The browser copy stays as a read-only backup with a delete button.
   Status: new
   Source: proposal
 
@@ -2802,7 +2818,7 @@ The service is watched, backed up and costed with a limit (see Platform). Buildi
 Built requirements: the existing tests and the closed issues; they were not re-tested for this document. Drawing functions are tested on computer, tablet and phone. New and changed requirements: scripted tests written before the code (step 11), measurement for speed and availability, tester agents and the owner for use by a first-time user.
 
 ## 5. Supporting information
-Counts: 612 requirements in 3.2: 324 built, 33 to change, 255 new. 59 name a proposal of the architect among their sources.
+Counts: 616 requirements in 3.2: 324 built, 33 to change, 259 new. 65 name a proposal of the architect among their sources.
 
 How it was made: requirements with an issue number were taken by script from the atomic backlog items (title and behaviour text), so their wording is the issue's and was not rewritten one by one. "Built" means the issue is closed, not that the behaviour was re-checked. 54 bug issues are open. Those found to contradict a built requirement are named on it; the others were not matched one by one, and step 7 covers each of them.
 
