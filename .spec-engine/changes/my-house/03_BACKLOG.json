@@ -1915,7 +1915,7 @@
    "ticket_id": "BUILD-028",
    "title": "Walking at eye height: movement and walls",
    "release": 1,
-   "objective": "Write app/src/types/model/editor/walk.ts with walkStep(position, heading, move, level), which moves a person 1.6 m above the storey floor, stops them 200 mm before walls and lets them through door openings.",
+   "objective": "Write app/src/types/model/editor/walk.ts with walkStep(position, heading, move, level), which moves a person 1.6 m above the storey floor, stops them 200 mm before walls and lets them through door openings. In app/src/types/model/editor/useModelViewer.ts add a walk mode that puts the camera at those positions and moves with the arrow keys, W A S D or a drag.",
    "module": "Building",
    "feature": "3D model view",
    "requirements": [
@@ -1925,6 +1925,7 @@
     "BUILD-008"
    ],
    "target_files": [
+    "app/src/types/model/editor/useModelViewer.ts",
     "app/src/types/model/editor/walk.ts"
    ],
    "new_files": [
@@ -1968,7 +1969,7 @@
    "ticket_id": "BUILD-029",
    "title": "Walk through the house in 3D",
    "release": 1,
-   "objective": "In app/src/types/model/editor/useModelViewer.ts add a walk mode that puts the camera at walkStep positions and moves with the arrow keys, W A S D or a drag; in app/src/types/model/editor/ModelOverlays.tsx add the button \"Walk\" / \"Spacer\" and \"Leave walk\".",
+   "objective": "In app/src/types/model/editor/ModelOverlays.tsx add the button \"Walk\" / \"Spacer\" that turns on the viewer's walk mode and \"Leave walk\" that returns to the previous view.",
    "module": "Building",
    "feature": "3D model view",
    "requirements": [
@@ -1979,7 +1980,6 @@
     "BUILD-028"
    ],
    "target_files": [
-    "app/src/types/model/editor/useModelViewer.ts",
     "app/src/types/model/editor/ModelOverlays.tsx"
    ],
    "new_files": [],
