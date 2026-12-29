@@ -148,7 +148,8 @@ It has no accounts, no sync between devices, no sharing with roles, no DXF, IFC 
 - Usable area counts halls and corridors; garage entrance at least 2.60 m; boundary distances wall by wall; unverified regulation numbers stay marked "verify" (`HANDOVER.md`).
 - Size budgets: boot at most 320 KB compressed, each item type at most 28 KB (`HANDOVER.md`).
 - Map copies are stored only from open data; Google is live view only (`HANDOVER.md`).
-- AI features use the owner's own keys, kept in the browser.
+- AI runs only through the service's account and limits; a person's own AI keys are not used (owner, 29 December 2026, `questions.md` Q-10). This replaces
+  the earlier rule that AI features use the owner's own keys, kept in the browser.
 
 ## 7. Tried, replaced or rejected
 
@@ -597,3 +598,15 @@ All 360 open issues on 29 December 2026. Marks: bug; ? = waits for an owner deci
 - Counts in section 4 come from issue titles and labels, not from checking the behaviour.
 - Project chats and notes of earlier sessions were read in part; thread contents mostly not. The chat of the zohelo project could not be read.
 - Personal data of the owner is left out on purpose, since the repository is public.
+
+## 12. Findings from reading the code
+
+Added 29 December 2026, after the review above. Read at commit b5eb37d: the Installations and Building code. The other modules are not read yet, so step
+2.1 is only partly done. These faults were seen in the code and not reproduced in the running app. Nothing is repaired here; they are input for the
+specification.
+
+- **Splitting a wall** does not move an opening placed from a room corner: it stays on the first piece even when it lies past the cut
+  (`floorplan.splitWall` in `app/src/types/floorplan/commands.impl.ts`).
+- **Deleting a wall** keeps annotations bound to its faces, which then point at a wall that no longer exists (`floorplan.deleteElements`, same file).
+- **A wide door is drawn as a garage door** in 3D: any door 2200 mm or wider becomes a solid panel, so a wide terrace door would too (`isGarageDoor` in
+  `app/src/types/model/scene3d.ts`).
