@@ -4082,6 +4082,382 @@
    ]
   },
   {
+   "ticket_id": "CORE-035",
+   "title": "The diagram draws every link the table lists",
+   "release": 1,
+   "objective": "In app/src/shell/pages/Dependencies.tsx draw a wire also between two cards of the same column (today it is skipped), routed beside the cards. Loops are never drawn.",
+   "module": "Workspace",
+   "feature": "Dependencies",
+   "requirements": [
+    "WS-030"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/shell/pages/Dependencies.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-035-1",
+     "given": "a new house: floor plan -> building model -> room schedule, model and schedule in the same column",
+     "when": "the diagram is shown",
+     "then": "both links are drawn",
+     "examples": [
+      {
+       "input": "wires in the diagram",
+       "result": "two, matching the table \"Uses\" column"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-050",
+   "title": "A screen that fails to load says so and offers to retry",
+   "release": 1,
+   "objective": "In app/src/shell/main.tsx wrap lazily loaded pages so that a failed load shows \"This page could not be loaded\" with \"Try again\", instead of an empty window.",
+   "module": "Shell",
+   "feature": "Every screen size",
+   "requirements": [
+    "SH-034"
+   ],
+   "depends_on": [
+    "SHELL-013"
+   ],
+   "target_files": [
+    "app/src/shell/main.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-050-1",
+     "given": "the network is off and Settings is opened for the first time",
+     "when": "its code cannot be loaded",
+     "then": "the person is told and can retry",
+     "examples": [
+      {
+       "input": "the screen",
+       "result": "message and \"Try again\"; navigation still works"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "PLAT-012",
+   "title": "Measure first screen and input delay on a mid-range phone",
+   "release": 1,
+   "objective": "Write app/scripts/phone-speed.mjs, run by \"npm run phone-speed\" (app/package.json): with 4x CPU slowdown and a fast 4G network, it loads the built app and a plan several times and fails when the 75th percentile of first usable screen exceeds 2500 ms or of input answer exceeds 200 ms.",
+   "module": "Platform",
+   "feature": "Performance budgets",
+   "requirements": [
+    "QP-001"
+   ],
+   "depends_on": [
+    "PLAT-001"
+   ],
+   "target_files": [
+    "app/package.json",
+    "app/scripts/phone-speed.mjs"
+   ],
+   "new_files": [
+    "app/scripts/phone-speed.mjs"
+   ],
+   "started_by": [
+    "app/package.json"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PLAT-012-1",
+     "given": "the built app",
+     "when": "the script runs",
+     "then": "it reports both numbers and fails when over",
+     "examples": [
+      {
+       "input": "npm run phone-speed",
+       "result": "two lines with p75 values; exit 1 when over budget"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "PLAT-013",
+   "title": "Show keyboard focus on the bathroom and kitchen drawing",
+   "release": 1,
+   "objective": "In app/src/sdk/ui/interiors/interiors.css draw the focus ring of .ik-root inside the element (WCAG 2.2 AA; known faults are listed in docs/dev/a11y/a11y-baseline.json).",
+   "module": "Platform",
+   "feature": "Contracts and plugins",
+   "requirements": [
+    "QU-001"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/sdk/ui/interiors/interiors.css"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PLAT-013-1",
+     "given": "the screen used with a keyboard or screen reader",
+     "when": "the accessibility check runs",
+     "then": "these faults are gone",
+     "examples": [
+      {
+       "input": "Tab to the drawing",
+       "result": "a visible ring"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-051",
+   "title": "Show keyboard focus on switches and selected entries",
+   "release": 1,
+   "objective": "In app/src/shell/css/chrome.css keep the focus ring on .is-on, .is-selected and [aria-current] buttons, whose shadow replaces it today (WCAG 2.2 AA; known faults are listed in docs/dev/a11y/a11y-baseline.json).",
+   "module": "Shell",
+   "feature": "Every screen size",
+   "requirements": [
+    "QU-001"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/shell/css/chrome.css"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-051-1",
+     "given": "the screen used with a keyboard or screen reader",
+     "when": "the accessibility check runs",
+     "then": "these faults are gone",
+     "examples": [
+      {
+       "input": "Tab to the selected option of a switch",
+       "result": "a visible ring"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-036",
+   "title": "Connection editor pane and buttons work by keyboard",
+   "release": 1,
+   "objective": "In app/src/shell/canvas/CanvasParts.tsx make the scrolling pane focusable, the \"Connect to…\" buttons at least 24 px, and each card's spoken name start with its visible text (WCAG 2.2 AA; known faults are listed in docs/dev/a11y/a11y-baseline.json).",
+   "module": "Workspace",
+   "feature": "Dependencies",
+   "requirements": [
+    "QU-001"
+   ],
+   "depends_on": [
+    "CORE-006",
+    "CORE-006"
+   ],
+   "target_files": [
+    "app/src/shell/canvas/CanvasParts.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-036-1",
+     "given": "the screen used with a keyboard or screen reader",
+     "when": "the accessibility check runs",
+     "then": "these faults are gone",
+     "examples": [
+      {
+       "input": "check rules scrollable-region-focusable, target-size, label-content-name-mismatch",
+       "result": "no finding"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-037",
+   "title": "Dependency and stage buttons are named as they read",
+   "release": 1,
+   "objective": "In app/src/shell/pages/Dependencies.tsx make each button's spoken name start with its visible text (WCAG 2.2 AA; known faults are listed in docs/dev/a11y/a11y-baseline.json).",
+   "module": "Workspace",
+   "feature": "Dependencies",
+   "requirements": [
+    "QU-001"
+   ],
+   "depends_on": [
+    "CORE-035"
+   ],
+   "target_files": [
+    "app/src/shell/pages/Dependencies.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-037-1",
+     "given": "the screen used with a keyboard or screen reader",
+     "when": "the accessibility check runs",
+     "then": "these faults are gone",
+     "examples": [
+      {
+       "input": "check rule label-content-name-mismatch on deps and deps-table",
+       "result": "no finding"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-038",
+   "title": "Stage chips are named as they read",
+   "release": 1,
+   "objective": "In app/src/shell/pages/project.tsx make each stage button's spoken name start with its visible text (WCAG 2.2 AA; known faults are listed in docs/dev/a11y/a11y-baseline.json).",
+   "module": "Workspace",
+   "feature": "Stages",
+   "requirements": [
+    "QU-001"
+   ],
+   "depends_on": [
+    "CORE-031"
+   ],
+   "target_files": [
+    "app/src/shell/pages/project.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-038-1",
+     "given": "the screen used with a keyboard or screen reader",
+     "when": "the accessibility check runs",
+     "then": "these faults are gone",
+     "examples": [
+      {
+       "input": "check rule label-content-name-mismatch on the workspace page",
+       "result": "no finding"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-052",
+   "title": "One quiet banner when a change needs a decision",
+   "release": 1,
+   "objective": "In app/src/shell/notify/PartBanner.tsx show at most one banner for a part, the newest decision, with \"+N more in Notifications\", lying over the top of the drawing (app/src/shell/css/editor.css) so that the drawing does not move down.",
+   "module": "Shell",
+   "feature": "Notifications and undo",
+   "requirements": [
+    "WS-033"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/shell/notify/PartBanner.tsx",
+    "app/src/shell/css/editor.css"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-052-1",
+     "given": "three decisions raised about one part",
+     "when": "the part is opened",
+     "then": "one banner is shown and the drawing does not move",
+     "examples": [
+      {
+       "input": "banners",
+       "result": "one, \"+2 more in Notifications\""
+      },
+      {
+       "input": "canvas top position",
+       "result": "the same as without a banner"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-053",
+   "title": "Compare shows names, not codes",
+   "release": 1,
+   "objective": "Write app/src/shell/editor/compareNames.ts that turns an output name and an element key into plain words (a room's name, \"Wall 3\", \"Window 180 x 155\"), and use it in app/src/shell/editor/CompareView.tsx.",
+   "module": "Shell",
+   "feature": "View and Edit mode",
+   "requirements": [
+    "WS-038"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/shell/editor/CompareView.tsx",
+    "app/src/shell/editor/compareNames.ts"
+   ],
+   "new_files": [
+    "app/src/shell/editor/compareNames.ts"
+   ],
+   "started_by": [
+    "app/src/shell/editor/CompareView.tsx"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-053-1",
+     "given": "two versions of a plan where room \"Salon\" changed",
+     "when": "they are compared",
+     "then": "the list speaks in names",
+     "examples": [
+      {
+       "input": "the changed line",
+       "result": "\"changed Salon\", no \"R01\" and no \"geometry\" code"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "ticket_id": "BUILD-001",
    "title": "Move the keyboard handling out of the plan editor",
    "release": 1,
@@ -5114,7 +5490,7 @@
    "ticket_id": "BUILD-022",
    "title": "Ask for the roof shape when the first storey is drawn",
    "release": 1,
-   "objective": "Write app/src/types/floorplan/editor/roofPrompt.ts with shouldAskRoof(state), true when the lowest storey has a closed outline, the person has just left wall drawing, the house has no roof and has not answered before. In app/src/types/floorplan/editor/EditorPanels.tsx show a small prompt \"Dach?\" / \"Roof?\" with Flat, Gable, Hip and \"Not now\". A shape adds that roof to the building model as one undo step; \"Not now\" adds nothing and is remembered for this house.",
+   "objective": "Write app/src/types/floorplan/editor/roofPrompt.ts with shouldAskRoof(state), true when the lowest storey has a closed outline, the person has just left wall drawing, the house has no roof and has not answered before, and never for a single room's own plan. In app/src/types/floorplan/editor/EditorPanels.tsx show a small prompt \"Dach?\" / \"Roof?\" with Flat, Gable, Hip and \"Not now\". A shape adds that roof to the building model as one undo step; \"Not now\" adds nothing and is remembered for this house.",
    "module": "Building",
    "feature": "Roofs",
    "requirements": [
@@ -8518,6 +8894,437 @@
       {
        "input": "press once or type a value",
        "result": "the position changes by that amount; one undo restores it"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "BUILD-053",
+   "title": "Opening sizes are not kept unless asked",
+   "release": 1,
+   "objective": "In app/src/types/floorplan/editor/planTools.ts, leaving the door or window tool returns its sill and height to the chosen catalogue size; in app/src/types/floorplan/editor/PropsPane.tsx the tool options get a switch \"Keep this size\".",
+   "module": "Building",
+   "feature": "Doors and windows",
+   "requirements": [
+    "BL-031"
+   ],
+   "depends_on": [
+    "BUILD-007",
+    "BUILD-041"
+   ],
+   "target_files": [
+    "app/src/types/floorplan/editor/planTools.ts",
+    "app/src/types/floorplan/editor/PropsPane.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-053-1",
+     "given": "a window tool where height 1800 was typed",
+     "when": "the tool is left and chosen again",
+     "then": "the catalogue size is back",
+     "examples": [
+      {
+       "input": "height field",
+       "result": "the catalogue height"
+      },
+      {
+       "input": "with \"Keep this size\" on, leave and return",
+       "result": "1800"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "BUILD-054",
+   "title": "The storey panel shows what a home designer needs first",
+   "release": 1,
+   "objective": "In app/src/types/floorplan/editor/PropsPane.tsx keep storey name and clear height in the first view; move floor level, slab thickness, wall top and plan north under \"More settings\", and name them plainly: \"Floor height above ground (FFL)\".",
+   "module": "Building",
+   "feature": "Storeys and heights",
+   "requirements": [
+    "SH-030",
+    "SH-031"
+   ],
+   "depends_on": [
+    "BUILD-053"
+   ],
+   "target_files": [
+    "app/src/types/floorplan/editor/PropsPane.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-054-1",
+     "given": "a floor plan with nothing selected",
+     "when": "Properties is opened",
+     "then": "only the everyday values are first, and terms are explained",
+     "examples": [
+      {
+       "input": "main fields",
+       "result": "Storey name, Clear height"
+      },
+      {
+       "input": "More settings",
+       "result": "Floor height above ground (FFL), Slab thickness, Wall top, Plan north, each editable"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "BUILD-055",
+   "title": "The building model panel uses plain words first",
+   "release": 1,
+   "objective": "In app/src/types/model/editor/PropsPane.tsx keep everyday values first, move technical ones under \"More settings\", and give every professional term (eaves, ridge, overhang, knee wall) a short explanation where it appears.",
+   "module": "Building",
+   "feature": "Roofs",
+   "requirements": [
+    "SH-030",
+    "SH-031"
+   ],
+   "depends_on": [
+    "BUILD-044"
+   ],
+   "target_files": [
+    "app/src/types/model/editor/PropsPane.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-055-1",
+     "given": "a selected roof",
+     "when": "Properties is opened",
+     "then": "terms are explained and technical values are one step away",
+     "examples": [
+      {
+       "input": "\"Overhang\" field",
+       "result": "has the hint \"How far the roof sticks out past the wall\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "INT-012",
+   "title": "Tile settings show the simple choices first",
+   "release": 1,
+   "objective": "In app/src/types/cladding/editor/PropsPane.tsx show tile, joint colour and start point first; put offsets, cuts and waste under \"More settings\" with plain explanations.",
+   "module": "Interior",
+   "feature": "Room start",
+   "requirements": [
+    "SH-030",
+    "SH-031"
+   ],
+   "depends_on": [
+    "INT-008"
+   ],
+   "target_files": [
+    "app/src/types/cladding/editor/PropsPane.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-INT-012-1",
+     "given": "a wall with tiles",
+     "when": "Properties is opened",
+     "then": "the simple choices are first",
+     "examples": [
+      {
+       "input": "main fields",
+       "result": "at most six: tile, pattern, joint colour, start point"
+      },
+      {
+       "input": "More settings",
+       "result": "all other fields, unchanged"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "BUILD-056",
+   "title": "Guide a first room with a door and a window",
+   "release": 1,
+   "objective": "In app/src/types/floorplan/editor/EditorPanels.tsx, after the first room exists, show a small dismissible next step: \"Add a door\", then \"Add a window\", each starting its tool.",
+   "module": "Building",
+   "feature": "Rooms",
+   "requirements": [
+    "QU-003"
+   ],
+   "depends_on": [
+    "BUILD-003",
+    "BUILD-049"
+   ],
+   "target_files": [
+    "app/src/types/floorplan/editor/EditorPanels.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-056-1",
+     "given": "a new plan where one room was just created",
+     "when": "the person follows the prompts",
+     "then": "the room has a door and a window",
+     "examples": [
+      {
+       "input": "prompt after the room",
+       "result": "\"Add a door\""
+      },
+      {
+       "input": "after the door",
+       "result": "\"Add a window\""
+      },
+      {
+       "input": "after the window or dismiss",
+       "result": "no prompt"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "INT-013",
+   "title": "Show keyboard focus on the finishes drawing",
+   "release": 1,
+   "objective": "In app/src/types/cladding/cladding.css draw the focus ring of .cl-root inside the element (WCAG 2.2 AA; known faults are listed in docs/dev/a11y/a11y-baseline.json).",
+   "module": "Interior",
+   "feature": "Room start",
+   "requirements": [
+    "QU-001"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/types/cladding/cladding.css"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-INT-013-1",
+     "given": "the screen used with a keyboard or screen reader",
+     "when": "the accessibility check runs",
+     "then": "these faults are gone",
+     "examples": [
+      {
+       "input": "Tab to the drawing",
+       "result": "a visible ring"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "LAND-009",
+   "title": "Site map focus is visible and not covered",
+   "release": 1,
+   "objective": "In app/src/types/site/site.css make the focus ring of .st-map visible and keep .st-start from covering the focused drawing (WCAG 2.2 AA; known faults are listed in docs/dev/a11y/a11y-baseline.json).",
+   "module": "Land",
+   "feature": "Land items family",
+   "requirements": [
+    "QU-001"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/types/site/site.css"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-LAND-009-1",
+     "given": "the screen used with a keyboard or screen reader",
+     "when": "the accessibility check runs",
+     "then": "these faults are gone",
+     "examples": [
+      {
+       "input": "Tab to the map at 1440 and 390 px",
+       "result": "ring visible, nothing over it"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "LAND-010",
+   "title": "Site property list is valid for screen readers",
+   "release": 1,
+   "objective": "In app/src/types/site/ui/PropsPane.tsx put only terms and descriptions inside the dl (WCAG 2.2 AA; known faults are listed in docs/dev/a11y/a11y-baseline.json).",
+   "module": "Land",
+   "feature": "Land items family",
+   "requirements": [
+    "QU-001"
+   ],
+   "depends_on": [
+    "LAND-001"
+   ],
+   "target_files": [
+    "app/src/types/site/ui/PropsPane.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-LAND-010-1",
+     "given": "the screen used with a keyboard or screen reader",
+     "when": "the accessibility check runs",
+     "then": "these faults are gone",
+     "examples": [
+      {
+       "input": "check rule definition-list",
+       "result": "no finding"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "FILES-006",
+   "title": "Survey table has a correct structure",
+   "release": 1,
+   "objective": "In app/src/types/survey/editor.tsx give the element with class sv-table the children its role requires, or remove the role (WCAG 2.2 AA; known faults are listed in docs/dev/a11y/a11y-baseline.json).",
+   "module": "Files",
+   "feature": "Measurements",
+   "requirements": [
+    "QU-001"
+   ],
+   "depends_on": [
+    "FILES-003"
+   ],
+   "target_files": [
+    "app/src/types/survey/editor.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-FILES-006-1",
+     "given": "the screen used with a keyboard or screen reader",
+     "when": "the accessibility check runs",
+     "then": "these faults are gone",
+     "examples": [
+      {
+       "input": "check rule aria-required-children",
+       "result": "no finding"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "DOCS-007",
+   "title": "Sheet move buttons are named as they read",
+   "release": 1,
+   "objective": "In app/src/types/sheet/editor/SheetEditor.tsx make the move up and down buttons' spoken names match their visible text (WCAG 2.2 AA; known faults are listed in docs/dev/a11y/a11y-baseline.json).",
+   "module": "Documents",
+   "feature": "Sheets and print",
+   "requirements": [
+    "QU-001"
+   ],
+   "depends_on": [
+    "DOCS-006"
+   ],
+   "target_files": [
+    "app/src/types/sheet/editor/SheetEditor.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-DOCS-007-1",
+     "given": "the screen used with a keyboard or screen reader",
+     "when": "the accessibility check runs",
+     "then": "these faults are gone",
+     "examples": [
+      {
+       "input": "check rule label-content-name-mismatch on sheet",
+       "result": "no finding"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "BUILD-057",
+   "title": "A room's 3D view opens cut open",
+   "release": 1,
+   "objective": "In app/src/types/model/index.ts, a building model created as the 3D layer of a room starts with the cutaway at 1600 mm, whichever way it is made. A person who turns the cutaway off keeps it off.",
+   "module": "Building",
+   "feature": "3D model view",
+   "requirements": [
+    "BL-123"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/types/model/index.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-057-1",
+     "given": "a model created as a room's layer",
+     "when": "it is opened",
+     "then": "the inside of the room is visible",
+     "examples": [
+      {
+       "input": "create() with the room layer setting",
+       "result": "cut_mm 1600"
+      },
+      {
+       "input": "create() for a house",
+       "result": "cut_mm null"
       }
      ]
     }

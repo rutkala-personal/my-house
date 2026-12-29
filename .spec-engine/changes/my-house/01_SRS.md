@@ -155,7 +155,7 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Source: existing app/src/shell/stages/overview.test.ts, issue #647
 
 - WS-027 Construction stage slicer. A top-bar slicer per workspace filters views, quantities and costs by construction stage; the plan fades other stages. Known fault: issue #883.
-  Status: change
+  Status: built
   Source: existing app/src/sdk/stageFilter.ts, issue #648, issue #883
 
 - WS-028 One word for design stage vs construction stage. The old design-stage strip and the construction stages do not compete for the word "Stage". Some details wait for an owner decision, recorded in the issue.
@@ -307,8 +307,8 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Source: existing app/src/shell/editor/v2/v2.test.tsx, issue #704
 
 - SH-011 Basic and Pro. Basic shows up to six main fields per selection; Pro adds technical data and gates no command.
-  Status: change
-  Source: issue #705
+  Status: built
+  Source: existing app/src/sdk/conformance.test.ts, issue #705
 
 - SH-012 Full screen with an exit button. View › Full screen hides chrome and shows an Exit button; Ctrl F1 collapses the ribbon.
   Status: built
@@ -321,7 +321,7 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 ##### Feature: View and Edit mode
 
 - SH-014 Items open in View mode, edits only in Edit. Items open read-only (Review/View/Item tabs); Edit enables editing with Save (Ctrl S); new and empty items open in Edit. With two people in a project, saving, discarding and restoring never take away the other person's changes; how this works is decided in design.
-  Status: change
+  Status: built
   Source: existing app/src/shell/editMode.test.ts, issue #708, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV
 
 - SH-015 Save / Don't save / Cancel. Leaving, switching to View or closing with unsaved changes asks Save / Don't save / Cancel; Don't save undoes the session. With two people in a project, saving, discarding and restoring never take away the other person's changes; how this works is decided in design. A shared project has no Don't save: every accepted change is saved and history is the way back.
@@ -501,8 +501,8 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Source: existing app/src/types/floorplan/editor/editor.test.ts, issue #736
 
 - PF-016 Trim the boot bundle by 5–10 KB. The boot bundle gets back well under its budget, so item calculations can grow again without each PR having to squeeze bytes. The first candidate is a lazy-compute mechanism in the SDK, so heavy output code (sections, drawings, rule tables) loads after startup. The rest come from the per-file list node docs/dev/perf/boot-cost.mjs app/dist --files.
-  Status: new
-  Source: issue #839
+  Status: built
+  Source: existing docs/dev/perf/bundle-size.mjs, issue #839
 
 ##### Feature: Quality gates
 
@@ -1131,8 +1131,8 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Source: existing app/src/types/floorplan/reference.test.ts, issue #348
 
 - BL-008 Show which side the wall will be drawn on. While drawing, the preview shows the side the wall body will take relative to the line.
-  Status: new
-  Source: issue #349
+  Status: built
+  Source: existing app/src/types/floorplan/drawing.test.ts, issue #349
 
 - BL-009 Slanted (general) walls. Walls can run at any angle; a slanted wall drawn face to face keeps its direction and joins both walls.
   Status: built
@@ -1197,7 +1197,7 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Source: existing app/src/types/floorplan/editor/PropsPane.tsx, issue #363
 
 - BL-024 Wall types have one owner across storeys. The lowest house floor plan owns the wall types; storeys above read them and edits are routed to the owner. Known fault: issue #894.
-  Status: change
+  Status: built
   Source: existing app/src/runtime/walltypes-shared.test.ts, issue #364, issue #894
 
 - BL-025 Insulation grows outward when thickened. Thickening the insulation of an exterior wall moves its outer face, not the room face.
@@ -1209,8 +1209,8 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Source: issue #366
 
 - BL-027 Wall type dropdown stays on screen. The wall type list opens within the window.
-  Status: new
-  Source: issue #367
+  Status: built
+  Source: existing app/src/types/floorplan/editor/PropsPane.tsx, issue #367
 
 - BL-028 Change the finish or another non-core layer of one wall side. Besides insulation, the finish, membrane or air gap on one side of a wall can have its own thickness.
   Status: built
@@ -1275,8 +1275,8 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Source: issue #381
 
 - BL-043 Bathroom door is not an entrance door. A 0.90 m door into a bathroom is not checked against entrance-door rules.
-  Status: new
-  Source: issue #382
+  Status: built
+  Source: existing app/src/engine/rules.test.ts, issue #382
 
 ##### Feature: Rooms
 
@@ -1427,8 +1427,8 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Source: existing app/src/types/floorplan/editor/drafts.test.ts, issue #414
 
 - BL-079 Ctrl+A selects all elements, not the page. Ctrl+A in the canvas selects all elements of the plan.
-  Status: new
-  Source: issue #415
+  Status: built
+  Source: existing app/src/types/floorplan/editor/editor.test.ts, issue #415
 
 - BL-080 On-object actions per selection. Walls, doors, windows and multi-selections get at most four on-object actions, each one undoable command.
   Status: built
@@ -1465,8 +1465,8 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Source: existing app/src/types/floorplan/editor/rescale.test.ts, issue #420
 
 - BL-088 Pan while tracing. The view can be panned while tracing without starting a selection box.
-  Status: new
-  Source: issue #421
+  Status: built
+  Source: existing app/src/sdk/ui/CanvasView.tsx, issue #421
 
 ##### Feature: Roofs
 
@@ -2708,8 +2708,8 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: new
   Source: proposal
 - SH-040 Several objects can be selected by clicks or by a box and then moved, changed or deleted together.
-  Status: new
-  Source: proposal
+  Status: built
+  Source: existing app/src/types/floorplan/editor/editor.test.ts, proposal
 - SH-041 Objects can be copied, pasted and duplicated inside a drawing and between drawings.
   Status: new
   Source: proposal
@@ -2720,8 +2720,8 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: new
   Source: proposal
 - SH-045 A right click or a long press on an object opens the commands that fit it.
-  Status: new
-  Source: proposal
+  Status: built
+  Source: existing app/src/types/floorplan/editor/chrome.test.tsx, proposal
 - SH-047 A palm resting on the screen does not draw while a pen is used.
   Status: new
   Source: proposal
