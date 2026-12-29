@@ -9,6 +9,11 @@ name: Import backlog
 
 on:
   workflow_dispatch:
+    inputs:
+      first:
+        description: Only the first N entries, for a trial (empty for all)
+        type: string
+        default: ""
   push:
     branches: [main]
     paths: [.spec-engine/changes/my-house/03_BACKLOG.json]
@@ -57,9 +62,14 @@ jobs:
           APP_TOKEN: ${{ steps.app.outputs.token }}
           APP_LOGIN: ${{ steps.app.outputs.app-slug }}[bot]
           ISSUE_TYPE: Task
+          FIRST: ${{ inputs.first }}
         run: |
           set -euo pipefail
           export LINE_ACCOUNTS="$RUNNER_TEMP/line/agents.json"
+          if [ -n "$FIRST" ]; then
+            jq --argjson n "$FIRST" '.tickets |= .[:$n]' "$BACKLOG" > "$RUNNER_TEMP/first.json"
+            BACKLOG="$RUNNER_TEMP/first.json"
+          fi
           # One round makes at most 60 issues; the pause keeps the run under GitHub's limits.
           for round in $(seq 1 10); do
             [ "$round" = 1 ] || sleep 90
