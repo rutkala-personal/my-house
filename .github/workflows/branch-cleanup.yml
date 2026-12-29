@@ -1,0 +1,19 @@
+# Deletes the branch of a merged pull request, and on Mondays merged branches that were left behind. Never touched: main,
+# branches of open pull requests, branches with newer commits. The script is shared by all repositories:
+# https://github.com/rutkala-lab/spec-engine-template/blob/main/safety/README.md
+name: Branch cleanup
+on:
+  pull_request:
+    types: [closed]
+  schedule:
+    - cron: '23 4 * * 1' # Mondays: every merged branch that was left behind
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: read
+jobs:
+  cleanup:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: rutkala-lab/spec-engine-template/safety/branch-cleanup@2197c4e69c2e68eb4f565010d848643713b3b63d # v1.0.0 of the safety set
