@@ -1,6 +1,6 @@
 # Software requirements specification: my-house
 
-29 December 2026. Step 5 of `LIFECYCLE.md`, reviewed once by a second AI and corrected. Built from [input.md](input.md), [research.md](research.md) and [questions.md](questions.md).
+29 December 2026. Step 5 of `LIFECYCLE.md`, reviewed once by a second AI and corrected. Changed after approval: the design tool checklist added 15 requirements (feature Design tool basics), awaiting approval. Built from [input.md](input.md), [research.md](research.md) and [questions.md](questions.md).
 
 ## 1. Introduction
 
@@ -424,6 +424,68 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Source: R-45
 
 - SH-035 Each tool screen has a help entry that explains that tool, and there is one page saying how to get support.
+  Status: new
+  Source: proposal
+
+##### Feature: Design tool basics
+
+- SH-036 Work is stored without pressing a save button, and the program always shows whether the latest change is stored on this device and, with an account, on the server.
+  Status: new
+  Source: proposal
+
+- SH-037 A deleted workspace can be brought back for 30 days.
+  Status: new
+  Source: proposal
+
+- SH-038 Every drawing can be moved around and zoomed, and all of it shown in one step (Fit all).
+  Status: built
+  Source: existing app/src/types/floorplan/editor/Editor.tsx, proposal
+
+- SH-039 A grid can be shown on a drawing, and what is drawn can be made to keep to it.
+  Status: new
+  Source: proposal
+
+- SH-040 Several objects can be selected by clicks or by a box and then moved, changed or deleted together.
+  Status: new
+  Source: proposal
+
+- SH-041 Objects can be copied, pasted and duplicated inside a drawing and between drawings.
+  Status: new
+  Source: proposal
+
+- SH-042 Objects can be grouped, handled as one and ungrouped.
+  Status: new
+  Source: proposal
+
+- SH-043 Selected objects can be lined up or spaced evenly in one step.
+  Status: new
+  Source: proposal
+
+- SH-044 The person can open a list of all keyboard shortcuts.
+  Status: built
+  Source: existing app/src/sdk/ui/Overlays.tsx, proposal
+
+- SH-045 A right click or a long press on an object opens the commands that fit it.
+  Status: new
+  Source: proposal
+
+- SH-046 A command is found by typing its name.
+  Status: built
+  Source: existing app/src/shell/chrome.tsx, proposal
+
+- SH-047 A palm resting on the screen does not draw while a pen is used.
+  Status: new
+  Source: proposal
+
+- SH-048 A person can choose a light or a dark screen.
+  Status: new
+  Source: proposal
+
+- SH-049 The program states which browsers and graphics it needs and tells a person whose device does not meet them.
+  Status: new
+  Source: proposal
+
+- SH-050 The largest project the program must handle is written down and measured, and a person is warned before the browser would run out of memory.
   Status: new
   Source: proposal
 
@@ -2740,7 +2802,7 @@ The service is watched, backed up and costed with a limit (see Platform). Buildi
 Built requirements: the existing tests and the closed issues; they were not re-tested for this document. Drawing functions are tested on computer, tablet and phone. New and changed requirements: scripted tests written before the code (step 11), measurement for speed and availability, tester agents and the owner for use by a first-time user.
 
 ## 5. Supporting information
-Counts: 597 requirements in 3.2: 321 built, 33 to change, 243 new. 44 name a proposal of the architect among their sources.
+Counts: 612 requirements in 3.2: 324 built, 33 to change, 255 new. 59 name a proposal of the architect among their sources.
 
 How it was made: requirements with an issue number were taken by script from the atomic backlog items (title and behaviour text), so their wording is the issue's and was not rewritten one by one. "Built" means the issue is closed, not that the behaviour was re-checked. 54 bug issues are open. Those found to contradict a built requirement are named on it; the others were not matched one by one, and step 7 covers each of them.
 
@@ -2748,4 +2810,4 @@ Left out as replaced by a newer issue: #273, #480, #486, #487, #494, #530, #549,
 
 Open owner decisions, not written as requirements: one Exterior design item or Plot plus Exterior design (#964); Rooms as its own card or inside Building (#963); names of the catalog and the product list (#966); Shopping list as a view (#967); fewer Documents and Files cards (#969). Left out on the owner's decision: keeping people's own AI keys (#740).
 
-Weak points: many product findings behind the research are vendors' own claims; variants, comments and roles, cost estimating for a private house, phone drawing, Polish Norms and planning law are thinly researched. The standard list for a browser design tool does not exist yet, so only the list for every product was compared. That is a departure from LIFECYCLE.md, which asks for the type's list first. Open owner decisions recorded in issues stay open.
+Weak points: many product findings behind the research are vendors' own claims; variants, comments and roles, cost estimating for a private house, phone drawing, Polish Norms and planning law are thinly researched. The standard lists for every product and for browser design tools are both compared, in [elements.md](elements.md). Open owner decisions recorded in issues stay open.

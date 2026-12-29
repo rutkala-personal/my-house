@@ -23,5 +23,7 @@
       }
     }
   },
-  "sets": []
+  "sets": [
+    "design-tool"
+  ]
 }

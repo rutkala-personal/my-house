@@ -1,4 +1,4 @@
-# Standard elements (core list)
+# Standard elements (core and design tool lists)
 
 - CORE-01 | PF-020
 - CORE-02 | PF-021
@@ -27,3 +27,41 @@
 - CORE-25 | PF-047
 - CORE-26 | PF-030
 - CORE-27 | QE-001
+- DES-01 | SH-036, WS-040, PF-002
+- DES-02 | WS-041, WS-042, WS-046
+- DES-03 | SH-018, SH-019, WS-050
+- DES-04 | PF-049, PF-050
+- DES-05 | WS-003
+- DES-06 | SH-037, WS-044
+- DES-07 | WS-043, FL-011
+- DES-08 | DC-014
+- DES-09 | WS-043
+- DES-10 | SH-038, ID-010, BL-120
+- DES-11 | BL-001, BL-011, BL-012, BL-086
+- DES-12 | SH-039
+- DES-13 | BL-001, BL-012, BL-082
+- DES-14 | BL-066, BL-068, BL-069
+- DES-15 | SH-040
+- DES-16 | SH-041
+- DES-17 | SH-042
+- DES-18 | SH-043
+- DES-19 | BL-072
+- DES-20 | BL-069
+- DES-21 | BL-084, SH-001
+- DES-22 | BL-072
+- DES-23 | BL-056
+- DES-24 | PR-003, BL-020
+- DES-25 | WS-020, WS-024
+- DES-26 | SH-044, SH-028
+- DES-27 | SH-045
+- DES-28 | SH-046
+- DES-29 | SH-032, SH-033, SH-047
+- DES-30 | SH-048
+- DES-31 | SH-024, SH-025
+- DES-32 | WS-015
+- DES-33 | WS-015, WS-045
+- DES-34 | WS-047, WS-049
+- DES-35 | WS-018, WS-019
+- DES-36 | SH-049
+- DES-37 | SH-050, PF-015
+- DES-38 | not needed | No third-party add-ons or embedding are planned; item types are plug-ins inside the product only.
