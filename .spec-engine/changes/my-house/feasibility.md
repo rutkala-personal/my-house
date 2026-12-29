@@ -121,6 +121,15 @@ Not checked: whether another of the owner's products has a part to reuse (this w
 - QU-002 | build | Met by how the application and its server are built, and checked by script.
 - QU-003 | build | Met by how the application and its server are built, and checked by script.
 - QP-001 | build | Met by how the application and its server are built, and checked by script.
+- SH-032 | build | Built in the drawing editors and their shared drawing code; the logic is our own.
+- SH-033 | build | Built in the drawing editors and their shared drawing code; the logic is our own.
+- SH-039 | build | Built in the drawing editors and their shared drawing code; the logic is our own.
+- SH-040 | build | Built in the drawing editors and their shared drawing code; the logic is our own.
+- SH-041 | build | Built in the drawing editors and their shared drawing code; the logic is our own.
+- SH-042 | build | Built in the drawing editors and their shared drawing code; the logic is our own.
+- SH-043 | build | Built in the drawing editors and their shared drawing code; the logic is our own.
+- SH-045 | build | Built in the drawing editors and their shared drawing code; the logic is our own.
+- SH-047 | build | Built in the drawing editors and their shared drawing code; the logic is our own.
 - QP-002 | build | Met by how the application and its server are built, and checked by script.
 - QE-001 | build | Met by how the application and its server are built, and checked by script.
 

@@ -415,13 +415,7 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 ##### Feature: Every screen size
 
-- SH-032 Everything that can be done on a computer can be done on a tablet and on a phone, including drawing and editing walls, rooms and fittings.
-  Status: new
-  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV
 
-- SH-033 All drawing works with touch and with a stylus, and every drag has a way without dragging.
-  Status: new
-  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV, R-36
 
 - SH-034 Loading, empty and error states each say what happened and what to do next.
   Status: new
@@ -445,41 +439,20 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/types/floorplan/editor/Editor.tsx, proposal
 
-- SH-039 A grid can be shown on a drawing, and what is drawn can be made to keep to it.
-  Status: new
-  Source: proposal
 
-- SH-040 Several objects can be selected by clicks or by a box and then moved, changed or deleted together.
-  Status: new
-  Source: proposal
 
-- SH-041 Objects can be copied, pasted and duplicated inside a drawing and between drawings.
-  Status: new
-  Source: proposal
 
-- SH-042 Objects can be grouped, handled as one and ungrouped.
-  Status: new
-  Source: proposal
 
-- SH-043 Selected objects can be lined up or spaced evenly in one step.
-  Status: new
-  Source: proposal
 
 - SH-044 The person can open a list of all keyboard shortcuts.
   Status: built
   Source: existing app/src/sdk/ui/Overlays.tsx, proposal
 
-- SH-045 A right click or a long press on an object opens the commands that fit it.
-  Status: new
-  Source: proposal
 
 - SH-046 A command is found by typing its name.
   Status: built
   Source: existing app/src/shell/chrome.tsx, proposal
 
-- SH-047 A palm resting on the screen does not draw while a pen is used.
-  Status: new
-  Source: proposal
 
 - SH-048 A person can choose a light or a dark screen.
   Status: new
@@ -2767,6 +2740,33 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: change
   Source: issue #719, R-105, proposal
 - QU-003 A first-time user creates a room with a door and a window without outside help within 5 minutes.
+  Status: new
+  Source: proposal
+- SH-032 Everything that can be done on a computer can be done on a tablet and on a phone, including drawing and editing walls, rooms and fittings.
+  Status: new
+  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV
+- SH-033 All drawing works with touch and with a stylus, and every drag has a way without dragging.
+  Status: new
+  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV, R-36
+- SH-039 A grid can be shown on a drawing, and what is drawn can be made to keep to it.
+  Status: new
+  Source: proposal
+- SH-040 Several objects can be selected by clicks or by a box and then moved, changed or deleted together.
+  Status: new
+  Source: proposal
+- SH-041 Objects can be copied, pasted and duplicated inside a drawing and between drawings.
+  Status: new
+  Source: proposal
+- SH-042 Objects can be grouped, handled as one and ungrouped.
+  Status: new
+  Source: proposal
+- SH-043 Selected objects can be lined up or spaced evenly in one step.
+  Status: new
+  Source: proposal
+- SH-045 A right click or a long press on an object opens the commands that fit it.
+  Status: new
+  Source: proposal
+- SH-047 A palm resting on the screen does not draw while a pen is used.
   Status: new
   Source: proposal
 
