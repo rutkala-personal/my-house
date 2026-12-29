@@ -19,13 +19,13 @@ Modules: Ideas, Land, Building, Installations, Interior, Products, Analysis, Doc
 
 ### 1.5 User characteristics
 First: creative people and couples designing their own home, with no drawing training. They get plain screens with professional depth behind them.
-Also: architects, interior designers and others who deliver real projects with it. Roles in a project: owner, editor, viewer.
+Also: architects, interior designers and others who deliver real projects with it. Roles in a project: owner, editor, viewer; invited viewers can comment. A visitor with a view-only link only looks.
 
 ### 1.6 Limitations
 Polish building law: two rule sets, the regulation in force since 1 December 2026 and the 2002 rules for earlier proceedings. Personal data law (GDPR) once the service holds other people's data. Browser storage can be removed by the browser. AI and servers cost money for every user. Map and product data belong to their providers.
 
 ### 1.7 Assumptions and dependencies
-Confirmed by the owner: the eight answers in [questions.md](questions.md). Needed from outside: map and parcel services, product pages, an AI service, a payment provider, hosting. None of the last three is chosen.
+Confirmed by the owner: the twelve answers in [questions.md](questions.md). Needed from outside: map and parcel services, product pages, an AI service, a payment provider, hosting. None of the last three is chosen.
 
 ### 1.8 Apportioning of requirements
 Releases are set with the backlog (step 7). Nothing is dropped, only ordered.
@@ -105,17 +105,17 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: new
   Source: issue #640, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV
 
-- WS-015 Share a workspace by link. A link carries one workspace (no binaries) in the URL fragment; opening it imports it and clears the address bar. Whether a link may give access to a person who was not invited is an open owner decision.
+- WS-015 A view-only link opens a project without an invitation or an account; whoever opens it can only look, and the owner can switch the link off at any time.
   Status: change
-  Source: existing app/src/shell/share/share.test.ts, issue #665, proposal
+  Source: issue #665, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV
 
 - WS-016 Owner's house link. The owner's house opens from a private link once per version; the link is taken out of the address bar. To be retired in the public product: it serves one person.
   Status: change
   Source: existing app/src/shell/owner/house.test.ts, issue #666, proposal
 
-- WS-017 Share by short code. A short code instead of a long link. Whether a link may give access to a person who was not invited is an open owner decision.
+- WS-017 A view-only link can be given as a short code instead of a long address.
   Status: change
-  Source: issue #667, proposal
+  Source: issue #667, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV
 
 - WS-018 Comments with a new-comment box. Comments can be read and written on items and elements.
   Status: change
@@ -235,8 +235,8 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/store/store.test.ts, issue #664
 
-- WS-045 A shared workspace has the roles owner, editor and viewer (owner, 14 December). An owner can grant a viewer edit rights on single items; without edit rights an item is read-only.
-  Status: new
+- WS-045 A shared workspace has the roles owner, editor and viewer (owner, 14 December). Invited viewers can comment. An owner can grant a viewer edit rights on single items; without edit rights an item is read-only.
+  Status: change
   Source: issue #755, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV
 
 - WS-046 Item history plus workspace milestones. Each variant of an item keeps its own history and named versions; restoring one changes only that item. Workspace milestones (for example "Sent to the office") record which version of every item was current at that moment. A version is a point in time; a variant is an alternative.
@@ -515,31 +515,31 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 ##### Feature: AI features
 
-- PF-019 AI keys that a person enters themselves are stored only on their device and sent only to that AI provider.
-  Status: change
-  Source: existing app/src/types/render/ai.ts, issue #740, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV
-
-- PF-020 AI assistant writes editable facts. An assistant turns requests into normal commands the user can undo.
+- PF-019 AI assistant writes editable facts. An assistant turns requests into normal commands the user can undo.
   Status: new
   Source: issue #741
 
 ##### Feature: Accounts and sign-in
 
-- PF-021 Anyone can sign up with an e-mail address that is confirmed, and sign in with a password that meets current length rules or with a trusted sign-in provider.
+- PF-020 Anyone can sign up with an e-mail address that is confirmed, and sign in with a password that meets current length rules or with a trusted sign-in provider.
   Status: new
   Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV, proposal
 
-- PF-022 Signing out, or removing an account, ends its access at once on every device.
+- PF-021 Signing out, or removing an account, ends its access at once on every device.
   Status: new
   Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV
 
-- PF-023 Each project and each of its parts is open only to its owner and the people they invite, with the rights of their role; the server checks this on every request.
+- PF-022 Each project and each of its parts is open only to its owner and the people they invite, with the rights of their role, except through a view-only link the owner has switched on; the server checks this on every request.
   Status: new
   Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV, issue #755
 
-- PF-024 Every input from a person, a file, a link or another service is checked on the server before it is stored or used; the content of a file is checked, not only its declared type.
+- PF-023 Every input from a person, a file, a link or another service is checked on the server before it is stored or used; the content of a file is checked, not only its declared type.
   Status: new
   Source: R-98, R-97
+
+- PF-024 A person can draw, view and keep projects without an account; sharing, working together and AI need one.
+  Status: new
+  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV
 
 ##### Feature: Paid extras
 
@@ -569,111 +569,115 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: new
   Source: proposal
 
+- PF-031 AI keys that a person stored earlier in their browser are deleted from it.
+  Status: new
+  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV, proposal
+
 ##### Feature: Privacy and personal data
 
-- PF-031 Before signing up a person is told who holds their data, what for, on what legal basis, and which outside services receive it, including AI services.
+- PF-032 Before signing up a person is told who holds their data, what for, on what legal basis, and which outside services receive it, including AI services.
   Status: new
   Source: R-117, proposal
 
-- PF-032 Only the personal data needed for a purpose is kept: an account and its projects until the person deletes them or 24 months after the last sign-in (with a warning first), security records 12 months, copies 35 days.
+- PF-033 Only the personal data needed for a purpose is kept: an account and its projects until the person deletes them or 24 months after the last sign-in (with a warning first), security records 12 months, copies 35 days.
   Status: new
   Source: R-117
 
-- PF-033 A person can download all their projects and data and can have the account and its data erased.
+- PF-034 A person can download all their projects and data and can have the account and its data erased.
   Status: new
   Source: proposal
 
-- PF-034 Nothing about visitors is stored on their device beyond what the service strictly needs, unless they agree.
+- PF-035 Nothing about visitors is stored on their device beyond what the service strictly needs, unless they agree.
   Status: new
   Source: proposal
 
 ##### Feature: Running the service
 
-- PF-035 All connections are encrypted; none falls back to an unencrypted one.
+- PF-036 All connections are encrypted; none falls back to an unencrypted one.
   Status: new
   Source: proposal
 
-- PF-036 No key is in the program code or the repository; each key has the least rights needed and can be replaced.
+- PF-037 No key is in the program code or the repository; each key has the least rights needed and can be replaced.
   Status: new
   Source: proposal
 
-- PF-037 Test functions, sample accounts and debug output are not available in production.
+- PF-038 Test functions, sample accounts and debug output are not available in production.
   Status: new
   Source: proposal
 
-- PF-038 Every library, picture, font and data set made by others is listed with its version and licence, and one with a known fault is replaced within 14 days.
+- PF-039 Every library, picture, font and data set made by others is listed with its version and licence, and one with a known fault is replaced within 14 days.
   Status: new
   Source: proposal
 
-- PF-039 A public address takes reports of security weaknesses.
+- PF-040 A public address takes reports of security weaknesses.
   Status: new
   Source: proposal
 
-- PF-040 Sign-ins and refused attempts are recorded without secrets or personal content.
+- PF-041 Sign-ins and refused attempts are recorded without secrets or personal content.
   Status: new
   Source: proposal
 
-- PF-041 It is written down who does what after a data leak, so that the authority is told within 72 hours.
+- PF-042 It is written down who does what after a data leak, so that the authority is told within 72 hours.
   Status: new
   Source: proposal
 
-- PF-042 A script notices when the service is down or failing and tells the operator within 5 minutes.
+- PF-043 A script notices when the service is down or failing and tells the operator within 5 minutes.
   Status: new
   Source: proposal
 
-- PF-043 Project data is copied at least daily, and bringing a copy back is tried before release and then every quarter.
+- PF-044 Project data is copied at least daily, and bringing a copy back is tried before release and then every quarter.
   Status: new
   Source: proposal
 
-- PF-044 The previous version of the program can be put back in one step.
+- PF-045 The previous version of the program can be put back in one step.
   Status: new
   Source: proposal
 
-- PF-045 Every change passes scripted tests before it goes live.
+- PF-046 Every change passes scripted tests before it goes live.
   Status: built
   Source: existing .github/workflows/app.yml
 
-- PF-046 Repeated and emergency steps are written down so that another person can do them.
+- PF-047 Repeated and emergency steps are written down so that another person can do them.
   Status: new
   Source: proposal
 
-- PF-047 A release happens only when the end-to-end, size and accessibility checks pass.
+- PF-048 A release happens only when the end-to-end, size and accessibility checks pass.
   Status: new
   Source: proposal
 
 ##### Feature: Keeping work safe
 
-- PF-048 Work is kept on the device first and reaches the account when there is a connection; a person can keep drawing without one.
+- PF-049 Work is kept on the device first and reaches the account when there is a connection; a person can keep drawing without one.
   Status: new
   Source: R-107, proposal
 
-- PF-049 When saving fails or the browser may remove stored data, the person is told and offered a file copy; the program asks the browser to keep its data.
+- PF-050 When saving fails or the browser may remove stored data, the person is told and offered a file copy; the program asks the browser to keep its data.
   Status: new
   Source: R-108, R-111
 
-- PF-050 A broken part shows its own error and leaves the rest working; no fault opens access or loses saved work.
+- PF-051 A broken part shows its own error and leaves the rest working; no fault opens access or loses saved work.
   Status: new
   Source: proposal
 
 ##### Feature: Public service basics
 
-- PF-051 A person who forgot their password recovers the account through their confirmed e-mail address.
+- PF-052 A person who forgot their password recovers the account through their confirmed e-mail address.
   Status: new
   Source: proposal
 
-- PF-052 Terms of service, refunds and invoices are available before the first payment.
+- PF-053 Terms of service, refunds and invoices are available before the first payment.
   Status: new
   Source: proposal
 
-- PF-053 Repeated or automated misuse of sign-up, sharing and uploads is limited.
+- PF-054 Repeated or automated misuse of sign-up, sharing and uploads is limited.
   Status: new
   Source: proposal
 
-- PF-054 Projects that already exist in a browser can be moved into an account with nothing lost.
+- PF-055 Projects that already exist in a browser can be moved into an account with nothing lost.
   Status: new
   Source: proposal
 
-- PF-055 A published contact answers support requests.
+- PF-056 A published contact answers support requests.
   Status: new
   Source: proposal
 
@@ -1867,7 +1871,7 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: new
   Source: issue #489
 
-- IR-008 Describe your room (text brief). A Polish or English text brief is parsed offline into a room draft; "Ask AI" uses the owner's own key. In the public product AI runs through the service's account and limits; whether a person may also use their own key is an open owner decision.
+- IR-008 Describe your room (text brief). A Polish or English text brief is parsed offline into a room draft; "Ask AI" uses the owner's own key. AI runs only through the service's account and limits; a person's own AI keys are not used.
   Status: change
   Source: existing app/src/shell/rooms/brief.test.ts, issue #490, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV
 
@@ -2539,7 +2543,7 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/types/render/render.test.ts, issue #626
 
-- DC-025 AI image of a render. An AI image is made from a render with the style and the user's words, using the owner's own fal.ai key. In the public product AI runs through the service's account and limits; whether a person may also use their own key is an open owner decision.
+- DC-025 AI image of a render. An AI image is made from a render with the style and the user's words, using the owner's own fal.ai key. AI runs only through the service's account and limits; a person's own AI keys are not used.
   Status: change
   Source: existing app/src/types/render/ai.test.ts, issue #627, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV
 
@@ -2736,12 +2740,12 @@ The service is watched, backed up and costed with a limit (see Platform). Buildi
 Built requirements: the existing tests and the closed issues; they were not re-tested for this document. Drawing functions are tested on computer, tablet and phone. New and changed requirements: scripted tests written before the code (step 11), measurement for speed and availability, tester agents and the owner for use by a first-time user.
 
 ## 5. Supporting information
-Counts: 596 requirements in 3.2: 321 built, 33 to change, 242 new. 45 name a proposal of the architect among their sources.
+Counts: 597 requirements in 3.2: 321 built, 33 to change, 243 new. 44 name a proposal of the architect among their sources.
 
 How it was made: requirements with an issue number were taken by script from the atomic backlog items (title and behaviour text), so their wording is the issue's and was not rewritten one by one. "Built" means the issue is closed, not that the behaviour was re-checked. 54 bug issues are open. Those found to contradict a built requirement are named on it; the others were not matched one by one, and step 7 covers each of them.
 
 Left out as replaced by a newer issue: #273, #480, #486, #487, #494, #530, #549, #550, #633, #643, #721 (the phone limit, replaced by the owner's answer) and #738 (file backlog, replaced by GitHub issues).
 
-Open owner decisions, not written as requirements: one Exterior design item or Plot plus Exterior design (#964); Rooms as its own card or inside Building (#963); names of the catalog and the product list (#966); Shopping list as a view (#967); fewer Documents and Files cards (#969); whether a person may use their own AI keys; whether drawing without an account stays; whether a link may open a project to someone not invited; whether a comment-only role is added.
+Open owner decisions, not written as requirements: one Exterior design item or Plot plus Exterior design (#964); Rooms as its own card or inside Building (#963); names of the catalog and the product list (#966); Shopping list as a view (#967); fewer Documents and Files cards (#969). Left out on the owner's decision: keeping people's own AI keys (#740).
 
 Weak points: many product findings behind the research are vendors' own claims; variants, comments and roles, cost estimating for a private house, phone drawing, Polish Norms and planning law are thinly researched. The standard list for a browser design tool does not exist yet, so only the list for every product was compared. That is a departure from LIFECYCLE.md, which asks for the type's list first. Open owner decisions recorded in issues stay open.

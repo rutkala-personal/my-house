@@ -18,3 +18,11 @@ Answered by the owner on question cards in the project thread, 29 December 2026.
   Answer: Public, anyone signs up | https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV
 - Q-8 | Platform | Does it charge its users? | not in: input, research
   Answer: Free basics, paid extras | https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV
+- Q-9 | Platform | Keep drawing without an account? | not in: input, research
+  Answer: Yes, account is optional | https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV
+- Q-10 | Platform | Let people use their own AI keys? | not in: input, research
+  Answer: No, only our paid AI | https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV
+- Q-11 | Workspace | Can a link open a project without an invitation? | not in: input, research
+  Answer: Yes, view-only link | https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV
+- Q-12 | Workspace | Add a comment-only role? | not in: input, research
+  Answer: Viewers can comment | https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV
