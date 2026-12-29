@@ -1534,6 +1534,482 @@
      ]
     }
    ]
+  },
+  {
+   "ticket_id": "BUILD-021",
+   "title": "A partition never runs through an outer wall",
+   "release": 1,
+   "objective": "In app/src/types/floorplan/commands.impl.ts, when floorplan.addWall adds a partition whose end lies inside or beyond an exterior wall it crosses, move that end to the wall's inner face. Ends that stop short of the wall are left as they are. Today a partition can stick out of the house.",
+   "module": "Building",
+   "feature": "Walls",
+   "requirements": [
+    "BL-016"
+   ],
+   "depends_on": [
+    "BUILD-014"
+   ],
+   "target_files": [
+    "app/src/types/floorplan/commands.impl.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-021-1",
+     "given": "a 10000 x 8000 mm house with 460 mm outer walls (inner faces at y 120 and 7880)",
+     "when": "a partition is drawn from [4000, 0] to [4000, 8400]",
+     "then": "it stops at the inner face",
+     "examples": [
+      {
+       "input": "the new wall ends",
+       "result": "y 120 and y 7880"
+      },
+      {
+       "input": "the rooms",
+       "result": "two"
+      }
+     ]
+    },
+    {
+     "id": "S-BUILD-021-2",
+     "given": "the same house",
+     "when": "a partition is drawn from [4000, -400] to [4000, 8000]",
+     "then": "nothing sticks out",
+     "examples": [
+      {
+       "input": "the new wall ends",
+       "result": "y 120 and y 7880"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "BUILD-022",
+   "title": "Ask for the roof shape when the first storey is drawn",
+   "release": 1,
+   "objective": "Write app/src/types/floorplan/editor/roofPrompt.ts with shouldAskRoof(state), true when the lowest storey has a closed outline, the person has just left wall drawing, the house has no roof and has not answered before. In app/src/types/floorplan/editor/EditorPanels.tsx show a small prompt \"Dach?\" / \"Roof?\" with Flat, Gable, Hip and \"Not now\". A shape adds that roof to the building model as one undo step; \"Not now\" adds nothing and is remembered for this house.",
+   "module": "Building",
+   "feature": "Roofs",
+   "requirements": [
+    "BL-100"
+   ],
+   "depends_on": [
+    "BUILD-003"
+   ],
+   "target_files": [
+    "app/src/types/floorplan/editor/EditorPanels.tsx",
+    "app/src/types/floorplan/editor/roofPrompt.ts"
+   ],
+   "new_files": [
+    "app/src/types/floorplan/editor/roofPrompt.ts"
+   ],
+   "started_by": [
+    "app/src/types/floorplan/editor/EditorPanels.tsx"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-022-1",
+     "given": "a new house with no roof",
+     "when": "the person closes the outline and presses Escape",
+     "then": "the prompt asks, and nothing is added before the answer",
+     "examples": [
+      {
+       "input": "the prompt",
+       "result": "Flat, Gable, Hip, Not now"
+      },
+      {
+       "input": "the building model before answering",
+       "result": "no roof"
+      },
+      {
+       "input": "choose Flat",
+       "result": "one flat roof on that storey; one undo removes it"
+      }
+     ]
+    },
+    {
+     "id": "S-BUILD-022-2",
+     "given": "the same house",
+     "when": "\"Not now\" is chosen",
+     "then": "it does not ask again",
+     "examples": [
+      {
+       "input": "leave wall drawing again, or reload",
+       "result": "no prompt, no roof"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "BUILD-023",
+   "title": "A ribbon tab for the selected element",
+   "release": 1,
+   "objective": "In app/src/types/floorplan/editor/chrome.ts, when something is selected, add a ribbon tab named after what is selected (Wall / Ściana, Opening / Otwór, Room / Pomieszczenie, or \"3 selected\" / \"Zaznaczone: 3\") that holds the same commands as the floating buttons, and make it the active tab. The floating buttons stay.",
+   "module": "Building",
+   "feature": "Selection and transforms",
+   "requirements": [
+    "BL-081"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/types/floorplan/editor/chrome.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-023-1",
+     "given": "a plan with walls and a window",
+     "when": "a wall is selected",
+     "then": "a \"Wall\" tab with its actions is shown",
+     "examples": [
+      {
+       "input": "the tabs",
+       "result": "Draw, Insert, Check, Wall"
+      },
+      {
+       "input": "the commands of the Wall tab",
+       "result": "the same ids as the floating buttons"
+      },
+      {
+       "input": "deselect",
+       "result": "the tab is gone"
+      }
+     ]
+    },
+    {
+     "id": "S-BUILD-023-2",
+     "given": "the same plan",
+     "when": "a wall and the window are selected",
+     "then": "the tab counts them",
+     "examples": [
+      {
+       "input": "the fourth tab label",
+       "result": "\"2 selected\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "BUILD-024",
+   "title": "Move the view-mode effect out of the model editor",
+   "release": 1,
+   "objective": "Move code from app/src/types/model/editor/ModelEditor.tsx into the new file app/src/types/model/editor/useViewMode.ts, exported as useViewMode, and use it from ModelEditor.tsx. Behaviour, texts and public exports stay exactly as they are. Code to move: the effect that reads props.viewMode and props.viewLevel and sets the shown categories and the active storey.",
+   "module": "Building",
+   "feature": "View modes",
+   "requirements": [
+    "BL-146"
+   ],
+   "depends_on": [
+    "BUILD-011"
+   ],
+   "target_files": [
+    "app/src/types/model/editor/ModelEditor.tsx",
+    "app/src/types/model/editor/useViewMode.ts"
+   ],
+   "new_files": [
+    "app/src/types/model/editor/useViewMode.ts"
+   ],
+   "started_by": [
+    "app/src/types/model/editor/ModelEditor.tsx"
+   ],
+   "remove": [],
+   "divide": [
+    "app/src/types/model/editor/ModelEditor.tsx"
+   ],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-024-1",
+     "given": "ModelEditor.tsx holds this code itself",
+     "when": "the code is moved into useViewMode.ts",
+     "then": "ModelEditor.tsx no longer defines it, imports useViewMode and the existing tests pass unchanged",
+     "examples": [
+      {
+       "input": "search ModelEditor.tsx for \"useViewMode\"",
+       "result": "found: imported from ./useViewMode and used"
+      },
+      {
+       "input": "npx vitest run src/types/model",
+       "result": "every test passes with no test file changed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "BUILD-025",
+   "title": "Dollhouse cuts the model so the rooms show",
+   "release": 1,
+   "objective": "In app/src/types/model/editor/useViewMode.ts, dollhouse also cuts the model 1600 mm above the chosen storey's floor, so that the ceiling slab no longer covers the rooms. Leaving dollhouse restores the cut the person had.",
+   "module": "Building",
+   "feature": "View modes",
+   "requirements": [
+    "BL-146"
+   ],
+   "depends_on": [
+    "BUILD-024"
+   ],
+   "target_files": [
+    "app/src/types/model/editor/useViewMode.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-025-1",
+     "given": "a one-storey house with rooms",
+     "when": "the view is switched to Dollhouse",
+     "then": "the rooms are visible from above",
+     "examples": [
+      {
+       "input": "shown categories",
+       "result": "no roof, no site"
+      },
+      {
+       "input": "the cut",
+       "result": "1600 mm above the storey floor; nothing above it is drawn"
+      },
+      {
+       "input": "switch back to 3D",
+       "result": "no cut"
+      }
+     ]
+    },
+    {
+     "id": "S-BUILD-025-2",
+     "given": "a two-storey house in Dollhouse",
+     "when": "the storey switcher goes to the first floor",
+     "then": "the cut moves with it",
+     "examples": [
+      {
+       "input": "the cut",
+       "result": "1600 mm above the first floor"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "BUILD-026",
+   "title": "Layers: what is hidden or locked",
+   "release": 1,
+   "objective": "Write app/src/types/floorplan/editor/planLayers.ts: the layers walls, openings, rooms, furniture, dimensions and notes, a per-storey-item record of which are hidden or locked (kept on the device), visibleItems(items, record) and pickable(item, record). In app/src/types/floorplan/editor/planScene.ts draw only visible items and let a click pass through locked ones.",
+   "module": "Building",
+   "feature": "Dimensions and annotations",
+   "requirements": [
+    "BL-072"
+   ],
+   "depends_on": [
+    "BUILD-020"
+   ],
+   "target_files": [
+    "app/src/types/floorplan/editor/planScene.ts",
+    "app/src/types/floorplan/editor/planLayers.ts"
+   ],
+   "new_files": [
+    "app/src/types/floorplan/editor/planLayers.ts"
+   ],
+   "started_by": [
+    "app/src/types/floorplan/editor/planScene.ts"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-026-1",
+     "given": "a plan with walls, dimensions and a sofa",
+     "when": "the furniture layer is hidden",
+     "then": "the sofa is not drawn",
+     "examples": [
+      {
+       "input": "visibleItems(items, {hidden: [\"furniture\"], locked: []})",
+       "result": "all items except furniture"
+      }
+     ]
+    },
+    {
+     "id": "S-BUILD-026-2",
+     "given": "the same plan",
+     "when": "the walls layer is locked",
+     "then": "walls are drawn but cannot be picked",
+     "examples": [
+      {
+       "input": "pickable(a wall item, {hidden: [], locked: [\"walls\"]})",
+       "result": "false"
+      },
+      {
+       "input": "pickable(an opening item, same record)",
+       "result": "true"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "BUILD-027",
+   "title": "Show, hide and lock layers from View options",
+   "release": 1,
+   "objective": "In app/src/types/floorplan/editor/chrome.ts add to View options a \"Layers\" / \"Warstwy\" group with, for each layer of planLayers.ts, a show toggle and a lock toggle. In app/src/types/floorplan/editor/display.ts, buildPlanDisplay leaves out the hidden layers of that plan, so that printed and exported drawings do not have them either.",
+   "module": "Building",
+   "feature": "Dimensions and annotations",
+   "requirements": [
+    "BL-072"
+   ],
+   "depends_on": [
+    "BUILD-023",
+    "BUILD-026"
+   ],
+   "target_files": [
+    "app/src/types/floorplan/editor/chrome.ts",
+    "app/src/types/floorplan/editor/display.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-027-1",
+     "given": "a plan with dimensions",
+     "when": "the dimensions layer is switched off in View options and the plan is exported as SVG",
+     "then": "the export has no dimensions",
+     "examples": [
+      {
+       "input": "the exported SVG",
+       "result": "no dimension lines"
+      },
+      {
+       "input": "switch the layer on and export again",
+       "result": "dimension lines are there"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "BUILD-028",
+   "title": "Walking at eye height: movement and walls",
+   "release": 1,
+   "objective": "Write app/src/types/model/editor/walk.ts with walkStep(position, heading, move, level), which moves a person 1.6 m above the storey floor, stops them 200 mm before walls and lets them through door openings.",
+   "module": "Building",
+   "feature": "3D model view",
+   "requirements": [
+    "BL-124"
+   ],
+   "depends_on": [
+    "BUILD-008"
+   ],
+   "target_files": [
+    "app/src/types/model/editor/walk.ts"
+   ],
+   "new_files": [
+    "app/src/types/model/editor/walk.ts"
+   ],
+   "started_by": [
+    "app/src/types/model/editor/useModelViewer.ts"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-028-1",
+     "given": "a room with one wall in front at 1000 mm and no door",
+     "when": "the person walks 2000 mm forward",
+     "then": "they stop at the wall",
+     "examples": [
+      {
+       "input": "new position",
+       "result": "800 mm ahead of the start, height 1600 mm above the floor"
+      }
+     ]
+    },
+    {
+     "id": "S-BUILD-028-2",
+     "given": "the same wall with a 900 mm door straight ahead",
+     "when": "they walk 2000 mm forward",
+     "then": "they pass through",
+     "examples": [
+      {
+       "input": "new position",
+       "result": "2000 mm ahead of the start"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "BUILD-029",
+   "title": "Walk through the house in 3D",
+   "release": 1,
+   "objective": "In app/src/types/model/editor/useModelViewer.ts add a walk mode that puts the camera at walkStep positions and moves with the arrow keys, W A S D or a drag; in app/src/types/model/editor/ModelOverlays.tsx add the button \"Walk\" / \"Spacer\" and \"Leave walk\".",
+   "module": "Building",
+   "feature": "3D model view",
+   "requirements": [
+    "BL-124"
+   ],
+   "depends_on": [
+    "BUILD-011",
+    "BUILD-028"
+   ],
+   "target_files": [
+    "app/src/types/model/editor/useModelViewer.ts",
+    "app/src/types/model/editor/ModelOverlays.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-029-1",
+     "given": "the 3D view of a house with a room and a door",
+     "when": "\"Walk\" is pressed and the up arrow held",
+     "then": "the person walks at eye height and cannot go through walls",
+     "examples": [
+      {
+       "input": "camera height",
+       "result": "1600 mm above the storey floor"
+      },
+      {
+       "input": "walk into a wall",
+       "result": "position stops 200 mm before it"
+      },
+      {
+       "input": "\"Leave walk\"",
+       "result": "the previous view returns"
+      }
+     ]
+    }
+   ]
   }
  ]
 }
