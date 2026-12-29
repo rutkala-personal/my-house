@@ -1,6 +1,6 @@
 # Architecture and design: my-house
 
-29 December 2026. Step 6 of `LIFECYCLE.md`, from [01_SRS.md](01_SRS.md) and [feasibility.md](feasibility.md). Reviewed once by a second AI and corrected. Open: the paid Cloudflare plan before public launch.
+29 December 2026. Step 6 of `LIFECYCLE.md`, from [01_SRS.md](01_SRS.md) and [feasibility.md](feasibility.md). Reviewed once by a second AI and corrected. Approved by the owner on 29 December, including Google sign-in beside e-mail and password. Open: the paid Cloudflare plan before public launch; the Google sign-in key is created later by the owner.
 
 ## 1. Goals
 The goals are the requirements of `01_SRS.md`. The three that shape the design: work is never lost, two people can work on one house at the same time, and everything works on a phone.
