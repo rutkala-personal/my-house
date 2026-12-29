@@ -3,7 +3,7 @@
 //   createRuntime({ store, blobs, registry, engine })
 // The shell talks only to this facade. Every write goes through the bus; save = one local version (no GitHub).
 import type {
-  Author, Changeset, CommandEnvelope, Component, ComponentId, Connector, Json, LoadedComponent, ProjectState, Role, Urn, UserId, Workspace, WorkspaceId,
+  Author, Changeset, CommandEnvelope, Component, ComponentId, Connector, Json, LoadedComponent, Patch, ProjectState, Role, Urn, UserId, Workspace, WorkspaceId,
 } from '../core/model';
 import type { ConnectCheck, ConnectRequest, ImpactReport, ProjectRuntime, RuntimeSnapshot, WorkspaceSummary } from '../core/runtime';
 import type { Engine, EngineResult } from '../core/engine';
@@ -22,7 +22,7 @@ import {
 } from '../commands/bus';
 import { checkConnect } from '../commands/core';
 import { checkRoute } from '../commands/route';
-import { applyPatches, diff } from '../commands/patch';
+import { applyPatches, deepEqual, diff } from '../commands/patch';
 import { MemoryDraftStore, replayDraft, type Draft, type DraftStore } from '../commands/drafts';
 import { applyCommand as busApply } from '../commands/bus';
 import { verifyDependsOn as verifyDeps, type DependsOnMismatch } from '../engine/verify';
@@ -239,18 +239,38 @@ export function upstreamConflict(oldBase: ProjectState, head: ProjectState, cs: 
   return undefined;
 }
 
+/** A draft that undid past a saved version carries `revert` patches. On a moved head they may only be applied where
+ *  the saved values are still the ones they were made against: applied blindly they replaced whole lists and dropped
+ *  what another tab had saved. Returns why the undo cannot be applied, or undefined when it is safe. */
+export function revertConflict(revert: Patch[], oldBase: ProjectState | undefined, head: ProjectState, locale: 'pl' | 'en' = 'pl'): string | undefined {
+  const at = (st: ProjectState, path: (string | number)[]) => path.reduce<unknown>((v, k) => (v as Record<string | number, unknown> | undefined)?.[k], st);
+  // timestamps and the engine cache move with every save and are not somebody's work
+  const content = (st: ProjectState): ProjectState => ({ ...st, components: Object.fromEntries(Object.entries(st.components).map(([id, c]) => {
+    const { state: _s, lifecycle: { modified: _m, ...lifecycle }, ...component } = c.component;
+    return [id, { ...c, component: { ...component, lifecycle } as LoadedComponent['component'] }];
+  })) });
+  if (oldBase) {
+    const a = content(oldBase), b = content(head);
+    if (revert.every(p => deepEqual(at(a, p.path), at(b, p.path)))) return undefined;
+  }
+  return locale === 'en'
+    ? 'The saved version changed meanwhile, so your undo was not applied and the saved version is kept. Undo again if you still want to.'
+    : 'Zapisana wersja zmieniła się w międzyczasie, więc cofnięcie nie zostało zastosowane i zostaje wersja zapisana. Cofnij ponownie, jeśli nadal chcesz.';
+}
+
 /** The part of a draft that is not in `head` yet (#912). The draft was made on `oldBase`; if replaying its revert and
  *  first k changesets there gives exactly the head's definitions, those k were saved already: only the rest is
  *  replayed. The longest such prefix wins; when none matches, the whole draft is replayed as before. */
 export function unsavedPart(draft: Draft, oldBase: ProjectState, head: ProjectState, ctx: BusContext): Draft {
-  const defs = (st: ProjectState) => JSON.stringify(Object.keys(st.components).sort().map(id => [id, !!st.components[id].component.lifecycle.deleted, st.components[id].parts]));
+  // Everything a save writes, except the engine cache: comparing only the parts called an unsaved rename, settings or
+  // connection change "already in the head" and dropped it.
+  const defs = (st: ProjectState) => JSON.stringify(Object.entries(serializeState({ ...st, components: Object.fromEntries(Object.entries(st.components).map(([id, c]) => [id, { ...c, component: { ...c.component, state: undefined } }])) })).sort(([a], [b]) => (a < b ? -1 : 1)));
   const target = defs(head);
   let st: ProjectState = oldBase;
   try { if (draft.revert?.length) st = applyPatches(oldBase, draft.revert); } catch { return draft; }
   const states: string[] = [defs(st)];
   for (const cs of draft.changesets) {
-    try { st = applyChangeset(st, cs, ctx).state; } catch { break; }
-    states.push(defs(st));
+    try { st = applyChangeset(st, cs, ctx).state; states.push(defs(st)); } catch { break; }
   }
   for (let k = states.length - 1; k >= 0; k--) {
     if (k === 0 && !draft.revert?.length) break;   // nothing of the draft is in the head
@@ -479,12 +499,16 @@ export function createRuntime(deps: RuntimeDeps): Runtime {
       if (draft) {
         // E07-F03-S02: on a moved head, commands touching elements changed upstream (old base → head) are conflicted
         let oldBase: ProjectState | undefined;
-        if (draft.baseVersion !== head) { try { oldBase = deserializeState(id, await readWorkspaceFiles(draft.baseVersion, id)); } catch { oldBase = undefined; } }
+        if (draft.baseVersion !== head) { try { oldBase = upgradeState(deserializeState(id, await readWorkspaceFiles(draft.baseVersion, id))); } catch { oldBase = undefined; } }
         // #912: a draft whose first changesets are already in the head (saved, but the draft was not updated – the
         // tab closed or storage failed right after the commit) must not apply them a second time
         const live = oldBase ? unsavedPart(draft, oldBase, base, bus) : draft;
         if (live !== draft) oldBase = base;   // the head is the draft's own saved prefix: nothing changed upstream of the rest
-        const r = replayDraft(base, head, live, bus, { touchedChanged: cs => (oldBase ? upstreamConflict(oldBase, base, cs, locale) : undefined) });
+        const moved = live.baseVersion !== head && live.revert?.length;
+        const r = replayDraft(base, head, live, bus, {
+          touchedChanged: cs => (oldBase ? upstreamConflict(oldBase, base, cs, locale) : undefined),
+          revertBlocked: moved ? revertConflict(live.revert!, oldBase, base, locale) : undefined,
+        });
         state = r.state; mid = r.mid; undo = r.applied; conflicted = r.conflicted;
         if (r.conflicted.length) error = `${r.conflicted.length} unsaved change(s) no longer apply to the saved version: ${r.conflicted.map(c => c.changeset.label).join(', ')}`;
       }

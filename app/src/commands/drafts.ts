@@ -86,12 +86,14 @@ export interface ReplayResult {
 }
 
 /** Replay a draft on `base` loaded at `head`. Rebase = replay on a moved head; failures are marked conflicted. */
-export function replayDraft(base: ProjectState, head: CommitId, draft: Draft, ctx: BusContext, opts: { touchedChanged?: (cs: Changeset) => string | undefined } = {}): ReplayResult {
+export function replayDraft(base: ProjectState, head: CommitId, draft: Draft, ctx: BusContext, opts: { touchedChanged?: (cs: Changeset) => string | undefined; revertBlocked?: string } = {}): ReplayResult {
   let state = base;
   const applied: Applied[] = [], conflicted = [...(draft.conflicted ?? [])];
   if (draft.revert?.length) {
-    try { state = applyPatches(base, draft.revert); }
-    catch (e) { conflicted.push({ changeset: { id: 'revert', label: 'Cofnięcie zapisanej wersji', author: 'owner', at: draft.updatedAt, commands: [] }, error: (e as Error).message }); }
+    const notApplied = (error: string) => conflicted.push({ changeset: { id: 'revert', label: 'Cofnięcie zapisanej wersji', author: 'owner', at: draft.updatedAt, commands: [] }, error });
+    if (opts.revertBlocked) notApplied(opts.revertBlocked);
+    else try { state = applyPatches(base, draft.revert); }
+    catch (e) { notApplied((e as Error).message); }
   }
   const mid = state;
   const rebased = draft.baseVersion !== head;

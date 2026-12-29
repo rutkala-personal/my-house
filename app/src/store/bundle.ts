@@ -3,10 +3,10 @@
 // the owner holds – never in the repository or on the public site.
 import type { CommitId, ProjectBundle, ProjectStore } from './types';
 import { BundleSchema, BlobManifestSchema } from './schema';
-import { BLOB_MANIFEST, isBlobPath, WS_PREFIX } from './layout';
+import { BLOB_MANIFEST, deserializeState, isBlobPath, WS_PREFIX } from './layout';
 import { canReadBinary, checkPath } from './versioned';
 import { fromBase64, mimeOf, toBase64 } from './bytes';
-import { parseYaml } from './yaml';
+import { parseYaml, yamlReady } from './yaml';
 
 export const BUNDLE_EXT = '.myhouse.json';
 
@@ -63,8 +63,27 @@ export interface ImportOptions {
   message?: string;
 }
 
+/** Everything an import would write must open again. Throws before anything is replaced: a damaged or incompatible
+ *  file used to overwrite a good workspace, which then dropped out of the list. */
+export function checkBundle(bundle: ProjectBundle): void {
+  const workspaces = bundleWorkspaces(bundle);
+  try {
+    for (const p of Object.keys(bundle.files)) {
+      const ws = p.startsWith(WS_PREFIX) ? p.split('/')[1] : undefined;
+      if (ws !== undefined && !workspaces.includes(ws)) throw new Error(`${p}: workspace.yaml of ${ws} is missing`);
+    }
+    for (const ws of workspaces) deserializeState(ws, bundle.files);
+    if (bundle.files[BLOB_MANIFEST]) BlobManifestSchema.parse(parseYaml(bundle.files[BLOB_MANIFEST]));
+    for (const b of Object.values(bundle.blobs)) fromBase64(b.base64);
+  } catch (e) {
+    throw new Error(`This file could not be read, so nothing was changed. (${(e as Error).message.slice(0, 300)})`);
+  }
+}
+
 /** Import a bundle as one commit on `branch`. Returns the new commit and the imported workspace ids. */
 export async function importBundle(store: ProjectStore, branch: string, bundle: ProjectBundle, opts: ImportOptions = {}): Promise<{ commit: CommitId; workspaces: string[] }> {
+  await yamlReady();   // a hand-edited file needs the full YAML reader
+  checkBundle(bundle);
   const workspaces = bundleWorkspaces(bundle);
   const base = await store.head(branch);
   const files: Record<string, string | Uint8Array | null> = {};
