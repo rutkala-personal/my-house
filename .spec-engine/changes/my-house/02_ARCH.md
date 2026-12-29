@@ -1,6 +1,6 @@
 # Architecture and design: my-house
 
-29 December 2026. Step 6 of `LIFECYCLE.md`, from [01_SRS.md](01_SRS.md) and [feasibility.md](feasibility.md). Draft, not approved. Open: the element list for browser design tools (template issue 120), pictures of the main screens.
+29 December 2026. Step 6 of `LIFECYCLE.md`, from [01_SRS.md](01_SRS.md) and [feasibility.md](feasibility.md). Draft, not approved. Open: the element list for browser design tools (template issue 120).
 
 ## 1. Goals
 The goals are the requirements of `01_SRS.md`. The three that shape the design: work is never lost, two people can work on one house at the same time, and everything works on a phone.
@@ -53,6 +53,8 @@ The server checks rights on every request. All input is validated with the same 
 
 ## 10. Screens
 New or changed. Built screens that do not change are not listed.
+
+Pictures of the main ones, as mock-ups: [sign in](screens/sign-in.png), [share](screens/share.png), [assistant](screens/assistant.png), [phone editor](screens/phone.png), [plan and usage](screens/plan.png). Limits and prices shown in them are examples.
 
 | Screen | Empty | Loading | Error |
 |---|---|---|---|
