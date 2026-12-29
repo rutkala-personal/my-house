@@ -15,18 +15,18 @@
       "seal": "742232e2915663cc86a3c7478c96006e7d89ff9b9a1a8719ffad36721204a9bb"
     },
     "specification": {
-      "seal": "0acae7add11cdf336eac79a207c42860314cee2e3e335501c934c47d02f20d79",
+      "seal": "ea0632448ed3650a54746bf8af517d33aad1e3542332035ec80e1e9a25afb992",
       "approval": {
         "words": "Approve all",
-        "link": "https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaEJBLxBUE1xDjXAF73y3qXy",
+        "link": "https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTa2HZr3QTFTPZdzu6Q8JUFWg",
         "date": "2026-12-29"
       }
     },
     "design": {
-      "seal": "c9a66fbb22718223cdb79ff139f386dba978dbe91dc15b4d64008158f4b7bc85",
+      "seal": "aabc0c0369520a17c04a9aca1ea5b041ee00e613007d856d5a4769c35f28fcf6",
       "approval": {
-        "words": "Approve design",
-        "link": "https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaLPVKu9Sm9tunzRkhSHkXGV",
+        "words": "Approve all",
+        "link": "https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTa2HZr3QTFTPZdzu6Q8JUFWg",
         "date": "2026-12-29"
       }
     }

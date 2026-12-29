@@ -1,6 +1,6 @@
 # Software requirements specification: my-house
 
-29 December 2026. Step 5 of `LIFECYCLE.md`, reviewed once by a second AI and corrected. Changed after the first approval (design tool checklist and behaviours for accounts, clashes and AI) and approved again by the owner on 29 December on a card listing them. The card did not spell out: supported browsers, the largest project supported, the items recorded as already built, the left-out third-party add-ons, and that shared projects have no "Don't save".
+29 December 2026. Step 5 of `LIFECYCLE.md`, reviewed once by a second AI and corrected. Changed after the first approval (design tool checklist and behaviours for accounts, clashes and AI) and approved again by the owner on 29 December on a card listing them. The card did not spell out: supported browsers, the largest project supported, the items recorded as already built, the left-out third-party add-ons, and that shared projects have no "Don't save". Changed again with the release 1a backlog (requirements already built marked, some moved to the whole product, QU-004 added) and approved by the owner on 29 December ("Approve all"). That card did not list the requirement ids: it said that 12 are marked as built and that some now apply to the whole product; the summary with the ids was attached to the message above it.
 
 ## 1. Introduction
 
