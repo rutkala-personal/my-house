@@ -331,6 +331,102 @@
    ]
   },
   {
+   "ticket_id": "CORE-010",
+   "title": "Copy a whole workspace in the runtime",
+   "release": 1,
+   "objective": "Add duplicateWorkspace(id) to the runtime, in app/src/runtime/runtimeWorkspaces.ts, and to the Runtime interface in app/src/runtime/runtime.ts. It writes a new workspace named \"<name> (copy)\" with every item, connector, setting and file of the saved state of the source, gives it its own id, commits it, returns the new id and leaves the source and the open workspace unchanged.",
+   "module": "Workspace",
+   "feature": "Workspaces and items",
+   "requirements": [
+    "WS-013"
+   ],
+   "depends_on": [
+    "CORE-005"
+   ],
+   "target_files": [
+    "app/src/runtime/runtimeWorkspaces.ts",
+    "app/src/runtime/runtime.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-010-1",
+     "given": "a saved workspace \"Test house\" with one floor plan",
+     "when": "duplicateWorkspace is called with its id",
+     "then": "a second workspace with the same items exists",
+     "examples": [
+      {
+       "input": "createWorkspace({name: \"Test house\"}), createComponent floor plan, save(), duplicateWorkspace(id); listWorkspaces() names",
+       "result": "[\"Test house\", \"Test house (copy)\"]"
+      },
+      {
+       "input": "number of items in \"Test house (copy)\"",
+       "result": "1"
+      }
+     ]
+    },
+    {
+     "id": "S-CORE-010-2",
+     "given": "a copied workspace",
+     "when": "the item in the copy is renamed and saved",
+     "then": "the source keeps its own name for that item",
+     "examples": [
+      {
+       "input": "rename the floor plan in the copy to \"Changed\", save(), open the source",
+       "result": "the floor plan name is the one it had before"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-011",
+   "title": "Offer Duplicate on each workspace in the list",
+   "release": 1,
+   "objective": "On the Workspaces list in app/src/shell/pages/hubs.tsx add a row action \"Duplicate\" (key plist.duplicate, en \"Duplicate\", pl \"Powiel\", in app/src/shell/i18n/project.ts) beside Rename and Delete. It calls runtime.duplicateWorkspace(id) and shows the message plist.duplicated: en \"{name} was duplicated.\", pl \"Powielono: {name}.\"",
+   "module": "Workspace",
+   "feature": "Workspaces and items",
+   "requirements": [
+    "WS-013"
+   ],
+   "depends_on": [
+    "CORE-010"
+   ],
+   "target_files": [
+    "app/src/shell/pages/hubs.tsx",
+    "app/src/shell/i18n/project.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-011-1",
+     "given": "the Workspaces list with \"Test house\"",
+     "when": "Duplicate is chosen on its row",
+     "then": "the list shows \"Test house (copy)\" and a message",
+     "examples": [
+      {
+       "input": "render ProjectsPage, choose Duplicate on \"Test house\"",
+       "result": "runtime.duplicateWorkspace is called once with the id of \"Test house\""
+      },
+      {
+       "input": "the message in English",
+       "result": "Test house was duplicated."
+      }
+     ]
+    }
+   ]
+  },
+  {
    "ticket_id": "BUILD-001",
    "title": "Move the keyboard handling out of the plan editor",
    "release": 1,
