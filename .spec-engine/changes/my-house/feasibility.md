@@ -122,3 +122,21 @@ Not checked: whether another of the owner's products has a part to reuse (this w
 - QP-001 | build | Met by how the application and its server are built, and checked by script.
 - QP-002 | build | Met by how the application and its server are built, and checked by script.
 - QE-001 | build | Met by how the application and its server are built, and checked by script.
+
+## AI: Claude or Gemini
+
+Prices and terms read on 29 December 2026 from stored copies of the providers' pages. No quality test has been run; a trial with real assistant requests and room pictures comes before the final choice.
+
+| Use | Option | Price | Note |
+|---|---|---|---|
+| Assistant | Claude Haiku 5.5 | $0.10 in, $0.50 out per million tokens (prompts up to 100,000) | [price](https://platform.claude.com/docs/en/about-claude/pricing) |
+| Assistant | Gemini 3.1 Flash-Lite, paid | $0.25 in, $1.50 out | shuts down 7 May 2027 at the earliest; 3.5 Flash-Lite replaces it, price not found |
+| Assistant | Gemini 2.5 Flash-Lite, paid | $0.10 in, $0.40 out | [open only to past users](https://ai.google.dev/gemini-api/docs/deprecations), so not for us |
+| Pictures | fal.ai Nano Banana 2, as built | $0.08 per 1K image | [price](https://fal.ai/models/fal-ai/nano-banana-2) |
+| Pictures | Gemini 3.1 Flash Image, paid | $0.067 per 1K image | [price](https://ai.google.dev/gemini-api/docs/pricing); a cheaper lite image model exists, price not found |
+
+Gemini's free tier is out: [the terms](https://ai.google.dev/gemini-api/terms) allow only paid services for users in the EEA, Switzerland and the UK, unpaid input may be used for training and read by people, and the free tier makes no images. Imagen 4 is shut down; Gemini 2.5 Flash Image shuts down in March 2027.
+
+Recommendation: Claude Haiku for the assistant; decide pictures after the trial.
+
+Age: the same Gemini terms require API users to be 18 or older and forbid use in an app likely to be accessed by people under 18. If Gemini is used, AI (or accounts) must be limited to adults, which is a change to the specification. The other providers' age terms are not checked yet.
