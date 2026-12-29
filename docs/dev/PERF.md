@@ -71,6 +71,14 @@ Manual audit per release of one editor: keyboard-only walk through the floor pla
 arrows, IO panel actions, Ctrl F1, F focus mode, Alt 1…9 tabs) and a screen-reader pass (NVDA/VoiceOver) of the IO
 panel and the impact dialog.
 
+## Test users
+An AI agent plays a person who sees my-house for the first time, or a licensed architect, in the shared test browser of the
+lab ([rutkala-lab/spec-engine-template, `testers/`](https://github.com/rutkala-lab/spec-engine-template/tree/main/testers)).
+Roles, tasks and the version of the lab are in `docs/dev/testers.config.mjs`. After `npm run build --prefix app`, from the
+root: `node <lab>/testers/tester.mjs start --config docs/dev/testers.config.mjs --role interior` (its README: install, report,
+stop). It prints one sentence for a fresh `first-time-user` agent; give it nothing else (owner rule, 2026-12-11). The
+`home-architect` agent has its own brief and starts with `--open --id architect` in place of a role.
+
 ## Nightly validation (E38-F03-S01/S02) – `.github/workflows/nightly.yml`
 Synthetic workspaces (one per template, fixture parts, Update all) → myhouse CLI `validate` + `compute`, full
 recompute (errors, stale after Update all, broken connectors), dev-mode `dependsOn` verification, 300-step fuzz with

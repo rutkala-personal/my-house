@@ -144,7 +144,7 @@ control borders – extend `docs/dev/a11y/audit.mjs` with a border-contrast rule
 within `scripts/check-dist.mjs` budgets.
 
 **Risk.** Medium: visual regressions across all editors when `.btn` is aliased. Mitigation: alias first (no markup
-change), screenshot diff of each editor from `docs/dev/agents/browser.mjs`.
+change), screenshot diff of each editor with the test browser (`docs/dev/PERF.md`, "Test users").
 
 ---
 
