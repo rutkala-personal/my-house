@@ -194,7 +194,7 @@
    "ticket_id": "CORE-005",
    "title": "Move workspace open and create out of the runtime",
    "release": 1,
-   "objective": "Move code from app/src/runtime/runtime.ts into the new file app/src/runtime/runtimeWorkspaces.ts, exported as createWorkspaceActions, and use it from runtime.ts. Behaviour, texts and public exports stay exactly as they are. Code to move: listWorkspaces, upgradeState, sameFiles, readWorkspaceFiles, openWorkspace, createWorkspace and deleteWorkspace; pass what they need from createRuntime as one argument.",
+   "objective": "Move code from app/src/runtime/runtime.ts into the new file app/src/runtime/runtimeWorkspaces.ts, exported as createWorkspaceActions, and use it from runtime.ts. Behaviour, texts and public exports stay exactly as they are. Code to move: listWorkspaces, upgradeState, sameFiles, readWorkspaceFiles, openWorkspace, createWorkspace and deleteWorkspace. Export the type WorkspaceActions = ReturnType<typeof createWorkspaceActions> and let the Runtime interface extend it, so that a later action needs no change to runtime.ts; pass what they need from createRuntime as one argument.",
    "module": "Workspace",
    "feature": "Workspaces and items",
    "requirements": [
@@ -334,7 +334,7 @@
    "ticket_id": "CORE-010",
    "title": "Copy a whole workspace in the runtime",
    "release": 1,
-   "objective": "Add duplicateWorkspace(id) to the runtime, in app/src/runtime/runtimeWorkspaces.ts, and to the Runtime interface in app/src/runtime/runtime.ts. It writes a new workspace named \"<name> (copy)\" with every item, connector, setting and file of the saved state of the source, gives it its own id, commits it, returns the new id and leaves the source and the open workspace unchanged.",
+   "objective": "Add duplicateWorkspace(id) to the runtime, in app/src/runtime/runtimeWorkspaces.ts, returned by createWorkspaceActions so that the Runtime interface has it. It writes a new workspace named \"<name> (copy)\" with every item, connector, setting and file of the saved state of the source, gives it its own id, commits it, returns the new id and leaves the source and the open workspace unchanged.",
    "module": "Workspace",
    "feature": "Workspaces and items",
    "requirements": [
@@ -344,8 +344,7 @@
     "CORE-005"
    ],
    "target_files": [
-    "app/src/runtime/runtimeWorkspaces.ts",
-    "app/src/runtime/runtime.ts"
+    "app/src/runtime/runtimeWorkspaces.ts"
    ],
    "new_files": [],
    "started_by": [],
