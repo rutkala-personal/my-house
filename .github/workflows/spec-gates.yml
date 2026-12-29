@@ -1,6 +1,6 @@
 # The step check of the framework (rutkala-lab/spec-engine-template) on every pull request that touches the change folder:
-# no step closed out of order, no closed file changed without closing it again. The framework commit is named in one place,
-# .spec-engine/framework-commit. The job runs on every pull request and ends at once when there is nothing to check, so it
+# no step closed out of order, no closed file changed without closing it again. The commit of the check is named in
+# .spec-engine/gates-commit; the import of issues has its own, .spec-engine/framework-commit. The job runs on every pull request and ends at once when there is nothing to check, so it
 # can be a required check of main.
 name: spec gates
 
@@ -31,7 +31,7 @@ jobs:
         id: touched
         run: |
           set -euo pipefail
-          if git diff --quiet "$BASE...HEAD" -- .spec-engine/changes .spec-engine/framework-commit .github/workflows/spec-gates.yml; then
+          if git diff --quiet "$BASE...HEAD" -- .spec-engine/changes .spec-engine/gates-commit .github/workflows/spec-gates.yml; then
             echo "This pull request does not touch the change folder."
           else
             echo "yes=true" >> "$GITHUB_OUTPUT"
@@ -46,8 +46,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          commit="$(tr -d '[:space:]' < .spec-engine/framework-commit)"
-          [[ "$commit" =~ ^[0-9a-f]{40}$ ]] || { echo "framework-commit does not hold a full commit id"; exit 1; }
+          commit="$(tr -d '[:space:]' < .spec-engine/gates-commit)"
+          [[ "$commit" =~ ^[0-9a-f]{40}$ ]] || { echo "gates-commit does not hold a full commit id"; exit 1; }
           line="$RUNNER_TEMP/line"
           git init -q "$line"
           git -C "$line" fetch -q --depth 1 https://github.com/rutkala-lab/spec-engine-template "$commit"

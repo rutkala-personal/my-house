@@ -610,3 +610,7 @@ specification.
 - **Deleting a wall** keeps annotations bound to its faces, which then point at a wall that no longer exists (`floorplan.deleteElements`, same file).
 - **A wide door is drawn as a garage door** in 3D: any door 2200 mm or wider becomes a solid panel, so a wide terrace door would too (`isGarageDoor` in
   `app/src/types/model/scene3d.ts`).
+
+Repaired since, under the lifecycle rule that only faults that do harm are repaired while the product catches up (pull request 1287, merged 29 December
+2026): an unsaved rename or settings change was lost on reopening, an unsaved undo could wipe a save made in another tab, and a damaged backup could
+replace a good workspace.

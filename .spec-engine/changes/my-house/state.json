@@ -1,44 +1,7 @@
 {
   "change_id": "my-house",
   "kind": "existing",
-  "steps": {
-    "input": {
-      "seal": "3a07e425e6fdd13a3c28491afdbed51d9b4ec96495c50d27644d2a3dfb2614b0"
-    },
-    "initial": {
-      "seal": "ea81fef5de4ba1a914e72eee3cee83edf52cc7163bbf6da61f2f2bb75b374acc"
-    },
-    "research": {
-      "seal": "47d1d4c5be681ee3c7aa2d251865c7bbe4c76b92623cdd5a075e938a94aef046"
-    },
-    "questions": {
-      "seal": "742232e2915663cc86a3c7478c96006e7d89ff9b9a1a8719ffad36721204a9bb"
-    },
-    "specification": {
-      "seal": "ea0632448ed3650a54746bf8af517d33aad1e3542332035ec80e1e9a25afb992",
-      "approval": {
-        "words": "Approve all",
-        "link": "https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTa2HZr3QTFTPZdzu6Q8JUFWg",
-        "date": "2026-12-29"
-      }
-    },
-    "design": {
-      "seal": "aabc0c0369520a17c04a9aca1ea5b041ee00e613007d856d5a4769c35f28fcf6",
-      "approval": {
-        "words": "Approve all",
-        "link": "https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTa2HZr3QTFTPZdzu6Q8JUFWg",
-        "date": "2026-12-29"
-      }
-    },
-    "backlog": {
-      "seal": "6354783454ebdd506b398a89da3cc929ad3559fdcdc811be219abcd757af3604",
-      "approval": {
-        "words": "Approve all",
-        "link": "https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTa2HZr3QTFTPZdzu6Q8JUFWg",
-        "date": "2026-12-29"
-      }
-    }
-  },
+  "steps": {},
   "sets": [
     "design-tool"
   ]
