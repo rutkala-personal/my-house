@@ -560,6 +560,316 @@
    ]
   },
   {
+   "ticket_id": "CORE-015",
+   "title": "A resting palm does not draw while a pen is used",
+   "release": 1,
+   "objective": "In app/src/sdk/ui/CanvasView.tsx, while a pen is down or was used in the last second, ignore touch pointers for drawing; two-finger zoom stays.",
+   "module": "Platform",
+   "feature": "Commands and changesets",
+   "requirements": [
+    "SH-047"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/sdk/ui/CanvasView.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-015-1",
+     "given": "a drawing on a tablet with a stylus",
+     "when": "the pen is down and a palm touches the screen",
+     "then": "only the pen draws",
+     "examples": [
+      {
+       "input": "pointerdown pen, then pointerdown touch, move both",
+       "result": "onPointer receives only the pen events"
+      }
+     ]
+    },
+    {
+     "id": "S-CORE-015-2",
+     "given": "the pen lifted more than a second ago",
+     "when": "a finger taps",
+     "then": "touch works as before",
+     "examples": [
+      {
+       "input": "pointerdown touch",
+       "result": "onPointer receives down"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-016",
+   "title": "Search every workspace",
+   "release": 1,
+   "objective": "Write app/src/runtime/searchAll.ts with searchAll(workspaces, query), which reads each workspace's saved items without opening it and returns workspace, item and element matches. In app/src/shell/pages/hubs.tsx add a search box \"Search in all workspaces\" / \"Szukaj we wszystkich\" whose results open the item in its workspace.",
+   "module": "Workspace",
+   "feature": "Workspaces and items",
+   "requirements": [
+    "WS-003"
+   ],
+   "depends_on": [
+    "CORE-011"
+   ],
+   "target_files": [
+    "app/src/shell/pages/hubs.tsx",
+    "app/src/runtime/searchAll.ts"
+   ],
+   "new_files": [
+    "app/src/runtime/searchAll.ts"
+   ],
+   "started_by": [
+    "app/src/shell/pages/hubs.tsx"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-016-1",
+     "given": "workspaces \"A\" with a plan and \"B\" with a plan containing room \"Sauna\", \"A\" open",
+     "when": "\"saun\" is searched",
+     "then": "the room in B is found",
+     "examples": [
+      {
+       "input": "results",
+       "result": "one: workspace B, the plan, Sauna"
+      },
+      {
+       "input": "choose it",
+       "result": "workspace B opens at that plan"
+      }
+     ]
+    },
+    {
+     "id": "S-CORE-016-2",
+     "given": "the same",
+     "when": "\"xyz\" is searched",
+     "then": "an empty state says nothing was found",
+     "examples": [
+      {
+       "input": "results",
+       "result": "\"Nothing found\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-017",
+   "title": "Group items in folders",
+   "release": 1,
+   "objective": "On the workspace page app/src/shell/pages/project.tsx, let the person create, rename and delete folders (with the existing core folder commands) and move an item into one from its menu. Deleting a folder keeps its items.",
+   "module": "Workspace",
+   "feature": "Workspaces and items",
+   "requirements": [
+    "WS-004"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/shell/pages/project.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-017-1",
+     "given": "a workspace with two items",
+     "when": "a folder \"Bathroom\" is created and one item moved into it",
+     "then": "the list shows it inside the folder",
+     "examples": [
+      {
+       "input": "the list",
+       "result": "folder \"Bathroom\" with one item, one item outside"
+      },
+      {
+       "input": "rename to \"Łazienka\"",
+       "result": "the folder shows the new name"
+      }
+     ]
+    },
+    {
+     "id": "S-CORE-017-2",
+     "given": "a folder with an item",
+     "when": "the folder is deleted",
+     "then": "the item stays",
+     "examples": [
+      {
+       "input": "the list",
+       "result": "two items, no folder"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-018",
+   "title": "Say what will be created before making helper items",
+   "release": 1,
+   "objective": "In app/src/shell/NewItemGallery.tsx, when choosing a card would create more than the one item asked for, show the list of items that will be made with \"Create\" and \"Cancel\" first.",
+   "module": "Workspace",
+   "feature": "Workspaces and items",
+   "requirements": [
+    "WS-005"
+   ],
+   "depends_on": [
+    "CORE-012"
+   ],
+   "target_files": [
+    "app/src/shell/NewItemGallery.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-018-1",
+     "given": "a workspace without a building model",
+     "when": "a card that also needs helper items is chosen",
+     "then": "the person sees the list before anything is made",
+     "examples": [
+      {
+       "input": "the dialog",
+       "result": "the asked item and each helper by name"
+      },
+      {
+       "input": "press Cancel",
+       "result": "nothing is created"
+      }
+     ]
+    },
+    {
+     "id": "S-CORE-018-2",
+     "given": "a card that creates one item",
+     "when": "it is chosen",
+     "then": "no question is asked",
+     "examples": [
+      {
+       "input": "the workspace",
+       "result": "one new item"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-019",
+   "title": "Deleted workspaces are kept for 30 days",
+   "release": 1,
+   "objective": "Write app/src/runtime/workspaceTrash.ts and use it in app/src/runtime/runtimeWorkspaces.ts: deleteWorkspace marks the workspace as deleted with the date instead of removing it, listWorkspaces leaves it out, restoreWorkspace(id) brings it back, and it is removed for good after 30 days.",
+   "module": "Workspace",
+   "feature": "Workspaces and items",
+   "requirements": [
+    "SH-037"
+   ],
+   "depends_on": [
+    "CORE-010"
+   ],
+   "target_files": [
+    "app/src/runtime/runtimeWorkspaces.ts",
+    "app/src/runtime/workspaceTrash.ts"
+   ],
+   "new_files": [
+    "app/src/runtime/workspaceTrash.ts"
+   ],
+   "started_by": [
+    "app/src/runtime/runtimeWorkspaces.ts"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-019-1",
+     "given": "a workspace \"Test house\"",
+     "when": "it is deleted and restored the next day",
+     "then": "it is back with its items",
+     "examples": [
+      {
+       "input": "deleteWorkspace then listWorkspaces",
+       "result": "not listed"
+      },
+      {
+       "input": "restoreWorkspace then listWorkspaces",
+       "result": "listed, items unchanged"
+      }
+     ]
+    },
+    {
+     "id": "S-CORE-019-2",
+     "given": "a workspace deleted 31 days ago",
+     "when": "the list is read",
+     "then": "it is gone for good",
+     "examples": [
+      {
+       "input": "restoreWorkspace(id)",
+       "result": "fails with \"not found\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-020",
+   "title": "Bring back a deleted workspace from the list",
+   "release": 1,
+   "objective": "On the Workspaces list in app/src/shell/pages/hubs.tsx add \"Recently deleted\" / \"Ostatnio usunięte\" with the days left and a \"Restore\" button, and say in the delete question that it can be brought back for 30 days (texts in app/src/shell/i18n/project.ts).",
+   "module": "Workspace",
+   "feature": "Workspaces and items",
+   "requirements": [
+    "SH-037"
+   ],
+   "depends_on": [
+    "CORE-019",
+    "CORE-016"
+   ],
+   "target_files": [
+    "app/src/shell/pages/hubs.tsx",
+    "app/src/shell/i18n/project.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-020-1",
+     "given": "a deleted workspace",
+     "when": "\"Recently deleted\" is opened",
+     "then": "it can be restored",
+     "examples": [
+      {
+       "input": "the row",
+       "result": "\"Test house\", \"30 days left\", Restore"
+      },
+      {
+       "input": "press Restore",
+       "result": "it returns to the list"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "ticket_id": "BUILD-001",
    "title": "Move the keyboard handling out of the plan editor",
    "release": 1,
@@ -2006,6 +2316,272 @@
       {
        "input": "\"Leave walk\"",
        "result": "the previous view returns"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "BUILD-030",
+   "title": "Show a grid on the plan and draw to it",
+   "release": 1,
+   "objective": "Write app/src/types/floorplan/editor/grid.ts with gridItems(viewBox, stepMm) (thin lines every 100 mm, stronger every 1000 mm, coarser when zoomed out) and snapToGrid(point, stepMm). In app/src/types/floorplan/editor/planScene.ts draw the grid when it is on and, when \"keep to grid\" is on, round drawn points to it unless a nearer wall snap applies.",
+   "module": "Building",
+   "feature": "Dimensions and annotations",
+   "requirements": [
+    "SH-039"
+   ],
+   "depends_on": [
+    "BUILD-026"
+   ],
+   "target_files": [
+    "app/src/types/floorplan/editor/planScene.ts",
+    "app/src/types/floorplan/editor/grid.ts"
+   ],
+   "new_files": [
+    "app/src/types/floorplan/editor/grid.ts"
+   ],
+   "started_by": [
+    "app/src/types/floorplan/editor/planScene.ts"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-030-1",
+     "given": "the plan with the grid on",
+     "when": "it is drawn",
+     "then": "lines appear at whole steps",
+     "examples": [
+      {
+       "input": "gridItems([0,0,2000,1000], 1000)",
+       "result": "vertical lines at x 0, 1000, 2000 and horizontal at y 0, 1000"
+      }
+     ]
+    },
+    {
+     "id": "S-BUILD-030-2",
+     "given": "\"keep to grid\" on with a 100 mm step",
+     "when": "the person clicks at (1234, 481) away from walls",
+     "then": "the point keeps to the grid",
+     "examples": [
+      {
+       "input": "snapToGrid([1234, 481], 100)",
+       "result": "[1200, 500]"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "BUILD-031",
+   "title": "Turn the grid on from View options",
+   "release": 1,
+   "objective": "In app/src/types/floorplan/editor/chrome.ts add the View options toggles \"Grid\" / \"Siatka\" and \"Keep to grid\" / \"Trzymaj się siatki\", stored on the device and read by planScene.ts.",
+   "module": "Building",
+   "feature": "Dimensions and annotations",
+   "requirements": [
+    "SH-039"
+   ],
+   "depends_on": [
+    "BUILD-027",
+    "BUILD-030"
+   ],
+   "target_files": [
+    "app/src/types/floorplan/editor/chrome.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-031-1",
+     "given": "a plan",
+     "when": "View options is opened and \"Grid\" switched on",
+     "then": "the grid appears and stays after a reload",
+     "examples": [
+      {
+       "input": "the toggles",
+       "result": "Grid and Keep to grid, off by default"
+      },
+      {
+       "input": "switch Grid on, reload",
+       "result": "the grid is still shown"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "BUILD-032",
+   "title": "Copy and paste between storeys and plans",
+   "release": 1,
+   "objective": "Write app/src/types/floorplan/editor/clipboard.ts with copySelection(solution, ids) and pasteCommands(clip, offset) for walls with their doors and windows and for furniture. In app/src/types/floorplan/editor/editorKeys.ts, Ctrl C copies, Ctrl V pastes into the plan on screen (at the same place in another plan, moved 500 mm in the same plan) and Ctrl D duplicates.",
+   "module": "Building",
+   "feature": "Selection and transforms",
+   "requirements": [
+    "SH-041"
+   ],
+   "depends_on": [
+    "BUILD-013"
+   ],
+   "target_files": [
+    "app/src/types/floorplan/editor/editorKeys.ts",
+    "app/src/types/floorplan/editor/clipboard.ts"
+   ],
+   "new_files": [
+    "app/src/types/floorplan/editor/clipboard.ts"
+   ],
+   "started_by": [
+    "app/src/types/floorplan/editor/editorKeys.ts"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-032-1",
+     "given": "two walls with a window selected on the ground floor",
+     "when": "Ctrl C, the first floor is opened, Ctrl V",
+     "then": "the same walls and window appear there",
+     "examples": [
+      {
+       "input": "the first floor",
+       "result": "two new walls at the same coordinates and one window on the same wall"
+      },
+      {
+       "input": "one undo",
+       "result": "all three are gone"
+      }
+     ]
+    },
+    {
+     "id": "S-BUILD-032-2",
+     "given": "the same selection",
+     "when": "Ctrl D",
+     "then": "a copy appears beside the original",
+     "examples": [
+      {
+       "input": "the plan",
+       "result": "two new walls offset 500 mm right and down"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "BUILD-033",
+   "title": "Line up and space selected objects",
+   "release": 1,
+   "objective": "Write app/src/types/floorplan/editor/align.ts with alignMoves(objects, how) for left, right, top, bottom, centres and even spacing, and in app/src/types/floorplan/editor/PropsPane.tsx offer these buttons when two or more pieces of furniture are selected. The moves are one undo step.",
+   "module": "Building",
+   "feature": "Selection and transforms",
+   "requirements": [
+    "SH-043"
+   ],
+   "depends_on": [
+    "BUILD-017"
+   ],
+   "target_files": [
+    "app/src/types/floorplan/editor/PropsPane.tsx",
+    "app/src/types/floorplan/editor/align.ts"
+   ],
+   "new_files": [
+    "app/src/types/floorplan/editor/align.ts"
+   ],
+   "started_by": [
+    "app/src/types/floorplan/editor/PropsPane.tsx"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-033-1",
+     "given": "three pieces of furniture at x 100, 400 and 1000",
+     "when": "\"Align left\" is pressed",
+     "then": "all start at x 100",
+     "examples": [
+      {
+       "input": "alignMoves(objects, \"left\")",
+       "result": "moves of 0, -300 and -900 mm"
+      },
+      {
+       "input": "one undo",
+       "result": "all back"
+      }
+     ]
+    },
+    {
+     "id": "S-BUILD-033-2",
+     "given": "three 100 mm wide pieces at x 100, 200 and 1000",
+     "when": "\"Space evenly\" is pressed",
+     "then": "the gaps are equal",
+     "examples": [
+      {
+       "input": "alignMoves(objects, \"spread-x\")",
+       "result": "the middle piece moves to x 550"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "BUILD-034",
+   "title": "Group objects and handle them as one",
+   "release": 1,
+   "objective": "Write app/src/types/floorplan/editor/groups.ts with groupOf(record, id), expand(record, ids), group(record, ids) and ungroup(record, ids), kept with the plan view settings. In app/src/types/floorplan/editor/editorKeys.ts Ctrl G groups and Ctrl Shift G ungroups, and selecting one member selects the whole group.",
+   "module": "Building",
+   "feature": "Selection and transforms",
+   "requirements": [
+    "SH-042"
+   ],
+   "depends_on": [
+    "BUILD-032"
+   ],
+   "target_files": [
+    "app/src/types/floorplan/editor/editorKeys.ts",
+    "app/src/types/floorplan/editor/groups.ts"
+   ],
+   "new_files": [
+    "app/src/types/floorplan/editor/groups.ts"
+   ],
+   "started_by": [
+    "app/src/types/floorplan/editor/editorKeys.ts"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-034-1",
+     "given": "two walls selected",
+     "when": "Ctrl G, deselect, click one of them",
+     "then": "both are selected",
+     "examples": [
+      {
+       "input": "expand(group({}, [\"W1\",\"W2\"]), [\"W1\"])",
+       "result": "[\"W1\",\"W2\"]"
+      }
+     ]
+    },
+    {
+     "id": "S-BUILD-034-2",
+     "given": "a group of two walls",
+     "when": "Ctrl Shift G",
+     "then": "they are separate again",
+     "examples": [
+      {
+       "input": "click W1",
+       "result": "only W1 selected"
       }
      ]
     }

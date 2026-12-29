@@ -183,9 +183,6 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/shell/pages/dependencies.test.ts, issue #653
 
-- WS-033 Quiet impact banner. The "Important consequences / pinned dependents fall behind" banner appears only when it needs a decision, never stacked three deep. Some details wait for an owner decision, recorded in the issue.
-  Status: new
-  Source: issue #654
 
 - WS-034 Cross-workspace references. An item can read another workspace's output, pinned by default, never written back.
   Status: built
@@ -205,9 +202,6 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/shell/editor/compare.test.ts, issue #657
 
-- WS-038 Compare shows names, not code. The compare and duplicate views show element names and plain words.
-  Status: new
-  Source: issue #658
 
 - WS-039 Scenarios pick one variant per item. Every item has one or more variants (1.. ). A scenario picks exactly one variant per item and can be compared with another. Some details wait for an owner decision, recorded in the issue.
   Status: new
@@ -431,9 +425,6 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: new
   Source: proposal
 
-- SH-037 A deleted workspace can be brought back for 30 days.
-  Status: new
-  Source: proposal
 
 - SH-038 Every drawing can be moved around and zoomed, and all of it shown in one step (Fit all).
   Status: built
@@ -2767,6 +2758,15 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: new
   Source: proposal
 - SH-047 A palm resting on the screen does not draw while a pen is used.
+  Status: new
+  Source: proposal
+- WS-033 Quiet impact banner. The "Important consequences / pinned dependents fall behind" banner appears only when it needs a decision, never stacked three deep. Some details wait for an owner decision, recorded in the issue.
+  Status: new
+  Source: issue #654
+- WS-038 Compare shows names, not code. The compare and duplicate views show element names and plain words.
+  Status: new
+  Source: issue #658
+- SH-037 A deleted workspace can be brought back for 30 days.
   Status: new
   Source: proposal
 
