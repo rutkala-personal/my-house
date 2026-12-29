@@ -853,6 +853,121 @@
      ]
     }
    ]
+  },
+  {
+   "ticket_id": "BUILD-012",
+   "title": "Railing height message matches the house rule",
+   "release": 1,
+   "objective": "In app/src/types/model/railings.ts export railingHeightNote(height_mm) and show its result in RailingPanel in app/src/types/model/editor/Panels.tsx instead of the single warning for heights under 1100 mm. It returns null from 1100 mm up; otherwise { level, pl, en }. Under 900 mm the level is \"warn\" and the panel shows it with the class me-warn. From 900 mm to under 1100 mm the level is \"advice\" and the panel shows it with the class hint. The default height stays 1100 mm. Texts for \"warn\": pl \"Poniżej minimum: balustrada w domu jednorodzinnym ma co najmniej 900 mm.\", en \"Under the minimum: a railing in a single-family house is at least 900 mm.\" Texts for \"advice\": pl \"Bezpieczniej 1100 mm (minimum w domu jednorodzinnym to 900 mm).\", en \"1100 mm is safer (the minimum in a single-family house is 900 mm).\"",
+   "module": "Building",
+   "feature": "Structure and other elements",
+   "requirements": [
+    "BL-118"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/types/model/railings.ts",
+    "app/src/types/model/editor/Panels.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-012-1",
+     "given": "a drawn railing lower than the minimum",
+     "when": "the panel asks for the height note",
+     "then": "it gets a warning naming 900 mm",
+     "examples": [
+      {
+       "input": "railingHeightNote(899)",
+       "result": "{ level: \"warn\", pl: \"Poniżej minimum: balustrada w domu jednorodzinnym ma co najmniej 900 mm.\", en: \"Under the minimum: a railing in a single-family house is at least 900 mm.\" }"
+      }
+     ]
+    },
+    {
+     "id": "S-BUILD-012-2",
+     "given": "a drawn railing at or above the minimum",
+     "when": "the panel asks for the height note",
+     "then": "it gets advice below 1100 mm and nothing from 1100 mm",
+     "examples": [
+      {
+       "input": "railingHeightNote(900)",
+       "result": "{ level: \"advice\", pl: \"Bezpieczniej 1100 mm (minimum w domu jednorodzinnym to 900 mm).\", en: \"1100 mm is safer (the minimum in a single-family house is 900 mm).\" }"
+      },
+      {
+       "input": "railingHeightNote(1100)",
+       "result": "null"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "BUILD-013",
+   "title": "Typing a name right after placing a room names it",
+   "release": 1,
+   "objective": "In app/src/types/floorplan/editor/editorKeys.ts, when the active tool's first value field is of kind \"text\" and a letter is pressed without Ctrl or Meta, open the value box with that letter as its seed, the same way digits open it now, so the letters do not act as tool shortcuts. Export the test as startsTextEntry(key, ctrl, meta, firstFieldKind).",
+   "module": "Building",
+   "feature": "Rooms",
+   "requirements": [
+    "BL-048"
+   ],
+   "depends_on": [
+    "BUILD-001"
+   ],
+   "target_files": [
+    "app/src/types/floorplan/editor/editorKeys.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [
+    "app/src/types/floorplan/editor/tools/room.ts"
+   ],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-013-1",
+     "given": "a room was just placed with the Room tool",
+     "when": "the person types the name",
+     "then": "the first letter opens the name field instead of choosing a tool",
+     "examples": [
+      {
+       "input": "startsTextEntry(\"K\", false, false, \"text\")",
+       "result": "true"
+      },
+      {
+       "input": "startsTextEntry(\"ł\", false, false, \"text\")",
+       "result": "true"
+      }
+     ]
+    },
+    {
+     "id": "S-BUILD-013-2",
+     "given": "no text field is waiting, or a command key is held",
+     "when": "a letter is pressed",
+     "then": "the letter stays a shortcut",
+     "examples": [
+      {
+       "input": "startsTextEntry(\"w\", false, false, undefined)",
+       "result": "false"
+      },
+      {
+       "input": "startsTextEntry(\"a\", true, false, \"text\")",
+       "result": "false"
+      },
+      {
+       "input": "startsTextEntry(\"Enter\", false, false, \"text\")",
+       "result": "false"
+      }
+     ]
+    }
+   ]
   }
  ]
 }
