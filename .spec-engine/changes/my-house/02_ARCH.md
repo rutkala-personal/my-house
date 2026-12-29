@@ -1,6 +1,6 @@
 # Architecture and design: my-house
 
-29 December 2026. Step 6 of `LIFECYCLE.md`, from [01_SRS.md](01_SRS.md) and [feasibility.md](feasibility.md). Draft, not approved. Open: the element list for browser design tools (template issue 120), the AI spending limit, pictures of the main screens.
+29 December 2026. Step 6 of `LIFECYCLE.md`, from [01_SRS.md](01_SRS.md) and [feasibility.md](feasibility.md). Draft, not approved. Open: the element list for browser design tools (template issue 120), pictures of the main screens.
 
 ## 1. Goals
 The goals are the requirements of `01_SRS.md`. The three that shape the design: work is never lost, two people can work on one house at the same time, and everything works on a phone.
@@ -29,7 +29,7 @@ People (owner, editor, viewer, link visitor) use the browser application. It tal
 
 **View-only link.** A random secret in the address, stored only as a hash, switchable off. It serves a read-only snapshot without personal data of the members.
 
-**AI.** Only the server holds the keys. Each call checks the account's limit and the service's monthly limit first and records the cost. The assistant returns proposed commands; nothing changes until the person accepts.
+**AI.** Only the server holds the keys. Each call checks the account's limit and the service's monthly limit first and records the cost. The owner's money pays at most $5 of AI a month (owner, 29 December); beyond that AI runs only on credit that users have paid for. Claude subscriptions cannot be used: Anthropic does not permit it in other developers' products. The assistant returns proposed commands; nothing changes until the person accepts.
 
 ## 5. Modules
 The modules are those of the specification; folders are in [design.json](design.json). Core: Workspace, Shell, Platform. A module imports only what `mayImport` names, and no module imports another module; they meet through contracts in Platform. Two wiring places belong to no module: the entry files (`boot.ts`, `main.tsx`) and the type registry (`sdk/catalog.ts`, `pipeline.ts`, `scaffold.ts`). New folders: `worker/api/*`, `types/brief`, `notebook`, `mood`, `heating`, `ventilation`, `checks`, `permit`, `neighbourhood`.
