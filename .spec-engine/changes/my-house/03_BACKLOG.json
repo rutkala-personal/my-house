@@ -560,6 +560,182 @@
    ]
   },
   {
+   "ticket_id": "PLAT-020",
+   "title": "Grid and keep-to-grid in the drawing kit",
+   "release": 1,
+   "objective": "Write app/src/sdk/ui/grid.ts, part of the drawing kit that every item type shares, and export it from app/src/sdk/ui/index.ts. gridItems(viewBox, stepMm) gives thin lines at every step and stronger every tenth, coarser when zoomed out; snapToGrid(point, stepMm) rounds a point.",
+   "module": "Platform",
+   "feature": "Commands and changesets",
+   "requirements": [
+    "SH-039"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/sdk/ui/index.ts",
+    "app/src/sdk/ui/grid.ts"
+   ],
+   "new_files": [
+    "app/src/sdk/ui/grid.ts"
+   ],
+   "started_by": [
+    "app/src/sdk/ui/index.ts"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PLAT-020-1",
+     "given": "objects of any drawing",
+     "when": "the shared functions are used",
+     "then": "they give the same result for every item type",
+     "examples": [
+      {
+       "input": "gridItems([0,0,2000,1000], 1000)",
+       "result": "vertical lines at x 0, 1000, 2000 and horizontal at y 0, 1000"
+      },
+      {
+       "input": "snapToGrid([1234, 481], 100)",
+       "result": "[1200, 500]"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "PLAT-021",
+   "title": "Copy and paste in the drawing kit",
+   "release": 1,
+   "objective": "Write app/src/sdk/ui/clipboard.ts, part of the drawing kit that every item type shares, and export it from app/src/sdk/ui/index.ts. copy(objects) stores them with their versioned contract name; paste(target, offset) returns the objects the target accepts, moved by the offset, and names the ones it refuses.",
+   "module": "Platform",
+   "feature": "Commands and changesets",
+   "requirements": [
+    "SH-041"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/sdk/ui/index.ts",
+    "app/src/sdk/ui/clipboard.ts"
+   ],
+   "new_files": [
+    "app/src/sdk/ui/clipboard.ts"
+   ],
+   "started_by": [
+    "app/src/sdk/ui/index.ts"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PLAT-021-1",
+     "given": "objects of any drawing",
+     "when": "the shared functions are used",
+     "then": "they give the same result for every item type",
+     "examples": [
+      {
+       "input": "copy two walls, paste into another floor plan",
+       "result": "two walls at the same places"
+      },
+      {
+       "input": "paste a wall into a sheet",
+       "result": "refused: \"wall\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "PLAT-022",
+   "title": "Line up and space evenly in the drawing kit",
+   "release": 1,
+   "objective": "Write app/src/sdk/ui/align.ts, part of the drawing kit that every item type shares, and export it from app/src/sdk/ui/index.ts. alignMoves(boxes, how) returns the move of each box for left, right, top, bottom, centres and even spacing.",
+   "module": "Platform",
+   "feature": "Commands and changesets",
+   "requirements": [
+    "SH-043"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/sdk/ui/index.ts",
+    "app/src/sdk/ui/align.ts"
+   ],
+   "new_files": [
+    "app/src/sdk/ui/align.ts"
+   ],
+   "started_by": [
+    "app/src/sdk/ui/index.ts"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PLAT-022-1",
+     "given": "objects of any drawing",
+     "when": "the shared functions are used",
+     "then": "they give the same result for every item type",
+     "examples": [
+      {
+       "input": "boxes at x 100, 400, 1000, how \"left\"",
+       "result": "moves 0, -300, -900"
+      },
+      {
+       "input": "100 wide boxes at x 100, 200, 1000, how \"spread-x\"",
+       "result": "the middle one moves to x 550"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "PLAT-023",
+   "title": "Groups in the drawing kit",
+   "release": 1,
+   "objective": "Write app/src/sdk/ui/groups.ts, part of the drawing kit that every item type shares, and export it from app/src/sdk/ui/index.ts. A group is a list of object ids stored with its item: group(list, ids), ungroup(list, ids) and expand(list, ids), which adds every member of a touched group.",
+   "module": "Platform",
+   "feature": "Commands and changesets",
+   "requirements": [
+    "SH-042"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/sdk/ui/index.ts",
+    "app/src/sdk/ui/groups.ts"
+   ],
+   "new_files": [
+    "app/src/sdk/ui/groups.ts"
+   ],
+   "started_by": [
+    "app/src/sdk/ui/index.ts"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PLAT-023-1",
+     "given": "objects of any drawing",
+     "when": "the shared functions are used",
+     "then": "they give the same result for every item type",
+     "examples": [
+      {
+       "input": "expand(group([], [\"W1\",\"W2\"]), [\"W1\"])",
+       "result": "[\"W1\",\"W2\"]"
+      },
+      {
+       "input": "ungroup then expand [\"W1\"]",
+       "result": "[\"W1\"]"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "ticket_id": "CORE-015",
    "title": "A resting palm does not draw while a pen is used",
    "release": 1,
@@ -1830,7 +2006,7 @@
    ]
   },
   {
-   "ticket_id": "PLAT-002",
+   "ticket_id": "PLAT-024",
    "title": "Polish in sdk/ui/interiors/InteriorsEditor.tsx, external/providers/files.ts",
    "release": 1,
    "objective": "Show every text of app/src/sdk/ui/interiors/InteriorsEditor.tsx and app/src/external/providers/files.ts in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
@@ -1855,7 +2031,7 @@
    "uses": [],
    "acceptance_criteria_gherkin": [
     {
-     "id": "S-PLAT-002-1",
+     "id": "S-PLAT-024-1",
      "given": "Polish is chosen",
      "when": "what these files draw is shown",
      "then": "no English is left",
@@ -1873,7 +2049,7 @@
    ]
   },
   {
-   "ticket_id": "PLAT-003",
+   "ticket_id": "PLAT-025",
    "title": "Polish in external/providers/gugik.ts, external/bindings.ts",
    "release": 1,
    "objective": "Show every text of app/src/external/providers/gugik.ts and app/src/external/bindings.ts in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
@@ -1884,7 +2060,7 @@
     "QU-002"
    ],
    "depends_on": [
-    "PLAT-002"
+    "PLAT-024"
    ],
    "target_files": [
     "app/src/external/providers/gugik.ts",
@@ -1898,7 +2074,7 @@
    "uses": [],
    "acceptance_criteria_gherkin": [
     {
-     "id": "S-PLAT-003-1",
+     "id": "S-PLAT-025-1",
      "given": "Polish is chosen",
      "when": "what these files draw is shown",
      "then": "no English is left",
@@ -1916,7 +2092,7 @@
    ]
   },
   {
-   "ticket_id": "PLAT-004",
+   "ticket_id": "PLAT-026",
    "title": "Polish in sdk/options.ts, sdk/storeys.ts",
    "release": 1,
    "objective": "Show every text of app/src/sdk/options.ts and app/src/sdk/storeys.ts in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
@@ -1927,7 +2103,7 @@
     "QU-002"
    ],
    "depends_on": [
-    "PLAT-003"
+    "PLAT-025"
    ],
    "target_files": [
     "app/src/sdk/options.ts",
@@ -1941,7 +2117,7 @@
    "uses": [],
    "acceptance_criteria_gherkin": [
     {
-     "id": "S-PLAT-004-1",
+     "id": "S-PLAT-026-1",
      "given": "Polish is chosen",
      "when": "what these files draw is shown",
      "then": "no English is left",
@@ -1959,7 +2135,7 @@
    ]
   },
   {
-   "ticket_id": "PLAT-005",
+   "ticket_id": "PLAT-027",
    "title": "Polish in kernel/library.ts, external/http.ts",
    "release": 1,
    "objective": "Show every text of app/src/kernel/library.ts and app/src/external/http.ts in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
@@ -1970,7 +2146,7 @@
     "QU-002"
    ],
    "depends_on": [
-    "PLAT-004"
+    "PLAT-026"
    ],
    "target_files": [
     "app/src/kernel/library.ts",
@@ -1984,7 +2160,7 @@
    "uses": [],
    "acceptance_criteria_gherkin": [
     {
-     "id": "S-PLAT-005-1",
+     "id": "S-PLAT-027-1",
      "given": "Polish is chosen",
      "when": "what these files draw is shown",
      "then": "no English is left",
@@ -2002,7 +2178,7 @@
    ]
   },
   {
-   "ticket_id": "PLAT-006",
+   "ticket_id": "PLAT-028",
    "title": "Polish in external/registry.ts, sdk/ui/FloatingValueBox.tsx",
    "release": 1,
    "objective": "Show every text of app/src/external/registry.ts and app/src/sdk/ui/FloatingValueBox.tsx in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
@@ -2013,7 +2189,7 @@
     "QU-002"
    ],
    "depends_on": [
-    "PLAT-005"
+    "PLAT-027"
    ],
    "target_files": [
     "app/src/external/registry.ts",
@@ -2027,7 +2203,7 @@
    "uses": [],
    "acceptance_criteria_gherkin": [
     {
-     "id": "S-PLAT-006-1",
+     "id": "S-PLAT-028-1",
      "given": "Polish is chosen",
      "when": "what these files draw is shown",
      "then": "no English is left",
@@ -2045,7 +2221,7 @@
    ]
   },
   {
-   "ticket_id": "PLAT-007",
+   "ticket_id": "PLAT-029",
    "title": "Polish in external/providers/osm.ts, external/ogc.ts",
    "release": 1,
    "objective": "Show every text of app/src/external/providers/osm.ts and app/src/external/ogc.ts in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
@@ -2056,7 +2232,7 @@
     "QU-002"
    ],
    "depends_on": [
-    "PLAT-006"
+    "PLAT-028"
    ],
    "target_files": [
     "app/src/external/providers/osm.ts",
@@ -2070,7 +2246,7 @@
    "uses": [],
    "acceptance_criteria_gherkin": [
     {
-     "id": "S-PLAT-007-1",
+     "id": "S-PLAT-029-1",
      "given": "Polish is chosen",
      "when": "what these files draw is shown",
      "then": "no English is left",
@@ -2088,7 +2264,7 @@
    ]
   },
   {
-   "ticket_id": "PLAT-008",
+   "ticket_id": "PLAT-030",
    "title": "Polish in sdk/ui/interiors/chrome.ts, external/providers/google.ts",
    "release": 1,
    "objective": "Show every text of app/src/sdk/ui/interiors/chrome.ts and app/src/external/providers/google.ts in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
@@ -2099,7 +2275,7 @@
     "QU-002"
    ],
    "depends_on": [
-    "PLAT-007"
+    "PLAT-029"
    ],
    "target_files": [
     "app/src/sdk/ui/interiors/chrome.ts",
@@ -2113,7 +2289,7 @@
    "uses": [],
    "acceptance_criteria_gherkin": [
     {
-     "id": "S-PLAT-008-1",
+     "id": "S-PLAT-030-1",
      "given": "Polish is chosen",
      "when": "what these files draw is shown",
      "then": "no English is left",
@@ -2131,7 +2307,7 @@
    ]
   },
   {
-   "ticket_id": "PLAT-009",
+   "ticket_id": "PLAT-031",
    "title": "Polish in sdk/frame.ts",
    "release": 1,
    "objective": "Show every text of app/src/sdk/frame.ts in Polish when Polish is chosen and in English otherwise, by the locale the file already receives (as its bilingual texts do). Terms must match the rest of the interface.",
@@ -2142,7 +2318,7 @@
     "QU-002"
    ],
    "depends_on": [
-    "PLAT-008"
+    "PLAT-030"
    ],
    "target_files": [
     "app/src/sdk/frame.ts"
@@ -2155,7 +2331,7 @@
    "uses": [],
    "acceptance_criteria_gherkin": [
     {
-     "id": "S-PLAT-009-1",
+     "id": "S-PLAT-031-1",
      "given": "Polish is chosen",
      "when": "what these files draw is shown",
      "then": "no English is left",
@@ -4196,7 +4372,7 @@
    ]
   },
   {
-   "ticket_id": "PLAT-013",
+   "ticket_id": "PLAT-032",
    "title": "Show keyboard focus on the bathroom and kitchen drawing",
    "release": 1,
    "objective": "In app/src/sdk/ui/interiors/interiors.css draw the focus ring of .ik-root inside the element (WCAG 2.2 AA; known faults are listed in docs/dev/a11y/a11y-baseline.json).",
@@ -4217,7 +4393,7 @@
    "uses": [],
    "acceptance_criteria_gherkin": [
     {
-     "id": "S-PLAT-013-1",
+     "id": "S-PLAT-032-1",
      "given": "the screen used with a keyboard or screen reader",
      "when": "the accessibility check runs",
      "then": "these faults are gone",
@@ -4452,6 +4628,58 @@
       {
        "input": "the changed line",
        "result": "\"changed Salon\", no \"R01\" and no \"geometry\" code"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "PLAT-033",
+   "title": "Grid, copy, group and align for units and fixtures in the interior editor",
+   "release": 1,
+   "objective": "In app/src/sdk/ui/interiors/InteriorsEditor.tsx use the drawing kit (sdk/ui grid, clipboard, groups and align) for units and fixtures in the interior editor: a grid to keep to, Ctrl C / Ctrl V / Ctrl D, Ctrl G and the align buttons.",
+   "module": "Platform",
+   "feature": "Commands and changesets",
+   "requirements": [
+    "SH-039",
+    "SH-041",
+    "SH-042",
+    "SH-043"
+   ],
+   "depends_on": [
+    "PLAT-020",
+    "PLAT-021",
+    "PLAT-022",
+    "PLAT-023",
+    "PLAT-024"
+   ],
+   "target_files": [
+    "app/src/sdk/ui/interiors/InteriorsEditor.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PLAT-033-1",
+     "given": "two or more of units and fixtures in the interior editor selected",
+     "when": "the shared commands are used",
+     "then": "they behave as on the floor plan",
+     "examples": [
+      {
+       "input": "Ctrl D",
+       "result": "a copy beside each"
+      },
+      {
+       "input": "Ctrl G then click one",
+       "result": "all of the group selected"
+      },
+      {
+       "input": "align left",
+       "result": "all start at the same x; one undo restores"
       }
      ]
     }
@@ -5913,25 +6141,21 @@
    "ticket_id": "BUILD-030",
    "title": "Show a grid on the plan and draw to it",
    "release": 1,
-   "objective": "Write app/src/types/floorplan/editor/grid.ts with gridItems(viewBox, stepMm) (thin lines every 100 mm, stronger every 1000 mm, coarser when zoomed out) and snapToGrid(point, stepMm). In app/src/types/floorplan/editor/planScene.ts draw the grid when it is on and, when \"keep to grid\" is on, round drawn points to it unless a nearer wall snap applies.",
+   "objective": "In app/src/types/floorplan/editor/planScene.ts draw the grid of the drawing kit (sdk/ui/grid.ts) when it is on and, when \"keep to grid\" is on, round drawn points with snapToGrid unless a nearer wall snap applies.",
    "module": "Building",
    "feature": "Dimensions and annotations",
    "requirements": [
     "SH-039"
    ],
    "depends_on": [
-    "BUILD-026"
+    "BUILD-026",
+    "PLAT-020"
    ],
    "target_files": [
-    "app/src/types/floorplan/editor/planScene.ts",
-    "app/src/types/floorplan/editor/grid.ts"
-   ],
-   "new_files": [
-    "app/src/types/floorplan/editor/grid.ts"
-   ],
-   "started_by": [
     "app/src/types/floorplan/editor/planScene.ts"
    ],
+   "new_files": [],
+   "started_by": [],
    "remove": [],
    "divide": [],
    "read": [],
@@ -5939,24 +6163,16 @@
    "acceptance_criteria_gherkin": [
     {
      "id": "S-BUILD-030-1",
-     "given": "the plan with the grid on",
-     "when": "it is drawn",
-     "then": "lines appear at whole steps",
-     "examples": [
-      {
-       "input": "gridItems([0,0,2000,1000], 1000)",
-       "result": "vertical lines at x 0, 1000, 2000 and horizontal at y 0, 1000"
-      }
-     ]
-    },
-    {
-     "id": "S-BUILD-030-2",
-     "given": "\"keep to grid\" on with a 100 mm step",
+     "given": "\"grid\" and \"keep to grid\" on with a 100 mm step",
      "when": "the person clicks at (1234, 481) away from walls",
-     "then": "the point keeps to the grid",
+     "then": "the grid is shown and the point keeps to it",
      "examples": [
       {
-       "input": "snapToGrid([1234, 481], 100)",
+       "input": "the drawing",
+       "result": "grid lines under the walls"
+      },
+      {
+       "input": "the new point",
        "result": "[1200, 500]"
       }
      ]
@@ -6009,25 +6225,21 @@
    "ticket_id": "BUILD-032",
    "title": "Copy and paste between storeys and plans",
    "release": 1,
-   "objective": "Write app/src/types/floorplan/editor/clipboard.ts with copySelection(solution, ids) and pasteCommands(clip, offset) for walls with their doors and windows and for furniture. In app/src/types/floorplan/editor/editorKeys.ts, Ctrl C copies, Ctrl V pastes into the plan on screen (at the same place in another plan, moved 500 mm in the same plan) and Ctrl D duplicates.",
+   "objective": "In app/src/types/floorplan/editor/editorKeys.ts, Ctrl C copies the selected walls with their doors and windows and furniture through the drawing kit clipboard, Ctrl V pastes into the plan on screen (same place in another plan, moved 500 mm in the same plan) and Ctrl D duplicates.",
    "module": "Building",
    "feature": "Selection and transforms",
    "requirements": [
     "SH-041"
    ],
    "depends_on": [
-    "BUILD-013"
+    "BUILD-013",
+    "PLAT-021"
    ],
    "target_files": [
-    "app/src/types/floorplan/editor/editorKeys.ts",
-    "app/src/types/floorplan/editor/clipboard.ts"
-   ],
-   "new_files": [
-    "app/src/types/floorplan/editor/clipboard.ts"
-   ],
-   "started_by": [
     "app/src/types/floorplan/editor/editorKeys.ts"
    ],
+   "new_files": [],
+   "started_by": [],
    "remove": [],
    "divide": [],
    "read": [],
@@ -6041,7 +6253,7 @@
      "examples": [
       {
        "input": "the first floor",
-       "result": "two new walls at the same coordinates and one window on the same wall"
+       "result": "two new walls at the same coordinates and one window"
       },
       {
        "input": "one undo",
@@ -6065,27 +6277,23 @@
   },
   {
    "ticket_id": "BUILD-033",
-   "title": "Line up and space selected objects",
+   "title": "Line up and space selected furniture on the plan",
    "release": 1,
-   "objective": "Write app/src/types/floorplan/editor/align.ts with alignMoves(objects, how) for left, right, top, bottom, centres and even spacing, and in app/src/types/floorplan/editor/PropsPane.tsx offer these buttons when two or more pieces of furniture are selected. The moves are one undo step.",
+   "objective": "In app/src/types/floorplan/editor/PropsPane.tsx offer the align and space-evenly buttons of the drawing kit (sdk/ui/align.ts) when two or more pieces of furniture are selected. The moves are one undo step.",
    "module": "Building",
    "feature": "Selection and transforms",
    "requirements": [
     "SH-043"
    ],
    "depends_on": [
-    "BUILD-017"
+    "BUILD-017",
+    "PLAT-022"
    ],
    "target_files": [
-    "app/src/types/floorplan/editor/PropsPane.tsx",
-    "app/src/types/floorplan/editor/align.ts"
-   ],
-   "new_files": [
-    "app/src/types/floorplan/editor/align.ts"
-   ],
-   "started_by": [
     "app/src/types/floorplan/editor/PropsPane.tsx"
    ],
+   "new_files": [],
+   "started_by": [],
    "remove": [],
    "divide": [],
    "read": [],
@@ -6098,24 +6306,12 @@
      "then": "all start at x 100",
      "examples": [
       {
-       "input": "alignMoves(objects, \"left\")",
-       "result": "moves of 0, -300 and -900 mm"
+       "input": "positions",
+       "result": "all x 100"
       },
       {
        "input": "one undo",
        "result": "all back"
-      }
-     ]
-    },
-    {
-     "id": "S-BUILD-033-2",
-     "given": "three 100 mm wide pieces at x 100, 200 and 1000",
-     "when": "\"Space evenly\" is pressed",
-     "then": "the gaps are equal",
-     "examples": [
-      {
-       "input": "alignMoves(objects, \"spread-x\")",
-       "result": "the middle piece moves to x 550"
       }
      ]
     }
@@ -6123,27 +6319,23 @@
   },
   {
    "ticket_id": "BUILD-034",
-   "title": "Group objects and handle them as one",
+   "title": "Group objects on the plan",
    "release": 1,
-   "objective": "Write app/src/types/floorplan/editor/groups.ts with groupOf(record, id), expand(record, ids), group(record, ids) and ungroup(record, ids), kept with the plan view settings. In app/src/types/floorplan/editor/editorKeys.ts Ctrl G groups and Ctrl Shift G ungroups, and selecting one member selects the whole group.",
+   "objective": "In app/src/types/floorplan/editor/editorKeys.ts Ctrl G groups and Ctrl Shift G ungroups through the drawing kit (sdk/ui/groups.ts), the group is stored with the plan, and selecting one member selects the whole group.",
    "module": "Building",
    "feature": "Selection and transforms",
    "requirements": [
     "SH-042"
    ],
    "depends_on": [
-    "BUILD-032"
+    "BUILD-032",
+    "PLAT-023"
    ],
    "target_files": [
-    "app/src/types/floorplan/editor/editorKeys.ts",
-    "app/src/types/floorplan/editor/groups.ts"
-   ],
-   "new_files": [
-    "app/src/types/floorplan/editor/groups.ts"
-   ],
-   "started_by": [
     "app/src/types/floorplan/editor/editorKeys.ts"
    ],
+   "new_files": [],
+   "started_by": [],
    "remove": [],
    "divide": [],
    "read": [],
@@ -6156,20 +6348,24 @@
      "then": "both are selected",
      "examples": [
       {
-       "input": "expand(group({}, [\"W1\",\"W2\"]), [\"W1\"])",
-       "result": "[\"W1\",\"W2\"]"
+       "input": "selection",
+       "result": "W1 and W2"
+      },
+      {
+       "input": "after reload, click W1",
+       "result": "W1 and W2"
       }
      ]
     },
     {
      "id": "S-BUILD-034-2",
-     "given": "a group of two walls",
+     "given": "that group",
      "when": "Ctrl Shift G",
      "then": "they are separate again",
      "examples": [
       {
        "input": "click W1",
-       "result": "only W1 selected"
+       "result": "only W1"
       }
      ]
     }
@@ -9325,6 +9521,110 @@
       {
        "input": "create() for a house",
        "result": "cut_mm null"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "DOCS-008",
+   "title": "Grid, copy, group and align for views on a sheet",
+   "release": 1,
+   "objective": "In app/src/types/sheet/editor/SheetEditor.tsx use the drawing kit (sdk/ui grid, clipboard, groups and align) for views on a sheet: a grid to keep to, Ctrl C / Ctrl V / Ctrl D, Ctrl G and the align buttons.",
+   "module": "Documents",
+   "feature": "Sheets and print",
+   "requirements": [
+    "SH-039",
+    "SH-041",
+    "SH-042",
+    "SH-043"
+   ],
+   "depends_on": [
+    "PLAT-020",
+    "PLAT-021",
+    "PLAT-022",
+    "PLAT-023",
+    "DOCS-007"
+   ],
+   "target_files": [
+    "app/src/types/sheet/editor/SheetEditor.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-DOCS-008-1",
+     "given": "two or more of views on a sheet selected",
+     "when": "the shared commands are used",
+     "then": "they behave as on the floor plan",
+     "examples": [
+      {
+       "input": "Ctrl D",
+       "result": "a copy beside each"
+      },
+      {
+       "input": "Ctrl G then click one",
+       "result": "all of the group selected"
+      },
+      {
+       "input": "align left",
+       "result": "all start at the same x; one undo restores"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "LAND-011",
+   "title": "Grid, copy, group and align for objects on the plot",
+   "release": 1,
+   "objective": "In app/src/types/site/ui/PropsPane.tsx use the drawing kit (sdk/ui grid, clipboard, groups and align) for objects on the plot: a grid to keep to, Ctrl C / Ctrl V / Ctrl D, Ctrl G and the align buttons.",
+   "module": "Land",
+   "feature": "Land items family",
+   "requirements": [
+    "SH-039",
+    "SH-041",
+    "SH-042",
+    "SH-043"
+   ],
+   "depends_on": [
+    "PLAT-020",
+    "PLAT-021",
+    "PLAT-022",
+    "PLAT-023",
+    "LAND-010"
+   ],
+   "target_files": [
+    "app/src/types/site/ui/PropsPane.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-LAND-011-1",
+     "given": "two or more of objects on the plot selected",
+     "when": "the shared commands are used",
+     "then": "they behave as on the floor plan",
+     "examples": [
+      {
+       "input": "Ctrl D",
+       "result": "a copy beside each"
+      },
+      {
+       "input": "Ctrl G then click one",
+       "result": "all of the group selected"
+      },
+      {
+       "input": "align left",
+       "result": "all start at the same x; one undo restores"
       }
      ]
     }
