@@ -119,6 +119,7 @@ Not checked: whether another of the owner's products has a part to reuse (this w
 - QU-001 | build | Met by how the application and its server are built, and checked by script.
 - QU-002 | build | Met by how the application and its server are built, and checked by script.
 - QU-003 | build | Met by how the application and its server are built, and checked by script.
+- QU-004 | build | Built in the existing application; the logic is our own.
 - QP-001 | build | Met by how the application and its server are built, and checked by script.
 - SH-034 | build | Built in the existing application; the logic is our own.
 - SH-031 | build | Built in the existing application; the logic is our own.

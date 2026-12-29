@@ -2694,6 +2694,10 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 - QU-003 A first-time user creates a room with a door and a window without outside help within 5 minutes.
   Status: new
   Source: proposal
+
+- QU-004 Faults reported in the open issues of the existing product are corrected.
+  Status: new
+  Source: issue #841, issue #850, issue #854, issue #855, issue #865, issue #867, issue #869, issue #871, issue #872, issue #876, issue #877, issue #882, issue #886, issue #888, issue #891, issue #893, issue #896, issue #897, issue #898, issue #900, issue #909, issue #920, issue #986
 - SH-032 Everything that can be done on a computer can be done on a tablet and on a phone, including drawing and editing walls, rooms and fittings.
   Status: new
   Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV

@@ -5225,6 +5225,329 @@
    ]
   },
   {
+   "ticket_id": "SHELL-062",
+   "title": "Search finds \"Quantities & costs\"",
+   "release": 1,
+   "objective": "In app/src/shell/searchWords.ts make the phrase \"Quantities & costs\" (and \"Ilości i koszty\") find the cost estimate. (issue #850; reported 14 to 15 December, so run the check first: if it passes, close the issue.)",
+   "module": "Shell",
+   "feature": "Design tool basics",
+   "requirements": [
+    "QU-004"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/shell/searchWords.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-062-1",
+     "given": "the command search",
+     "when": "\"Quantities & costs\" is typed",
+     "then": "the cost estimate is offered",
+     "examples": [
+      {
+       "input": "results",
+       "result": "include \"New item: Cost estimate\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-063",
+   "title": "Sidebar and Issues count the same",
+   "release": 1,
+   "objective": "In app/src/shell/ObjectExplorer.tsx count \"To fix\" the same way the Issues panel does (items to consider are not to fix). (issue #871; reported 14 to 15 December, so run the check first: if it passes, close the issue.)",
+   "module": "Shell",
+   "feature": "Design tool basics",
+   "requirements": [
+    "QU-004"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/shell/ObjectExplorer.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-063-1",
+     "given": "an item with no errors and two things to consider",
+     "when": "the sidebar is read",
+     "then": "it shows nothing to fix",
+     "examples": [
+      {
+       "input": "sidebar badge",
+       "result": "no \"To fix\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-045",
+   "title": "Stage overview lists plan elements",
+   "release": 1,
+   "objective": "In app/src/shell/stages/overview.ts include walls, openings and rooms under their stage, the default stage included. (issue #886; reported 14 to 15 December, so run the check first: if it passes, close the issue.)",
+   "module": "Workspace",
+   "feature": "Dependencies",
+   "requirements": [
+    "QU-004"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/shell/stages/overview.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-045-1",
+     "given": "a floor plan with walls on the default stage",
+     "when": "the stages page is opened",
+     "then": "the walls appear under that stage",
+     "examples": [
+      {
+       "input": "Raw open",
+       "result": "lists 4 walls"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-064",
+   "title": "One ceiling height after joining a house",
+   "release": 1,
+   "objective": "In app/src/shell/rooms/join.ts make the room and the 3D view take the same ceiling height after \"Join the house\". (issue #891; reported 14 to 15 December, so run the check first: if it passes, close the issue.)",
+   "module": "Shell",
+   "feature": "Design tool basics",
+   "requirements": [
+    "QU-004"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/shell/rooms/join.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-064-1",
+     "given": "a bathroom 2600 mm joined to a house level of 2700 mm",
+     "when": "the changes are listed",
+     "then": "room and 3D agree",
+     "examples": [
+      {
+       "input": "3D ceiling of the room",
+       "result": "2600 mm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-065",
+   "title": "Joining a bathroom sets the room use",
+   "release": 1,
+   "objective": "In app/src/shell/rooms/join.ts, when the room use is unknown, joining a Bathroom item sets it to bathroom. (issue #893; reported 14 to 15 December, so run the check first: if it passes, close the issue.)",
+   "module": "Shell",
+   "feature": "Design tool basics",
+   "requirements": [
+    "QU-004"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/shell/rooms/join.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-065-1",
+     "given": "a house room with use unknown",
+     "when": "a bathroom joins it",
+     "then": "the use is bathroom",
+     "examples": [
+      {
+       "input": "room use",
+       "result": "bathroom"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-066",
+   "title": "Joining across workspaces does not hang",
+   "release": 1,
+   "objective": "In app/src/shell/rooms/bring.ts, after joining a room to a house in another workspace, the editor opens that workspace fully and never stays on \"Loading…\". (issue #896; reported 14 to 15 December, so run the check first: if it passes, close the issue.)",
+   "module": "Shell",
+   "feature": "Design tool basics",
+   "requirements": [
+    "QU-004"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/shell/rooms/bring.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-066-1",
+     "given": "a room in workspace B and a house in workspace A",
+     "when": "it joins across",
+     "then": "the editor of A is shown with Save",
+     "examples": [
+      {
+       "input": "open workspace",
+       "result": "A"
+      },
+      {
+       "input": "editor",
+       "result": "loaded"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-067",
+   "title": "Joining across workspaces moves the room",
+   "release": 1,
+   "objective": "In app/src/shell/rooms/bring.ts move the room as the dialog says: it leaves its old workspace, and joining again makes no second copy. (issue #897; reported 14 to 15 December, so run the check first: if it passes, close the issue.)",
+   "module": "Shell",
+   "feature": "Design tool basics",
+   "requirements": [
+    "QU-004"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/shell/rooms/bring.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-067-1",
+     "given": "a room in workspace B joined to the house in A",
+     "when": "both workspaces are read",
+     "then": "the room exists once",
+     "examples": [
+      {
+       "input": "items in B",
+       "result": "the room is in the recycle bin"
+      },
+      {
+       "input": "copies in A",
+       "result": "1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-046",
+   "title": "\"Create room\" works with the shown sizes",
+   "release": 1,
+   "objective": "In app/src/shell/NewComponentSheet.tsx enable \"Create room\" when the displayed default sizes are valid, without retyping. (issue #898; reported 14 to 15 December, so run the check first: if it passes, close the issue.)",
+   "module": "Workspace",
+   "feature": "Workspaces and items",
+   "requirements": [
+    "QU-004"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/shell/NewComponentSheet.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-046-1",
+     "given": "the room form as it opens",
+     "when": "the button is read",
+     "then": "it is enabled",
+     "examples": [
+      {
+       "input": "Create room",
+       "result": "enabled"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-068",
+   "title": "Warn when a room is already used",
+   "release": 1,
+   "objective": "In app/src/shell/rooms/plan.ts name, for a room offered to a new interior item, the item that already uses it. (issue #900; reported 14 to 15 December, so run the check first: if it passes, close the issue.)",
+   "module": "Shell",
+   "feature": "Design tool basics",
+   "requirements": [
+    "QU-004"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/shell/rooms/plan.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-068-1",
+     "given": "R01 used by a bathroom",
+     "when": "a kitchen chooses a room",
+     "then": "R01 is marked as used",
+     "examples": [
+      {
+       "input": "R01 label",
+       "result": "contains the bathroom name"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "ticket_id": "BUILD-001",
    "title": "Move the keyboard handling out of the plan editor",
    "release": 1,
@@ -10339,6 +10662,508 @@
       {
        "input": "align left",
        "result": "all start at the same x; one undo restores"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "INST-005",
+   "title": "Place a scheme point into a room",
+   "release": 1,
+   "objective": "In app/src/types/lighting/editor.tsx give each point that is \"on the scheme only\" a \"Place in…\" choice of the rooms. (issue #841; reported 14 to 15 December, so run the check first: if it passes, close the issue.)",
+   "module": "Installations",
+   "feature": "Lighting and electrical",
+   "requirements": [
+    "QU-004"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/types/lighting/editor.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-INST-005-1",
+     "given": "a socket on the scheme only and a room R01",
+     "when": "R01 is chosen in \"Place in…\"",
+     "then": "the point belongs to R01",
+     "examples": [
+      {
+       "input": "the point",
+       "result": "room R01"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "ANA-003",
+   "title": "Keep the name typed for a schedule",
+   "release": 1,
+   "objective": "In app/src/types/schedule/commands.impl.ts, changing the template replaces the title only when it is still the default title of the old template. (issue #854; reported 14 to 15 December, so run the check first: if it passes, close the issue.)",
+   "module": "Analysis",
+   "feature": "Schedules",
+   "requirements": [
+    "QU-004"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/types/schedule/commands.impl.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-ANA-003-1",
+     "given": "a roof schedule renamed \"My roof list\"",
+     "when": "the template is changed",
+     "then": "the name stays",
+     "examples": [
+      {
+       "input": "title",
+       "result": "\"My roof list\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "DOCS-011",
+   "title": "PDF name carries the sheet set title",
+   "release": 1,
+   "objective": "In app/src/types/sheet/editor/export.ts the file name includes the title of the sheet set. (issue #855; reported 14 to 15 December, so run the check first: if it passes, close the issue.)",
+   "module": "Documents",
+   "feature": "Sheets and print",
+   "requirements": [
+    "QU-004"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/types/sheet/editor/export.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-DOCS-011-1",
+     "given": "workspace \"Sample House\", set \"Test sheets\", revision A",
+     "when": "the PDF is exported",
+     "then": "the name has all three",
+     "examples": [
+      {
+       "input": "file name",
+       "result": "Sample-House-Test-sheets-rev-A.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "LAND-013",
+   "title": "One minimum setback for a boundary",
+   "release": 1,
+   "objective": "Make the Map view and the Site view take the minimum setback of a boundary from the same function in app/src/types/site/boundary.ts. (issue #865; reported 14 to 15 December, so run the check first: if it passes, close the issue.)",
+   "module": "Land",
+   "feature": "Land items family",
+   "requirements": [
+    "QU-004"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/types/site/boundary.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-LAND-013-1",
+     "given": "the same boundary",
+     "when": "it is read in Map and in Site",
+     "then": "the setback is the same",
+     "examples": [
+      {
+       "input": "the two values",
+       "result": "equal"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "PROD-008",
+   "title": "Say why \"Add price\" is disabled",
+   "release": 1,
+   "objective": "In app/src/types/library/editor/ProductProps.tsx show beside the disabled \"Add price\" button which fields are still needed. (issue #867; reported 14 to 15 December, so run the check first: if it passes, close the issue.)",
+   "module": "Products",
+   "feature": "Catalogue and products",
+   "requirements": [
+    "QU-004"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/types/library/editor/ProductProps.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PROD-008-1",
+     "given": "amount and date filled, supplier and source empty",
+     "when": "the form is read",
+     "then": "it says what is missing",
+     "examples": [
+      {
+       "input": "hint",
+       "result": "names Supplier and Source"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "INT-014",
+   "title": "Warn about two basins in one place",
+   "release": 1,
+   "objective": "In app/src/types/furnishing/compute.ts add a finding when two washbasins overlap on the same vanity. (issue #869; reported 14 to 15 December, so run the check first: if it passes, close the issue.)",
+   "module": "Interior",
+   "feature": "Room start",
+   "requirements": [
+    "QU-004"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/types/furnishing/compute.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-INT-014-1",
+     "given": "a vanity with a washbasin",
+     "when": "a second washbasin is placed on the same spot",
+     "then": "a warning is listed",
+     "examples": [
+      {
+       "input": "findings",
+       "result": "one, naming both basins"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "ANA-004",
+   "title": "Change the VAT of a single model line",
+   "release": 1,
+   "objective": "In app/src/types/costs/editor.tsx let the VAT of a line taken from the model be chosen, stored as the estimate's own override. (issue #872; reported 14 to 15 December, so run the check first: if it passes, close the issue.)",
+   "module": "Analysis",
+   "feature": "Schedules",
+   "requirements": [
+    "QU-004"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/types/costs/editor.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-ANA-004-1",
+     "given": "a cost estimate with a floor line at 23 %",
+     "when": "8 % is chosen for that line",
+     "then": "the line uses 8 %",
+     "examples": [
+      {
+       "input": "line VAT",
+       "result": "8 %"
+      },
+      {
+       "input": "total",
+       "result": "recalculated"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "BUILD-061",
+   "title": "\"Room by size\" uses the typed name",
+   "release": 1,
+   "objective": "Make \"Room by size\" create the room with the name typed in the form (app/src/types/floorplan/editor/EditorPanels.tsx). (issue #876; reported 14 to 15 December, so run the check first: if it passes, close the issue.)",
+   "module": "Building",
+   "feature": "Flats",
+   "requirements": [
+    "QU-004"
+   ],
+   "depends_on": [
+    "BUILD-003"
+   ],
+   "target_files": [
+    "app/src/types/floorplan/editor/EditorPanels.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-061-1",
+     "given": "the form with name \"Kitchen\"",
+     "when": "the room is created",
+     "then": "it is called Kitchen",
+     "examples": [
+      {
+       "input": "room name",
+       "result": "\"Kitchen\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "BUILD-062",
+   "title": "Escape leaves the current tool",
+   "release": 1,
+   "objective": "In app/src/types/floorplan/editor/editorKeys.ts, Escape with nothing in progress returns to selection. (issue #877; reported 14 to 15 December, so run the check first: if it passes, close the issue.)",
+   "module": "Building",
+   "feature": "Selection and transforms",
+   "requirements": [
+    "QU-004"
+   ],
+   "depends_on": [
+    "BUILD-001"
+   ],
+   "target_files": [
+    "app/src/types/floorplan/editor/editorKeys.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-062-1",
+     "given": "the Room tool is active",
+     "when": "Escape is pressed",
+     "then": "selection is active",
+     "examples": [
+      {
+       "input": "active tool",
+       "result": "select"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "DOCS-012",
+   "title": "Explain a refused sheet scale in plain words",
+   "release": 1,
+   "objective": "In app/src/types/sheet/editor/PropsPane.tsx say \"This drawing does not fit the sheet at 1:10\" instead of the schema error. (issue #882; reported 14 to 15 December, so run the check first: if it passes, close the issue.)",
+   "module": "Documents",
+   "feature": "Sheets and print",
+   "requirements": [
+    "QU-004"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/types/sheet/editor/PropsPane.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-DOCS-012-1",
+     "given": "a plan 20 by 15 m on an A4 sheet",
+     "when": "scale 1:10 is chosen",
+     "then": "a plain sentence explains why not",
+     "examples": [
+      {
+       "input": "message",
+       "result": "no \"patch.w\""
+      },
+      {
+       "input": "scale",
+       "result": "unchanged"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "BUILD-063",
+   "title": "Tell levels with the same name apart",
+   "release": 1,
+   "objective": "In app/src/types/model/compute.ts, levels that would share a name get the name of their plan added. (issue #888; reported 14 to 15 December, so run the check first: if it passes, close the issue.)",
+   "module": "Building",
+   "feature": "Walls",
+   "requirements": [
+    "QU-004"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/types/model/compute.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-063-1",
+     "given": "two levels both named \"Living room\"",
+     "when": "the level list is read",
+     "then": "the names differ",
+     "examples": [
+      {
+       "input": "level names",
+       "result": "no two equal"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "BUILD-064",
+   "title": "Command search shows the real slab thickness",
+   "release": 1,
+   "objective": "In app/src/types/model/commands.ts make the slab command example use the tool default of 250 mm. (issue #909; reported 14 to 15 December, so run the check first: if it passes, close the issue.)",
+   "module": "Building",
+   "feature": "Walls",
+   "requirements": [
+    "QU-004"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/types/model/commands.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-064-1",
+     "given": "the command search",
+     "when": "\"slab\" is typed",
+     "then": "the thickness matches the tool",
+     "examples": [
+      {
+       "input": "result",
+       "result": "250 mm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "DOCS-013",
+   "title": "Say what is missing when a section is empty",
+   "release": 1,
+   "objective": "In app/src/types/section/compute.ts, when a building model is connected but has nothing to cut, say \"Draw walls in the building first\" instead of \"Connect the building model\". (issue #920; reported 14 to 15 December, so run the check first: if it passes, close the issue.)",
+   "module": "Documents",
+   "feature": "Sheets and print",
+   "requirements": [
+    "QU-004"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/types/section/compute.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-DOCS-013-1",
+     "given": "a section connected to an empty model",
+     "when": "it is opened",
+     "then": "it says to draw walls",
+     "examples": [
+      {
+       "input": "note",
+       "result": "\"Draw walls in the building first.\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "BUILD-065",
+   "title": "Say why a wall cannot move along itself",
+   "release": 1,
+   "objective": "In app/src/types/floorplan/commands.impl.ts, moving a wall only along its own direction fails with \"A wall moves sideways; drag its end to make it longer\". (issue #986; reported 14 to 15 December, so run the check first: if it passes, close the issue.)",
+   "module": "Building",
+   "feature": "Wall types and layers",
+   "requirements": [
+    "QU-004"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/types/floorplan/commands.impl.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-065-1",
+     "given": "a wall running along x",
+     "when": "it is moved along x only",
+     "then": "the person is told why nothing moved",
+     "examples": [
+      {
+       "input": "message",
+       "result": "\"A wall moves sideways; drag its end to make it longer\""
       }
      ]
     }
