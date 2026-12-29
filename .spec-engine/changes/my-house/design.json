@@ -18,7 +18,8 @@
     "app/src/shell/flows",
     "app/src/shell/i18n/project.ts",
     "app/src/shell/canvas",
-    "app/src/shell/NewItemGallery.tsx"
+    "app/src/shell/NewItemGallery.tsx",
+    "app/src/shell/itemGallery.test.ts"
    ],
    "mayImport": [
     "Platform",
@@ -59,7 +60,6 @@
     "app/src/shell/i18n.test.ts",
     "app/src/shell/impactView.tsx",
     "app/src/shell/import",
-    "app/src/shell/itemGallery.test.ts",
     "app/src/shell/main.tsx",
     "app/src/shell/mapping",
     "app/src/shell/notify",

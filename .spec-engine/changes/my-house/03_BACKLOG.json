@@ -1322,6 +1322,359 @@
    ]
   },
   {
+   "ticket_id": "SHELL-006",
+   "title": "Start a single flat without a plot",
+   "release": 1,
+   "objective": "In app/src/shell/templates.ts add the starting choice \"A flat\" / \"Mieszkanie\": a floor plan and a room schedule, no plot, no building model, and the workspace setting startingPoint \"flat\".",
+   "module": "Shell",
+   "feature": "Couples first, depth behind",
+   "requirements": [
+    "BL-150"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/shell/templates.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-006-1",
+     "given": "Home",
+     "when": "\"A flat\" is chosen",
+     "then": "there is no plot item",
+     "examples": [
+      {
+       "input": "the new workspace items",
+       "result": "floor plan and room schedule only"
+      },
+      {
+       "input": "workspace setting startingPoint",
+       "result": "\"flat\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-025",
+   "title": "A flat shows only the stages that apply to it",
+   "release": 1,
+   "objective": "In app/src/flows/stages.ts add the starting point \"flat\" with the stages that apply to a flat (measure, layout, interiors), without land, shell or roof stages.",
+   "module": "Workspace",
+   "feature": "Stages",
+   "requirements": [
+    "BL-150"
+   ],
+   "depends_on": [
+    "SHELL-006"
+   ],
+   "target_files": [
+    "app/src/flows/stages.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-025-1",
+     "given": "a workspace with startingPoint \"flat\"",
+     "when": "its stages are read",
+     "then": "no house-only stage appears",
+     "examples": [
+      {
+       "input": "startingPointOf(state)",
+       "result": "\"flat\""
+      },
+      {
+       "input": "STAGE_SETS.flat stage ids",
+       "result": "no plot, roof or shell stage"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-026",
+   "title": "One Building card in New item",
+   "release": 1,
+   "objective": "In app/src/shell/NewItemGallery.tsx show one card \"Building\" for the floor plan and hide the separate 3D model card; the model is still created when a view mode needs it. Update the expectation in app/src/shell/itemGallery.test.ts.",
+   "module": "Workspace",
+   "feature": "Workspaces and items",
+   "requirements": [
+    "BL-134"
+   ],
+   "depends_on": [
+    "CORE-018"
+   ],
+   "target_files": [
+    "app/src/shell/NewItemGallery.tsx",
+    "app/src/shell/itemGallery.test.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-026-1",
+     "given": "the New item gallery",
+     "when": "the Building category is read",
+     "then": "there is one card",
+     "examples": [
+      {
+       "input": "Building category cards",
+       "result": "\"Building\" only"
+      },
+      {
+       "input": "open the new item",
+       "result": "Plan view, with 3D, Split and Dollhouse in the view switcher"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-027",
+   "title": "Call the old design stages \"Project phase\"",
+   "release": 1,
+   "objective": "In app/src/shell/i18n/project.ts rename the texts of the design-stage strip from \"Stage\" / \"Etap\" to \"Project phase\" / \"Faza projektu\". The word \"Stage\" then means only a construction stage.",
+   "module": "Workspace",
+   "feature": "Stages",
+   "requirements": [
+    "WS-028"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/shell/i18n/project.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-027-1",
+     "given": "the workspace page",
+     "when": "it is read",
+     "then": "the two ideas have different words",
+     "examples": [
+      {
+       "input": "the strip label",
+       "result": "\"Project phase\""
+      },
+      {
+       "input": "the top-bar slicer label",
+       "result": "\"Construction stage\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-028",
+   "title": "Scenarios that pick one variant of every item",
+   "release": 1,
+   "objective": "Write app/src/runtime/scenarios.ts: a scenario is a name and, for each item, one of its variants (an item without options has one). applyScenario returns the commands that switch every item to its pick, as one undo step. Make it available from app/src/runtime/runtimeWorkspaces.ts.",
+   "module": "Workspace",
+   "feature": "Options and variants",
+   "requirements": [
+    "WS-039"
+   ],
+   "depends_on": [
+    "CORE-021"
+   ],
+   "target_files": [
+    "app/src/runtime/runtimeWorkspaces.ts",
+    "app/src/runtime/scenarios.ts"
+   ],
+   "new_files": [
+    "app/src/runtime/scenarios.ts"
+   ],
+   "started_by": [
+    "app/src/runtime/runtimeWorkspaces.ts"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-028-1",
+     "given": "a kitchen with variants A and B and a plan without options",
+     "when": "scenario \"Cheap\" picks B and is applied",
+     "then": "every item shows its pick",
+     "examples": [
+      {
+       "input": "the commands",
+       "result": "one that sets the kitchen to B; none for the plan"
+      },
+      {
+       "input": "one undo",
+       "result": "back to A"
+      }
+     ]
+    },
+    {
+     "id": "S-CORE-028-2",
+     "given": "a new item added after the scenario was saved",
+     "when": "the scenario is read",
+     "then": "it still has a pick for it",
+     "examples": [
+      {
+       "input": "pick for the new item",
+       "result": "its first variant"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-029",
+   "title": "Choose and compare scenarios on the workspace page",
+   "release": 1,
+   "objective": "In app/src/shell/pages/project.tsx add \"Scenarios\" / \"Scenariusze\": save the current variants under a name, switch to a scenario, and show two side by side as a list of items with their picks.",
+   "module": "Workspace",
+   "feature": "Options and variants",
+   "requirements": [
+    "WS-039"
+   ],
+   "depends_on": [
+    "CORE-028",
+    "CORE-017"
+   ],
+   "target_files": [
+    "app/src/shell/pages/project.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-029-1",
+     "given": "two saved scenarios \"Cheap\" and \"Nice\"",
+     "when": "\"Nice\" is chosen",
+     "then": "all items switch",
+     "examples": [
+      {
+       "input": "each item's active variant",
+       "result": "the one in \"Nice\""
+      }
+     ]
+    },
+    {
+     "id": "S-CORE-029-2",
+     "given": "the same",
+     "when": "\"Compare\" of both",
+     "then": "differences are listed",
+     "examples": [
+      {
+       "input": "rows",
+       "result": "only items whose picks differ are marked"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-030",
+   "title": "Workspace milestones record the version of every item",
+   "release": 1,
+   "objective": "Write app/src/runtime/milestones.ts and use it from app/src/runtime/runtimeWorkspaces.ts: addMilestone(name) records the current version of every item; restoreItem(milestone, id) restores only that item.",
+   "module": "Workspace",
+   "feature": "History and versions",
+   "requirements": [
+    "WS-046"
+   ],
+   "depends_on": [
+    "CORE-028"
+   ],
+   "target_files": [
+    "app/src/runtime/runtimeWorkspaces.ts",
+    "app/src/runtime/milestones.ts"
+   ],
+   "new_files": [
+    "app/src/runtime/milestones.ts"
+   ],
+   "started_by": [
+    "app/src/runtime/runtimeWorkspaces.ts"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-030-1",
+     "given": "a plan and a kitchen",
+     "when": "milestone \"Sent to the office\" is added and both change",
+     "then": "one item can be brought back alone",
+     "examples": [
+      {
+       "input": "the milestone",
+       "result": "lists both items with their versions"
+      },
+      {
+       "input": "restoreItem(milestone, kitchen)",
+       "result": "the kitchen is as it was, the plan keeps its change"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-031",
+   "title": "Add and read milestones on the workspace page",
+   "release": 1,
+   "objective": "In app/src/shell/pages/project.tsx add \"Milestones\" / \"Kamienie milowe\": add one with a name, open it to see each item with its version, and restore one item.",
+   "module": "Workspace",
+   "feature": "History and versions",
+   "requirements": [
+    "WS-046"
+   ],
+   "depends_on": [
+    "CORE-029",
+    "CORE-030"
+   ],
+   "target_files": [
+    "app/src/shell/pages/project.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-031-1",
+     "given": "a workspace with one milestone",
+     "when": "it is opened",
+     "then": "each item is listed with its version",
+     "examples": [
+      {
+       "input": "rows",
+       "result": "item name, version date, \"Restore this item\""
+      }
+     ]
+    }
+   ]
+  },
+  {
    "ticket_id": "BUILD-001",
    "title": "Move the keyboard handling out of the plan editor",
    "release": 1,
@@ -3034,6 +3387,300 @@
       {
        "input": "click W1",
        "result": "only W1 selected"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "FILES-001",
+   "title": "Upload a file from Home goes straight to tracing",
+   "release": 1,
+   "objective": "In app/src/types/documents/editor.tsx, when a file arrives from Home with use \"underlay\", store the new item first and then open the underlay, so that no \"Unsaved changes\" question appears. Cancelling the file chooser still leaves the empty Documents item open.",
+   "module": "Files",
+   "feature": "PDF and image underlays",
+   "requirements": [
+    "WS-006"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/types/documents/editor.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-FILES-001-1",
+     "given": "Home, \"I have a plan\", a one-page PDF chosen",
+     "when": "the upload finishes",
+     "then": "the underlay opens ready for setting the scale",
+     "examples": [
+      {
+       "input": "route",
+       "result": "the underlay item of the new workspace"
+      },
+      {
+       "input": "dialogs",
+       "result": "none"
+      },
+      {
+       "input": "workspace items",
+       "result": "the PDF is in Documents and used by the underlay"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "BUILD-035",
+   "title": "Heights agree between the plan and 3D",
+   "release": 1,
+   "objective": "In app/src/types/model/adapter.ts, a storey that comes from a floor plan takes its clear height and wall top from the plan; a height stored in the building model is used only for storeys without a plan.",
+   "module": "Building",
+   "feature": "Storeys and heights",
+   "requirements": [
+    "BL-062"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/types/model/adapter.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-035-1",
+     "given": "a plan with clear height 2700 and a building model that stored 2880 for that storey",
+     "when": "the model is built",
+     "then": "both show 2700",
+     "examples": [
+      {
+       "input": "the model's Level table, ceiling_mm",
+       "result": "2700"
+      },
+      {
+       "input": "room clear height in the room schedule",
+       "result": "2700"
+      }
+     ]
+    },
+    {
+     "id": "S-BUILD-035-2",
+     "given": "a storey that exists only in the model, height 2880",
+     "when": "built",
+     "then": "its own height is used",
+     "examples": [
+      {
+       "input": "ceiling_mm",
+       "result": "2880"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "BUILD-036",
+   "title": "Roof windows cut the inner sloped ceiling too",
+   "release": 1,
+   "objective": "In app/src/types/model/scene3d.ts, give each sloped roof plane an inner lining surface 200 mm under it, within the wall plate, with the same roof window holes, so that from inside the opening is visible.",
+   "module": "Building",
+   "feature": "Roofs",
+   "requirements": [
+    "BL-094"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/types/model/scene3d.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-036-1",
+     "given": "a gable roof with one roof window",
+     "when": "3D is built",
+     "then": "the inner lining has the opening",
+     "examples": [
+      {
+       "input": "scene items of the lining of that plane",
+       "result": "one surface with one hole under the window"
+      },
+      {
+       "input": "the other plane",
+       "result": "a lining without holes"
+      }
+     ]
+    },
+    {
+     "id": "S-BUILD-036-2",
+     "given": "a flat roof",
+     "when": "built",
+     "then": "nothing new",
+     "examples": [
+      {
+       "input": "lining items",
+       "result": "none"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "BUILD-038",
+   "title": "Say where each value comes from",
+   "release": 1,
+   "objective": "In app/src/types/floorplan/editor/PropsPane.tsx, put the existing \"why\" button beside every main value of a wall, opening, room and storey (not only the element), explaining that field: default, measured, rule or linked, and naming the source.",
+   "module": "Building",
+   "feature": "Storeys and heights",
+   "requirements": [
+    "BL-064"
+   ],
+   "depends_on": [
+    "BUILD-033"
+   ],
+   "target_files": [
+    "app/src/types/floorplan/editor/PropsPane.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-038-1",
+     "given": "a room that takes the storey's clear height",
+     "when": "\"why\" beside Clear height is pressed",
+     "then": "the person sees it is the storey default",
+     "examples": [
+      {
+       "input": "the explanation",
+       "result": "names \"Ground floor\" default clear height"
+      }
+     ]
+    },
+    {
+     "id": "S-BUILD-038-2",
+     "given": "a window with a typed sill",
+     "when": "\"why\" beside Sill is pressed",
+     "then": "it says the value was typed",
+     "examples": [
+      {
+       "input": "the explanation",
+       "result": "the sill field, its value and \"project\" or \"measured\" source"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "BUILD-039",
+   "title": "Walls that cannot be removed",
+   "release": 1,
+   "objective": "Write app/src/types/floorplan/keptWalls.ts with the command floorplan.setWallKept(wall, kept), a \"shared or structural, cannot be removed\" mark, and use it in app/src/types/floorplan/commands.impl.ts so that floorplan.deleteElements leaves marked walls and says why.",
+   "module": "Building",
+   "feature": "Flats",
+   "requirements": [
+    "BL-148"
+   ],
+   "depends_on": [
+    "BUILD-021"
+   ],
+   "target_files": [
+    "app/src/types/floorplan/commands.impl.ts",
+    "app/src/types/floorplan/keptWalls.ts"
+   ],
+   "new_files": [
+    "app/src/types/floorplan/keptWalls.ts"
+   ],
+   "started_by": [
+    "app/src/types/floorplan/commands.impl.ts"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-039-1",
+     "given": "a flat with a wall marked as kept",
+     "when": "it is selected and Delete is pressed",
+     "then": "it stays and the person is told why",
+     "examples": [
+      {
+       "input": "the walls",
+       "result": "unchanged"
+      },
+      {
+       "input": "message",
+       "result": "\"This wall is shared or structural and cannot be removed\""
+      }
+     ]
+    },
+    {
+     "id": "S-BUILD-039-2",
+     "given": "the same wall",
+     "when": "the mark is removed and Delete pressed",
+     "then": "it is deleted",
+     "examples": [
+      {
+       "input": "the walls",
+       "result": "one fewer"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "BUILD-040",
+   "title": "Set the cannot-be-removed mark on a wall",
+   "release": 1,
+   "objective": "In app/src/types/floorplan/editor/PropsPane.tsx add to one or several walls a switch \"Shared or structural (cannot be removed)\" / \"Wspólna lub nośna (nie do usunięcia)\" that sends floorplan.setWallKept.",
+   "module": "Building",
+   "feature": "Flats",
+   "requirements": [
+    "BL-148"
+   ],
+   "depends_on": [
+    "BUILD-038",
+    "BUILD-039"
+   ],
+   "target_files": [
+    "app/src/types/floorplan/editor/PropsPane.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-040-1",
+     "given": "a wall of a flat",
+     "when": "the switch is turned on",
+     "then": "the wall is marked",
+     "examples": [
+      {
+       "input": "commands",
+       "result": "floorplan.setWallKept for that wall, kept true"
+      },
+      {
+       "input": "the switch",
+       "result": "shown on when the wall is selected again"
       }
      ]
     }

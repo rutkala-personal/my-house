@@ -67,9 +67,6 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: change
   Source: issue #637
 
-- WS-006 Home "Upload a file" works. The Upload a file card on Home opens a file picker and starts a workspace from the file (PDF → underlay).
-  Status: new
-  Source: issue #638
 
 - WS-007 Workspace facts on the workspace page. The workspace page shows Net area, Rooms, Estimated cost, To fix, the stage strip and the Next step.
   Status: built
@@ -1680,9 +1677,6 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: new
   Source: issue #798
 
-- BL-134 One Building card; 2D and 3D are view modes, not item types. The gallery has a single "Building" card. Plan and 3D are view modes of the same item (#823), not separate item types. The separate "3D model" item type is no longer offered.
-  Status: new
-  Source: issue #962
 
 ##### Feature: Rooms item
 
@@ -1752,9 +1746,6 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: new
   Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV, R-25
 
-- BL-150 A person starts a flat without creating a plot and sees no stages that apply only to a house.
-  Status: new
-  Source: proposal
 
 ##### Feature: Which building rules apply
 
@@ -2769,6 +2760,15 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 - PF-008 Conflicts detected per field. Draft rebase conflicts are found per field, not per part. Some details wait for an owner decision, recorded in the issue.
   Status: new
   Source: issue #729
+- WS-006 Home "Upload a file" works. The Upload a file card on Home opens a file picker and starts a workspace from the file (PDF → underlay).
+  Status: new
+  Source: issue #638
+- BL-134 One Building card; 2D and 3D are view modes, not item types. The gallery has a single "Building" card. Plan and 3D are view modes of the same item (#823), not separate item types. The separate "3D model" item type is no longer offered.
+  Status: new
+  Source: issue #962
+- BL-150 A person starts a flat without creating a plot and sees no stages that apply only to a house.
+  Status: new
+  Source: proposal
 
 ### 3.4 Performance requirements
 - QP-001 On a mid-range phone and connection the first screen is usable within 2.5 seconds and an input answers within 200 milliseconds (75th percentile).

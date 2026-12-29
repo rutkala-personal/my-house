@@ -121,6 +121,9 @@ Not checked: whether another of the owner's products has a part to reuse (this w
 - QU-002 | build | Met by how the application and its server are built, and checked by script.
 - QU-003 | build | Met by how the application and its server are built, and checked by script.
 - QP-001 | build | Met by how the application and its server are built, and checked by script.
+- BL-150 | build | Built in the existing application; the logic is our own.
+- BL-134 | build | Built in the existing application; the logic is our own.
+- WS-006 | build | Built in the existing application; the logic is our own.
 - PF-008 | build | Built in the existing application; the logic is our own.
 - PF-002 | build | Built in the existing application; the logic is our own.
 - SH-019 | build | Built in the existing application; the logic is our own.
