@@ -1,0 +1,9 @@
+{
+  "change_id": "my-house",
+  "kind": "existing",
+  "steps": {
+    "input": {
+      "seal": "3a07e425e6fdd13a3c28491afdbed51d9b4ec96495c50d27644d2a3dfb2614b0"
+    }
+  }
+}
