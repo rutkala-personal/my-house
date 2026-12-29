@@ -13,6 +13,14 @@
     },
     "questions": {
       "seal": "742232e2915663cc86a3c7478c96006e7d89ff9b9a1a8719ffad36721204a9bb"
+    },
+    "specification": {
+      "seal": "cd6e10c14de8b59e4bdf98697578e755b97b4724f85ad95d49e2bff59554c149",
+      "approval": {
+        "words": "Approve, start design",
+        "link": "https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV",
+        "date": "2026-12-29"
+      }
     }
   },
   "sets": []

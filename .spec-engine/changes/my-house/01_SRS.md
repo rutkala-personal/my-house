@@ -1,6 +1,6 @@
 # Software requirements specification: my-house
 
-29 December 2026. Step 5 of `LIFECYCLE.md`, reviewed once by a second AI and corrected. Built from [input.md](input.md), [research.md](research.md) and [questions.md](questions.md). Not yet approved.
+29 December 2026. Step 5 of `LIFECYCLE.md`, reviewed once by a second AI and corrected. Built from [input.md](input.md), [research.md](research.md) and [questions.md](questions.md).
 
 ## 1. Introduction
 
