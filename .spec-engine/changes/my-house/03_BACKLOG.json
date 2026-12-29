@@ -1,6 +1,336 @@
 {
  "tickets": [
   {
+   "ticket_id": "CORE-001",
+   "title": "Move history and conflicts out of the runtime",
+   "release": 1,
+   "objective": "Move code from app/src/runtime/runtime.ts into the new file app/src/runtime/runtimeHistory.ts, exported as createHistoryActions, and use it from runtime.ts. Behaviour, texts and public exports stay exactly as they are. Code to move: historyOf, componentAt, versionDiff, loadAt, restoreFrom, resolveConflict and resolveConflicts; pass what they need from createRuntime as one argument.",
+   "module": "Workspace",
+   "feature": "History and versions",
+   "requirements": [
+    "WS-041"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/runtime/runtime.ts",
+    "app/src/runtime/runtimeHistory.ts"
+   ],
+   "new_files": [
+    "app/src/runtime/runtimeHistory.ts"
+   ],
+   "started_by": [
+    "app/src/runtime/runtime.ts"
+   ],
+   "remove": [],
+   "divide": [
+    "app/src/runtime/runtime.ts"
+   ],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-001-1",
+     "given": "runtime.ts holds this code itself",
+     "when": "the code is moved into runtimeHistory.ts",
+     "then": "runtime.ts no longer defines it, imports createHistoryActions and the existing tests pass unchanged",
+     "examples": [
+      {
+       "input": "search runtime.ts for \"createHistoryActions\"",
+       "result": "found: imported from ./runtimeHistory and used"
+      },
+      {
+       "input": "npx vitest run src/runtime",
+       "result": "every test passes with no test file changed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-002",
+   "title": "Move connections and pins out of the runtime",
+   "release": 1,
+   "objective": "Move code from app/src/runtime/runtime.ts into the new file app/src/runtime/runtimeLinks.ts, exported as createLinkActions, and use it from runtime.ts. Behaviour, texts and public exports stay exactly as they are. Code to move: connectorFor, wantsPin, crossRefs, loadExternal, externalConsumers, readWorkspace, externalUpdates, canConnect, createComponent, hashFor, withHashes, refresh and pin; pass what they need from createRuntime as one argument.",
+   "module": "Workspace",
+   "feature": "Dependencies",
+   "requirements": [
+    "WS-030"
+   ],
+   "depends_on": [
+    "CORE-001"
+   ],
+   "target_files": [
+    "app/src/runtime/runtime.ts",
+    "app/src/runtime/runtimeLinks.ts"
+   ],
+   "new_files": [
+    "app/src/runtime/runtimeLinks.ts"
+   ],
+   "started_by": [
+    "app/src/runtime/runtime.ts"
+   ],
+   "remove": [],
+   "divide": [
+    "app/src/runtime/runtime.ts"
+   ],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-002-1",
+     "given": "runtime.ts holds this code itself",
+     "when": "the code is moved into runtimeLinks.ts",
+     "then": "runtime.ts no longer defines it, imports createLinkActions and the existing tests pass unchanged",
+     "examples": [
+      {
+       "input": "search runtime.ts for \"createLinkActions\"",
+       "result": "found: imported from ./runtimeLinks and used"
+      },
+      {
+       "input": "npx vitest run src/runtime",
+       "result": "every test passes with no test file changed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-003",
+   "title": "Move saving, export and import out of the runtime",
+   "release": 1,
+   "objective": "Move code from app/src/runtime/runtime.ts into the new file app/src/runtime/runtimeSave.ts, exported as createSaveActions, and use it from runtime.ts. Behaviour, texts and public exports stay exactly as they are. Code to move: withEngineState, measureDeltas, save, doSave, exportBundle and importBundle; pass what they need from createRuntime as one argument.",
+   "module": "Workspace",
+   "feature": "History and versions",
+   "requirements": [
+    "WS-046"
+   ],
+   "depends_on": [
+    "CORE-002"
+   ],
+   "target_files": [
+    "app/src/runtime/runtime.ts",
+    "app/src/runtime/runtimeSave.ts"
+   ],
+   "new_files": [
+    "app/src/runtime/runtimeSave.ts"
+   ],
+   "started_by": [
+    "app/src/runtime/runtime.ts"
+   ],
+   "remove": [],
+   "divide": [
+    "app/src/runtime/runtime.ts"
+   ],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-003-1",
+     "given": "runtime.ts holds this code itself",
+     "when": "the code is moved into runtimeSave.ts",
+     "then": "runtime.ts no longer defines it, imports createSaveActions and the existing tests pass unchanged",
+     "examples": [
+      {
+       "input": "search runtime.ts for \"createSaveActions\"",
+       "result": "found: imported from ./runtimeSave and used"
+      },
+      {
+       "input": "npx vitest run src/runtime",
+       "result": "every test passes with no test file changed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-004",
+   "title": "Move search and refresh-all out of the runtime",
+   "release": 1,
+   "objective": "Move code from app/src/runtime/runtime.ts into the new file app/src/runtime/runtimeRefresh.ts, exported as createRefreshActions, and use it from runtime.ts. Behaviour, texts and public exports stay exactly as they are. Code to move: find, staleConnectors, topoOrder, planRefreshAll and applyRefreshAll; pass what they need from createRuntime as one argument.",
+   "module": "Workspace",
+   "feature": "Dependencies",
+   "requirements": [
+    "WS-033"
+   ],
+   "depends_on": [
+    "CORE-003"
+   ],
+   "target_files": [
+    "app/src/runtime/runtime.ts",
+    "app/src/runtime/runtimeRefresh.ts"
+   ],
+   "new_files": [
+    "app/src/runtime/runtimeRefresh.ts"
+   ],
+   "started_by": [
+    "app/src/runtime/runtime.ts"
+   ],
+   "remove": [],
+   "divide": [
+    "app/src/runtime/runtime.ts"
+   ],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-004-1",
+     "given": "runtime.ts holds this code itself",
+     "when": "the code is moved into runtimeRefresh.ts",
+     "then": "runtime.ts no longer defines it, imports createRefreshActions and the existing tests pass unchanged",
+     "examples": [
+      {
+       "input": "search runtime.ts for \"createRefreshActions\"",
+       "result": "found: imported from ./runtimeRefresh and used"
+      },
+      {
+       "input": "npx vitest run src/runtime",
+       "result": "every test passes with no test file changed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-005",
+   "title": "Move workspace open and create out of the runtime",
+   "release": 1,
+   "objective": "Move code from app/src/runtime/runtime.ts into the new file app/src/runtime/runtimeWorkspaces.ts, exported as createWorkspaceActions, and use it from runtime.ts. Behaviour, texts and public exports stay exactly as they are. Code to move: listWorkspaces, upgradeState, sameFiles, readWorkspaceFiles, openWorkspace, createWorkspace and deleteWorkspace; pass what they need from createRuntime as one argument.",
+   "module": "Workspace",
+   "feature": "Workspaces and items",
+   "requirements": [
+    "WS-013"
+   ],
+   "depends_on": [
+    "CORE-004"
+   ],
+   "target_files": [
+    "app/src/runtime/runtime.ts",
+    "app/src/runtime/runtimeWorkspaces.ts"
+   ],
+   "new_files": [
+    "app/src/runtime/runtimeWorkspaces.ts"
+   ],
+   "started_by": [
+    "app/src/runtime/runtime.ts"
+   ],
+   "remove": [],
+   "divide": [
+    "app/src/runtime/runtime.ts"
+   ],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-005-1",
+     "given": "runtime.ts holds this code itself",
+     "when": "the code is moved into runtimeWorkspaces.ts",
+     "then": "runtime.ts no longer defines it, imports createWorkspaceActions and the existing tests pass unchanged",
+     "examples": [
+      {
+       "input": "search runtime.ts for \"createWorkspaceActions\"",
+       "result": "found: imported from ./runtimeWorkspaces and used"
+      },
+      {
+       "input": "npx vitest run src/runtime",
+       "result": "every test passes with no test file changed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-006",
+   "title": "Move the diagram cards and dialogs out of the canvas",
+   "release": 1,
+   "objective": "Move code from app/src/shell/canvas/Canvas.tsx into the new file app/src/shell/canvas/CanvasParts.tsx, exported as the parts, and use it from Canvas.tsx. Behaviour, texts and public exports stay exactly as they are. Code to move: the components NodeCard, Wire, PortPicker, QuickAdd, ConnectDialog, NodePane, ConnectorPane and CanvasSelector and what only they use; Canvas.tsx re-exports ConnectorPane.",
+   "module": "Workspace",
+   "feature": "Dependencies",
+   "requirements": [
+    "WS-030"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/shell/canvas/Canvas.tsx",
+    "app/src/shell/canvas/CanvasParts.tsx"
+   ],
+   "new_files": [
+    "app/src/shell/canvas/CanvasParts.tsx"
+   ],
+   "started_by": [
+    "app/src/shell/canvas/Canvas.tsx"
+   ],
+   "remove": [],
+   "divide": [
+    "app/src/shell/canvas/Canvas.tsx"
+   ],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-006-1",
+     "given": "Canvas.tsx holds this code itself",
+     "when": "the code is moved into CanvasParts.tsx",
+     "then": "Canvas.tsx no longer defines them, imports them from CanvasParts and the existing tests pass unchanged",
+     "examples": [
+      {
+       "input": "search Canvas.tsx for \"function NodeCard\"",
+       "result": "not found"
+      },
+      {
+       "input": "npx vitest run",
+       "result": "every test passes with no test file changed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-007",
+   "title": "Move the editor frame out of the editor host",
+   "release": 1,
+   "objective": "Move code from app/src/shell/editor/EditorHost.tsx into the new file app/src/shell/editor/useEditorFrame.ts, exported as useEditorFrame, and use it from EditorHost.tsx. Behaviour, texts and public exports stay exactly as they are. Code to move: the state and code from \"const lastBlocked\" through the object \"frame: EditorFrame\" (blocked, live, scope, stable, raiseImpactDecision, openPaneRef, frame).",
+   "module": "Shell",
+   "feature": "View and Edit mode",
+   "requirements": [
+    "SH-014"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/shell/editor/EditorHost.tsx",
+    "app/src/shell/editor/useEditorFrame.ts"
+   ],
+   "new_files": [
+    "app/src/shell/editor/useEditorFrame.ts"
+   ],
+   "started_by": [
+    "app/src/shell/editor/EditorHost.tsx"
+   ],
+   "remove": [],
+   "divide": [
+    "app/src/shell/editor/EditorHost.tsx"
+   ],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-007-1",
+     "given": "EditorHost.tsx holds this code itself",
+     "when": "the code is moved into useEditorFrame.ts",
+     "then": "EditorHost.tsx no longer defines it, imports useEditorFrame and the existing tests pass unchanged",
+     "examples": [
+      {
+       "input": "search EditorHost.tsx for \"useEditorFrame\"",
+       "result": "found: imported from ./useEditorFrame and used"
+      },
+      {
+       "input": "npx vitest run",
+       "result": "every test passes with no test file changed"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "ticket_id": "BUILD-001",
    "title": "Move the keyboard handling out of the plan editor",
    "release": 1,
@@ -328,6 +658,196 @@
       },
       {
        "input": "npx vitest run src/types/floorplan",
+       "result": "every test passes with no test file changed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "BUILD-008",
+   "title": "Move the 3D viewer setup out of the model editor",
+   "release": 1,
+   "objective": "Move code from app/src/types/model/editor/ModelEditor.tsx into the new file app/src/types/model/editor/useModelViewer.ts, exported as useModelViewer, and use it from ModelEditor.tsx. Behaviour, texts and public exports stay exactly as they are. Code to move: the refs viewer and lastPose, handlers, the effect that creates the viewer and the effects that push scene, options, lens, selection and highlight to it.",
+   "module": "Building",
+   "feature": "3D model view",
+   "requirements": [
+    "BL-123"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/types/model/editor/ModelEditor.tsx",
+    "app/src/types/model/editor/useModelViewer.ts"
+   ],
+   "new_files": [
+    "app/src/types/model/editor/useModelViewer.ts"
+   ],
+   "started_by": [
+    "app/src/types/model/editor/ModelEditor.tsx"
+   ],
+   "remove": [],
+   "divide": [
+    "app/src/types/model/editor/ModelEditor.tsx"
+   ],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-008-1",
+     "given": "ModelEditor.tsx holds this code itself",
+     "when": "the code is moved into useModelViewer.ts",
+     "then": "ModelEditor.tsx no longer defines it, imports useModelViewer and the existing tests pass unchanged",
+     "examples": [
+      {
+       "input": "search ModelEditor.tsx for \"useModelViewer\"",
+       "result": "found: imported from ./useModelViewer and used"
+      },
+      {
+       "input": "npx vitest run src/types/model",
+       "result": "every test passes with no test file changed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "BUILD-009",
+   "title": "Move the 3D quality settings out of the model editor",
+   "release": 1,
+   "objective": "Move code from app/src/types/model/editor/ModelEditor.tsx into the new file app/src/types/model/editor/useViewQuality.ts, exported as useViewQuality, and use it from ModelEditor.tsx. Behaviour, texts and public exports stay exactly as they are. Code to move: tierPref, tier, phone, liteChoice, lite, setLite, perfOpen, perf, chooseTier and their effects.",
+   "module": "Building",
+   "feature": "3D model view",
+   "requirements": [
+    "BL-124"
+   ],
+   "depends_on": [
+    "BUILD-008"
+   ],
+   "target_files": [
+    "app/src/types/model/editor/ModelEditor.tsx",
+    "app/src/types/model/editor/useViewQuality.ts"
+   ],
+   "new_files": [
+    "app/src/types/model/editor/useViewQuality.ts"
+   ],
+   "started_by": [
+    "app/src/types/model/editor/ModelEditor.tsx"
+   ],
+   "remove": [],
+   "divide": [
+    "app/src/types/model/editor/ModelEditor.tsx"
+   ],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-009-1",
+     "given": "ModelEditor.tsx holds this code itself",
+     "when": "the code is moved into useViewQuality.ts",
+     "then": "ModelEditor.tsx no longer defines it, imports useViewQuality and the existing tests pass unchanged",
+     "examples": [
+      {
+       "input": "search ModelEditor.tsx for \"useViewQuality\"",
+       "result": "found: imported from ./useViewQuality and used"
+      },
+      {
+       "input": "npx vitest run src/types/model",
+       "result": "every test passes with no test file changed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "BUILD-010",
+   "title": "Move the selected-element facts out of the model editor",
+   "release": 1,
+   "objective": "Move code from app/src/types/model/editor/ModelEditor.tsx into the new file app/src/types/model/editor/useModelSelection.ts, exported as useModelSelection, and use it from ModelEditor.tsx. Behaviour, texts and public exports stay exactly as they are. Code to move: elements, selUrn, sel, selItem, selOwner, selRoute, ownPrefix, ownSel, selRoof, effRoof, roofWords and ownerLabel.",
+   "module": "Building",
+   "feature": "3D model view",
+   "requirements": [
+    "BL-123"
+   ],
+   "depends_on": [
+    "BUILD-009"
+   ],
+   "target_files": [
+    "app/src/types/model/editor/ModelEditor.tsx",
+    "app/src/types/model/editor/useModelSelection.ts"
+   ],
+   "new_files": [
+    "app/src/types/model/editor/useModelSelection.ts"
+   ],
+   "started_by": [
+    "app/src/types/model/editor/ModelEditor.tsx"
+   ],
+   "remove": [],
+   "divide": [
+    "app/src/types/model/editor/ModelEditor.tsx"
+   ],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-010-1",
+     "given": "ModelEditor.tsx holds this code itself",
+     "when": "the code is moved into useModelSelection.ts",
+     "then": "ModelEditor.tsx no longer defines it, imports useModelSelection and the existing tests pass unchanged",
+     "examples": [
+      {
+       "input": "search ModelEditor.tsx for \"useModelSelection\"",
+       "result": "found: imported from ./useModelSelection and used"
+      },
+      {
+       "input": "npx vitest run src/types/model",
+       "result": "every test passes with no test file changed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "BUILD-011",
+   "title": "Move the on-view controls out of the model editor",
+   "release": 1,
+   "objective": "Move code from app/src/types/model/editor/ModelEditor.tsx into the new file app/src/types/model/editor/ModelOverlays.tsx, exported as ModelOverlays, and use it from ModelEditor.tsx. Behaviour, texts and public exports stay exactly as they are. Code to move: the JSX that the component ModelEditor returns, except the element that hosts the 3D canvas.",
+   "module": "Building",
+   "feature": "3D model view",
+   "requirements": [
+    "BL-124"
+   ],
+   "depends_on": [
+    "BUILD-010"
+   ],
+   "target_files": [
+    "app/src/types/model/editor/ModelEditor.tsx",
+    "app/src/types/model/editor/ModelOverlays.tsx"
+   ],
+   "new_files": [
+    "app/src/types/model/editor/ModelOverlays.tsx"
+   ],
+   "started_by": [
+    "app/src/types/model/editor/ModelEditor.tsx"
+   ],
+   "remove": [],
+   "divide": [
+    "app/src/types/model/editor/ModelEditor.tsx"
+   ],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-011-1",
+     "given": "ModelEditor.tsx holds this code itself",
+     "when": "the code is moved into ModelOverlays.tsx",
+     "then": "ModelEditor.tsx no longer defines it, imports ModelOverlays and the existing tests pass unchanged",
+     "examples": [
+      {
+       "input": "search ModelEditor.tsx for \"ModelOverlays\"",
+       "result": "found: imported from ./ModelOverlays and used"
+      },
+      {
+       "input": "npx vitest run src/types/model",
        "result": "every test passes with no test file changed"
       }
      ]

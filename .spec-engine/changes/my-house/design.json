@@ -16,7 +16,8 @@
     "app/src/shell/share",
     "app/src/shell/stages",
     "app/src/shell/flows",
-    "app/src/shell/i18n/project.ts"
+    "app/src/shell/i18n/project.ts",
+    "app/src/shell/canvas"
    ],
    "mayImport": [
     "Platform",
@@ -31,7 +32,6 @@
     "app/src/shell/ObjectExplorer.tsx",
     "app/src/shell/TabBar.tsx",
     "app/src/shell/bundleName.test.ts",
-    "app/src/shell/canvas",
     "app/src/shell/chrome.test.tsx",
     "app/src/shell/chrome.tsx",
     "app/src/shell/commandRegistry.ts",
