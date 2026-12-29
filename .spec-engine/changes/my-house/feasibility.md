@@ -30,7 +30,7 @@ Not checked: whether another of the owner's products has a part to reuse (this w
 - Platform: Quality gates | build | Part of the existing application or follows from it; the logic is our own.
 - Platform: AI features | build | Part of the existing application or follows from it; the logic is our own.
 - Platform: Accounts and sign-in | take better-auth | Password, e-mail confirmation and provider sign-in are risky to write ourselves; its use with D1 has to be tried first. | MIT | free | https://github.com/better-auth/better-auth
-- Platform: Paid extras | take Paddle | Charges cards, handles VAT and invoices as the seller (owner card pending). | service terms | 5% + $0.50 per payment | https://www.paddle.com/compare/stripe
+- Platform: Paid extras | take Paddle | Charges cards, handles VAT and invoices as the seller (owner, 29 December). | service terms | 5% + $0.50 per payment | https://www.paddle.com/compare/stripe
 - Platform: AI assistant and images | take Anthropic API and fal.ai | The app already uses both; in the product they run behind our server with limits. | service terms | per use; monthly limit not yet set | https://platform.claude.com/docs/en/about-claude/pricing
 - Platform: Privacy and personal data | build | Part of the existing application or follows from it; the logic is our own.
 - Platform: Running the service | take Cloudflare Workers, D1 and R2 | Hosting chosen by the owner; backups, logs and rollback come with the platform and our scripts. | service terms | free tier, then from $5 a month (account shared with other projects) | https://developers.cloudflare.com/workers/platform/pricing/

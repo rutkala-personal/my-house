@@ -1,6 +1,6 @@
 # Architecture and design: my-house
 
-29 December 2026. Step 6 of `LIFECYCLE.md`, from [01_SRS.md](01_SRS.md) and [feasibility.md](feasibility.md). Draft, not approved. Open: the element list for browser design tools (template issue 120), the payment service and the AI spending limit, pictures of the main screens.
+29 December 2026. Step 6 of `LIFECYCLE.md`, from [01_SRS.md](01_SRS.md) and [feasibility.md](feasibility.md). Draft, not approved. Open: the element list for browser design tools (template issue 120), the AI spending limit, pictures of the main screens.
 
 ## 1. Goals
 The goals are the requirements of `01_SRS.md`. The three that shape the design: work is never lost, two people can work on one house at the same time, and everything works on a phone.
@@ -20,6 +20,7 @@ People (owner, editor, viewer, link visitor) use the browser application. It tal
 | Files | R2, private | Uploads, pictures, project snapshots |
 | Live work | One Durable Object per workspace | It puts the changes of all people in one order |
 | Sign-in | better-auth (to be tried on D1 first) | Not written by ourselves |
+| Payments | Paddle | Legal seller, handles VAT (owner) |
 | Offline | IndexedDB stays the first place work is written | Drawing without account and without connection |
 
 **Without an account** nothing changes: the browser store is the only store. **With an account** the browser store is a copy; changes go to the server as the same commands the application runs today.
