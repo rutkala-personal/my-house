@@ -1197,6 +1197,45 @@
      ]
     }
    ]
+  },
+  {
+   "ticket_id": "BUILD-014",
+   "title": "Thicker insulation grows the wall outward",
+   "release": 1,
+   "objective": "In the command floorplan.setLayer (app/src/types/floorplan/commands.impl.ts), when the changed layer is the insulation of an exterior wall, keep the room-side faces of that wall where they are: move the wall reference line outward by the part of the thickness change that would otherwise move the room-side face. Joined walls stay joined. Interior walls and other layers behave as now.",
+   "module": "Building",
+   "feature": "Wall types and layers",
+   "requirements": [
+    "BL-025"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/types/floorplan/commands.impl.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-014-1",
+     "given": "a closed 4000 x 3000 outline of walls of type ZW-SIL24-EPS15 with a room \"Probe\" inside, 9.298 m2",
+     "when": "the insulation of all four walls is set to 300 mm",
+     "then": "the room area does not change and the outline grows outward",
+     "examples": [
+      {
+       "input": "setLayer {wall, key: \"insulation:1\", value: 300} on each of the four walls; area of \"Probe\"",
+       "result": "9.298 m2 (today 8.394 m2)"
+      },
+      {
+       "input": "smallest and largest X of the four wall outlines, before [19865, 24275]",
+       "result": "the largest minus the smallest is 300 mm more than before"
+      }
+     ]
+    }
+   ]
   }
  ]
 }
