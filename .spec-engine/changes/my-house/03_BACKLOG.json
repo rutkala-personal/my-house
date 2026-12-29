@@ -1236,6 +1236,57 @@
      ]
     }
    ]
+  },
+  {
+   "ticket_id": "BUILD-015",
+   "title": "Start a wall at typed coordinates",
+   "release": 1,
+   "objective": "In the wall tool (app/src/types/floorplan/editor/tools/wall.ts), before the first point of a chain and when there is no just-drawn wall to correct, offer two length fields: id \"x\" (pl and en label \"X\") and id \"y\" (label \"Y\"). Submitting both starts the chain at that plan point, the same way a click there does. Submitting only one returns the message pl \"Podaj X i Y\", en \"Type X and Y\". Lengths are read like the other length fields.",
+   "module": "Building",
+   "feature": "Walls",
+   "requirements": [
+    "BL-017"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/types/floorplan/editor/tools/wall.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-015-1",
+     "given": "the wall tool with no chain started",
+     "when": "X 2000 and Y 150 are submitted, then length 2,5m and angle 270",
+     "then": "a wall starts at that point",
+     "examples": [
+      {
+       "input": "new WallTool(ctx).fields() ids",
+       "result": "[\"x\", \"y\"]"
+      },
+      {
+       "input": "submit({x: \"2000\", y: \"150\"}), then submit({length: \"2,5m\", angle: \"270\"})",
+       "result": "one floorplan.addWall with a [2000, 150] and b [2000, 2650]"
+      }
+     ]
+    },
+    {
+     "id": "S-BUILD-015-2",
+     "given": "the wall tool with no chain started",
+     "when": "only X is submitted",
+     "then": "nothing is drawn and the person is told why",
+     "examples": [
+      {
+       "input": "submit({x: \"2000\"}, \"en\")",
+       "result": "\"Type X and Y\", nothing sent, fields still [\"x\", \"y\"]"
+      }
+     ]
+    }
+   ]
   }
  ]
 }
