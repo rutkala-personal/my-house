@@ -1,0 +1,58 @@
+# The step check of the framework (rutkala-lab/spec-engine-template) on every pull request that touches the change folder:
+# no step closed out of order, no closed file changed without closing it again. The framework commit is named in one place,
+# .spec-engine/framework-commit. The job runs on every pull request and ends at once when there is nothing to check, so it
+# can be a required check of main.
+name: spec gates
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  issues: read
+
+concurrency:
+  group: spec-gates-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  gates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      CHANGE: .spec-engine/changes/my-house
+      BASE: origin/${{ github.base_ref }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Is there anything to check
+        id: touched
+        run: |
+          set -euo pipefail
+          if git diff --quiet "$BASE...HEAD" -- .spec-engine/changes .spec-engine/framework-commit .github/workflows/spec-gates.yml; then
+            echo "This pull request does not touch the change folder."
+          else
+            echo "yes=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
+        if: steps.touched.outputs.yes
+        with:
+          node-version: 22
+      - name: Step check of the framework
+        if: steps.touched.outputs.yes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          commit="$(tr -d '[:space:]' < .spec-engine/framework-commit)"
+          [[ "$commit" =~ ^[0-9a-f]{40}$ ]] || { echo "framework-commit does not hold a full commit id"; exit 1; }
+          line="$RUNNER_TEMP/line"
+          git init -q "$line"
+          git -C "$line" fetch -q --depth 1 https://github.com/rutkala-lab/spec-engine-template "$commit"
+          git -C "$line" checkout -q FETCH_HEAD
+          (cd "$line" && npm ci --ignore-scripts --no-audit --no-fund && npm run build)
+          gh api --paginate "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=100" \
+            --jq '.[] | select(.pull_request | not) | .number' > "$RUNNER_TEMP/open.txt"
+          node "$line/dist/src/gates/main.js" check --repo . --change "$CHANGE" --issues "$RUNNER_TEMP/open.txt" --base "$BASE"

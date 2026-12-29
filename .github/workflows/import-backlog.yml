@@ -31,7 +31,6 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
-      LINE_COMMIT: 42e1ca45084a44b1356f48d9979d6a9537acb40b
       BACKLOG: .spec-engine/changes/my-house/03_BACKLOG.json
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
@@ -43,6 +42,7 @@ jobs:
       - name: Import program of the framework
         run: |
           set -euo pipefail
+          LINE_COMMIT="$(tr -d '[:space:]' < .spec-engine/framework-commit)"
           line="$RUNNER_TEMP/line"
           git init -q "$line"
           git -C "$line" fetch -q --depth 1 https://github.com/rutkala-lab/spec-engine-template "$LINE_COMMIT"
