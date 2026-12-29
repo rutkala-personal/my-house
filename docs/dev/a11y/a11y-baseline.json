@@ -1,0 +1,614 @@
+{
+  "known": [
+    {
+      "page": "bath-catalog",
+      "width": 1440,
+      "rule": "focus-visible",
+      "impact": "serious",
+      "bug": "my-house#1017",
+      "targets": [
+        ".ik-root"
+      ]
+    },
+    {
+      "page": "bath-catalog",
+      "width": 390,
+      "rule": "focus-visible",
+      "impact": "serious",
+      "bug": "my-house#1017",
+      "targets": [
+        ".ik-root"
+      ]
+    },
+    {
+      "page": "bath-check",
+      "width": 1440,
+      "rule": "focus-visible",
+      "impact": "serious",
+      "bug": "my-house#1017",
+      "targets": [
+        ".ik-root"
+      ]
+    },
+    {
+      "page": "bath-check",
+      "width": 390,
+      "rule": "focus-visible",
+      "impact": "serious",
+      "bug": "my-house#1017",
+      "targets": [
+        ".ik-root"
+      ]
+    },
+    {
+      "page": "bath-list-pro",
+      "width": 1440,
+      "rule": "focus-visible",
+      "impact": "serious",
+      "bug": "my-house#1017",
+      "targets": [
+        ".ik-root"
+      ]
+    },
+    {
+      "page": "bath-list-pro",
+      "width": 390,
+      "rule": "focus-visible",
+      "impact": "serious",
+      "bug": "my-house#1017",
+      "targets": [
+        ".ik-root"
+      ]
+    },
+    {
+      "page": "bath-props",
+      "width": 1440,
+      "rule": "focus-visible",
+      "impact": "serious",
+      "bug": "my-house#1017",
+      "targets": [
+        ".ik-root"
+      ]
+    },
+    {
+      "page": "bath-props",
+      "width": 390,
+      "rule": "focus-visible",
+      "impact": "serious",
+      "bug": "my-house#1017",
+      "targets": [
+        ".ik-root"
+      ]
+    },
+    {
+      "page": "canvas",
+      "width": 1440,
+      "rule": "focus-visible",
+      "impact": "serious",
+      "bug": "my-house#1017",
+      "targets": [
+        ".is-on[role=\"radio\"]",
+        ".is-selected",
+        "a[href$=\"#/w/my-house/deps\"]"
+      ]
+    },
+    {
+      "page": "canvas",
+      "width": 1440,
+      "rule": "label-content-name-mismatch",
+      "impact": "serious",
+      "bug": "my-house#1018",
+      "targets": [
+        "div[data-node=\"building-model\"]",
+        "div[data-node=\"catalog\"]",
+        "div[data-node=\"documents\"]",
+        "div[data-node=\"floor-plan-ground\"]",
+        "div[data-node=\"photos-scans\"]",
+        "div[data-node=\"room-schedule\"]",
+        "div[data-node=\"scaled-underlay\"]",
+        "div[data-node=\"section-elevation\"]",
+        "div[data-node=\"sheets-for-print\"]",
+        "div[data-node=\"survey\"]",
+        "div[data-node=\"survey-2\"]"
+      ]
+    },
+    {
+      "page": "canvas",
+      "width": 1440,
+      "rule": "scrollable-region-focusable",
+      "impact": "serious",
+      "bug": "my-house#1019",
+      "targets": [
+        ".ds-pane__body"
+      ]
+    },
+    {
+      "page": "canvas",
+      "width": 1440,
+      "rule": "target-size",
+      "impact": "serious",
+      "bug": "my-house#1019",
+      "targets": [
+        "button[aria-label=\"Connect to…: Documents\"]"
+      ]
+    },
+    {
+      "page": "create",
+      "width": 1440,
+      "rule": "focus-visible",
+      "impact": "serious",
+      "bug": "my-house#1017",
+      "targets": [
+        ".is-on[role=\"radio\"]"
+      ]
+    },
+    {
+      "page": "create",
+      "width": 1440,
+      "rule": "label-content-name-mismatch",
+      "impact": "serious",
+      "bug": "my-house#1018",
+      "targets": [
+        ".is-current",
+        "button[data-stage=\"massing\"]",
+        "button[data-stage=\"services\"]"
+      ]
+    },
+    {
+      "page": "demo-list-pro",
+      "width": 1440,
+      "rule": "focus-visible",
+      "impact": "serious",
+      "bug": "my-house#1017",
+      "targets": [
+        ".demo-canvas"
+      ]
+    },
+    {
+      "page": "demo-list-pro",
+      "width": 390,
+      "rule": "focus-visible",
+      "impact": "serious",
+      "bug": "my-house#1017",
+      "targets": [
+        ".demo-canvas"
+      ]
+    },
+    {
+      "page": "demo-props",
+      "width": 1440,
+      "rule": "focus-visible",
+      "impact": "serious",
+      "bug": "my-house#1017",
+      "targets": [
+        ".demo-canvas"
+      ]
+    },
+    {
+      "page": "demo-props",
+      "width": 390,
+      "rule": "focus-visible",
+      "impact": "serious",
+      "bug": "my-house#1017",
+      "targets": [
+        ".demo-canvas"
+      ]
+    },
+    {
+      "page": "deps",
+      "width": 1440,
+      "rule": "focus-visible",
+      "impact": "serious",
+      "bug": "my-house#1017",
+      "targets": [
+        ".is-on"
+      ]
+    },
+    {
+      "page": "deps",
+      "width": 1440,
+      "rule": "label-content-name-mismatch",
+      "impact": "serious",
+      "bug": "my-house#1018",
+      "targets": [
+        "button[data-node=\"bathroom\"]",
+        "button[data-node=\"building-model\"]",
+        "button[data-node=\"catalog\"]",
+        "button[data-node=\"documents\"]",
+        "button[data-node=\"finishes\"]",
+        "button[data-node=\"kitchen\"]",
+        "button[data-node=\"photos-scans\"]",
+        "button[data-node=\"plot\"]",
+        "button[data-node=\"render\"]",
+        "button[data-node=\"room-schedule\"]",
+        "button[data-node=\"room-sheet\"]",
+        "button[data-node=\"scaled-underlay\"]",
+        "button[data-node=\"schedule\"]",
+        "button[data-node=\"section-elevation\"]",
+        "button[data-node=\"sheets-for-print\"]",
+        "button[data-node=\"survey\"]"
+      ]
+    },
+    {
+      "page": "deps-table",
+      "width": 1440,
+      "rule": "focus-visible",
+      "impact": "serious",
+      "bug": "my-house#1017",
+      "targets": [
+        ".is-on"
+      ]
+    },
+    {
+      "page": "deps-table",
+      "width": 1440,
+      "rule": "label-content-name-mismatch",
+      "impact": "serious",
+      "bug": "my-house#1018",
+      "targets": [
+        "button[aria-label=\"Change what Bathroom uses\"]",
+        "button[aria-label=\"Change what Catalog uses\"]",
+        "button[aria-label=\"Change what Documents uses\"]",
+        "button[aria-label=\"Change what Finishes uses\"]",
+        "button[aria-label=\"Change what Kitchen uses\"]",
+        "button[aria-label=\"Change what Plot uses\"]",
+        "button[aria-label=\"Change what Room sheet uses\"]",
+        "button[aria-label=\"Change what Survey 2 uses\"]",
+        "button[aria-label=\"Change what Survey uses\"]",
+        "button[data-testid=\"deps-uses-photos-scans\"]",
+        "button[data-testid=\"deps-uses-scaled-underlay\"]"
+      ]
+    },
+    {
+      "page": "finishes-catalog",
+      "width": 1440,
+      "rule": "focus-visible",
+      "impact": "serious",
+      "bug": "my-house#1017",
+      "targets": [
+        ".cl-root"
+      ]
+    },
+    {
+      "page": "finishes-catalog",
+      "width": 390,
+      "rule": "focus-visible",
+      "impact": "serious",
+      "bug": "my-house#1017",
+      "targets": [
+        ".cl-root"
+      ]
+    },
+    {
+      "page": "finishes-list",
+      "width": 1440,
+      "rule": "focus-visible",
+      "impact": "serious",
+      "bug": "my-house#1017",
+      "targets": [
+        ".cl-root"
+      ]
+    },
+    {
+      "page": "finishes-list",
+      "width": 390,
+      "rule": "focus-visible",
+      "impact": "serious",
+      "bug": "my-house#1017",
+      "targets": [
+        ".cl-root"
+      ]
+    },
+    {
+      "page": "finishes-pro",
+      "width": 1440,
+      "rule": "focus-visible",
+      "impact": "serious",
+      "bug": "my-house#1017",
+      "targets": [
+        ".cl-root"
+      ]
+    },
+    {
+      "page": "finishes-pro",
+      "width": 390,
+      "rule": "focus-visible",
+      "impact": "serious",
+      "bug": "my-house#1017",
+      "targets": [
+        ".cl-root"
+      ]
+    },
+    {
+      "page": "finishes-props",
+      "width": 1440,
+      "rule": "focus-visible",
+      "impact": "serious",
+      "bug": "my-house#1017",
+      "targets": [
+        ".cl-root"
+      ]
+    },
+    {
+      "page": "finishes-props",
+      "width": 390,
+      "rule": "focus-visible",
+      "impact": "serious",
+      "bug": "my-house#1017",
+      "targets": [
+        ".cl-root"
+      ]
+    },
+    {
+      "page": "finishes-variants",
+      "width": 390,
+      "rule": "focus-visible",
+      "impact": "serious",
+      "bug": "my-house#1017",
+      "targets": [
+        ".cl-root"
+      ]
+    },
+    {
+      "page": "history",
+      "width": 1440,
+      "rule": "focus-visible",
+      "impact": "serious",
+      "bug": "my-house#1017",
+      "targets": [
+        ".is-on"
+      ]
+    },
+    {
+      "page": "kit",
+      "width": 1440,
+      "rule": "focus-visible",
+      "impact": "serious",
+      "bug": "my-house#1017",
+      "targets": [
+        "div[aria-label=\"Density\"] > .is-on[role=\"radio\"]",
+        "div[aria-label=\"Keyboard scheme\"] > .is-on[role=\"radio\"]",
+        "div[aria-label=\"Language\"] > .is-on[role=\"radio\"]",
+        "div[aria-label=\"Length units\"] > .is-on[role=\"radio\"]",
+        "div[aria-label=\"Touch mode (larger targets)\"] > .is-on[role=\"radio\"]"
+      ]
+    },
+    {
+      "page": "kitchen-catalog",
+      "width": 1440,
+      "rule": "focus-visible",
+      "impact": "serious",
+      "bug": "my-house#1017",
+      "targets": [
+        ".ik-root"
+      ]
+    },
+    {
+      "page": "kitchen-catalog",
+      "width": 390,
+      "rule": "focus-visible",
+      "impact": "serious",
+      "bug": "my-house#1017",
+      "targets": [
+        ".ik-root"
+      ]
+    },
+    {
+      "page": "kitchen-props-pro",
+      "width": 1440,
+      "rule": "focus-visible",
+      "impact": "serious",
+      "bug": "my-house#1017",
+      "targets": [
+        ".ik-root"
+      ]
+    },
+    {
+      "page": "kitchen-props-pro",
+      "width": 390,
+      "rule": "focus-visible",
+      "impact": "serious",
+      "bug": "my-house#1017",
+      "targets": [
+        ".ik-root"
+      ]
+    },
+    {
+      "page": "library-pro",
+      "width": 390,
+      "rule": "focus-visible",
+      "impact": "serious",
+      "bug": "my-house#1017",
+      "targets": [
+        "button[data-id=\"plytka-60x120-jasna\"]"
+      ]
+    },
+    {
+      "page": "library-props",
+      "width": 390,
+      "rule": "focus-visible",
+      "impact": "serious",
+      "bug": "my-house#1017",
+      "targets": [
+        "button[data-id=\"plytka-60x120-jasna\"]"
+      ]
+    },
+    {
+      "page": "list",
+      "width": 1440,
+      "rule": "focus-visible",
+      "impact": "serious",
+      "bug": "my-house#1017",
+      "targets": [
+        ".is-on"
+      ]
+    },
+    {
+      "page": "list",
+      "width": 1440,
+      "rule": "label-content-name-mismatch",
+      "impact": "serious",
+      "bug": "my-house#1018",
+      "targets": [
+        ".is-current",
+        "button[data-stage=\"massing\"]",
+        "button[data-stage=\"services\"]"
+      ]
+    },
+    {
+      "page": "settings",
+      "width": 1440,
+      "rule": "focus-visible",
+      "impact": "serious",
+      "bug": "my-house#1017",
+      "targets": [
+        "div[aria-label=\"Density\"] > .is-on[role=\"radio\"]",
+        "div[aria-label=\"Keyboard scheme\"] > .is-on[role=\"radio\"]",
+        "div[aria-label=\"Language\"] > .is-on[role=\"radio\"]",
+        "div[aria-label=\"Length units\"] > .is-on[role=\"radio\"]",
+        "div[aria-label=\"Touch mode (larger targets)\"] > .is-on[role=\"radio\"]"
+      ]
+    },
+    {
+      "page": "sheet-props",
+      "width": 1440,
+      "rule": "label-content-name-mismatch",
+      "impact": "serious",
+      "bug": "my-house#1018",
+      "targets": [
+        "button[aria-label=\"Move sheet A-01 down\"]",
+        "button[aria-label=\"Move sheet A-01 up\"]"
+      ]
+    },
+    {
+      "page": "site-list",
+      "width": 1440,
+      "rule": "focus-not-obscured",
+      "impact": "serious",
+      "bug": "my-house#1017",
+      "targets": [
+        ".st-start"
+      ]
+    },
+    {
+      "page": "site-list",
+      "width": 390,
+      "rule": "focus-visible",
+      "impact": "serious",
+      "bug": "my-house#1017",
+      "targets": [
+        ".st-map"
+      ]
+    },
+    {
+      "page": "site-props",
+      "width": 1440,
+      "rule": "definition-list",
+      "impact": "serious",
+      "bug": "my-house#1019",
+      "targets": [
+        "dl"
+      ]
+    },
+    {
+      "page": "site-props",
+      "width": 1440,
+      "rule": "focus-not-obscured",
+      "impact": "serious",
+      "bug": "my-house#1017",
+      "targets": [
+        ".st-start"
+      ]
+    },
+    {
+      "page": "site-props",
+      "width": 390,
+      "rule": "focus-visible",
+      "impact": "serious",
+      "bug": "my-house#1017",
+      "targets": [
+        ".st-map"
+      ]
+    },
+    {
+      "page": "site-props-pro",
+      "width": 1440,
+      "rule": "definition-list",
+      "impact": "serious",
+      "bug": "my-house#1019",
+      "targets": [
+        "dl"
+      ]
+    },
+    {
+      "page": "site-props-pro",
+      "width": 1440,
+      "rule": "focus-not-obscured",
+      "impact": "serious",
+      "bug": "my-house#1017",
+      "targets": [
+        ".st-start"
+      ]
+    },
+    {
+      "page": "site-props-pro",
+      "width": 390,
+      "rule": "focus-visible",
+      "impact": "serious",
+      "bug": "my-house#1017",
+      "targets": [
+        ".st-map"
+      ]
+    },
+    {
+      "page": "sources",
+      "width": 1440,
+      "rule": "focus-visible",
+      "impact": "serious",
+      "bug": "my-house#1017",
+      "targets": [
+        "button[aria-current=\"true\"]"
+      ]
+    },
+    {
+      "page": "survey-list-pro",
+      "width": 1440,
+      "rule": "aria-required-children",
+      "impact": "critical",
+      "bug": "my-house#1019",
+      "targets": [
+        ".sv-table"
+      ]
+    },
+    {
+      "page": "survey-list-pro",
+      "width": 390,
+      "rule": "aria-required-children",
+      "impact": "critical",
+      "bug": "my-house#1019",
+      "targets": [
+        ".sv-table"
+      ]
+    },
+    {
+      "page": "survey-props",
+      "width": 1440,
+      "rule": "aria-required-children",
+      "impact": "critical",
+      "bug": "my-house#1019",
+      "targets": [
+        ".sv-table"
+      ]
+    },
+    {
+      "page": "survey-props",
+      "width": 390,
+      "rule": "aria-required-children",
+      "impact": "critical",
+      "bug": "my-house#1019",
+      "targets": [
+        ".sv-table"
+      ]
+    }
+  ]
+}

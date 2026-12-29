@@ -62,9 +62,11 @@ dragged component (live consumers whose outputs are all `cost: 'cheap'`, plus th
 the full evaluation. `frame.dispatchGrouped(type, payload, group)` merges a continuous edit into one undo step.
 
 ## Accessibility (E36-F02-S01)
-`docs/dev/a11y/audit.mjs` (dependency-free, runs in the `bench` job) checks shell pages on desktop and phone:
-contrast 4.5:1 / 3:1, accessible names, target size ≥ 24 px (with the 2.5.8 spacing exception), focus visible and not
-obscured (first 20 Tab stops), reflow at 320 CSS px (= 400 % zoom). axe-core is requested in INTERFACE_REQUESTS.
+The shared check of the lab ([rutkala-lab/spec-engine-template, `accessibility/`](https://github.com/rutkala-lab/spec-engine-template/tree/main/accessibility))
+runs in the `bench` job with the pages and editor states of `docs/dev/a11y/a11y.config.mjs`, on desktop and phone: the axe
+rules for WCAG 2.2 A and AA, focus visible and not covered, reflow at 320 CSS px and field edges of 3:1. New faults fail;
+known ones are in `docs/dev/a11y/a11y-baseline.json`, each with its bug. By hand, after `npm run build --prefix app`:
+`node <lab>/accessibility/check.mjs --config docs/dev/a11y/a11y.config.mjs --only home` (its README: install, options).
 Manual audit per release of one editor: keyboard-only walk through the floor plan editor (ribbon, pane resize with
 arrows, IO panel actions, Ctrl F1, F focus mode, Alt 1…9 tabs) and a screen-reader pass (NVDA/VoiceOver) of the IO
 panel and the impact dialog.
