@@ -5,7 +5,7 @@ import { isGridCrs, projectToGrid, toLonLat, transform, type Crs, type GridCrs, 
 import type { SourceStamp, Terrain } from '../../contracts/site';
 import { terrainNode } from '../../contracts/site';
 import { frameOf } from './compute';
-import type { FeaturePart, ParcelPart, SitePart, TerrainPart } from './model';
+import { freeId, type FeaturePart, type ParcelPart, type SitePart, type TerrainPart } from './model';
 
 export type Box = [number, number, number, number];
 
@@ -67,26 +67,45 @@ export function demToTerrain(dem: DemGrid, crs: GridCrs, box: Box | null, source
 
 const toCrs = (from: Crs | 'unknown', to: GridCrs) => (p: XY): XY => (from === 'unknown' || from === to ? p : transform(from, to, p));
 
-/** Map an imported file onto Site command payloads (parcels, context features, terrain). Points stay in `crs`. */
-export function importedToPayloads(f: ImportedFile, crs: GridCrs, stamp: SourceStamp, opts: { box?: Box | null; parcelsAsOwn?: boolean } = {}) {
+type Shape = { type: string; coords: XY | XY[]; holes?: XY[][] };
+type Placed = { crs: GridCrs; geometry: Shape };
+const ringShape = (x: Pick<ParcelPart, 'crs' | 'outline' | 'holes'>): Placed => ({ crs: x.crs, geometry: { type: 'polygon', coords: x.outline, ...(x.holes ? { holes: x.holes } : {}) } });
+/** The same place and shape: every point within 1 cm (stored plots are rounded to millimetres). */
+function sameShape(a: Placed, b: Placed): boolean {
+  const g = a.geometry, h = b.geometry, T = toCrs(b.crs, a.crs);
+  if (g.type !== h.type) return false;
+  const near = (p: XY, q: XY) => { const t = T(q); return Math.abs(p[0] - t[0]) < 0.01 && Math.abs(p[1] - t[1]) < 0.01; };
+  if (g.type === 'point') return near(g.coords as XY, h.coords as XY);
+  const rings = (x: Shape) => [x.coords as XY[], ...(x.holes ?? [])], R = rings(g), S = rings(h);
+  return R.length === S.length && R.every((r, i) => r.length === S[i].length && r.every((p, k) => near(p, S[i][k])));
+}
+
+/** Map an imported file onto Site command payloads (parcels, context features, terrain). Points stay in `crs`.
+ *  `into`: the Land the file goes into. Nothing there is ever replaced: an object that is already there (same kind, name
+ *  and place) is left out and counted in `kept`, every other one gets an id that is free. */
+export function importedToPayloads(f: ImportedFile, crs: GridCrs, stamp: SourceStamp, opts: { box?: Box | null; parcelsAsOwn?: boolean; into?: Pick<SitePart, 'parcels' | 'features'> } = {}) {
   if (f.crs === 'unknown') throw new Error('Nieznany układ współrzędnych pliku – wybierz go przed importem.');
   const T = toCrs(f.crs, crs);
   const parcels: ParcelPart[] = [], features: FeaturePart[] = [];
-  const used = new Set<string>();
+  const there = opts.into ?? { parcels: [], features: [] }, kept = { parcels: 0, features: 0 };
+  const used = new Set<string>([...there.parcels, ...there.features].map(x => x.id));
   const uid = (id: string) => { let s = id.replace(/[^A-Za-z0-9_.\-/ ]/g, '_').slice(0, 70) || 'f'; let k = 1; const b = s; while (used.has(s)) s = `${b}-${++k}`; used.add(s); return s; };
   for (const x of f.features) {
     const g = x.geometry;
     if (x.kind === 'parcel' && g.type === 'polygon') {
-      const id = uid(x.attrs.ID_DZIALKI ?? x.attrs.id_dzialki ?? x.attrs.idDzialki ?? x.name ?? x.id);
-      parcels.push({ id, crs, outline: g.coords.map(T), ...(g.holes?.length ? { holes: g.holes.map(h => h.map(T)) } : {}), ...(x.attrs.numerDzialki || x.name ? { number: (x.attrs.numerDzialki ?? x.name)!.slice(0, 40) } : {}), role: opts.parcelsAsOwn === false ? 'neighbour' : 'own', source: stamp, status: 'measured' });
+      const shape = { crs, outline: g.coords.map(T), ...(g.holes?.length ? { holes: g.holes.map(h => h.map(T)) } : {}) };
+      if (there.parcels.some(y => sameShape(ringShape(y), ringShape(shape)))) { kept.parcels++; continue; }
+      parcels.push({ id: uid(x.attrs.ID_DZIALKI ?? x.attrs.id_dzialki ?? x.attrs.idDzialki ?? x.name ?? x.id), ...shape, ...(x.attrs.numerDzialki || x.name ? { number: (x.attrs.numerDzialki ?? x.name)!.slice(0, 40) } : {}), role: opts.parcelsAsOwn === false ? 'neighbour' : 'own', source: stamp, status: 'measured' });
       continue;
     }
     const kind = x.kind === 'parcel' ? 'other' : x.kind;
     const geometry = g.type === 'point' ? { type: 'point' as const, coords: T(g.coords) } : g.type === 'line' ? { type: 'line' as const, coords: g.coords.map(T) } : { type: 'polygon' as const, coords: g.coords.map(T), ...(g.holes?.length ? { holes: g.holes.map(h => h.map(T)) } : {}) };
-    features.push({ id: uid(x.id), kind, crs, geometry, ...(x.height_m !== undefined ? { height_m: Math.min(300, x.height_m) } : x.levels ? { height_m: Math.min(300, x.levels * 3 + 1.5) } : {}), ...(x.name ? { name: x.name.slice(0, 200) } : {}), attrs: Object.fromEntries(Object.entries(x.attrs).slice(0, 20).map(([k, v]) => [k.slice(0, 60), String(v).slice(0, 500)])), source: stamp, status: x.height_m !== undefined ? 'measured' : 'assumed' });
+    const name = x.name ? x.name.slice(0, 200) : undefined;
+    if (there.features.some(y => y.kind === kind && y.name === name && sameShape(y, { crs, geometry }))) { kept.features++; continue; }
+    features.push({ id: uid(x.id), kind, crs, geometry, ...(x.height_m !== undefined ? { height_m: Math.min(300, x.height_m) } : x.levels ? { height_m: Math.min(300, x.levels * 3 + 1.5) } : {}), ...(name ? { name } : {}), attrs: Object.fromEntries(Object.entries(x.attrs).slice(0, 20).map(([k, v]) => [k.slice(0, 60), String(v).slice(0, 500)])), source: stamp, status: x.height_m !== undefined ? 'measured' : 'assumed' });
   }
   const terrain = f.dem ? demToTerrain({ ...f.dem, crs: f.dem.crs === 'unknown' ? f.crs : f.dem.crs }, crs, opts.box ?? null, stamp) : null;
-  return { parcels, features, terrain };
+  return { parcels, features, terrain, kept };
 }
 
 export function parcelsToPayload(rs: ParcelRecord[], crs: GridCrs, own = true): ParcelPart[] {
@@ -97,6 +116,42 @@ export function parcelsToPayload(rs: ParcelRecord[], crs: GridCrs, own = true): 
 
 export function featuresToPayload(fs: GeoFeature[], crs: GridCrs, stamp: SourceStamp): FeaturePart[] {
   return importedToPayloads({ name: stamp.source, format: 'geojson', crs, features: fs.filter(f => f.kind !== 'parcel'), warnings: [] }, crs, stamp).features;
+}
+
+/** Plots found in the land register that are not in the Land yet. A plot that is there stays exactly as it is – ours or a
+ *  neighbour's, with its road sides and setback lines; `known` counts those, `changed` the ones the source now draws
+ *  differently (to take the new outline, the person removes the plot and finds it again). */
+export function foundParcels(there: ParcelPart[], rs: ParcelRecord[], crs: GridCrs): { parcels: ParcelPart[]; known: number; changed: number } {
+  const all = parcelsToPayload(rs, crs, !there.some(x => x.role === 'own'));
+  const pairs = all.map(x => [x, there.find(y => y.id === x.id)] as const);
+  return { parcels: all.filter((_, i) => !pairs[i][1]), known: pairs.filter(([, y]) => y).length, changed: pairs.filter(([x, y]) => y && !sameShape(ringShape(y), ringShape(x))).length };
+}
+
+const HEIGHT_KEYS = ['height', 'building:height', 'est_height', 'wysokosc', 'measuredHeight'];
+const LEVEL_KEYS = ['building:levels', 'liczbaKondygnacji', 'liczbaKondygnacjiNadziemnych', 'storeysAboveGround'];
+/** A height typed by hand: a measured one that the object's own source data does not give. In doubt it counts as typed. */
+function typedHeight(f: FeaturePart): boolean {
+  if (f.height_m === undefined || f.status !== 'measured') return false;
+  const v = (k: string) => parseFloat(f.attrs[k] ?? ''), is = (x: number) => Math.abs(x - f.height_m!) < 1e-6;
+  return !HEIGHT_KEYS.some(k => is(v(k))) && !LEVEL_KEYS.some(k => is(v(k) * 3) || is(v(k) * 3 + 1.5));
+}
+const middle = (f: FeaturePart, crs: GridCrs): XY => { const b = boxOf((f.geometry.type === 'point' ? [f.geometry.coords] : f.geometry.coords).map(toCrs(f.crs, crs))); return [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]; };
+
+/** The surroundings fetched again from one source, for site.importFeatures with replaceFrom = that source. Its objects are
+ *  renewed, but a height typed by hand stays (`heightsKept`), also when the answer no longer holds the building, and an
+ *  object from elsewhere that happens to have the same id is not replaced. A building is known by its place, or by its id
+ *  when it moved less than 5 m (some sources only number their answer). */
+export function fetchedFeatures(there: FeaturePart[], fs: GeoFeature[], crs: GridCrs, stamp: SourceStamp, limit = 3000): { features: FeaturePart[]; heightsKept: number } {
+  const fresh = featuresToPayload(fs, crs, stamp), typed = there.filter(f => f.source?.connector === stamp.connector && typedHeight(f));
+  const close = (a: FeaturePart, b: FeaturePart) => { const p = middle(a, crs), q = middle(b, crs); return Math.hypot(p[0] - q[0], p[1] - q[1]) < 5; };
+  const match = new Map<FeaturePart, FeaturePart>();   // fresh → the typed one it renews
+  for (const same of [(t: FeaturePart, f: FeaturePart) => sameShape(t, f), (t: FeaturePart, f: FeaturePart) => t.id === f.id && close(t, f)])
+    for (const t of typed) if (![...match.values()].includes(t)) { const f = fresh.find(x => !match.has(x) && x.kind === t.kind && same(t, x)); if (f) match.set(f, t); }
+  const renewed = [...match].map(([f, t]) => ({ ...f, id: t.id, height_m: t.height_m, status: t.status }));
+  const gone = typed.filter(t => ![...match.values()].includes(t));
+  const used = [...there.filter(f => f.source?.connector !== stamp.connector), ...typed].map(f => ({ id: f.id }));
+  const rest = fresh.filter(f => !match.has(f)).map(f => { const id = freeId(f.id, used); used.push({ id }); return { ...f, id }; });
+  return { features: [...gone, ...renewed, ...rest].slice(0, limit), heightsKept: typed.length };
 }
 
 export const stampFor = (s: Pick<SourceInfo, 'connector' | 'name' | 'attribution' | 'licence'>, at: string, policy: SourceStamp['policy'], request?: string): SourceStamp =>
