@@ -15,7 +15,7 @@ import {
 import { BlobManifestSchema, SLUG, WorkspaceSchema, type BlobManifest } from '../store/schema';
 import { parseYaml, toCanonicalYaml } from '../store/yaml';
 import { sha256Hex } from '../store/bytes';
-import { canReadBinary } from '../store/versioned';
+import { canReadBinary, StoreConflictError } from '../store/versioned';
 import { exportBundle as exportStoreBundle, importBundle as importStoreBundle, parseBundle, stringifyBundle } from '../store/bundle';
 import {
   applyChangeset, applyCommand, createEnvelopes, describeCommand, undoApplied, type Applied, type BusContext, type CommandInput,
@@ -94,6 +94,9 @@ export interface RuntimeSnapshotEx extends RuntimeSnapshot {
   saved?: number;
 }
 
+/** `changesets`: ids of the undo entries the saved version contains. An edit made while the save ran is not in it. */
+export interface SaveResult { version: string; changesets: string[] }
+
 export interface ShadowResult { component: ComponentId; items: ImpactReport['items']; problemsAdded: ImpactReport['problemsAdded']; text: string }
 export interface LastImpact { changeset: Changeset; report: ImpactReport; summary: ImpactSummary; pinnedDependents: ComponentId[]; lockedChanged: ComponentId[]; costDelta: number; /** #901: other items this change left without the element they use (e.g. a deleted room) */ orphaned?: ComponentId[] }
 
@@ -102,9 +105,12 @@ export interface PastView { version: string; at?: string; message?: string; stat
 
 export interface Runtime extends ProjectRuntime {
   /** Save with options; `save(message)` (frozen) = save(message, {}). */
-  save(message?: string, opts?: SaveOptions): Promise<{ version: string }>;
+  save(message?: string, opts?: SaveOptions): Promise<SaveResult>;
   /** Ctrl S: name a version (saves pending edits in the same commit). */
-  nameVersion(name: string): Promise<{ version: string }>;
+  nameVersion(name: string): Promise<SaveResult>;
+  /** discardDraft that can be taken back: the returned function puts the draft back as it was (unsaved changes, undo
+   *  history, waiting conflicts) and returns true; false = refused, the workspace was changed or saved since. */
+  discardDraftUndoable(): () => boolean;
   /** History of the open workspace, optionally only versions that changed one component (E08-F02-S01). */
   historyOf(opts?: { component?: ComponentId; limit?: number }): Promise<HistoryEntry[]>;
   /** Element-level diff of a component between a version and its parent (or another version). */
@@ -892,14 +898,14 @@ export function createRuntime(deps: RuntimeDeps): Runtime {
   }
 
   /** Save = one version in the project store. Keeps undo/redo (autosave must not cut the undo history). */
-  function save(message?: string, opts: SaveOptions = {}): Promise<{ version: string }> {
+  function save(message?: string, opts: SaveOptions = {}): Promise<SaveResult> {
     savesInFlight++;
     const run = saving.then(() => doSave(message, opts)).finally(() => { savesInFlight--; });
     saving = run.catch(() => undefined);
     return run;
   }
 
-  async function doSave(message: string | undefined, opts: SaveOptions): Promise<{ version: string }> {
+  async function doSave(message: string | undefined, opts: SaveOptions): Promise<SaveResult> {
     const o = need();
     await Promise.all([...pending]);
     const at = clock();
@@ -914,7 +920,7 @@ export function createRuntime(deps: RuntimeDeps): Runtime {
           const base = upgradeState(deserializeState(o.ws, now));
           Object.assign(o, { baseCommit: head, baseFiles: now, base, state: base, mid: base, undo: [], redo: [], savedAt: 0 });
           changed();
-          return { version: head };
+          return { version: head, changesets: [] };
         }
         throw new Error(`Workspace ${o.ws} was changed elsewhere since it was opened – reopen it to rebase the draft`);
       }
@@ -952,7 +958,7 @@ export function createRuntime(deps: RuntimeDeps): Runtime {
     if (!Object.keys(files).length) {
       // nothing to write (e.g. undo + redo back to the saved content): the draft is clean again
       if (o.state === snapState) { o.base = snapState; o.mid = snapState; o.savedAt = o.undo.length; persistDraft(); emit(); }
-      return { version: o.baseCommit };
+      return { version: o.baseCommit, changesets: savedIds };
     }
     const labels = o.undo.slice(o.savedAt, snapUndo).map(a => a.changeset.label);
     const authors = [...new Set(o.undo.slice(o.savedAt, snapUndo).map(a => a.changeset.author))];
@@ -967,7 +973,7 @@ export function createRuntime(deps: RuntimeDeps): Runtime {
     const body = formatCommitMessage({ title, body: labels, author: authors.length === 1 ? authors[0] : user, ...(authors.some(a => a.startsWith('agent:')) ? { onBehalf: `Asystent (dla ${user})` } : {}),
       ...(opts.name ? { versionName: opts.name } : {}), ...(opts.auto ? { auto: true } : {}), ...(opts.restoredFrom ? { restoredFrom: opts.restoredFrom } : {}), components: touched.length ? touched : undefined, workspace: o.ws, ...(impact ? { impact } : {}) });
     head = await store.commit(branch, o.baseCommit, files, body);
-    if (open !== o) return { version: head };
+    if (open !== o) return { version: head, changesets: savedIds };
     // #910: the changes waiting to be reconciled were not in this commit – they stay (Keep mine / Take theirs)
     o.baseCommit = head; o.baseFiles = after; o.base = state;
     if (o.state === snapState) { o.state = state; o.mid = state; o.savedAt = o.undo.length; }
@@ -991,7 +997,7 @@ export function createRuntime(deps: RuntimeDeps): Runtime {
     await blobs.clear(staged);
     emit({ error: null, lastSaved: { version: head, at, ...(opts.name ? { name: opts.name } : {}) } } as Partial<RuntimeSnapshot>);
     void listWorkspaces().catch(() => undefined);
-    return { version: head };
+    return { version: head, changesets: savedIds };
   }
 
   async function exportBundle(opts: { workspace?: WorkspaceId } = {}): Promise<Blob> {
@@ -1004,11 +1010,24 @@ export function createRuntime(deps: RuntimeDeps): Runtime {
     return new Blob([stringifyBundle(bundle)], { type: 'application/json' });
   }
 
-  async function importBundle(file: File, opts: { workspaces?: string[] } = {}): Promise<{ workspaces: string[] }> {
-    const all = parseBundle(await file.text());
+  async function importBundle(file: File, opts: { workspaces?: string[]; existing?: 'replace' | 'copy' | 'ask' } = {}, tries = 3): Promise<{ workspaces: string[]; existing?: { id: string; name: string }[] }> {
+    const all = parseBundle(await file.text()), tr = await import('./transfer');
     // #857: a file with several workspaces imports only the ones the user picked
-    const bundle = opts.workspaces ? (await import('./transfer')).workspaceBundle(all, opts.workspaces) : all;
-    const r = await importStoreBundle(store, branch, bundle, { message: `Import ${file.name || 'bundle'}` });
+    let bundle = opts.workspaces ? tr.workspaceBundle(all, opts.workspaces) : all;
+    const base = await store.head(branch);
+    if (opts.existing === 'ask' || opts.existing === 'copy') {
+      // the store decides, not the list on screen: another tab may have added the workspace a moment ago
+      const { here, taken } = await tr.inTheWay(store, base, bundle);
+      if (taken.length && opts.existing === 'ask') return { workspaces: [], existing: taken };
+      if (taken.length) bundle = await tr.copyBeside(bundle, here, taken.map(w => w.id), st => createEngine({ purityCheck: false }).evaluate(upgradeState(st), registry));
+    }
+    let r: { workspaces: string[] };
+    try { r = await importStoreBundle(store, branch, bundle, { message: `Import ${file.name || 'bundle'}`, base }); }
+    catch (e) {
+      // something was saved meanwhile (autosave, another tab): look again at what is here now
+      if (e instanceof StoreConflictError && tries > 1) return importBundle(file, opts, tries - 1);
+      throw e;
+    }
     await listWorkspaces();
     if (open && r.workspaces.includes(open.ws)) await openWorkspace(open.ws);
     return { workspaces: r.workspaces };
@@ -1271,10 +1290,19 @@ export function createRuntime(deps: RuntimeDeps): Runtime {
     undoStep, redoStep, withOrigin,
     ownsChangeset: (id, part) => { const a = findApplied(id); return !!a && owns(a, part); },
     changesetParts: id => { const a = findApplied(id); return a ? [...partsOf(a)] : []; },
-    discardDraft() {
+    discardDraft() { runtime.discardDraftUndoable(); },
+    discardDraftUndoable() {
       const o = need();
-      o.state = o.base; o.mid = o.base; o.undo = []; o.redo = []; o.savedAt = 0; o.conflicted = [];
+      const { base, state, mid, undo, redo, savedAt, conflicted } = o;
+      Object.assign(o, { state: base, mid: base, undo: [], redo: [], savedAt: 0, conflicted: [] });
       changed();
+      return () => {
+        // only onto exactly what the discard left: later work or a later save must not be overwritten
+        if (open !== o || o.base !== base || o.state !== base || o.undo.length || o.redo.length || o.conflicted.length) return false;
+        Object.assign(o, { state, mid, undo, redo, savedAt, conflicted });
+        changed();
+        return true;
+      };
     },
     async impact(cmds): Promise<ImpactReport> {
       const o = need();
@@ -1292,7 +1320,7 @@ export function createRuntime(deps: RuntimeDeps): Runtime {
     save,
     // #864: the open workspace's saves only (the store holds every workspace); with none open, the whole log
     history: async limit => (open ? (await historyOf({ ...(limit ? { limit } : {}) })).map(({ id, message, at }) => ({ id, message, at })) : store.log(branch, limit)),
-    exportBundle, importBundle,
+    exportBundle, importBundle: (file, opts) => importBundle(file, opts),
     component: (id): LoadedComponent | undefined => open?.state.components[id],
     find,
     conflicts: () => open?.conflicted ?? [],

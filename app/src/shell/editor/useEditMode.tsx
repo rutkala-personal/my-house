@@ -4,7 +4,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { Button, Dialog, I } from '../../sdk/ui/kit';
 import { useShell } from '../context';
-import { editMode, hasUnsaved, opensInEdit, revertSession } from '../editMode';
+import { editMode, hasUnsaved, opensInEdit, revertSession, saveSession } from '../editMode';
 import { notify } from '../notify/notify';
 import { parseRoute } from '../router';
 import { ext } from '../rt';
@@ -64,8 +64,7 @@ export function useEditMode({ ws, id, name, enabled, startsEmpty, report }: Edit
   const save = async (): Promise<boolean> => {
     setBusy(true);
     try {
-      await rx.save();
-      editMode.rebase(undoIds());
+      await saveSession(runtime, () => rx.save());
       live.current.report(live.current.t('edm.saved'));
       return true;
     } catch (e) {

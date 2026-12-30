@@ -32,7 +32,8 @@
 //                  → "Undo this change everywhere" removes the room (ux-v2 S5, E09-F02-S01/S02).
 //   catalog-browse (ux-v2 S6e) rail Catalog (already holding the basic catalog) → search "tile" → a product's properties and
 //                  "Used in this project" → Add product → Finishes uses the catalog → the product laid from the Finishes
-//                  Catalog pane → the Catalog lists the product as used in Finishes.
+//                  Catalog pane → the Catalog lists the product as used in Finishes → a file with the same id, "Load the
+//                  basic catalog" and "Clear the catalog" leave the own products there.
 //   shell-nav      ux-v2 S1b: Home → Projects (rail) → project → part via the rail → switch part via the breadcrumb →
 //                  Ctrl K "floor plan" → Enter; never more than one transient message on screen.
 //   sheet-export   (ux-v2 S4c) a plan + a section → New part "Sheets for print" → the drawings are ready to place
@@ -52,7 +53,7 @@
 //                  the pitch steps → chrome updates never re-render the 3D canvas.
 //   view-edit      (owner 2026-12-12) an empty item opens in Edit; View asks Save / Don't save / Cancel; Don't save
 //                  reverts; View has no editing tabs; Ctrl S saves; leaving asks, Save then navigates; a drawn item
-//                  opens in View; Ctrl Z does nothing in View. Every other flow runs with myhouse.itemMode = 'edit'.
+//                  opens in View; Don't save keeps a named version; Undo after Discard changes; Ctrl Z does nothing in View. Every other flow runs with myhouse.itemMode = 'edit'.
 //   per-part-undo  (owner decision m-c) walls on the floor plan → roof + pitch 45° in the 3D model → back on the plan
 //                  Undo is enabled and removes the plan's last wall; the roof keeps 45°; Ctrl Shift Z on the plan
 //                  brings the wall back.
@@ -73,7 +74,11 @@
 //                  (Alt F10), status hint, F6 region cycling, Ctrl . pane toggle, Basic|Pro survives a reload; the
 //                  floor plan's v2 chrome (Draw tab, rcmd-wall, View options); the parts of the new-house project are
 //                  opened one by one (the legacy-adapter check went with the adapter in S7).
+//   same-name      two people each start "New house from scratch" (same internal name) and add a different item; opening
+//                  the other's file, or their shared link, asks first: Cancel changes nothing, Keep both adds a second
+//                  workspace and leaves mine as it was, Replace mine replaces it.
 import { writeFileSync } from 'node:fs';
+import { gzipSync } from 'node:zlib';
 import { CHROME_ARGS, LOCALE, chromePath, loadPuppeteer, serve, setLocale } from '../perf/lib.mjs';
 
 const dist = process.argv[2] ?? 'app/dist', out = process.argv[3];
@@ -1007,6 +1012,39 @@ const FLOWS = {
     await page.waitForSelector(`[data-testid="cat-used-${fin}"]`, { timeout: 5000 }).catch(async () => {
       throw new Error(`the product laid in Finishes is not listed as used: ${await page.$eval('[data-testid="cat-used"]', e => e.textContent).catch(() => '?')}`);
     });
+    // nothing of the user's disappears: a catalog file that uses the own product's id, loading the basic catalog over a
+    // changed product, and "Clear the catalog", which asks first and says what is in use
+    await page.goto(`${base}#/w/${encodeURIComponent(ws)}/c/catalog`, { waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('[data-testid="lib-card-test-tile-30-60"]', { timeout: 15000 });
+    const catalogNow = () => page.$$eval('.lib-card b', els => els.map(e => e.textContent));
+    const bringFile = async (name, products) => {
+      const path = `/tmp/e2e-${name}-${Date.now()}.json`;
+      writeFileSync(path, JSON.stringify({ library: { products } }));
+      await (await page.$('.lib input[type="file"][accept*=".yaml"]')).uploadFile(path);
+      await sleep(1000);
+    };
+    const moreTools = async label => {
+      const open = await page.evaluate(() => { const b = [...document.querySelectorAll('button[aria-haspopup="menu"]')].find(x => /More tools/.test(x.textContent + (x.getAttribute('aria-label') ?? ''))); b?.click(); return !!b; });
+      if (!open) throw new Error('the Catalog has no "More tools" menu');
+      await sleep(300);
+      const hit = await page.evaluate(l => { const b = [...document.querySelectorAll('[role="menuitem"]')].find(x => x.textContent.trim() === l); b?.click(); return !!b; }, label);
+      if (!hit) throw new Error(`More tools has no "${label}"`);
+      await sleep(700);
+    };
+    await bringFile('clash', [{ id: 'test-tile-30-60', name: 'Mirror from a file', category: 'other' }]);
+    let names = await catalogNow();
+    if (!names.includes('Test tile 30×60') || !names.includes('Mirror from a file')) throw new Error(`importing a catalog file replaced the own product: ${names.join(' | ')}`);
+    await page.click('[data-testid="lib-card-plytka-60x60-szara"]');
+    await page.waitForSelector('[data-lib-focus="name"]', { timeout: 5000 });
+    await page.click('[data-lib-focus="name"]', { clickCount: 3 }); await page.keyboard.type('Own floor tile'); await page.keyboard.press('Enter'); await sleep(500);
+    await moreTools('Load the basic catalog');
+    names = await catalogNow();
+    if (!names.includes('Own floor tile')) throw new Error('loading the basic catalog reset a changed product');
+    await moreTools('Clear the catalog');
+    const question = await page.$eval('[data-testid="lib-clear-used"]', e => e.textContent).catch(() => { throw new Error('"Clear the catalog" did not ask first'); });
+    if (!/^1 of them is used in this project: Test tile 30×60\./.test(question)) throw new Error(`"Clear the catalog" does not say what is in use: ${question}`);
+    await page.click('[data-testid="lib-clear-cancel"]'); await sleep(300);
+    if ((await catalogNow()).length !== names.length) throw new Error('"Keep it" did not keep the catalog');
     return { ws, finishes: fin, total, tiles: tiles.length, picked };
   },
 
@@ -2141,6 +2179,30 @@ FLOWS['view-edit'] = async (page, base, vp) => {
   if ((await walls()) !== w2 - 1) throw new Error(`Undo in Edit: ${w2} → ${await walls()} walls`);
   await page.focus('[data-canvas-focus]'); await ctrl('s'); await sleep(1500);
   if (/unsaved/i.test(await page.$eval('[data-testid="save-state"]', e => e.textContent))) throw new Error('Ctrl S did not save');
+  // 4b. a named version is a save too: Don't save afterwards takes back only what came later
+  const askName = async () => {
+    await ctrl('k'); await page.waitForFunction(() => document.activeElement?.getAttribute('data-testid') === 'top-search', { timeout: 3000 });
+    await page.keyboard.type('name this'); await page.waitForSelector('[data-testid="pal-c:name"]', { timeout: 5000 });
+    await page.click('[data-testid="pal-c:name"]'); await page.waitForSelector('[data-testid="version-save"]', { timeout: 5000 }); await sleep(300);
+  };
+  await draw([['1500', '0']]);
+  const named = await walls();
+  await askName(); await page.keyboard.type('Milestone'); await page.click('[data-testid="version-save"]');
+  await page.waitForFunction(() => !document.querySelector('[data-testid="version-save"]'), { timeout: 8000 }); await sleep(500);
+  await draw([['1200', '90']]);
+  if ((await walls()) <= named) throw new Error('no wall was drawn after naming the version');
+  await page.click('[data-testid="mode-view"]'); await ask();
+  await page.click('[data-testid="unsaved-discard"]'); await sleep(900);
+  if ((await walls()) !== named) throw new Error(`Don't save after a named version: ${await walls()} walls (expected ${named})`);
+  // 4c. Undo after "Discard changes" brings the discarded changes back
+  await page.click('[data-testid="mode-edit"]'); await sleep(400);
+  await draw([['1200', '90']]);
+  const drawn = await walls();
+  await askName(); await page.click('[data-testid="version-discard"]'); await sleep(600);
+  if ((await walls()) !== named) throw new Error(`Discard changes left ${await walls()} walls (expected ${named})`);
+  await page.click('[data-testid="status-undo"]'); await sleep(900);
+  if ((await walls()) !== drawn) throw new Error(`Undo after Discard changes: ${await walls()} walls (expected ${drawn})`);
+  await page.focus('[data-canvas-focus]'); await ctrl('s'); await sleep(1500);
   const saved = await walls();
   // 5. leaving with unsaved changes asks; Save then goes where the user was going
   await draw([['2000', '0']]);
@@ -2210,6 +2272,84 @@ FLOWS['view-edit'] = async (page, base, vp) => {
     tried.hint = hint;
   }
   return { ws, walls: saved + 1, tried };
+};
+
+FLOWS['same-name'] = async (page, base, vp) => {
+  if (vp === 'phone') await page.setViewport(VP.desktop);   // starting and exporting are computer work; the question is asked on the phone below
+  const start = async (p, type) => {
+    const ws = await startTemplate(p, base, 'new-house', undefined, { stay: true });
+    await p.waitForSelector('[data-testid="newpart-open"]', { timeout: 15000 });
+    await p.click('[data-testid="newpart-open"]');
+    await (await p.waitForSelector(`[data-testid="type-${type}"]`, { timeout: 15000 })).click();
+    const create = await p.waitForSelector('[data-testid="new-create-open"]', { timeout: 4000 }).catch(() => null);
+    if (create) await create.click();
+    await p.waitForFunction(() => /\/c\//.test(location.hash), { timeout: 15000 });
+    await sleep(4000);                                      // autosave: an export holds the saved version
+    return ws;
+  };
+  const items = async (p, ws) => {
+    await p.goto(`${base}#/w/${ws}`, { waitUntil: 'domcontentloaded' });
+    await p.waitForSelector('[data-testid="parts-table"] a.pj-partlink', { timeout: 15000 });
+    return p.$$eval('[data-testid="parts-table"] a.pj-partlink', xs => xs.map(x => x.textContent.trim()).sort());
+  };
+  const home = async p => { await p.goto(`${base}#/home`, { waitUntil: 'networkidle0' }); };
+  const names = async p => { await p.goto(`${base}#/projects`, { waitUntil: 'networkidle0' }); await p.waitForSelector('[data-testid="projects-table"] tbody tr', { timeout: 10000 }); return p.$$eval('[data-testid="projects-table"] tbody tr', r => r.length); };
+  const same = (a, b, what) => { if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error(`${what}: expected ${JSON.stringify(b)}, got ${JSON.stringify(a)}`); };
+
+  const ws = await start(page, 'myhouse.garden');
+  const mine = await items(page, ws);
+  const ctx = await page.browser().createBrowserContext();
+  let text, theirs;
+  try {
+    const other = await ctx.newPage();
+    await setLocale(other, LOCALE);
+    await other.setViewport(VP.desktop);
+    await other.evaluateOnNewDocument(() => { const make = URL.createObjectURL.bind(URL); URL.createObjectURL = b => { if (b.type === 'application/json') void b.text().then(t => { window.__exported = t; }); return make(b); }; });
+    same(await start(other, 'myhouse.lighting'), ws, 'the internal name of the other house');
+    theirs = await items(other, ws);
+    await other.click('[data-testid="proj-export"]');
+    text = await (await other.waitForFunction(() => window.__exported, { timeout: 15000 })).jsonValue();
+  } finally { await ctx.close(); }
+  if (JSON.stringify(mine) === JSON.stringify(theirs)) throw new Error('the two houses should differ');
+  const path = `/tmp/e2e-same-name-${Date.now()}.myhouse.json`;
+  writeFileSync(path, text);
+
+  const openFile = async () => {
+    await home(page);
+    const [chooser] = await Promise.all([page.waitForFileChooser({ timeout: 10000 }), page.click('[data-testid="home-open-file"]')]);
+    await chooser.accept([path]);
+    await page.waitForSelector('[data-testid="same-keep"]', { timeout: 10000 }).catch(() => { throw new Error('opening a file with the same internal name did not ask'); });
+  };
+  const answer = async id => {
+    await page.click(`[data-testid="${id}"]`);
+    await page.waitForFunction(() => !document.querySelector('[role="dialog"]'), { timeout: 20000 });
+    await sleep(500);
+  };
+  await openFile();
+  const order = await page.$$eval('.ds-dialog__foot button', xs => xs.map(x => x.dataset.testid));
+  same(order, ['same-keep', 'same-replace', 'same-cancel'], 'the order of the choices');
+  await answer('same-cancel');
+  same(await items(page, ws), mine, 'my items after Cancel');
+  same(await names(page), 1, 'workspaces after Cancel');
+
+  await openFile(); await answer('same-keep');
+  same(await items(page, ws), mine, 'my items after Keep both');
+  same(await items(page, `${ws}-2`), theirs, 'the items of the copy');
+  same(await names(page), 2, 'workspaces after Keep both');
+
+  // the same question for a shared link, on the phone too
+  if (vp === 'phone') await page.setViewport(VP.phone);
+  const one = JSON.parse(text); one.blobs = {}; delete one.files['blobs/manifest.yaml']; delete one.files[`versions/${ws}.yaml`];
+  await page.goto(`${base}#/open/${gzipSync(JSON.stringify(one)).toString('base64url')}`, { waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('[data-testid="same-keep"]', { timeout: 15000 }).catch(() => { throw new Error('a shared link with the same internal name did not ask'); });
+  await answer('same-keep');
+  await page.setViewport(VP.desktop);
+  same(await names(page), 3, 'workspaces after the shared link');
+  same(await items(page, ws), mine, 'my items after the shared link');
+
+  await openFile(); await answer('same-replace');
+  same(await items(page, ws), theirs, 'my items after Replace mine');
+  return { ws, mine: mine.length, theirs: theirs.length };
 };
 
 const puppeteer = await loadPuppeteer();

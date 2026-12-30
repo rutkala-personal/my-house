@@ -215,7 +215,7 @@ export function createEngine(options: EngineOptions = {}): EngineEx {
   const contracts = options.contracts ?? defaultContracts;
   const executor = options.executor ?? new InThreadExecutor();
   const memoOn = options.memo ?? true;
-  const cache = new LruCache<{ payload: unknown }>(options.cacheSize ?? 1000);
+  const cache = new LruCache<{ payload: unknown; workspace?: string }>(options.cacheSize ?? 1000);
   let current: AbortController | null = null;
   let externals: ExternalProvider | null = null;
 
@@ -416,7 +416,9 @@ export function createEngine(options: EngineOptions = {}): EngineEx {
 
       let payload: unknown;
       const memo = memoOn ? cache.get(hash) : undefined;
-      if (memo) { payload = memo.payload; memoHit = true; }
+      // the hash says what an output is made of, not whose it is: a copy of a workspace has the same hashes, but its
+      // payloads name its own elements by address, so a payload of another workspace is computed again
+      if (memo && memo.workspace === state.workspace.id) { payload = memo.payload; memoHit = true; }
       else {
         const inputs: ResolvedInputs = {};
         for (const i of plugin.manifest.ports.inputs) if (dependsOnInput(def, i.name)) inputs[i.name] = [];
@@ -468,7 +470,7 @@ export function createEngine(options: EngineOptions = {}): EngineEx {
           ports.set(nid, { freshness: 'error', error: msg, hash, computedWith });
           continue;
         }
-        cache.set(hash, { payload });
+        cache.set(hash, { payload, workspace: state.workspace.id });
       }
       const contract = contracts.resolve(decl.contract);
       const st = contract?.statusOf?.(payload as never);

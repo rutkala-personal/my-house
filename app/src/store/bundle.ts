@@ -6,7 +6,7 @@ import { BundleSchema, BlobManifestSchema } from './schema';
 import { BLOB_MANIFEST, deserializeState, isBlobPath, WS_PREFIX } from './layout';
 import { canReadBinary, checkPath } from './versioned';
 import { fromBase64, mimeOf, toBase64 } from './bytes';
-import { parseYaml, yamlReady } from './yaml';
+import { parseYaml, toCanonicalYaml, yamlReady } from './yaml';
 
 export const BUNDLE_EXT = '.myhouse.json';
 
@@ -61,6 +61,19 @@ export interface ImportOptions {
   /** 'replace-workspaces' (default): workspaces in the bundle replace same-id workspaces in the store; others stay. */
   mode?: 'replace-workspaces' | 'merge';
   message?: string;
+  /** The version the caller looked at: the import is refused when the store has moved on since. Default: the head. */
+  base?: CommitId;
+}
+
+/** The list of files (names, types, sizes) covers every workspace: an import adds to it and never drops the entries
+ *  of the workspaces that stay. For the same file the imported entry counts. */
+function mergeManifest(here: string | undefined, incoming: string): string {
+  if (!here) return incoming;
+  const cur = BlobManifestSchema.safeParse(parseYaml(here));
+  if (!cur.success) return incoming;
+  const inc = BlobManifestSchema.parse(parseYaml(incoming)), has = new Set(inc.blobs.map(b => b.path));
+  return toCanonicalYaml({ ...inc, blobs: [...inc.blobs, ...cur.data.blobs.filter(b => !has.has(b.path))].sort((a, b) => a.path.localeCompare(b.path)), sources: { ...cur.data.sources, ...inc.sources } },
+    { header: 'my-house blob manifest (myhouse.blobs/1) – canonical file written by the app.' });
 }
 
 /** Everything an import would write must open again. Throws before anything is replaced: a damaged or incompatible
@@ -91,11 +104,12 @@ export async function importBundle(store: ProjectStore, branch: string, bundle: 
   await yamlReady();   // a hand-edited file needs the full YAML reader
   checkBundle(bundle);
   const workspaces = bundleWorkspaces(bundle);
-  const base = await store.head(branch);
+  const base = opts.base ?? await store.head(branch);
   const files: Record<string, string | Uint8Array | null> = {};
   if ((opts.mode ?? 'replace-workspaces') === 'replace-workspaces')
     for (const ws of workspaces) for (const p of await store.list(base, `${WS_PREFIX}${ws}/`)) files[p] = null;
   for (const [p, t] of Object.entries(bundle.files)) files[p] = t;
+  if (bundle.files[BLOB_MANIFEST]) files[BLOB_MANIFEST] = mergeManifest((await store.read(base, [BLOB_MANIFEST]))[BLOB_MANIFEST], bundle.files[BLOB_MANIFEST]);
   for (const [p, b] of Object.entries(bundle.blobs)) files[p] = fromBase64(b.base64);
   const commit = await store.commit(branch, base, files, opts.message ?? `Import bundle (${workspaces.join(', ') || 'no workspaces'})`);
   return { commit, workspaces };

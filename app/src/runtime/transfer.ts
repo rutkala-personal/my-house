@@ -5,10 +5,12 @@
 import type { Component, ProjectState } from '../core/model';
 import type { BlobStore, ProjectBundle, ProjectStore } from '../store/types';
 import type { TypeRegistry } from '../sdk/plugin';
-import { BLOB_MANIFEST, deserializeState, serializePart, serializeState, componentDir, isBlobPath, referencedBlobs, workspaceDir } from '../store/layout';
-import { bundleWorkspaces } from '../store/bundle';
+import type { EngineResultEx } from '../engine/engine';
+import { digestOf } from '../sdk/drawing';
+import { BLOB_MANIFEST, deserializeState, listWorkspaceIds, serializePart, serializeState, componentDir, isBlobPath, referencedBlobs, workspaceDir, workspaceFile } from '../store/layout';
+import { bundleWorkspaces, checkBundle } from '../store/bundle';
 import { BlobManifestSchema, type BlobManifest } from '../store/schema';
-import { parseYaml, toCanonicalYaml } from '../store/yaml';
+import { parseYaml, toCanonicalYaml, yamlReady } from '../store/yaml';
 import { canReadBinary } from '../store/versioned';
 import { formatCommitMessage } from './history';
 import { entryText, readZip, textEntry, writeZip, type ZipEntry } from '../store/zip';
@@ -32,6 +34,108 @@ export function workspaceBundle(b: ProjectBundle, ids: readonly string[]): Proje
     files[BLOB_MANIFEST] = toCanonicalYaml({ ...m, blobs: m.blobs.filter(x => used.has(x.path)), sources: src }, { header: MANIFEST_HEADER });
   }
   return { ...b, files, blobs };
+}
+
+type Named = { id: string; name: string };
+
+/** The workspaces of the store, and those of them that have the internal name of a workspace in the bundle. Throws
+ *  when the bundle is damaged, so nobody is asked about a file that cannot be opened anyway. */
+export async function inTheWay(store: ProjectStore, base: string, bundle: ProjectBundle): Promise<{ here: Named[]; taken: Named[] }> {
+  await yamlReady();
+  checkBundle(bundle);
+  const here: Named[] = [];
+  for (const id of await listWorkspaceIds(store, base)) {
+    let name: unknown;
+    try { name = (parseYaml((await store.read(base, [workspaceFile(id)]))[workspaceFile(id)]) as { name?: unknown } | null)?.name; } catch { /* unreadable, but still there: it counts */ }
+    here.push({ id, name: typeof name === 'string' && name ? name : id });
+  }
+  const ids = new Set(bundleWorkspaces(bundle));
+  return { here, taken: here.filter(w => ids.has(w.id)) };
+}
+
+/** Every string of a value, object keys included. */
+function mapStrings(v: unknown, f: (s: string) => string): unknown {
+  if (typeof v === 'string') return f(v);
+  if (Array.isArray(v)) return v.map(x => mapStrings(x, f));
+  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [f(k), mapStrings(x, f)]));
+  return v;
+}
+
+/** The bundle with the workspaces `taken` under new internal names, to be added beside the ones that are here.
+ *  Items hold full addresses (`new-house/plan#R01`) and fingerprints of what a connection last delivered; both change
+ *  with the internal name, so they are rewritten. Otherwise the copy would point into the other workspace, and every
+ *  reviewed connection and issued sheet would report a change that nobody made. */
+export async function copyBeside(b: ProjectBundle, here: readonly Named[], taken: readonly string[], evaluate: (s: ProjectState) => Promise<EngineResultEx>): Promise<ProjectBundle> {
+  const all = bundleWorkspaces(b), states = new Map(all.map(ws => [ws, deserializeState(ws, b.files)]));
+  const ids = new Set([...here.map(w => w.id), ...all]), names = new Set(here.map(w => w.name)), renamed = new Map<string, string>();
+  for (const ws of all) if (!taken.includes(ws)) names.add(states.get(ws)!.workspace.name);
+  for (const ws of taken) {
+    let n = 2; while (ids.has(`${ws}-${n}`)) n++;
+    ids.add(`${ws}-${n}`); renamed.set(ws, `${ws}-${n}`);
+  }
+  const free = (name: string) => {
+    if (!names.has(name)) { names.add(name); return name; }
+    const stem = name.replace(/ \(\d+\)$/, '');
+    let n = 2; while (names.has(`${stem} (${n})`)) n++;
+    names.add(`${stem} (${n})`); return `${stem} (${n})`;
+  };
+
+  // an address: `ws/item#element` anywhere in a text (not inside a web address), or exactly `ws/item`
+  const rules = [...renamed].map(([ws, to]) => ({ to, items: states.get(ws)!.components, own: `${ws}/`,
+    inText: new RegExp(`(^|[^A-Za-z0-9._/-])${ws.replace(/\./g, '\\.')}/(?=[a-z0-9][a-z0-9._-]*#)`, 'g') }));
+  const address = (s: string) => {
+    for (const r of rules) {
+      if (s.startsWith(r.own) && Object.hasOwn(r.items, s.slice(r.own.length))) return `${r.to}/${s.slice(r.own.length)}`;
+      s = s.replace(r.inText, `$1${r.to}/`);
+    }
+    return s;
+  };
+  const source = (ref: string) => { const i = ref.indexOf('/'), to = i < 0 ? undefined : renamed.get(ref.slice(0, i)); return to ? to + ref.slice(i) : ref; };
+
+  const files = Object.fromEntries(Object.entries(b.files).filter(([p]) => !all.some(ws => p.startsWith(workspaceDir(ws)) || p === `versions/${ws}.yaml`)));
+  for (const ws of all) {
+    const st = states.get(ws)!, id = renamed.get(ws) ?? ws;
+    let next: ProjectState = {
+      workspace: { ...(mapStrings(st.workspace, address) as ProjectState['workspace']), id, name: renamed.has(ws) ? free(st.workspace.name) : st.workspace.name },
+      components: Object.fromEntries(Object.entries(st.components).map(([cid, lc]) => {
+        const { state: cache, ...component } = mapStrings(lc.component, address) as Component;   // the cache belongs to the old name
+        return [cid, { parts: mapStrings(lc.parts, address) as typeof lc.parts, component: { ...component, ...(id === ws && cache ? { state: cache } : {}), workspace: id,
+          connectors: component.connectors.map(k => ({ ...k, source: { ...k.source, component: source(k.source.component) } })) } }];
+      })),
+    };
+    if (id !== ws) {
+      const prints = await fingerprints(st, next, evaluate);
+      next = { ...next, components: mapStrings(next.components, s => prints.get(s) ?? s) as ProjectState['components'] };
+    }
+    Object.assign(files, serializeState(next));
+    const versions = b.files[`versions/${ws}.yaml`];
+    if (versions) files[`versions/${id}.yaml`] = id === ws ? versions : toCanonicalYaml({ ...(parseYaml(versions) as object), workspace: id }, { header: 'my-house named versions (myhouse.versions/1) – canonical file written by the app.' });
+  }
+  return { ...b, files };
+}
+
+/** Fingerprint under the old internal name → the same thing under the new one: outputs, connections, and the short
+ *  digests that sheets keep of what they show. */
+async function fingerprints(was: ProjectState, now: ProjectState, evaluate: (s: ProjectState) => Promise<EngineResultEx>): Promise<Map<string, string>> {
+  const out = new Map<string, string>();
+  const add = (a?: string, b?: string) => { if (a && b && a !== b) out.set(a, b); };
+  let a: EngineResultEx, b: EngineResultEx;
+  // without them the copy is still complete: its connections then offer an update
+  try { a = await evaluate(was); b = await evaluate(now); } catch { return out; }
+  const digest = (x: unknown, y: unknown) => { if (x && y && typeof x === 'object' && typeof y === 'object') add(digestOf(x), digestOf(y)); };
+  for (const id of Object.keys(a.hashes)) {
+    for (const p of Object.keys(a.hashes[id].outputs)) {
+      add(a.hashes[id].outputs[p], b.hashes[id]?.outputs[p]);
+      const x = a.outputs[id]?.[p], y = b.outputs[id]?.[p];
+      digest(x, y);
+      for (const [k, list] of Object.entries((x ?? {}) as Record<string, unknown>)) {
+        const other = (y as Record<string, unknown> | undefined)?.[k];
+        if (Array.isArray(list) && Array.isArray(other)) list.forEach((e, i) => digest(e, other[i]));
+      }
+    }
+    for (const k of Object.keys(a.inputHashes[id] ?? {})) add(a.inputHashes[id][k], b.inputHashes[id]?.[k]);
+  }
+  return out;
 }
 
 export async function shareableBundle(b: ProjectBundle, registry: TypeRegistry): Promise<{ bundle: ProjectBundle; withheld: number }> {
