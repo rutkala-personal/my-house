@@ -142,6 +142,14 @@ export function nextId(prefix: string, used: { id: string }[]): string {
   return `${prefix}${n}`;
 }
 
+/** `base` when it is free, else `base-2`, `base-3`…: a new object never takes the id of one that is there. */
+export function freeId(base: string, used: { id: string }[]): string {
+  const s = new Set(used.map(x => x.id));
+  let id = base, n = 1;
+  while (s.has(id)) id = `${base}-${++n}`;
+  return id;
+}
+
 // ---------- garden (Land decision 2, 2026-12-09: driveway, terrace, lawn and fence are drawn in Land) ----------
 // A garden element is an ordinary feature drawn by hand: kind + attrs.surface say what it is, the geometry where.
 // Projects drawn before this (attrs.surface 'paved') read as a driveway.

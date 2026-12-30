@@ -1,7 +1,26 @@
 {
   "change_id": "my-house",
   "kind": "existing",
-  "steps": {},
+  "steps": {
+    "input": {
+      "seal": "9832a676dcfef380a50477f576c294a3f1938ae49bd2bf7f9544f80f523936d3",
+      "decision": {
+        "what": "The review of the existing product is complete: every module's code is read, the faults found are listed with their repair state, and what was not covered is named.",
+        "why": "Claude's decision under the owner's standing rule that Claude takes every decision it can recommend. It is not the owner's approval of this text; the owner has not read it. The step checks pass, and the repairs still waiting are named as not merged.",
+        "link": "https://github.com/rutkala-personal/my-house/blob/main/.spec-engine/changes/my-house/input.md",
+        "date": "2026-12-30"
+      }
+    },
+    "initial": {
+      "seal": "77f2bd745e4ecad14279d4344cc1baf1a6023d8765a0d0740fea11a225f68186",
+      "decision": {
+        "what": "The initial specification names thirteen modules, what each does, what exists today and what to research; the product ends at purchases, room sheets belong to Documents, wall and opening types to Building, and checks to Analysis.",
+        "why": "Claude's decision under the owner's standing rule that Claude takes every decision it can recommend. It is not the owner's approval; the lifecycle asks for none here. Every code folder and issue category of the input has a module, and the owner's answers of 29 December stay as given.",
+        "link": "https://github.com/rutkala-personal/my-house/blob/main/.spec-engine/changes/my-house/initial-spec.md",
+        "date": "2026-12-30"
+      }
+    }
+  },
   "sets": [
     "design-tool"
   ]

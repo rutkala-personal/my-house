@@ -14,21 +14,21 @@ import './commands.impl';   // installs the Land command bodies (lazy chunk) –
 import { useEditorChrome } from '../../sdk/frame';
 import { Banner, Button } from '../../sdk/ui/kit';
 import type { Urn } from '../../core/model';
-import { externalSources, type FeatureInfo, type ImportedFile, type SourceInfo } from '../../contracts/external';
+import { externalSources, type FeatureInfo, type ImportedFile, type ParcelRecord, type SourceInfo } from '../../contracts/external';
 import {
   CRS_LABEL, convergenceDeg, fromLonLat, gridToProject, isGridCrs, pl2000For, pointInPolygon, projectToGrid, toLonLat, transform, type GridCrs, type XY,
 } from '../../contracts/geo';
-import { terrainHeightAt, type SitePlacement } from '../../contracts/site';
+import { terrainHeightAt, type SitePlacement, type SourceStamp } from '../../contracts/site';
 import { buildingOf, featuresOut, frameOf as siteFrame, geoReference, shapedTerrain, siteInForce, sitePart, sitePlacement } from './compute';
 import { buildingUrn, parcelUrn } from './checks';
 import type { LevelInput, SitePart } from './model';
 import { GARDEN_PART, landKindOf, type LandKind } from './model';
 import { itemCommand } from './items';
 import { LAND_NAME, landSiblings, mergedLand, ownerOf, routeToItem } from './landEditor';
-import { GARDEN, gardenKindOf, MAX_PADS, newParcelId, plotLabel, type GardenKind } from './model';
+import { GARDEN, freeId, gardenKindOf, MAX_PADS, newParcelId, plotLabel, type GardenKind } from './model';
 import { MapView, type LayerIssue, type MapData, type View } from './MapView';
 import { View3D } from './View3D';
-import { areaOfInterest, boxOf, contours, featuresToPayload, importedToPayloads, kmlDocument, parcelsToPayload, planGrid, stampFor, terrainFromHeights } from './plan';
+import { areaOfInterest, boxOf, contours, fetchedFeatures, foundParcels, importedToPayloads, kmlDocument, planGrid, stampFor, terrainFromHeights } from './plan';
 import { findPlot } from './search';
 import { angleDiff, footprintCentre, placeCentred, planNorthOf, rotateKeepingCentre, rotationForNorth, withRotation } from './placement';
 import type { GeoPart } from './model';
@@ -255,13 +255,20 @@ export default function SiteEditor(props: EditorProps) {
   }, [part, building, site, terrain, feats, sun, showShadows, showContours, contourStep, draft, marker, check, showMap, selected, selParcel, selGarden, tool, gardenKind]);   // eslint-disable-line react-hooks/exhaustive-deps
 
   // ---------- actions ----------
+  /** Plots from the land register: new ones are added, one that is already there stays as it is – and that is said. */
+  const addFound = (rs: ParcelRecord[], source: SourceStamp, label: string, done: string) => {
+    const r = foundParcels(partRef.current.parcels, rs, crs);
+    if (r.parcels.length) run('site.importParcels', { parcels: r.parcels, source }, label);
+    const known = !r.known ? '' : `${r.known === 1 ? 'This plot is' : `${r.known} plots are`} already in the project and ${r.known === 1 ? 'was' : 'were'} left as ${r.known === 1 ? 'it was' : 'they were'}.`;
+    const changed = r.changed ? ' The source now shows a different outline: to use it, remove the plot and find it again.' : '';
+    if (r.parcels.length) report([done, known].filter(Boolean).join(' ') + changed, true); else report(known + changed);
+  };
   const pickParcelAt = (p: XY) => guard('Finding the parcel…', async () => {
     const s = firstReady('parcels');
     if (!svc || !s) throw new Error('No parcel source is set up – add one in Settings › Data sources.');
     const rs = await svc.parcels(s.id, { at: p, crs });
     if (!rs.length) { warn('No parcel was found here.'); return; }
-    run('site.importParcels', { parcels: parcelsToPayload(rs, crs, !part.parcels.some(x => x.role === 'own')), source: stampFor(s, nowIso(), 'import', rs[0].id) }, `Parcel ${rs[0].number ?? rs[0].id}`);
-    report(`Parcel ${rs[0].id} loaded${rs[0].region ? ` (${rs[0].region})` : ''}.`, true);
+    addFound(rs, stampFor(s, nowIso(), 'import', rs[0].id), `Parcel ${rs[0].number ?? rs[0].id}`, `Parcel ${rs[0].id} loaded${rs[0].region ? ` (${rs[0].region})` : ''}.`);
   });
   const [parcelQuery, setParcelQuery] = useState('');
   const findParcel = () => guard('Finding the parcel…', async () => {
@@ -276,10 +283,9 @@ export default function SiteEditor(props: EditorProps) {
     if (r.point) { setMarker(r.point.at); setView({ cx: r.point.at[0], cy: r.point.at[1], mpp: 0.3 }); }
     if (!r.ok || !s) { warn(r.message); return; }
     const rs = r.parcels;
-    run('site.importParcels', { parcels: parcelsToPayload(rs.slice(0, 20), crs, !part.parcels.some(x => x.role === 'own')), source: stampFor(s, nowIso(), 'import', r.via === 'address' ? `${q} → ${rs[0].id}` : q) }, `Parcels found: ${rs.length}`);
     const box = boxOf(rs.flatMap(x => x.outline.map(p => toView(x.crs, p))), 15);
     setView({ cx: (box[0] + box[2]) / 2, cy: (box[1] + box[3]) / 2, mpp: Math.max(0.05, (box[2] - box[0]) / 600) });
-    report(r.message, true);
+    addFound(rs.slice(0, 20), stampFor(s, nowIso(), 'import', r.via === 'address' ? `${q} → ${rs[0].id}` : q), `Parcels found: ${rs.length}`, r.message);
   });
   const groundAt = async (p: XY): Promise<number | null> => {
     const local = part.geo ? terrainHeightAt(terrain, [0, 0]) : null;
@@ -514,12 +520,13 @@ export default function SiteEditor(props: EditorProps) {
     if (!svc || !s) return;
     const aoi = areaOfInterest(part, crs, building?.outline ?? [], margin) ?? [view.cx - 150, view.cy - 150, view.cx + 150, view.cy + 150];
     const fs = await svc.features(s.id, { crs, bbox: aoi });
-    run('site.importFeatures', { features: featuresToPayload(fs, crs, stampFor(s, nowIso(), 'import')).slice(0, 3000), source: stampFor(s, nowIso(), 'import', aoi.map(v => v.toFixed(0)).join(',')), replaceFrom: s.connector }, `Surroundings from ${s.name}: ${fs.length}`);
-    report(`${fs.length} objects loaded.`, true);
+    const r = fetchedFeatures(partRef.current.features, fs, crs, stampFor(s, nowIso(), 'import'));
+    run('site.importFeatures', { features: r.features, source: stampFor(s, nowIso(), 'import', aoi.map(v => v.toFixed(0)).join(',')), replaceFrom: s.connector }, `Surroundings from ${s.name}: ${fs.length}`);
+    report(`${fs.length} objects loaded.${r.heightsKept ? ` Heights typed by hand were kept: ${r.heightsKept}.` : ''}`, true);
   });
   const addLayer = (s: SourceInfo, layer?: string) => {
     const id = `${s.connector.replace(/\W+/g, '-')}${layer ? '-' + layer : ''}`.slice(0, 70);
-    run('site.addLayer', { id: part.layers.some(l => l.id === id) ? `${id}-${part.layers.length + 1}` : id, title: layer ? `${s.name} – ${s.layers?.find(l => l.id === layer)?.title ?? layer}` : s.name, kind: s.provides.includes('tiles3d') ? 'tiles3d' : 'raster', sourceId: s.id, connector: s.connector, ...(layer ? { layer } : {}), policy: 'live', visible: true, opacity: s.provides.includes('featureInfo') ? 0.85 : 1, attribution: s.attribution, licence: s.licence.slice(0, 300) }, `Layer: ${s.name}`);
+    run('site.addLayer', { id: freeId(id, partRef.current.layers), title: layer ? `${s.name} – ${s.layers?.find(l => l.id === layer)?.title ?? layer}` : s.name, kind: s.provides.includes('tiles3d') ? 'tiles3d' : 'raster', sourceId: s.id, connector: s.connector, ...(layer ? { layer } : {}), policy: 'live', visible: true, opacity: s.provides.includes('featureInfo') ? 0.85 : 1, attribution: s.attribution, licence: s.licence.slice(0, 300) }, `Layer: ${s.name}`);
   };
 
   // files
@@ -535,9 +542,11 @@ export default function SiteEditor(props: EditorProps) {
     const fileCrs = preview.crsPick === '4326' ? 'EPSG:4326' : preview.crsPick || 'unknown';
     const file: ImportedFile = { ...preview.file, crs: fileCrs as ImportedFile['crs'], ...(preview.file.dem ? { dem: { ...preview.file.dem, crs: preview.file.dem.crs === 'unknown' ? fileCrs as ImportedFile['crs'] : preview.file.dem.crs } } : {}) };
     const stamp = { connector: 'file.geo', source: preview.file.name, at: nowIso(), policy: 'file' as const };
-    const r = importedToPayloads(file, crs, stamp, { box: areaOfInterest(part, crs, building?.outline ?? [], 60), parcelsAsOwn: !part.parcels.some(x => x.role === 'own') });
-    if (what.parcels && r.parcels.length) run('site.importParcels', { parcels: r.parcels.slice(0, 50), source: stamp }, `Plots from ${file.name}`);
-    if (what.features && r.features.length) run('site.importFeatures', { features: r.features.slice(0, 3000), source: stamp }, `Objects from ${file.name}`);
+    const r = importedToPayloads(file, crs, stamp, { box: areaOfInterest(part, crs, building?.outline ?? [], 60), parcelsAsOwn: !partRef.current.parcels.some(x => x.role === 'own'), into: partRef.current });
+    const plots = what.parcels ? r.parcels.slice(0, 50) : [], objects = what.features ? r.features.slice(0, 3000) : [];
+    let image = 0, kept = (what.parcels ? r.kept.parcels : 0) + (what.features ? r.kept.features : 0);
+    if (plots.length) run('site.importParcels', { parcels: plots, source: stamp }, `Plots from ${file.name}`);
+    if (objects.length) run('site.importFeatures', { features: objects, source: stamp }, `Objects from ${file.name}`);
     if (what.terrain && r.terrain) run('site.setTerrain', { terrain: r.terrain }, `Terrain from ${file.name}`);
     if (what.image && file.image?.corners && host.stageFile) {
       const im = file.image;
@@ -548,14 +557,19 @@ export default function SiteEditor(props: EditorProps) {
         blob = await new Promise<Blob>(res => c.toBlob(b => res(b!), 'image/png'));
       } else blob = new Blob([im.bytes.slice().buffer], { type: im.mime });
       const staged = await host.stageFile(new File([blob], file.name.replace(/\.\w+$/, '') + '.png', { type: blob.type }));
-      run('site.addLayer', { id: `img-${part.layers.length + 1}`, title: file.name, kind: 'raster', connector: 'file.geo', policy: 'file', visible: true, opacity: 0.9, attribution: '', image: { blob: staged.path, crs, corners: im.corners!.map(c => (fileCrs === 'unknown' ? c : transform(fileCrs as GridCrs, crs, c))) } }, 'Map image from a file');
+      const corners = im.corners!.map(c => (fileCrs === 'unknown' ? c : transform(fileCrs as GridCrs, crs, c)));
+      // the path is the picture's own hash: the same picture in the same place is there already
+      if (partRef.current.layers.some(l => l.image?.blob === staged.path && l.image.crs === crs && JSON.stringify(l.image.corners) === JSON.stringify(corners))) kept++;
+      else { image = 1; run('site.addLayer', { id: freeId('img-1', partRef.current.layers), title: file.name, kind: 'raster', connector: 'file.geo', policy: 'file', visible: true, opacity: 0.9, attribution: '', image: { blob: staged.path, crs, corners } }, 'Map image from a file'); }
     }
     if (!part.geo && (r.parcels.length || r.features.length)) {
       const pts = [...r.parcels.flatMap(p => p.outline), ...r.features.flatMap(f => (f.geometry.type === 'point' ? [f.geometry.coords] : f.geometry.coords))] as XY[];
       if (pts.length) { const b = boxOf(pts, 20); setView({ cx: (b[0] + b[2]) / 2, cy: (b[1] + b[3]) / 2, mpp: Math.max(0.05, (b[2] - b[0]) / 600) }); }
     }
     setPreview(null);
-    report('File imported.', true);
+    const counts = [plots.length && `Plots added: ${plots.length}.`, objects.length && `Objects added: ${objects.length}.`, image && 'Map image added.', kept && `Already in the project and left as they were: ${kept}.`].filter(Boolean).join(' ');
+    const wrote = plots.length + objects.length + image > 0 || (what.terrain && !!r.terrain);
+    report(wrote || !kept ? `File imported. ${counts}`.trim() : `Nothing new in this file. ${counts}`, wrote);
   });
   const download = (name: string, data: BlobPart, type: string) => { const u = URL.createObjectURL(new Blob([data], { type })); const a = document.createElement('a'); a.href = u; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(u), 5000); };
   const exportKml = (kmz: boolean) => guard('Exporting…', async () => {
