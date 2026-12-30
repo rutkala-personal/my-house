@@ -1,0 +1,26 @@
+name: Research links
+
+# Opens every link of the research on GitHub, where more pages answer than in Claude's own container, and looks for the
+# quoted words. It runs when a pull request changes a research.md, or by hand for one change folder. Put the file
+# quotes.md from the run (artifact "quotes", also in the log) beside research.md: the step `research` closes only with it.
+# Nothing is written to the repository and no key is used.
+
+on:
+  pull_request:
+    paths: [.spec-engine/changes/**/research.md]
+  workflow_dispatch:
+    inputs:
+      change:
+        description: Change folder, for example .spec-engine/changes/<product>
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    uses: rutkala-lab/spec-engine-template/.github/workflows/research-links.yml@5ba6ae272dc49c89311f43bcdce6c5eebe5c00b7  # the same commit as .spec-engine/gates-commit
+    with:
+      line-ref: 5ba6ae272dc49c89311f43bcdce6c5eebe5c00b7
+      change: ${{ inputs.change }}
