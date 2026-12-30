@@ -53,6 +53,12 @@ describe('documents – page inventory (D-12)', () => {
 });
 
 describe('documents – version stack, tags, kind (E12-F01-S03)', () => {
+  it('addFiles without `keep` (drafts stored before FI1) replays as before: the same path replaces the entry', async () => {
+    const c = (await cases())[0].component;
+    const parts = applyCommand(documents, c, 'documents.addFiles', { files: [{ path: 'blobs/demo/szkic-lazienki.jpg', name: 'szkic-v2.jpg', mime: 'image/jpeg', size: 10, sha256: 'c'.repeat(64) }] }, { at: '2026-02-03T10:00:00Z' });
+    expect(files(parts)).toHaveLength(2);
+    expect(files(parts)[1]).toMatchObject({ name: 'szkic-v2.jpg', added: '2026-02-03' });
+  });
   it('uploading a file that is already there keeps its entry: versions, note, tags, kind and name (FI1)', async () => {
     const c = (await cases())[0].component;
     const at = { at: '2026-03-01T10:00:00Z' };
@@ -64,14 +70,14 @@ describe('documents – version stack, tags, kind (E12-F01-S03)', () => {
     parts = applyCommand(documents, { ...c, parts }, 'documents.setKind', { path: v2.path, kind: 'offer' });
     expect(files(parts)[0]).toMatchObject({ note: 'Agreed on the phone', tags: ['windows'], kind: 'offer', history: [{ path: 'blobs/demo/rzut-parteru.pdf' }] });
     const later = { at: '2026-04-01T10:00:00Z' };
-    expect(applyCommand(documents, { ...c, parts }, 'documents.addFiles', { files: [v2] }, later)).toEqual(parts);
+    expect(applyCommand(documents, { ...c, parts }, 'documents.addFiles', { keep: true, files: [v2] }, later)).toEqual(parts);
     // the same content under another file name, and as "Import file" sends it (with a note of its own)
-    expect(applyCommand(documents, { ...c, parts }, 'documents.addFiles', { files: [{ ...v2, name: 'copy.pdf', kind: 'drawing' }] }, later)).toEqual(parts);
-    expect(applyCommand(documents, { ...c, parts }, 'documents.addFiles', { files: [{ ...v2, note: 'import' }] }, later)).toEqual(parts);
+    expect(applyCommand(documents, { ...c, parts }, 'documents.addFiles', { keep: true, files: [{ ...v2, name: 'copy.pdf', kind: 'drawing' }] }, later)).toEqual(parts);
+    expect(applyCommand(documents, { ...c, parts }, 'documents.addFiles', { keep: true, files: [{ ...v2, note: 'import' }] }, later)).toEqual(parts);
     // an entry of an older project whose path is not the fingerprint is recognised by its content
-    expect(applyCommand(documents, { ...c, parts }, 'documents.addFiles', { files: [{ ...v2, path: 'blobs/other', name: 'copy.pdf' }] }, later)).toEqual(parts);
+    expect(applyCommand(documents, { ...c, parts }, 'documents.addFiles', { keep: true, files: [{ ...v2, path: 'blobs/other', name: 'copy.pdf' }] }, later)).toEqual(parts);
     // a new file in the same upload is still added
-    const mixed = files(applyCommand(documents, { ...c, parts }, 'documents.addFiles', { files: [v2, { ...v2, path: 'blobs/new', name: 'new.pdf', sha256: 'e'.repeat(64) }] }, later));
+    const mixed = files(applyCommand(documents, { ...c, parts }, 'documents.addFiles', { keep: true, files: [v2, { ...v2, path: 'blobs/new', name: 'new.pdf', sha256: 'e'.repeat(64) }] }, later));
     expect(mixed).toEqual([...files(parts), expect.objectContaining({ name: 'new.pdf', added: '2026-04-01' })]);
   });
   it('the upload message says which files are already there', () => {

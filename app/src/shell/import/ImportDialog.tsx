@@ -24,7 +24,7 @@ export async function evidenceCommands(runtime: ProjectRuntime, registry: TypeRe
   if (!docs) { docs = 'dokumenty'; let i = 2; while (st.components[docs]) docs = `dokumenty-${i++}`; cmds.push({ type: 'core.createComponent', target: `${ws}/`, payload: { id: docs, type: 'myhouse.documents', name: 'Dokumenty' } as never }); }
   try {
     const staged = await runtime.stageFile(docs, file);
-    cmds.push({ type: 'documents.addFiles', target: `${ws}/${docs}`, payload: { files: [{ path: staged.path, name: file.name, mime: file.type || 'application/octet-stream', size: staged.size, sha256: staged.sha256, note: 'import' }] } as never });
+    cmds.push({ type: 'documents.addFiles', target: `${ws}/${docs}`, payload: { keep: true, files: [{ path: staged.path, name: file.name, mime: file.type || 'application/octet-stream', size: staged.size, sha256: staged.sha256, note: 'import' }] } as never });
   } catch { return []; }
   return cmds;
 }

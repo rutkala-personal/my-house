@@ -104,7 +104,7 @@ export default function DocumentsEditor(props: EditorProps) {
           if (!first) first = { path: staged.path, kind: s.kind, uses: s.uses };
         } catch { failed.push(original.name); }
       }
-      if (files.length) dispatch('documents.addFiles', { files } as never);
+      if (files.length) dispatch('documents.addFiles', { files, keep: true } as never);
       if (lead) {
         const said = uploadMessage(files.map(f => f.name), present.map(p => ({ name: p.name, entry: p.entry.name })), { cleaned: cleaned > 0, warnings });
         if (files.length) report(said); else frame?.report?.(said);   // nothing changed: no Undo

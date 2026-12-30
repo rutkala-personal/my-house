@@ -11,11 +11,13 @@ export const edit = (parts: Readonly<Parts>, path: string, fn: (f: FileEntry) =>
 export const drop = <T extends object>(o: T, ...keys: (keyof T)[]): T => { const c = { ...o }; for (const k of keys) delete c[k]; return c; };
 export const asVersion = (f: FileEntry): FileVersion => ({ path: f.path, name: f.name, mime: f.mime, size: f.size, sha256: f.sha256, ...(f.added ? { added: f.added } : {}), ...(f.pages ? { pages: f.pages } : {}), ...(f.note ? { note: f.note } : {}) });
 
-/** Upload: a file whose content is already there (the current version of any entry, whatever its name) changes nothing;
- *  a file with the same NAME stacks a new version on top (E12-F01-S03). Tags, kind and status stay with the stack. */
-export const addFiles = defineCommand<{ files: FileEntry[] }>({
+/** Upload: a file with the same NAME stacks a new version on top (E12-F01-S03). With `keep`, which every caller passes,
+ *  a file whose content is already there (the current version of any entry, whatever its name) changes nothing. Without
+ *  it the same path replaces the entry and loses its versions and note: only stored drafts from before FI1 do that, and
+ *  they must replay as they were made. Tags, kind and status stay with the stack. */
+export const addFiles = defineCommand<{ files: FileEntry[]; keep?: boolean }>({
   type: 'documents.addFiles',
-  schema: z.object({ files: z.array(FileEntry).min(1) }),
+  schema: z.object({ files: z.array(FileEntry).min(1), keep: z.boolean().optional() }),
   apply: bodies.apply('documents.addFiles'),
   describe: (p, l) => (l === 'pl' ? 'Prześlij: ' : 'Upload: ') + p.files.map(f => f.name).join(', '),
   examples: parts => [
@@ -26,7 +28,7 @@ export const addFiles = defineCommand<{ files: FileEntry[] }>({
     const fs = files(parts), n = rng.int(1, 999);
     const names = ['rzut.pdf', 'oferta.pdf', 'zdjecie.jpg', ...fs.map(f => f.name)];
     const hex = (k: number) => (k.toString(16).padStart(4, '0').repeat(16)).slice(0, 64);
-    return [{ files: [{ path: `blobs/fuzz/${n}`, name: rng.pick(names), mime: rng.bool() ? 'application/pdf' : 'image/jpeg', size: n, sha256: hex(n), ...(rng.bool(0.3) ? { pages: [{ sizePt: [595.3, 841.9] as [number, number] }] } : {}) }] }];
+    return [{ ...(rng.bool() ? { keep: true } : {}), files: [{ path: `blobs/fuzz/${n}`, name: rng.pick(names), mime: rng.bool() ? 'application/pdf' : 'image/jpeg', size: n, sha256: hex(n), ...(rng.bool(0.3) ? { pages: [{ sizePt: [595.3, 841.9] as [number, number] }] } : {}) }] }];
   },
 });
 

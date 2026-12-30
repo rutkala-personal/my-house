@@ -9,13 +9,16 @@ type P<K extends keyof typeof C> = (typeof C)[K] extends { apply: (c: never, p: 
 
 const impl = {
   'documents.addFiles': body<P<'addFiles'>>({ update: (ctx, parts, p) => {
-    const list = [...files(parts)];
+    let list = [...files(parts)];
     for (const raw of p.files) {
       const inc: FileEntry = { ...raw, added: raw.added ?? ctx.at.slice(0, 10) };
-      if (list.some(f => sameContent(f, inc))) continue;   // already there: its versions, note, tags and kind stay
+      if (p.keep && list.some(f => sameContent(f, inc))) continue;   // already there: its versions, note, tags and kind stay
+      const samePath = list.findIndex(f => f.path === inc.path);         // no `keep`: a draft from before FI1, replayed as it was made
+      if (samePath >= 0) { list = [...list.slice(0, samePath), ...list.slice(samePath + 1), inc]; continue; }
       const i = list.findIndex(f => sameName(f.name, inc.name));
       if (i < 0) { list.push(inc); continue; }
       const cur = list[i];
+      if (cur.sha256 === inc.sha256) continue;
       const history = [asVersion(cur), ...(cur.history ?? [])];
       const next: FileEntry = {
         ...drop(inc, 'history'), history,
