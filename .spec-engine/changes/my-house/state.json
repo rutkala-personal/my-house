@@ -10,6 +10,15 @@
         "link": "https://github.com/rutkala-personal/my-house/blob/main/.spec-engine/changes/my-house/input.md",
         "date": "2026-12-30"
       }
+    },
+    "initial": {
+      "seal": "77f2bd745e4ecad14279d4344cc1baf1a6023d8765a0d0740fea11a225f68186",
+      "decision": {
+        "what": "The initial specification names thirteen modules, what each does, what exists today and what to research; the product ends at purchases, room sheets belong to Documents, wall and opening types to Building, and checks to Analysis.",
+        "why": "Claude's decision under the owner's standing rule that Claude takes every decision it can recommend. It is not the owner's approval; the lifecycle asks for none here. Every code folder and issue category of the input has a module, and the owner's answers of 29 December stay as given.",
+        "link": "https://github.com/rutkala-personal/my-house/blob/main/.spec-engine/changes/my-house/initial-spec.md",
+        "date": "2026-12-30"
+      }
     }
   },
   "sets": [
