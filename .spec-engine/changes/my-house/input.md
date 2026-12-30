@@ -1,13 +1,26 @@
 # Input: review of my-house
 
-Reviewed 29 December 2026 at commit ee65e52. Step 1 of `LIFECYCLE.md` for an existing product: this review takes the place of the brief. It says what
-the product is for, what it holds, what it does today, what was wished for, decided, rejected and found broken. It writes no requirement and
-proposes nothing. The owner restarted the specification from here on 29 December 2026 (design steps first, the assembly line later).
+Reviewed 29 and 30 December 2026. The first pass read the issues and documents at commit ee65e52; the reading of all code ended at b848d72. Step 1 of
+`LIFECYCLE.md` for an existing product: this review takes the place of the brief. It says what the product is for, what it holds, what it does today,
+what was wished for, decided, rejected and found broken. It writes no requirement and proposes nothing. The owner restarted the specification from
+here on 29 December 2026 (design steps first, the assembly line later).
 
 **What was read.** The behaviour text of all open issues (acceptance criteria and evidence skipped, long texts cut). The titles of all 764 issues and the
 state of each. The unmarked issue comments, by their first lines. The header comments of the code folders. `AGENTS.md`, `README.md`,
 `docs/dev/HANDOVER.md`, the design documents on authoring and experience modes, the first parts of the other design documents, and the Building audit's gap list. Parts of the
-project chats and the notes of earlier sessions. What was not read is listed in section 11.
+project chats and the notes of earlier sessions. Then all code, module by module (section 12). What was not covered is listed in section 11.
+
+## The seven headings of the brief
+
+| Heading | Answer | Where |
+| :--- | :--- | :--- |
+| The idea | One browser app for designing and fitting out a single-family house, with the house held as data | section 1 |
+| Who it is for, and which problem | Couples and creative people designing their own home | section 2 |
+| What we found | What the repository holds and does, what was wished for, and what is broken | sections 3 to 5, 8, 9, 12 |
+| What was considered and rejected | Replaced and rejected approaches | section 7 |
+| Open questions | Who comes first, how far the output goes, and others | section 10 |
+| Constraints | Decided rules and limits | section 6 |
+| What "done" means | The house followed from the first idea through permit design, interior design, as built and purchases (owner, 8 December 2026). The owner judges it on the live product only (owner, 29 December 2026) | sections 2 and 5 |
 
 ## 1. The product in one paragraph
 
@@ -34,7 +47,11 @@ The stated goal: a better tool than Homestyler, Planner 5D or SketchUp, because 
 - README.md | the product and the code layout in half a page; still uses older words (component, connection)
 - .gitignore | files kept out of the repository
 - .claude/agents | two tester agents: a first-time user and a licensed architect
-- .github/workflows | build, test and publish the app; nightly validation on synthetic data
+- .github/workflows | build, test and publish the app; nightly validation on synthetic data; safety checks, the step check, issue import, branch cleanup
+- .github/SECURITY.md | how to report a security fault
+- .github/dependabot.yml | automatic update proposals for packages and actions
+- .spec-engine/framework-commit | framework version used by the issue import and the assembly line
+- .spec-engine/gates-commit | framework version used by the step check
 - .spec-engine/brownfield | audit of the Building area only (22 December): inventory, a draft baseline of behaviour, gaps
 - app/.gitignore | files kept out of the app folder
 - app/index.html | entry page of the app
@@ -116,6 +133,15 @@ furnish it, plan a kitchen run and a bathroom, lay tiles, place sockets, light p
 a shopping list, a cost estimate, sections, elevations and PDF sheets; trace a PDF; keep photos and documents; and keep versions in History.
 It has no accounts, no sync between devices, no sharing with roles, no DXF, IFC or GLB export, no sketch canvas, and its Polish is partial.
 
+The reading of the code qualifies that list. Each point has its faults in section 12.
+
+- **Money:** the estimate and the order list disagree, and several prices are wrong or missing. Neither can be used to buy by today.
+- **Rooms and houses of two storeys:** interior views mix up or miss rooms, and a room built from an inspiration cannot join the house.
+- **Paper:** sheets can carry wrong titles, centimetres labelled as millimetres and wrong tile quantities; stairs are missing from sections.
+- **Checks:** some rules skip rooms or plots they should check, and the land checks can pass what they should refuse.
+- **Phone:** it cannot start a house; it measures, views and comments only, and there is no way to write a comment yet.
+- **Saved work:** several ordinary actions removed it without a question. Their repairs and their state are in section 12.
+
 ## 5. Goals, ideas and wishes found
 
 - Easy and intuitive for creative people and couples; the strength stays behind the surface ([owner, 8 Dec](https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaPyDtkwWSEpDVTh7iHmWnjF)).
@@ -177,11 +203,13 @@ From the open bugs, the tester rounds and the handover:
 - **Tester rounds** of 11 to 13 December repeatedly found: things hard to find, items created or wired without the user knowing, plan symbols as plain boxes, 3D not fit to show a client.
 - **Checks:** 3D could not start in newer headless browsers (#1002); a timing test failed main at random (#976); nightly validation issues are still open (#84 to #87) although the nightly run passes.
 
-The seven open pull requests (#975, #977, #980 to #983, #985) carry fixes of 15 December whose checks never ran.
+The pull requests of 15 December that waited for checks (#975 to #985) are closed, all but #980 merged.
 
 ## 9. Open issues
 
-All 360 open issues on 29 December 2026. Marks: bug; ? = waits for an owner decision; part = partly built; muse = raised by the tester Muse.
+All 570 open issues on 30 December 2026. Marks: bug; ? = waits for an owner decision; part = partly built; muse = raised by the tester Muse.
+The tasks of release 1a were imported from the backlog of the first specification on 29 December. Building from them is stopped (`AGENTS.md` rule 8);
+the backlog step of the restarted specification says which stay.
 
 ### Land (44)
 
@@ -230,7 +258,7 @@ All 360 open issues on 29 December 2026. Marks: bug; ? = waits for an owner deci
 - #795 | [LND-PLOT-013] Plot references and places the workspace's Buildings
 - #964 | [LND-ALL-001] Land as one "Exterior design" item, or Plot + Exterior design (?)
 
-### Building (87)
+### Building (68)
 
 - #198 | [BLD-WALL] Walls
 - #199 | [BLD-WTYPE] Wall types and layers
@@ -247,12 +275,7 @@ All 360 open issues on 29 December 2026. Marks: bug; ? = waits for an owner deci
 - #210 | [BLD-CHECK] Regulation checks
 - #211 | [BLD-STAGE] Construction stages
 - #349 | [BLD-WALL-008] Show which side the wall will be drawn on
-- #357 | [BLD-WALL-016] Interior walls meet the outer walls cleanly (part)
-- #358 | [BLD-WALL-017] Start a wall at typed X/Y coordinates
-- #365 | [BLD-WTYPE-006] Insulation grows outward when thickened
-- #366 | [BLD-WTYPE-007] Multi-wall selection edits layers, not only total thickness
 - #367 | [BLD-WTYPE-008] Wall type dropdown stays on screen
-- #370 | [BLD-OPEN-003] Opening tool fields behave like normal inputs
 - #376 | [BLD-OPEN-009] Door with sidelight, window sets and corner windows
 - #377 | [BLD-OPEN-010] Per-sash operation with symbols
 - #378 | [BLD-OPEN-011] Opening accessories (sills, shutters, blinds, guards)
@@ -260,25 +283,16 @@ All 360 open issues on 29 December 2026. Marks: bug; ? = waits for an owner deci
 - #380 | [BLD-OPEN-013] Door details (threshold, EI rating, undercut)
 - #381 | [BLD-OPEN-014] Import an ordered window specification
 - #382 | [BLD-OPEN-015] Bathroom door is not an entrance door
-- #387 | [BLD-ROOM-005] The name typed in the Room tool is used
-- #397 | [BLD-STOREY-003] Copy walls to the storey above
 - #400 | [BLD-STOREY-006] Levels panel
-- #401 | [BLD-STOREY-007] Heights agree everywhere
-- #402 | [BLD-STOREY-008] Bulk edit by selection or type
-- #403 | [BLD-STOREY-009] Why this value
 - #408 | [BLD-DIM-005] Leaders, hatches and symbols on the plan
 - #409 | [BLD-DIM-006] Section line shown on the plan
-- #410 | [BLD-DIM-007] Drawing layers with show, hide and lock
 - #415 | [BLD-EDIT-005] Ctrl+A selects all elements, not the page
-- #417 | [BLD-EDIT-007] Contextual ribbon tab on selection
 - #421 | [BLD-TRACE-004] Pan while tracing
 - #424 | [BLD-ROOF-003] Roof from the real footprint including L and T shapes (part)
-- #427 | [BLD-ROOF-006] Sloped ceiling surfaces cut by roof windows
 - #428 | [BLD-ROOF-007] Dormers
 - #430 | [BLD-ROOF-009] Roof build-up types
 - #431 | [BLD-ROOF-010] Gutters, downpipes and roof accessories
 - #432 | [BLD-ROOF-011] Roofing covering layout
-- #433 | [BLD-ROOF-012] Default roof is not a 38° gable
 - #434 | [BLD-ROOF-013] Canopies and porch roofs
 - #438 | [BLD-STAIR-004] Winder stairs
 - #439 | [BLD-STAIR-005] Stair checks (rise, going, headroom)
@@ -290,8 +304,6 @@ All 360 open issues on 29 December 2026. Marks: bug; ? = waits for an owner deci
 - #448 | [BLD-STRUCT-009] Balconies and terraces on slabs
 - #449 | [BLD-STRUCT-010] Suspended ceilings and bulkheads
 - #450 | [BLD-STRUCT-011] Plumbing walls and boxing
-- #455 | [BLD-VIEW3D-005] Section box and cutaway (part)
-- #456 | [BLD-VIEW3D-006] Eye-level camera and walk-through
 - #468 | [BLD-CHECK-010] Rule engine runs the YAML rule packs
 - #469 | [BLD-CHECK-011] Project legal basis WT 2026 or WT 2002 (transitional)
 - #470 | [BLD-CHECK-012] WT paragraph numbers verified
@@ -315,10 +327,7 @@ All 360 open issues on 29 December 2026. Marks: bug; ? = waits for an owner deci
 - #805 | [BLD-SPACE-002] Whole building and each room are built-in spaces
 - #806 | [BLD-SPACE-003] Several named space sets per building
 - #823 | [BLD-VMODE] View modes
-- #830 | [BLD-VMODE-007] Dollhouse mode
-- #962 | [BLD-BLDG-004] One Building card; 2D and 3D are view modes, not item types
 - #963 | [BLD-ROOMS-003] Rooms: own gallery card or only inside Building?
-- #999 | [BLD-STRUCT-012] The railing height warning matches single-family house rules
 
 ### Interior (30)
 
@@ -442,7 +451,7 @@ All 360 open issues on 29 December 2026. Marks: bug; ? = waits for an owner deci
 - #792 | [IDE-SKETCH-001] A sketch is an optional input to a Building
 - #793 | [IDE-MOOD-001] Mood board is an item type
 
-### Workspace (28)
+### Workspace (17)
 
 - #239 | [PRJ-WS] Workspaces and items
 - #240 | [PRJ-FLOW] Templates and workflows
@@ -452,28 +461,17 @@ All 360 open issues on 29 December 2026. Marks: bug; ? = waits for an owner deci
 - #245 | [PRJ-SHARE] Sharing and collaboration
 - #246 | [PRJ-DOC] Documents and photos
 - #248 | [PRJ-UNDER] PDF and image underlays
-- #635 | [PRJ-WS-004] Search across workspaces
-- #636 | [PRJ-WS-005] Folders in a workspace (part)
-- #637 | [PRJ-WS-006] Asking for one item does not silently create many (?, part)
-- #638 | [PRJ-WS-007] Home "Upload a file" works
 - #640 | [PRJ-SHARE-004] Accounts and cloud sync (?)
 - #641 | [PRJ-WS-009] Roles beyond owner
-- #649 | [PRJ-STAGE-004] One word for design stage vs construction stage (?)
-- #651 | [PRJ-DEP-002] Diagram and table agree
-- #654 | [PRJ-DEP-005] Quiet impact banner (?)
-- #658 | [PRJ-VAR-003] Compare shows names, not code
-- #659 | [PRJ-VAR-004] Scenarios pick one variant per item (?)
 - #667 | [PRJ-SHARE-003] Share by short code
 - #668 | [PRJ-SHARE-005] Comments with a new-comment box (part)
 - #673 | [PRJ-DOC-005] Large files (photos, PDFs) beyond the link size
 - #681 | [PRJ-UNDER-004] Scale readout to check calibration
 - #682 | [PRJ-UNDER-005] DXF/DWG as underlay or walls
 - #755 | [PRJ-HIST-006] Workspace roles plus edit rights per item
-- #821 | [PRJ-HIST-007] Item history plus workspace milestones
 - #822 | [PRJ-SHARE-006] Comments pinned to elements or to items
-- #960 | [PRJ-WS-013] New item gallery lists tools, the workspace lists saved work
 
-### Shell (10)
+### Shell (6)
 
 - #252 | [SHL-NAV] Navigation
 - #253 | [SHL-RIB] Ribbon and panes
@@ -481,17 +479,12 @@ All 360 open issues on 29 December 2026. Marks: bug; ? = waits for an owner deci
 - #255 | [SHL-NOTE] Notifications and undo
 - #258 | [SHL-LANG] Language and units
 - #705 | [SHL-RIB-004] Basic and Pro (part)
-- #710 | [SHL-MODE-003] Return to an item in the mode the user left (?)
-- #713 | [SHL-NOTE-003] Redo kept across a reload (?)
-- #719 | [SHL-LANG-002] Complete Polish UI (?, part)
-- #720 | [SHL-LANG-003] Units setting applies everywhere (part)
 
-### Platform (6)
+### Platform (5)
 
 - #263 | [PLT-CMD] Commands and changesets
 - #266 | [PLT-PERF] Performance budgets
 - #268 | [PLT-AI] AI features
-- #729 | [PLT-CMD-003] Conflicts detected per field (?)
 - #741 | [PLT-AI-002] AI assistant writes editable facts
 - #839 | [PLT-PERF-003] Trim the boot bundle by 5–10 KB
 
@@ -501,7 +494,7 @@ All 360 open issues on 29 December 2026. Marks: bug; ? = waits for an owner deci
 - #787 | [FIL-T-PHOTO] Photos (item type)
 - #788 | [FIL-T-MEAS] Site measurement (item type)
 
-### Categories, nightly alerts and new tester findings (75)
+### Categories, nightly alerts and new tester findings (60)
 
 - #84 | [nightly] problem:rule:wt26.spaces.daylight-ratio:R01
 - #85 | [nightly] problem:rule:wt26.spaces.daylight-ratio:R02
@@ -517,7 +510,6 @@ All 360 open issues on 29 December 2026. Marks: bug; ? = waits for an owner deci
 - #251 | [Shell] Shell (Foundations)
 - #261 | [Platform] Platform (Foundations)
 - #744 | Working agreement: Muse and Claude
-- #746 | Adopt Spec Kit, borrow Fabric Apps and Rayfin patterns (muse)
 - #747 | Development framework: discussion (Muse proposal, owner decides)
 - #756 | [Ideas] Ideas category
 - #757 | [Installations] Installations category
@@ -526,16 +518,11 @@ All 360 open issues on 29 December 2026. Marks: bug; ? = waits for an owner deci
 - #760 | [Foundations] Foundations category
 - #841 | Electrical scheme: no "Place in…" control to place a scheme point in a room (bug, muse)
 - #842 | Electrical scheme: no info finding for a point that is "on the scheme only" (bug, muse)
-- #843 | Save falsely reports "changed elsewhere" after Duplicate/Rename in the sidebar (bug, muse)
-- #847 | Long room name still falls back to the bare number in a small room at fit zoom (bug, muse)
 - #848 | 3D tile joints are not visible at all on a light 60x120 floor (bug, muse)
 - #850 | Search: the phrase "Quantities & costs" matches nothing (bug, muse)
 - #854 | Schedule: a name the user typed is not kept when the template switches (bug, muse)
 - #855 | PDF export name drops the sheet set title (bug, muse)
-- #858 | Order list: worktop and plinth lines say "several rooms" instead of the kitchen room (bug, muse)
-- #860 | There is no way to duplicate a workspace (muse)
 - #863 | Order list is missing the plinth price and the filler row, so its total does not match the kitchen estimate (bug, muse)
-- #864 | History shows entries from other workspaces and from before this workspace existed (bug, muse)
 - #865 | Map view and Site view disagree on the minimum setback for the same boundary (bug, muse)
 - #867 | "Add price" stays disabled with amount and date filled, with no hint why (bug, muse)
 - #869 | A second basin on the same vanity is silently accepted, with no warning anywhere (bug, muse)
@@ -545,7 +532,6 @@ All 360 open issues on 29 December 2026. Marks: bug; ? = waits for an owner deci
 - #877 | "Back to the drawing (F6)" is unreachable and Escape does not deactivate the Room tool (bug, muse)
 - #879 | A room item's own plan never shows its floor tiles (bug, muse)
 - #880 | "Ground floor in a room" shows no ground-floor context in the room item (bug, muse)
-- #881 | Joining a room to the house discards its door and window (bug, muse)
 - #882 | An invalid sheet scale is rejected with a raw developer error message (bug, muse)
 - #883 | The stage slicer does not filter the floor plan at all (bug, muse)
 - #884 | The stage slicer does not filter the room schedule (bug, muse)
@@ -554,7 +540,6 @@ All 360 open issues on 29 December 2026. Marks: bug; ? = waits for an owner deci
 - #887 | Furniture placed in rooms does not appear in the main Building model (bug, muse)
 - #888 | The Building model Level menu lists two identical "Living room" entries (bug, muse)
 - #889 | The drawing-area status bar keeps showing "rotation 90.00" after the rotation is reset to 0 (bug, muse)
-- #890 | The Delete key does not delete a selected wall (bug, muse)
 - #891 | After "Join the house", the ceiling height contradicts itself between the room and the 3D view (bug, muse)
 - #892 | "Join the house" says the room's own walls go to the recycle bin, but there is no recycle bin in the UI (bug, muse)
 - #893 | Joining a Bathroom item does not set the room's use to bathroom (bug, muse)
@@ -565,19 +550,278 @@ All 360 open issues on 29 December 2026. Marks: bug; ? = waits for an owner deci
 - #900 | The same house room can be reused by a bathroom and a kitchen with no warning (bug, muse)
 - #902 | A new finish created in a room does not go into the Catalog (bug, muse)
 - #903 | A price change in the Catalog does not reach the cost estimate (bug, muse)
-- #905 | With a wall selected, the room dimension line shows the core-face distance instead of the room size (bug, muse)
-- #906 | Move tool moves a wall rigidly and breaks the room outline (room becomes 0 m²) (bug, muse)
-- #907 | Arrow keys do not move a selected wall despite the 'arrows move it by 10 mm' hint (bug, muse)
 - #909 | Command search shows 'Slab SL1 (L1), 220 mm thick' but the slab tool defaults to 250 mm (bug, muse)
 - #920 | Section says "Connect the building model" even though the building model is already connected (bug, muse)
-- #924 | Reload with unsaved changes silently overwrites the other tab's save (conflict check bypassed) (bug, muse)
-- #926 | View mode silently swallows arrow keys, tool shortcuts and dimension clicks (no "You are in View mode" message) (bug, muse)
-- #930 | Dependencies dialog after saving shows only "Connections cannot be changed in a past version." (no connection list) (bug, muse)
-- #949 | Variant card shows the to-buy count (30) as the total tile count, not the laid count (32) (bug, muse)
 - #955 | Reducing a wall's inner plaster thickness breaks the room's closed outline (area drops to 0 m²) (bug, muse)
 - #976 | [Claude] Flaky kernel perf test fails main builds and skips the deploy (bug)
 - #986 | Move along a wall's own direction is silently swallowed — wall does not move, no message (muse)
 - #1002 | 3D view error state covers its own focusable controls (bug)
+
+### Raised since the first pass (5)
+
+- #1017 | Keyboard focus cannot be seen on drawings and on the selected option of a switch (bug)
+- #1018 | Accessible names of nodes, stages and buttons do not contain their visible text (bug)
+- #1019 | Survey table, plot balance and Edit connections: structure that a screen reader or a keyboard cannot use (bug)
+- #1021 | Flaky e2e flow view-edit: Save is offered with nothing to save (bug)
+- #1024 | Test user round 1: places where a first-time user got stuck
+
+### Tasks of release 1a, imported 29 December (255)
+
+- #1029 | CORE-001: Move history and conflicts out of the runtime
+- #1030 | CORE-002: Move connections and pins out of the runtime
+- #1031 | CORE-003: Move saving, export and import out of the runtime
+- #1032 | CORE-004: Move search and refresh-all out of the runtime
+- #1033 | CORE-005: Move workspace open and create out of the runtime
+- #1034 | CORE-039: Move draft saving, undo and redo out of the runtime
+- #1035 | CORE-006: Move the diagram cards and dialogs out of the canvas
+- #1036 | CORE-043: Move the diagram controls out of the canvas
+- #1037 | CORE-044: Show the diagram controls on a phone
+- #1038 | CORE-007: Move the editor frame out of the editor host
+- #1039 | PLAT-034: Let any code ask for the current language
+- #1040 | CORE-010: Copy a whole workspace in the runtime
+- #1041 | CORE-011: Offer Duplicate on each workspace in the list
+- #1042 | CORE-012: Take the per-room cards out of the New item gallery
+- #1043 | CORE-013: Add a dark screen theme
+- #1044 | CORE-014: Let a person choose light or dark in Settings
+- #1045 | PLAT-020: Grid and keep-to-grid in the drawing kit
+- #1046 | PLAT-021: Copy and paste in the drawing kit
+- #1047 | PLAT-022: Line up and space evenly in the drawing kit
+- #1048 | PLAT-023: Groups in the drawing kit
+- #1049 | CORE-015: A resting palm does not draw while a pen is used
+- #1050 | CORE-016: Search every workspace
+- #1051 | CORE-017: Group items in folders
+- #1052 | CORE-018: Say what will be created before making helper items
+- #1053 | CORE-019: Deleted workspaces are kept for 30 days
+- #1054 | CORE-020: Bring back a deleted workspace from the list
+- #1055 | CORE-022: Move the conflict finder out of the runtime
+- #1056 | CORE-021: A reload never overwrites a newer save
+- #1057 | CORE-023: Find draft conflicts per field
+- #1058 | CORE-024: Redo survives a reload
+- #1059 | CORE-040: Bring the redo steps back after a reload
+- #1060 | SHELL-001: Come back to an item in the mode you left
+- #1061 | SHELL-002: Say that unsaved work is kept on this device
+- #1062 | SHELL-054: Tell the code which language was chosen
+- #1063 | SHELL-003: Tell a person whose browser cannot run the program
+- #1064 | SHELL-004: Help for every tool and where to get support
+- #1065 | SHELL-061: Mark a model built from a room as a room view
+- #1066 | SHELL-060: Show keyboard focus on the demonstration canvas
+- #1067 | SHELL-055: Open the help for the tool on screen
+- #1068 | SHELL-005: Measure the largest project and warn before memory runs out
+- #1069 | CORE-025: A flat shows only the stages that apply to it
+- #1070 | SHELL-006: Start a single flat without a plot
+- #1071 | CORE-042: Offer "A flat" among the start cards
+- #1072 | CORE-026: One Building card in New item
+- #1073 | CORE-027: Call the old design stages "Project phase"
+- #1074 | CORE-028: Scenarios that pick one variant of every item
+- #1075 | CORE-029: Choose and compare scenarios on the workspace page
+- #1076 | CORE-030: Workspace milestones record the version of every item
+- #1077 | CORE-041: Keep a history for each option of an item
+- #1078 | CORE-031: Add and read milestones on the workspace page
+- #1079 | PLAT-001: A script that finds text without Polish
+- #1080 | PLAT-024: Polish in sdk/ui/interiors/InteriorsEditor.tsx, external/providers/files.ts
+- #1081 | PLAT-025: Polish in external/providers/gugik.ts, external/bindings.ts
+- #1082 | PLAT-026: Polish in sdk/options.ts, sdk/storeys.ts
+- #1083 | PLAT-027: Polish in kernel/library.ts, external/http.ts
+- #1084 | PLAT-028: Polish in external/registry.ts, sdk/ui/FloatingValueBox.tsx
+- #1085 | PLAT-029: Polish in external/providers/osm.ts, external/ogc.ts
+- #1086 | PLAT-030: Polish in sdk/ui/interiors/chrome.ts, external/providers/google.ts
+- #1087 | SHELL-009: Polish in shell/overlays.tsx, main.tsx
+- #1088 | SHELL-010: Polish in shell/sources/SourcesPage.tsx, shell/import/ImportDialog.tsx
+- #1089 | SHELL-011: Polish in shell/owner/house.ts
+- #1090 | CORE-032: Polish in commands/core.ts, shell/stages/StageSlicer.tsx
+- #1091 | CORE-033: Polish in shell/flows/WorkflowPicker.tsx, shell/stages/StagesPage.tsx
+- #1092 | CORE-034: Polish in runtime/partUndo.ts, commands/drafts.ts
+- #1093 | SHELL-012: Move the editing lock out of the editor frame
+- #1094 | SHELL-013: A phone is no longer view only
+- #1095 | SHELL-056: Move the phone viewer branch out of the editor host
+- #1096 | SHELL-057: Stop showing the view-only viewer on a phone
+- #1097 | SHELL-014: Open the real editor on a phone
+- #1098 | SHELL-058: Go back from the editor on a phone
+- #1099 | SHELL-015: Editor toolbar fits a phone
+- #1100 | SHELL-016: Editor panes open as a bottom sheet
+- #1101 | SHELL-017: Type measurements on a phone
+- #1102 | PLAT-010: Finish and cancel a drawing by touch
+- #1103 | PLAT-011: Select several objects by touch
+- #1104 | SHELL-018: Open every management screen on a phone
+- #1105 | SHELL-019: Use adding an item on a phone
+- #1106 | SHELL-020: Use the Dependencies diagram and table on a phone
+- #1107 | SHELL-022: Use editing connections on a phone
+- #1108 | SHELL-023: Use workspace history on a phone
+- #1109 | SHELL-024: Change every setting on a phone
+- #1110 | SHELL-026: Use Catalog on a phone
+- #1111 | SHELL-027: Use people and sharing on a phone
+- #1112 | SHELL-059: Offer the workspace list actions on a phone
+- #1113 | SHELL-028: Edit a floor plan on a phone
+- #1114 | SHELL-029: Edit a building model on a phone
+- #1115 | SHELL-030: Edit a plot on a phone
+- #1116 | SHELL-031: Edit a map and surroundings on a phone
+- #1117 | SHELL-032: Edit a garden and terrain on a phone
+- #1118 | SHELL-033: Edit a lighting on a phone
+- #1119 | SHELL-034: Edit a plumbing on a phone
+- #1120 | SHELL-035: Edit a room on a phone
+- #1121 | SHELL-036: Edit a furnishing on a phone
+- #1122 | SHELL-037: Edit a kitchen on a phone
+- #1123 | SHELL-038: Edit a bathroom on a phone
+- #1124 | SHELL-039: Edit a finishes on a phone
+- #1125 | SHELL-040: Edit a catalog item on a phone
+- #1126 | SHELL-041: Edit a room schedule on a phone
+- #1127 | SHELL-042: Edit a cost estimate on a phone
+- #1128 | SHELL-043: Edit a section on a phone
+- #1129 | SHELL-044: Edit a sheet on a phone
+- #1130 | SHELL-045: Edit a render on a phone
+- #1131 | SHELL-046: Edit a documents on a phone
+- #1132 | SHELL-047: Edit a underlay on a phone
+- #1133 | SHELL-048: Edit a survey on a phone
+- #1134 | SHELL-049: Edit a photos on a phone
+- #1135 | CORE-035: The diagram draws every link the table lists
+- #1136 | SHELL-050: A screen that fails to load says so and offers to retry
+- #1137 | PLAT-012: Measure first screen and input delay on a mid-range phone
+- #1138 | PLAT-032: Show keyboard focus on the bathroom and kitchen drawing
+- #1139 | SHELL-051: Show keyboard focus on switches and selected entries
+- #1140 | CORE-036: Connection editor pane and buttons work by keyboard
+- #1141 | CORE-037: Dependency and stage buttons are named as they read
+- #1142 | CORE-038: Stage chips are named as they read
+- #1143 | SHELL-052: One quiet banner when a change needs a decision
+- #1144 | SHELL-053: Compare shows names, not codes
+- #1145 | PLAT-035: Select several objects in the interior editor at once
+- #1146 | PLAT-033: Grid, copy, group and align for units and fixtures in the interior editor
+- #1147 | SHELL-007: Polish for the general interface texts
+- #1148 | SHELL-008: Polish for editor, catalog, workspace and phone texts
+- #1149 | SHELL-062: Search finds "Quantities & costs"
+- #1150 | SHELL-063: Sidebar and Issues count the same
+- #1151 | CORE-045: Stage overview lists plan elements
+- #1152 | SHELL-064: One ceiling height after joining a house
+- #1153 | SHELL-065: Joining a bathroom sets the room use
+- #1154 | SHELL-066: Joining across workspaces does not hang
+- #1155 | SHELL-067: Joining across workspaces moves the room
+- #1156 | CORE-046: "Create room" works with the shown sizes
+- #1157 | SHELL-068: Warn when a room is already used
+- #1158 | BUILD-001: Move the keyboard handling out of the plan editor
+- #1159 | BUILD-002: Move the house-wide actions out of the plan editor
+- #1160 | BUILD-003: Move the on-drawing panels out of the plan editor
+- #1161 | BUILD-004: Move the links to the plot, stairs and furniture out of the plan editor
+- #1162 | BUILD-005: Move the offer to rescale walls with the underlay out of the plan editor
+- #1163 | BUILD-006: Move the building of the drawing lists out of the plan editor
+- #1164 | BUILD-007: Move the setup of the drawing tools out of the plan editor
+- #1165 | BUILD-008: Move the 3D viewer setup out of the model editor
+- #1166 | BUILD-009: Move the 3D quality settings out of the model editor
+- #1167 | BUILD-010: Move the selected-element facts out of the model editor
+- #1168 | BUILD-011: Move the on-view controls out of the model editor
+- #1169 | BUILD-012: Railing height message matches the house rule
+- #1170 | BUILD-013: Typing a name right after placing a room names it
+- #1171 | BUILD-014: Thicker insulation grows the wall outward
+- #1172 | BUILD-015: Start a wall at typed coordinates
+- #1173 | BUILD-016: Edit the layers of several walls at once
+- #1174 | BUILD-017: Select every door or every window at once
+- #1175 | BUILD-018: Copy the outer walls when a storey is added
+- #1176 | BUILD-019: Wrap long room names on the plan
+- #1177 | BUILD-020: Shorten room labels when zoomed out
+- #1178 | BUILD-021: A partition never runs through an outer wall
+- #1179 | BUILD-022: Ask for the roof shape when the first storey is drawn
+- #1180 | BUILD-023: A ribbon tab for the selected element
+- #1181 | BUILD-024: Move the view-mode effect out of the model editor
+- #1182 | BUILD-025: Dollhouse cuts the model so the rooms show
+- #1183 | BUILD-026: Layers: what is hidden or locked
+- #1184 | BUILD-027: Show, hide and lock layers from View options
+- #1185 | BUILD-058: Hidden layers stay out of printed sheets
+- #1186 | BUILD-028: Walking at eye height: movement and walls
+- #1187 | BUILD-029: Walk through the house in 3D
+- #1188 | BUILD-030: Show a grid on the plan and draw to it
+- #1189 | BUILD-031: Turn the grid on from View options
+- #1190 | BUILD-032: Copy and paste between storeys and plans
+- #1191 | BUILD-034: Group objects on the plan
+- #1192 | FILES-001: Upload a file from Home goes straight to tracing
+- #1193 | BUILD-035: Heights agree between the plan and 3D
+- #1194 | BUILD-036: Roof windows cut the inner sloped ceiling too
+- #1195 | BUILD-038: Say where each value comes from
+- #1196 | BUILD-059: Say where each roof, slab and stair value comes from
+- #1197 | BUILD-060: Declare the "wall cannot be removed" mark
+- #1198 | BUILD-039: Walls that cannot be removed
+- #1199 | BUILD-040: Set the cannot-be-removed mark on a wall
+- #1200 | ANA-001: Polish in costs/editor.tsx, schedule/labels.ts
+- #1201 | ANA-002: Polish in costs/compute.ts, schedule/model.ts
+- #1202 | BUILD-041: Polish in floorplan/editor/PropsPane.tsx, model/editor/ListPane.tsx
+- #1203 | BUILD-042: Polish in floorplan/compute.ts, floorplan/editor/CatalogPane.tsx
+- #1204 | BUILD-043: Polish in model/compute.ts, floorplan/editor/StageProps.tsx
+- #1205 | BUILD-044: Polish in model/editor/PropsPane.tsx, floorplan/editor/ListPane.tsx
+- #1206 | BUILD-045: Polish in floorplan/commands.ts, model/editor/objectActions.ts
+- #1207 | BUILD-046: Polish in floorplan/editor/chrome.ts, model/roofplan.ts
+- #1208 | BUILD-047: Polish in model/commands.ts, floorplan/editor/objectActions.ts
+- #1209 | BUILD-048: Polish in floorplan/plan-model.ts, model/editor/chrome.ts
+- #1210 | DOCS-001: Polish in sheet/editor/SheetEditor.tsx, sheet/index.ts
+- #1211 | DOCS-002: Polish in sheet/editor/PropsPane.tsx, section/commands.ts
+- #1212 | DOCS-003: Polish in sheet/compute.ts, render/commands.ts
+- #1213 | DOCS-004: Polish in sheet/editor/drawings.ts, sheet/editor/chrome.ts
+- #1214 | DOCS-005: Polish in sheet/commands.ts, sheet/model.ts
+- #1215 | FILES-002: Polish in underlay/editor.tsx, survey/compute.ts
+- #1216 | FILES-003: Polish in survey/editor.tsx, underlay/compute.ts
+- #1217 | FILES-004: Polish in photos/editor.tsx, underlay/commands.ts
+- #1218 | FILES-005: Polish in documents/editor.tsx
+- #1219 | INST-001: Polish in lighting/compute.ts, lighting/model.ts
+- #1220 | INST-002: Polish in lighting/editor.tsx, plumbing/commands.ts
+- #1221 | INST-003: Polish in plumbing/compute.ts, plumbing/editor.tsx
+- #1222 | INST-004: Polish in lighting/commands.ts
+- #1223 | INT-001: Polish in furnishing/compute.ts, room/commands.ts
+- #1224 | INT-002: Polish in furnishing/editor.tsx, furnishing/elevation.tsx
+- #1225 | INT-003: Polish in cladding/editor.tsx, cladding/editor/chrome.ts
+- #1226 | INT-004: Polish in bathroom/editor.tsx, cladding/editor/views.tsx
+- #1227 | INT-005: Polish in kitchen/editor.tsx, bathroom/compute.ts
+- #1228 | INT-006: Polish in room/editor.tsx, cladding/compute.ts
+- #1229 | INT-007: Polish in kitchen/compute.ts, furnishing/commands.ts
+- #1230 | INT-008: Polish in cladding/commands.ts, cladding/editor/PropsPane.tsx
+- #1231 | DOCS-010: Section fields follow the chosen unit
+- #1232 | LAND-001: Polish in site/ui/PropsPane.tsx, site/ui/ListPane.tsx
+- #1233 | LAND-002: Polish in site/compute.ts, site/ui/balance.ts
+- #1234 | LAND-003: Polish in site/commands.ts, site/drawing.ts
+- #1235 | LAND-004: Polish in site/View3D.tsx, site/search.ts
+- #1236 | LAND-005: Polish in site/boundary.ts, site/land.ts
+- #1237 | LAND-006: Polish in site/model.ts, site/checks.ts
+- #1238 | LAND-007: Polish in site/ui/chrome.ts, site/split.ts
+- #1239 | PROD-001: Polish in library/editor/AddFrom.tsx, library/sources/fetchers.ts
+- #1240 | PROD-002: Polish in library/editor/ProductProps.tsx, library/sources/licence.ts
+- #1241 | PROD-003: Polish in library/sources/pageparse.ts, library/editor/chrome.ts
+- #1242 | PROD-004: Polish in library/editor/Editor.tsx, library/assemblies.ts
+- #1243 | PROD-005: Polish in library/commands.ts, library/compute.ts
+- #1244 | PROD-006: Polish in library/assemblies-editor.tsx, library/starter.ts
+- #1245 | PROD-007: Polish in library/model.ts, library/legacy.ts
+- #1246 | BUILD-049: Polish in floorplan/editor/EditorPanels.tsx, floorplan/editor/houseActions.ts
+- #1247 | BUILD-050: Polish in model/editor/ModelOverlays.tsx
+- #1248 | BUILD-051: Move the texts of floorplan/editor/Editor.tsx into a two-language file
+- #1249 | BUILD-052: Move the texts of model/editor/ModelEditor.tsx into a two-language file
+- #1250 | LAND-008: Move the texts of site/editor.tsx into a two-language file
+- #1251 | INT-009: Move a piece of furniture without dragging
+- #1252 | INT-010: Move a kitchen unit without dragging
+- #1253 | INT-011: Move the tile start point without dragging
+- #1254 | DOCS-006: Move a view on a sheet without dragging
+- #1255 | BUILD-053: Opening size fields behave like normal fields
+- #1256 | BUILD-054: The storey panel shows what a home designer needs first
+- #1257 | BUILD-055: The building model panel uses plain words first
+- #1258 | INT-012: Tile settings show the simple choices first
+- #1259 | BUILD-056: Guide a first room with a door and a window
+- #1260 | INT-013: Show keyboard focus on the finishes drawing
+- #1261 | LAND-009: Site map focus is visible and not covered
+- #1262 | LAND-010: Site property list is valid for screen readers
+- #1263 | LAND-012: Move selection and keys out of the plot editor
+- #1264 | FILES-006: Survey table has a correct structure
+- #1265 | DOCS-007: Sheet move buttons are named as they read
+- #1266 | BUILD-057: A room's 3D view opens cut open
+- #1267 | DOCS-009: Select several views on a sheet at once
+- #1268 | DOCS-008: Grid, copy, group and align for views on a sheet
+- #1269 | LAND-011: Grid, copy, group and align for objects on the plot
+- #1270 | INST-005: Place a scheme point into a room
+- #1271 | ANA-003: Keep the name typed for a schedule
+- #1272 | DOCS-011: PDF name carries the sheet set title
+- #1273 | LAND-013: One minimum setback for a boundary
+- #1274 | PROD-008: Say why "Add price" is disabled
+- #1275 | INT-014: Warn about two basins in one place
+- #1276 | ANA-004: Change the VAT of a single model line
+- #1277 | BUILD-061: "Room by size" uses the typed name
+- #1278 | BUILD-062: Escape leaves the current tool
+- #1279 | DOCS-012: Explain a refused sheet scale in plain words
+- #1280 | BUILD-063: Tell levels with the same name apart
+- #1281 | BUILD-064: Command search shows the real slab thickness
+- #1282 | DOCS-013: Say what is missing when a section is empty
+- #1283 | BUILD-065: Say why a wall cannot move along itself
 
 ## 10. Questions the input leaves open
 
@@ -593,24 +837,197 @@ All 360 open issues on 29 December 2026. Marks: bug; ? = waits for an owner deci
 
 ## 11. Limits of this review
 
-- Closed issues were read by title only. Acceptance criteria and evidence of open issues were not read, and long behaviour texts were cut.
-- The code was reviewed by folder and file headers, not line by line. Tests were not run and the live app was not opened.
-- Counts in section 4 come from issue titles and labels, not from checking the behaviour.
+- Closed issues were read by title only. Acceptance criteria and evidence of open issues were not read, and long behaviour texts were cut. The issues
+  added since 29 December are listed by their titles.
+- The code of every module was read. Generated data, fonts and fixtures were checked by script or header only, and tests were mostly run, not read line
+  by line. Style files were read in part.
+- Not covered by any reading: phone and tablet screens, accessibility, real map, parcel and shop services, real 3D models and renders, printing on
+  paper, a real Excel, and the end-to-end browser tests (not run locally).
+- The live page was not used for the reading. Only the repair scripts of some faults were run on it.
+- Counts in section 9 come from issue titles and labels, not from checking the behaviour.
 - Project chats and notes of earlier sessions were read in part; thread contents mostly not. The chat of the zohelo project could not be read.
+- Statements are not tagged one by one as observed, inferred or decided; each names its source or how it was found.
 - Personal data of the owner is left out on purpose, since the repository is public.
 
 ## 12. Findings from reading the code
 
-Added 29 December 2026, after the review above. Read at commit b5eb37d: the Installations and Building code. The other modules are not read yet, so step
-2.1 is only partly done. These faults were seen in the code and not reproduced in the running app. Nothing is repaired here; they are input for the
-specification.
+All code was read on 29 and 30 December 2026, the first parts at commit b5eb37d and the rest at b848d72. Between the two, app code changed only by
+the repair in pull request 1287. Each fault says how it was found: **read** (seen in the code, not reproduced), **script** (the
+functions or the runtime run without screens, on invented data) or **clicked** (in the app on the reading machine, on invented data). Faults are not
+repaired unless the line says so. The numbers are only names for later steps. Candidates, which were read but never run, are not listed here.
 
-- **Splitting a wall** does not move an opening placed from a room corner: it stays on the first piece even when it lies past the cut
-  (`floorplan.splitWall` in `app/src/types/floorplan/commands.impl.ts`).
-- **Deleting a wall** keeps annotations bound to its faces, which then point at a wall that no longer exists (`floorplan.deleteElements`, same file).
-- **A wide door is drawn as a garage door** in 3D: any door 2200 mm or wider becomes a solid panel, so a wide terrace door would too (`isGarageDoor` in
-  `app/src/types/model/scene3d.ts`).
+State of the repairs on 30 December 2026: F1 to F3 are merged (pull request 1287). The repairs of S1 and S2 (1289), W1 (1290), FI1 (1291), LA1 to LA5 (1292) and
+PD1 to PD3 (1293) are written and tested but **not merged, so these faults are still on the live page**: the checks on GitHub had not run.
 
-Repaired since, under the lifecycle rule that only faults that do harm are repaired while the product catches up (pull request 1287, merged 29 December
-2026): an unsaved rename or settings change was lost on reopening, an unsaved undo could wipe a save made in another tab, and a damaged backup could
-replace a good workspace.
+### Faults that remove saved work, or did
+
+- F1 (script; repaired, pull request 1287 merged): an unsaved rename or settings change was thrown away on reopening.
+- F2 (script; repaired, 1287): an unsaved undo past a saved version could wipe a save made in another tab.
+- F3 (script; repaired, 1287): a damaged backup could replace a good workspace.
+- S1 (script, clicked; repair in pull request 1289, not merged): "Don't save" also takes back a version the user saved with "Name this version".
+- S2 (script, clicked; repair in pull request 1289, not merged): the Undo offered after "Discard changes" does nothing.
+- W1 (clicked, script; repair in pull request 1290, not merged): opening a workspace file replaces another workspace of the same name without asking.
+- FI1 (clicked, script; repair in pull request 1291, not merged): uploading a file that is already in Documents wipes its versions, note, tags and kind.
+- LA1 (clicked; repair in pull request 1292, not merged): a second map file replaces the objects of the first.
+- LA2 (script; repair in pull request 1292, not merged): two KML plots with one name: the second replaces the first, even the own plot.
+- LA3 (script; repair in pull request 1292, not merged): after removing one of two map images, the next one replaces the other.
+- LA4 (script; repair in pull request 1292, not merged): fetching the neighbouring buildings again overwrites heights typed by hand.
+- LA5 (clicked; repair in pull request 1292, not merged): finding the own plot again turns it into a neighbour plot, and the distance checks disappear.
+- PD1 (clicked; repair in pull request 1293, not merged): importing a catalog file replaces the user's own entries that have the same hidden id.
+- PD2 (clicked, script; repair in pull request 1293, not merged): "Load the basic catalog" puts changed products back to the example.
+- PD3 (clicked; repair in pull request 1293, not merged): "Clear the catalog" empties everything without a question.
+- Left open in the repairs, for the specification: History cannot bring back an item that is gone; a second terrain file replaces the first.
+
+### Wrong money and wrong quantities
+
+- AL1 (script): the order list charges one thing several times (three rolls of wallpaper are charged as eleven).
+- AL2 (script): tiles, wallpaper and slats are counted differently on the order list, the estimate and the tile schedule.
+- AL3 (script): paint and decorative plaster from the catalog never get a price, so the total is too low.
+- AL4 (script): a second real line of one product is left out of the estimate.
+- AL5 (script): two Finishes items on one floor plan share their estimate lines.
+- AL6 (script): a catalog price that includes VAT gets VAT again.
+- AL7 (clicked): a price typed as "1,200" is saved as 1.20, and "1,200.00" is thrown away, without a word.
+- I1 (script): "Tiles below, paint above" still orders tiles for the whole wall and no paint.
+- I2 (script): changing a finish from tiles to paint keeps the tile product and orders it in litres.
+- I3 (script): one paint in two colours becomes one order line under the first colour.
+- I4 (script): overlapping tile bands are counted twice, without a remark.
+- I18 (script): the furniture total and the order list disagree.
+- I19 (script): a catalog product with several prices is counted at the oldest one.
+- K5 (script): skirting for the whole house is not the sum of the rooms.
+- K6 (script): the total of an average, minimum or maximum split by group is the sum of the groups.
+- K21 (script): many paint cans (about 900 m² of one paint) freeze the calculation for about a minute.
+- K22 (script): too few carpet and wallpaper are counted, without a message.
+- W8 (script): two cost estimates for one house are added together on Construction stages.
+
+### Wrong checks and measurements
+
+- K1 (script): building rules skip a bedroom whose name also says wardrobe or storage.
+- K2 (script): an L-shaped stair has no landing.
+- K3 (script): attic areas are wrong when the room and the roof plane are both non-convex.
+- K4 (script): an exterior door on any storey can be judged as the entrance door.
+- K7 (script): plasterboard gets the thermal conductivity of plaster.
+- K9 (script): a house around a courtyard gets a filled outline, so slab and footprint include the courtyard.
+- K11 (script): in an L-shaped room one wall view unfolds over the floor.
+- K13 (script): a gable wall counts as its full rectangle; a finish zone with its own outline keeps the openings.
+- LA6 (script): several own plots are not treated as one.
+- LA7 (script): the green area counts overlaps and whole lawns, or nothing.
+- LA8 (script, clicked): the ground floor level can stay at 100 m above sea level, so the house lies far under the ground.
+- LA9 (script): two buildings on one floor plan get one outline round both.
+- LA10 (script): a hole in a plot is ignored.
+- LA11 (read): shadows leave out the roof.
+- FI2 (clicked): a picture used as an underlay from Documents is squeezed into a square.
+- FI3 (script): setting the scale again moves the drawing under walls already traced.
+- FI5 (script): the survey says that opposite walls differ until an L-shaped room is measured completely.
+- FI10 (read): the phone measures only one storey.
+- FI11 (script): a wall corrected on the phone keeps the wrong value too.
+
+### Things that do not work, or fail without a word
+
+- B1 (read): splitting a wall leaves an opening placed from a corner on the first piece, also when it lies past the cut (`floorplan.splitWall`).
+- B2 (read): deleting a wall keeps annotations bound to its faces (`floorplan.deleteElements`).
+- B3 (read): any door 2200 mm or wider is drawn as a garage door in 3D (`isGarageDoor`).
+- F4 (script): a new workspace with the name of a deleted one shows the deleted one's history.
+- F5 (script): History reads only the last 200 saves of all workspaces, so an older history shows empty. The data stays.
+- S3 (script): "Don't save" on one item also takes back changes made to other items during the edit. What is right is for the specification.
+- S4 (script): a description cannot be emptied.
+- S5 (script): a room built from a finished-room inspiration can never join the house.
+- S6 and I10 (script): rooms of two storeys are mixed up or missing in wall views, furniture, room sheets and other interior views, because rooms are
+  compared by their short name.
+- S7 (script): describing a room in words adds what was refused, misses a word with a Polish letter, and can put furniture in front of the door.
+- S8 (script): a door and a window on one wall are both placed in the middle.
+- S9 (script): editing a room as text rounds all sizes to whole centimetres.
+- S10 (script): repeated messages are not merged while an editor is open.
+- W2 (script): a saved workflow with more than 30 items loses the extra ones at the next workflow edit.
+- W3 (script): deleting a task of a saved workflow hides the whole workflow.
+- W4 (script): a long name, a long description or more than 60 tasks hide the whole workflow.
+- W5 (script): creating an item on a saved connections canvas drops its task assignment.
+- W6 (script): the Next step and the design stages ignore errors in the land items.
+- W7 (script): a second floor plan made with "Use in a new item" is again the ground floor.
+- I5 (script): "Create the bathroom set" fails when furniture is already connected.
+- I6 (script): after one part of the set is deleted the bathroom still counts it as present.
+- I7 (script): choosing another skirting product resets its height.
+- I8 (script): tiles put on a former laminate floor keep a joint of 0 mm.
+- I9 (script): the room sheet does not open once a paint has a colour.
+- I11 (script): furniture whose wall or room is gone disappears without a remark and is still ordered.
+- I12 (script): furniture in front of a door that opens the other way, or across a window, is not reported.
+- I13 (script): a turned item stays turned when dragged to a wall.
+- I14 (script): replacing a real product by a generic item keeps the old product and size.
+- I15 (script): "Furnish this room" stores only the wall's label, so furniture can jump to another wall.
+- I16 (script): kitchen units in the swing of a door get no remark.
+- I17 (script): overlapping wall units in a corner get no remark.
+- I20 (script): "Room sheets for all rooms" can make a second sheet for one room.
+- I21 (script): the plan of an L-shaped room draws dimensions and labels wrongly; wall lamps count as ceiling lights.
+- FI4 (script): a photo pinned upstairs can move to the ground floor.
+- FI6 (script): a new version of a file does not reach the items that use it, and Survey says it was deleted.
+- FI7 (script): different photos with one file name become versions of one file.
+- FI8 (script): some survey fields cannot be emptied, and a room name with a space is refused without saying why.
+- FI9 (script): more than 200 photos at once are all refused, after they were stored.
+- FI12 (read): a file marked as a cost quote is connected to Costs, which never reads it.
+- K8 (script): a door the user named by its size is shown with another size.
+- K10 (script): number fields show one decimal only.
+- K12 (script): tiler pages can draw past the edge of the sheet.
+- K14 (script): replacing a service point deletes it first, so it is lost when the new one cannot be placed (undo restores it).
+- K15 (script): "2,650" typed in millimetres is read as 2.7 mm.
+- K16 (script): letters outside the Latin alphabet print as "?" in PDF.
+- K17 (script): a parcel of several polygons keeps only the first, without a message.
+- K18 (script): a map building whose outline comes in several pieces gets a wrong outline.
+- K19 (script): some GML shapes are not found or come out wrong.
+- K20 (script): a kind of TIFF height file gives wrong heights.
+- K23 (script): placeholder text is given out as an IFC code.
+- K24 (script): classification codes stop at the floor plan.
+- LA12 (script): with two plots, a lawn drawn in the second goes to the first one's garden.
+- LA14 (read): a map layer that is refused is not named.
+- DO1 (clicked): "Arrange one per sheet" gives sheets wrong titles and drops a second copy of a drawing.
+- DO2 (clicked): "Millimetres" changes the words only; the numbers stay centimetres.
+- DO3 (clicked): windows and doors of side walls appear on elevations as strips.
+- DO4 (script): with a basement the footings are drawn at the wrong depth.
+- DO5 (script): stairs are never drawn in a section.
+- DO6 (script): with two Finishes items the tiler sheets use the wrong option and the wrong order quantity.
+- DO7 (clicked): a schedule on a sheet cannot be selected, moved or removed.
+- DO8 (script): a drawing can be laid over a long schedule.
+- DO9 (script): a drawing or schedule whose source is gone is not reported.
+- DO10 (clicked): changes to sheets after a revision are not noticed.
+- DO11 (read): the issued PDF cannot be opened again.
+- DO12 (script): a house with partition walls only has no section.
+- DO13 (script): pictures cannot be put on a sheet.
+- DO14 (read): a render does not notice that the house changed.
+- AL9 (read): a layout variant of a schedule cannot be emptied again.
+- AL10 (read): two calculated columns with similar names replace each other.
+- AL11 (read): a schedule of finishes reads one Finishes item only and does not say so.
+- AL12 (read): of an own line in the estimate only price and VAT can be changed.
+- PD4 (read): a new product can get the id of a removed one, so furniture shows the new one.
+- PD5 (read): a wall type, material or opening type can be removed while the plan uses it.
+- PD6 (script): the two wall types of the basic catalog have no U-value.
+- PD7 (read): an uploaded model that stands on its side stays so.
+- PD8 (read): typing only a tile's width makes it square; changing the pieces per pack keeps the old area.
+- PD9 (read): the price form does not ask whether the price includes VAT.
+- NM1 (read): the script that makes the private house link still points to the old address.
+- NM2 (read): the table of item types in `app/src/types/README.md` is out of date.
+- NM3 (read): no unit test sees what happens before the command code has loaded.
+- NM4 (read): the build check for house data looks at file names only.
+
+### Languages and files for spreadsheets
+
+- AL13 (script), LA13 (clicked, script), PD10 (clicked) and the same in Building, Installations, Interior, Workspace, Shell and Platform (read):
+  Polish and English are mixed. Many messages, labels and drawing texts exist in one language only, whatever the interface language.
+- AL8 (read): the CSV files do not open well in a Polish Excel, and the CSV of a schedule leaves out totals and groups.
+
+### Against a decision already made
+
+- The room description and the render picture can use an AI key that the user types in and the browser keeps (read). The decision in section 6 says that
+  a person's own AI keys are not used.
+
+### Requirements marked built, for the specification
+
+These stay unchanged in this step. The specification corrects them.
+
+- Not true, or only partly true: SH-004 (no visible labels in the compact sidebar), SH-027 (56 known accessibility faults are let pass), PF-011 (only the
+  floor plan carries classification codes), LD-007 (the house follows the plan's north arrow, not the plot), LD-072 (there is no GeoJSON export),
+  PR-005 (the model conversion is not used), PR-013 (two wall types and one slab type, no U-values). PR-007 is true as written, but it describes PD1.
+- Built with a fault: PF-009, PF-015, PF-018; SH-005, SH-013, SH-014, SH-017, SH-022, SH-044; IR-013, IR-015, IR-017, IR-028, IR-029, IR-032, IR-035,
+  IR-043, IR-045, IR-047, IR-050, IR-051, IR-060, IR-062, IR-063; WS-007, WS-021, WS-022, WS-025, WS-026, WS-027, WS-043, WS-044; FL-001, FL-002,
+  FL-004, FL-006, FL-007, FL-008, FL-010; DC-001, DC-002, DC-009, DC-010, DC-013, DC-016, DC-017, DC-019, DC-024; LD-012, LD-017, LD-023, LD-026,
+  LD-032, LD-065, LD-070, LD-071; AN-021, AN-022, AN-030, AN-036.
+- Not judged: SH-011, SH-029, SH-038; IR-001 to IR-006, IR-009, IR-019, IR-022, IR-023, IR-055 (IR-041 was judged supported in the last portion);
+  WS-002, WS-034, WS-036, WS-037, WS-040, WS-042; FL-009; DC-018; LD-036, LD-039, LD-049, LD-064; PF-017 and PF-046 (from workflow files only);
+  PR-020 (PR-014 to PR-018 were judged without real websites). The requirements of Building were not judged one by one.
