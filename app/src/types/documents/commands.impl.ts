@@ -1,7 +1,7 @@
 // Documents commands – bodies (update) of the commands in commands.ts (the catalogue). A lazy chunk (boot budget): the
 // editor imports it statically, the runtime loads it right after a workspace opens.
 import { body } from '../../sdk';
-import { sameName, type FileEntry } from './model';
+import { sameContent, sameName, type FileEntry } from './model';
 import { asVersion, bodies, drop, edit, files, need, put } from './commands';
 import type * as C from './commands';
 
@@ -9,15 +9,13 @@ type P<K extends keyof typeof C> = (typeof C)[K] extends { apply: (c: never, p: 
 
 const impl = {
   'documents.addFiles': body<P<'addFiles'>>({ update: (ctx, parts, p) => {
-    let list = [...files(parts)];
+    const list = [...files(parts)];
     for (const raw of p.files) {
       const inc: FileEntry = { ...raw, added: raw.added ?? ctx.at.slice(0, 10) };
-      const samePath = list.findIndex(f => f.path === inc.path);
-      if (samePath >= 0) { list = [...list.slice(0, samePath), ...list.slice(samePath + 1), inc]; continue; }
+      if (list.some(f => sameContent(f, inc))) continue;   // already there: its versions, note, tags and kind stay
       const i = list.findIndex(f => sameName(f.name, inc.name));
       if (i < 0) { list.push(inc); continue; }
       const cur = list[i];
-      if (cur.sha256 === inc.sha256) continue;
       const history = [asVersion(cur), ...(cur.history ?? [])];
       const next: FileEntry = {
         ...drop(inc, 'history'), history,

@@ -11,8 +11,8 @@ export const edit = (parts: Readonly<Parts>, path: string, fn: (f: FileEntry) =>
 export const drop = <T extends object>(o: T, ...keys: (keyof T)[]): T => { const c = { ...o }; for (const k of keys) delete c[k]; return c; };
 export const asVersion = (f: FileEntry): FileVersion => ({ path: f.path, name: f.name, mime: f.mime, size: f.size, sha256: f.sha256, ...(f.added ? { added: f.added } : {}), ...(f.pages ? { pages: f.pages } : {}), ...(f.note ? { note: f.note } : {}) });
 
-/** Upload: a file with the same path replaces it; with the same NAME it stacks a new version on top (E12-F01-S03);
- *  re-uploading identical bytes (same sha256) changes nothing. Tags, kind and status stay with the stack. */
+/** Upload: a file whose content is already there (the current version of any entry, whatever its name) changes nothing;
+ *  a file with the same NAME stacks a new version on top (E12-F01-S03). Tags, kind and status stay with the stack. */
 export const addFiles = defineCommand<{ files: FileEntry[] }>({
   type: 'documents.addFiles',
   schema: z.object({ files: z.array(FileEntry).min(1) }),
