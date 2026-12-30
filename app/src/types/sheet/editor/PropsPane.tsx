@@ -150,8 +150,8 @@ function SheetOwnProps(p: SheetPropsInput & { sheet: SheetPart }) {
     </section>
     <SetProps {...p} />
     <div className="sh2-acts sh2-acts--foot">
-      <Button size="sm" disabled={readOnly} onClick={() => p.moveSheet(-1)} aria-label={`Move sheet ${sheetNo(sheet.id)} up`}>Move up</Button>
-      <Button size="sm" disabled={readOnly} onClick={() => p.moveSheet(1)} aria-label={`Move sheet ${sheetNo(sheet.id)} down`}>Move down</Button>
+      <Button size="sm" disabled={readOnly} onClick={() => p.moveSheet(-1)} aria-label={`Move up · sheet ${sheetNo(sheet.id)}`}>Move up</Button>
+      <Button size="sm" disabled={readOnly} onClick={() => p.moveSheet(1)} aria-label={`Move down · sheet ${sheetNo(sheet.id)}`}>Move down</Button>
       <Button size="sm" variant="danger" disabled={readOnly} onClick={p.deleteSheet}>Delete sheet</Button>
     </div>
   </>;
