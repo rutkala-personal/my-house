@@ -44,6 +44,9 @@ export const ICON = 'M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6';
 
 /** Stack key: same file name (case-insensitive, trimmed) = same file. */
 export const sameName = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
+/** The same content as the current version of `f`. The store path is the fingerprint of the content, so for an uploaded
+ *  file both tests agree; entries of older projects may have another path. */
+export const sameContent = (f: Pick<FileEntry, 'path' | 'sha256'>, inc: Pick<FileEntry, 'path' | 'sha256'>) => f.path === inc.path || f.sha256 === inc.sha256;
 export const versionCount = (f: FileEntry) => 1 + (f.history?.length ?? 0);
 
 /** FileSet@1 payload (+1.1 fields). */

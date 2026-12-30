@@ -16,7 +16,7 @@ import type { EditorProps, Json, Urn } from '../../sdk';
 import { frameOf, hostExtras, readPart, useEditorChrome } from '../../sdk';
 import type { ChromeCommand } from '../../sdk/chrome';
 import { Button, FieldList, Input, ListRows, PropsSection, Select, StateView, TextArea, detailsText } from '../../sdk/ui/kit';
-import { FILES, ICON, KINDS, versionCount, type FileEntry, type FilesPart, type Kind } from './model';
+import { FILES, ICON, KINDS, sameContent, versionCount, type FileEntry, type FilesPart, type Kind } from './model';
 import { KIND_LABEL } from './labels';
 import { isImage, isPdf } from './compute';
 import { onFiles, takeFiles } from '../../sdk/pendingFiles';
@@ -44,6 +44,7 @@ export default function DocumentsEditor(props: EditorProps) {
   const transact = props.transact as Transact | undefined;
   const ro = !!frame?.readOnly;
   const part = readPart<FilesPart>(component.parts, FILES);
+  const latest = useRef(part); latest.current = part;          // an upload takes a while: compare with the list as it is then
   const { workspace, id } = component.component;
   const urnOf = (path: string) => `${workspace}/${id}#${path}` as Urn;
   const fromSel = (sel: readonly string[]) => sel.map(u => u.slice(u.indexOf('#') + 1)).find(p => part.files.some(f => f.path === p));
@@ -72,17 +73,22 @@ export default function DocumentsEditor(props: EditorProps) {
     if (!list.length || !host.stageFile || ro) return;
     setBusy(true); setErr(null);
     const warnings: string[] = [], refused: string[] = [], failed: string[] = [];
-    const files: FileEntry[] = [];
+    const files: FileEntry[] = [], present: { name: string; entry: FileEntry }[] = [];
+    let lead: FileEntry | null = null;                             // the first file of the upload, new or already there
     let first: { path: string; kind: Kind; uses: UseAs[] } | null = null, cleaned = 0;
     try {
-      const { prepareForStaging } = await import('./upload');
+      const { prepareForStaging, uploadMessage } = await import('./upload');
       for (const original of list) {
         try {
-          let file: File;                                          // images are stored without camera location
-          try { const r = await prepareForStaging(original); file = r.file; if (r.cleaned) cleaned++; }
+          let file: File, clean = false;                           // images are stored without camera location
+          try { const r = await prepareForStaging(original); file = r.file; clean = r.cleaned; }
           catch { refused.push(original.name); continue; }
           const bytes = await file.arrayBuffer();
           const staged = await host.stageFile(file);
+          const sha256 = staged.sha256.replace(/^sha256:/, '') || await sha256Hex(bytes);
+          const there = [...latest.current.files, ...files].find(f => sameContent(f, { path: staged.path, sha256 }));
+          if (there) { present.push({ name: file.name, entry: there }); lead ??= there; continue; }
+          if (clean) cleaned++;
           const pdf = isPdf({ mime: file.type, name: file.name });
           let pages: FileEntry['pages'] = [];
           if (pdf) {
@@ -92,18 +98,19 @@ export default function DocumentsEditor(props: EditorProps) {
           const s = suggest({ name: file.name, mime: file.type }, new Uint8Array(bytes.slice(0, 2048)));
           const prev = part.files.find(f => f.name.trim().toLowerCase() === file.name.trim().toLowerCase());
           files.push({ path: staged.path, name: file.name, mime: file.type || 'application/octet-stream', size: staged.size,
-            sha256: staged.sha256.replace(/^sha256:/, '') || await sha256Hex(bytes), ...(pages?.length ? { pages } : {}), ...(prev?.kind ? {} : { kind: s.kind }) });
+            sha256, ...(pages?.length ? { pages } : {}), ...(prev?.kind ? {} : { kind: s.kind }) });
           if (prev && pdf && prev.pages?.length && pages?.length && prev.pages.length !== pages.length) warnings.push(`“${file.name}”: the new version has ${pages.length} pages (the previous one had ${prev.pages.length}).`);
+          lead ??= files[files.length - 1];
           if (!first) first = { path: staged.path, kind: s.kind, uses: s.uses };
         } catch { failed.push(original.name); }
       }
-      if (files.length) {
-        dispatch('documents.addFiles', { files } as never);
-        report(`${files.length === 1 ? `“${files[0].name}” uploaded` : `${files.length} files uploaded`}${cleaned ? ' (camera location removed from photos)' : ''}.${warnings.length ? ' ' + warnings.join(' ') : ''}`);
-        if (first) { choose(first.path); if (first.uses.length) setAsked(first); }
+      if (files.length) dispatch('documents.addFiles', { files, keep: true } as never);
+      if (lead) {
+        const said = uploadMessage(files.map(f => f.name), present.map(p => ({ name: p.name, entry: p.entry.name })), { cleaned: cleaned > 0, warnings });
+        if (files.length) report(said); else frame?.report?.(said);   // nothing changed: no Undo
+        if (first) { choose(first.path); if (first.uses.length) setAsked(first); } else choose(lead.path);
         // Home "I have a plan": the chosen file goes straight to the project's PDF underlay (acceptance-5 A)
-        const lead = files[0];
-        if (then === 'underlay' && lead && (isPdf(lead) || isImage(lead))) useAs(lead, 'underlay');
+        if (then === 'underlay' && (isPdf(lead) || isImage(lead))) useAs(lead, 'underlay');
       }
       const msgs = [
         ...(refused.length ? [`${refused.map(n => `“${n}”`).join(', ')} could not be read as ${refused.length === 1 ? 'an image' : 'images'}, so ${refused.length === 1 ? 'it was' : 'they were'} not added (a photo is never stored with its location). Choose a JPEG or PNG.`] : []),
