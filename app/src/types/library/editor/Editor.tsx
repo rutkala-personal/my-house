@@ -6,10 +6,12 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import type { EditorProps, Json } from '../../../sdk';
 import { frameOf, hostExtras, inputPayloads, readPart, useEditorChrome } from '../../../sdk';
-import { Button, Checkbox, ListRows, SearchBox, Select, StateView } from '../../../sdk/ui/kit';
+import { Button, Checkbox, Dialog, ListRows, SearchBox, Select, StateView } from '../../../sdk/ui/kit';
 import { CATEGORIES, LIBRARY, LibraryPart, latestPrice, slug, uniqueId, type Collection, type Product } from '../model';
 import { pricePerM2 } from '../labels';
 import { filterProducts, usedIn, type ProductFilter } from '../usage';
+import { clearFacts, importMessage, planImport, planMissing, type Incoming } from '../incoming';
+import { starterLibrary } from '../starter';
 import { AssembliesSection } from '../assemblies-editor';
 import { buildLibraryChrome, SECTION_LABEL, SECTIONS } from './chrome';
 import { CatalogFacts, ProductProps, categoryLabel } from './ProductProps';
@@ -40,6 +42,7 @@ export default function LibraryEditor(props: EditorProps) {
   const [price, setPrice] = useState<PriceFilter>('');
   const [asm, setAsm] = useState<string | undefined>();
   const [adding, setAdding] = useState(false);
+  const [clearing, setClearing] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
   const grid = useRef<HTMLDivElement>(null);
   const selId = selection.map(u => u.split('#').pop()!).find(id => lib.products.some(p => p.id === id));
@@ -71,14 +74,22 @@ export default function LibraryEditor(props: EditorProps) {
   };
   useEffect(() => frame?.onReveal?.(urns => reveal.current(urns)), [frame]);
 
+  // entries that are already here are never replaced (../incoming.ts); the newest catalog counts, reading a file takes a moment
+  const latest = useRef(lib);
+  latest.current = lib;
+  const bringIn = (plan: Incoming, from: string, label: string) => {
+    if (ro) return;
+    if (plan.added) run('library.import', { library: plan.library, mode: 'merge' }, label);
+    report(importMessage(plan, from), plan.added > 0);
+  };
+  const loadStarter = () => bringIn(planMissing(latest.current, starterLibrary()), 'the basic catalog', 'Load the basic catalog');
   const importFile = async (f: File) => {
     try {
       const text = await f.text();
       const data: unknown = /\.ya?ml$/i.test(f.name) ? (await import('js-yaml')).load(text) : JSON.parse(text);
       const parsed = LibraryPart.safeParse((data as { library?: unknown })?.library ?? data);
       if (!parsed.success) throw new Error(parsed.error.issues.slice(0, 2).map(i => `${i.path.join('.')}: ${i.message}`).join('; '));
-      run('library.import', { library: parsed.data, mode: 'merge' }, `Import ${f.name}`);
-      report(`Imported ${parsed.data.products.length} products from ${f.name}`);
+      bringIn(planImport(latest.current, parsed.data), f.name, `Import ${f.name}`);
     } catch (e) { fail(`${f.name} is not a catalog file. ${(e as Error).message}`); }
   };
   const addProduct = () => {
@@ -92,8 +103,7 @@ export default function LibraryEditor(props: EditorProps) {
   };
   const loadSample = async () => {
     const { DEMO_LIBRARY } = await import('../fixtures');
-    run('library.import', { library: DEMO_LIBRARY, mode: 'merge' }, 'Load sample products');
-    report('Sample products added');
+    bringIn(planMissing(latest.current, DEMO_LIBRARY), 'the sample products', 'Load sample products');
   };
 
   const suppliers = [...new Set(lib.products.flatMap(p => [p.supplier, p.manufacturer]).filter(Boolean) as string[])].sort();
@@ -114,9 +124,9 @@ export default function LibraryEditor(props: EditorProps) {
         download(`${slug(component.component.name)}.catalog.json`, JSON.stringify({ library: { ...lib, products } }, null, 2));
         report(withheld ? `Catalog exported. ${withheld} ${withheld === 1 ? 'file was' : 'files were'} left out: their licence does not allow sharing.` : 'Catalog exported', false);
       })(),
-      loadStarter: () => { run('library.loadStarter', {}, 'Load the basic catalog'); report('Basic catalog loaded'); },
+      loadStarter,
       loadSample: () => void loadSample(),
-      clear: () => { run('library.clear', {}, 'Clear the catalog'); report('Catalog cleared'); },
+      clear: () => setClearing(true),
       setSection,
     },
     {
@@ -157,13 +167,16 @@ export default function LibraryEditor(props: EditorProps) {
     importMany={(ps, label) => run('library.import', { library: { products: ps }, mode: 'merge' }, label)}
     notify={(t, tone) => (tone === 'danger' ? fail(t) : report(t))} /></Suspense>;
 
-  if (section !== 'products') return <div className="lib lib--section" data-canvas-focus tabIndex={-1} aria-label={SECTION_LABEL[section]}>{fileBox}{addDialog}
+  const clearDialog = clearing && !ro && <ClearDialog facts={clearFacts(project, libId, lib)} onClose={() => setClearing(false)}
+    onClear={() => { setClearing(false); run('library.clear', {}, 'Clear the catalog'); report('Catalog cleared'); }} />;
+
+  if (section !== 'products') return <div className="lib lib--section" data-canvas-focus tabIndex={-1} aria-label={SECTION_LABEL[section]}>{fileBox}{addDialog}{clearDialog}
     {section === 'assemblies'
       ? <AssembliesSection lib={lib} ro={ro} apply={applyCmds} selected={asm ?? lib.assemblies[0]?.id} onSelect={setAsm} />
       : <Section section={section} lib={lib} run={run} ro={ro} />}
   </div>;
 
-  return <div className="lib">{fileBox}{addDialog}
+  return <div className="lib">{fileBox}{addDialog}{clearDialog}
     <div className="lib-bar" role="search" aria-label="Filter the catalog">
       <div className="lib-search"><SearchBox label="Search the catalog" placeholder="Name, code, collection…" value={filter.text ?? ''} onChange={v => setFilter({ ...filter, text: v || undefined })} /></div>
       <Select label="Category" value={filter.category ?? ''} placeholder="All categories" onChange={v => setFilter({ ...filter, category: v || undefined })} options={CATEGORIES.map(c => ({ value: c, label: categoryLabel(c) }))} />
@@ -176,13 +189,26 @@ export default function LibraryEditor(props: EditorProps) {
       {shown.map(p => <ProductCard key={p.id} p={p} on={current?.id === p.id} used={uses.get(p.id)?.length ?? 0} blobUrl={blobUrl} onPick={() => { pick(p.id); frame?.openPane?.('props'); }} />)}
     </div>
       : !lib.products.length ? <StateView kind="empty" text="The catalog is empty. Load the basic catalog (tiles, paints, boards, fittings, doors and windows), import a catalog file, or add your own product."
-        primary={ro ? undefined : { label: 'Load the basic catalog', onClick: () => { run('library.loadStarter', {}, 'Load the basic catalog'); report('Basic catalog loaded'); }, testId: 'lib-load-starter' }}
+        primary={ro ? undefined : { label: 'Load the basic catalog', onClick: loadStarter, testId: 'lib-load-starter' }}
         secondary={ro ? undefined : { label: 'Add from a source…', onClick: () => setAdding(true) }} />
       : <div className="ds-state ds-state--empty ds-state--compact">
         <p className="ds-state__text">{filter.text ? `Nothing matches “${filter.text}”.` : 'No product matches these filters.'}</p>
         {filtered && <Button size="sm" onClick={() => { setFilter({}); setPrice(''); }}>Clear filters</Button>}
       </div>}
   </div>;
+}
+
+function ClearDialog({ facts, onClose, onClear }: { facts: { total: number; used: string[] }; onClose(): void; onClear(): void }) {
+  const { total, used } = facts, more = used.length - 5;
+  return <Dialog open onClose={onClose} title="Clear the catalog?" footer={<>
+    <Button variant="danger" onClick={onClear} data-testid="lib-clear-confirm">Clear the catalog</Button>
+    <Button variant="ghost" onClick={onClose} data-testid="lib-clear-cancel">Keep it</Button>
+  </>}>
+    <p data-testid="lib-clear-facts">{total === 1 ? 'The only entry' : `All ${total} entries`} will be removed: products, materials, wall and opening types, and templates.</p>
+    <p data-testid="lib-clear-used">{used.length
+      ? `${used.length} of them ${used.length === 1 ? 'is' : 'are'} used in this project: ${used.slice(0, 5).join(', ')}${more > 0 ? ` and ${more} more` : ''}. Items that use ${used.length === 1 ? 'it will no longer show its name, size and price' : 'them will no longer show their names, sizes and prices'}.`
+      : 'None of them is used in this project.'}</p>
+  </Dialog>;
 }
 
 function ProductCard({ p, on, used, blobUrl, onPick }: { p: Product; on: boolean; used: number; blobUrl(path: string): string; onPick(): void }) {

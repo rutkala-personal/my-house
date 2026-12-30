@@ -32,7 +32,8 @@
 //                  → "Undo this change everywhere" removes the room (ux-v2 S5, E09-F02-S01/S02).
 //   catalog-browse (ux-v2 S6e) rail Catalog (already holding the basic catalog) → search "tile" → a product's properties and
 //                  "Used in this project" → Add product → Finishes uses the catalog → the product laid from the Finishes
-//                  Catalog pane → the Catalog lists the product as used in Finishes.
+//                  Catalog pane → the Catalog lists the product as used in Finishes → a file with the same id, "Load the
+//                  basic catalog" and "Clear the catalog" leave the own products there.
 //   shell-nav      ux-v2 S1b: Home → Projects (rail) → project → part via the rail → switch part via the breadcrumb →
 //                  Ctrl K "floor plan" → Enter; never more than one transient message on screen.
 //   sheet-export   (ux-v2 S4c) a plan + a section → New part "Sheets for print" → the drawings are ready to place
@@ -1007,6 +1008,39 @@ const FLOWS = {
     await page.waitForSelector(`[data-testid="cat-used-${fin}"]`, { timeout: 5000 }).catch(async () => {
       throw new Error(`the product laid in Finishes is not listed as used: ${await page.$eval('[data-testid="cat-used"]', e => e.textContent).catch(() => '?')}`);
     });
+    // nothing of the user's disappears: a catalog file that uses the own product's id, loading the basic catalog over a
+    // changed product, and "Clear the catalog", which asks first and says what is in use
+    await page.goto(`${base}#/w/${encodeURIComponent(ws)}/c/catalog`, { waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('[data-testid="lib-card-test-tile-30-60"]', { timeout: 15000 });
+    const catalogNow = () => page.$$eval('.lib-card b', els => els.map(e => e.textContent));
+    const bringFile = async (name, products) => {
+      const path = `/tmp/e2e-${name}-${Date.now()}.json`;
+      writeFileSync(path, JSON.stringify({ library: { products } }));
+      await (await page.$('.lib input[type="file"][accept*=".yaml"]')).uploadFile(path);
+      await sleep(1000);
+    };
+    const moreTools = async label => {
+      const open = await page.evaluate(() => { const b = [...document.querySelectorAll('button[aria-haspopup="menu"]')].find(x => /More tools/.test(x.textContent + (x.getAttribute('aria-label') ?? ''))); b?.click(); return !!b; });
+      if (!open) throw new Error('the Catalog has no "More tools" menu');
+      await sleep(300);
+      const hit = await page.evaluate(l => { const b = [...document.querySelectorAll('[role="menuitem"]')].find(x => x.textContent.trim() === l); b?.click(); return !!b; }, label);
+      if (!hit) throw new Error(`More tools has no "${label}"`);
+      await sleep(700);
+    };
+    await bringFile('clash', [{ id: 'test-tile-30-60', name: 'Mirror from a file', category: 'other' }]);
+    let names = await catalogNow();
+    if (!names.includes('Test tile 30×60') || !names.includes('Mirror from a file')) throw new Error(`importing a catalog file replaced the own product: ${names.join(' | ')}`);
+    await page.click('[data-testid="lib-card-plytka-60x60-szara"]');
+    await page.waitForSelector('[data-lib-focus="name"]', { timeout: 5000 });
+    await page.click('[data-lib-focus="name"]', { clickCount: 3 }); await page.keyboard.type('Own floor tile'); await page.keyboard.press('Enter'); await sleep(500);
+    await moreTools('Load the basic catalog');
+    names = await catalogNow();
+    if (!names.includes('Own floor tile')) throw new Error('loading the basic catalog reset a changed product');
+    await moreTools('Clear the catalog');
+    const question = await page.$eval('[data-testid="lib-clear-used"]', e => e.textContent).catch(() => { throw new Error('"Clear the catalog" did not ask first'); });
+    if (!/^1 of them is used in this project: Test tile 30×60\./.test(question)) throw new Error(`"Clear the catalog" does not say what is in use: ${question}`);
+    await page.click('[data-testid="lib-clear-cancel"]'); await sleep(300);
+    if ((await catalogNow()).length !== names.length) throw new Error('"Keep it" did not keep the catalog');
     return { ws, finishes: fin, total, tiles: tiles.length, picked };
   },
 
