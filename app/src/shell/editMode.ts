@@ -44,7 +44,8 @@ export const editMode = {
     session = { ws, id, entry: new Set(undoIds) };
     emit();
   },
-  /** After a Save inside the session: Don't save reverts only what came after it. */
+  /** After ANY save inside the session (Save, a named version): Don't save reverts only what came after it. Pass the
+   *  changesets the saved version contains, not today's undo list: an edit made while the save ran is not saved. */
   rebase(undoIds: readonly string[]) {
     if (!session) return;
     session = { ...session, entry: new Set(undoIds) };
@@ -71,6 +72,13 @@ export function hasUnsaved(rt: Pick<ProjectRuntime, 'getSnapshot'>): boolean {
   if (!session || automation) return false;
   const sn = rt.getSnapshot(), entry = session.entry;
   return sn.dirty && (sn.undo.some(c => !entry.has(c.id)) || sn.redo.some(c => entry.has(c.id)));
+}
+
+/** Every save the user asks for (Save, a named version) goes through here, so the session's starting point follows it. */
+export async function saveSession<R extends { version: string; changesets?: string[] }>(rt: Pick<ProjectRuntime, 'getSnapshot'>, run: () => Promise<R>): Promise<R> {
+  const saved = await run();
+  editMode.rebase(saved.changesets ?? rt.getSnapshot().undo.map(c => c.id));   // the demo's runtime does not name them
+  return saved;
 }
 
 /** Don't save: put the workspace back where the session began. Returns true when it was done step by step (undo

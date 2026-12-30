@@ -15,6 +15,8 @@ export const LEGACY = {
   // top bar
   'save.discard': ['Odrzuć zmiany', 'Discard changes'],
   'save.discarded': ['Odrzucono niezapisane zmiany', 'Unsaved changes discarded'],
+  'save.discardUndone': ['Przywrócono niezapisane zmiany', 'Unsaved changes are back'],
+  'save.discardKept': ['Nie można już przywrócić odrzuconych zmian: projekt zmieniono lub zapisano później. Nic nie zmieniono.', 'The discarded changes can no longer be brought back: the workspace was changed or saved since. Nothing was changed.'],
 
   // palette
   'pal.components': ['Składniki', 'Components'],
