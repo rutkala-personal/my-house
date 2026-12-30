@@ -73,7 +73,11 @@
 //                  (Alt F10), status hint, F6 region cycling, Ctrl . pane toggle, Basic|Pro survives a reload; the
 //                  floor plan's v2 chrome (Draw tab, rcmd-wall, View options); the parts of the new-house project are
 //                  opened one by one (the legacy-adapter check went with the adapter in S7).
+//   same-name      two people each start "New house from scratch" (same internal name) and add a different item; opening
+//                  the other's file, or their shared link, asks first: Cancel changes nothing, Keep both adds a second
+//                  workspace and leaves mine as it was, Replace mine replaces it.
 import { writeFileSync } from 'node:fs';
+import { gzipSync } from 'node:zlib';
 import { CHROME_ARGS, LOCALE, chromePath, loadPuppeteer, serve, setLocale } from '../perf/lib.mjs';
 
 const dist = process.argv[2] ?? 'app/dist', out = process.argv[3];
@@ -2210,6 +2214,84 @@ FLOWS['view-edit'] = async (page, base, vp) => {
     tried.hint = hint;
   }
   return { ws, walls: saved + 1, tried };
+};
+
+FLOWS['same-name'] = async (page, base, vp) => {
+  if (vp === 'phone') await page.setViewport(VP.desktop);   // starting and exporting are computer work; the question is asked on the phone below
+  const start = async (p, type) => {
+    const ws = await startTemplate(p, base, 'new-house', undefined, { stay: true });
+    await p.waitForSelector('[data-testid="newpart-open"]', { timeout: 15000 });
+    await p.click('[data-testid="newpart-open"]');
+    await (await p.waitForSelector(`[data-testid="type-${type}"]`, { timeout: 15000 })).click();
+    const create = await p.waitForSelector('[data-testid="new-create-open"]', { timeout: 4000 }).catch(() => null);
+    if (create) await create.click();
+    await p.waitForFunction(() => /\/c\//.test(location.hash), { timeout: 15000 });
+    await sleep(4000);                                      // autosave: an export holds the saved version
+    return ws;
+  };
+  const items = async (p, ws) => {
+    await p.goto(`${base}#/w/${ws}`, { waitUntil: 'domcontentloaded' });
+    await p.waitForSelector('[data-testid="parts-table"] a.pj-partlink', { timeout: 15000 });
+    return p.$$eval('[data-testid="parts-table"] a.pj-partlink', xs => xs.map(x => x.textContent.trim()).sort());
+  };
+  const home = async p => { await p.goto(`${base}#/home`, { waitUntil: 'networkidle0' }); };
+  const names = async p => { await p.goto(`${base}#/projects`, { waitUntil: 'networkidle0' }); await p.waitForSelector('[data-testid="projects-table"] tbody tr', { timeout: 10000 }); return p.$$eval('[data-testid="projects-table"] tbody tr', r => r.length); };
+  const same = (a, b, what) => { if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error(`${what}: expected ${JSON.stringify(b)}, got ${JSON.stringify(a)}`); };
+
+  const ws = await start(page, 'myhouse.garden');
+  const mine = await items(page, ws);
+  const ctx = await page.browser().createBrowserContext();
+  let text, theirs;
+  try {
+    const other = await ctx.newPage();
+    await setLocale(other, LOCALE);
+    await other.setViewport(VP.desktop);
+    await other.evaluateOnNewDocument(() => { const make = URL.createObjectURL.bind(URL); URL.createObjectURL = b => { if (b.type === 'application/json') void b.text().then(t => { window.__exported = t; }); return make(b); }; });
+    same(await start(other, 'myhouse.lighting'), ws, 'the internal name of the other house');
+    theirs = await items(other, ws);
+    await other.click('[data-testid="proj-export"]');
+    text = await (await other.waitForFunction(() => window.__exported, { timeout: 15000 })).jsonValue();
+  } finally { await ctx.close(); }
+  if (JSON.stringify(mine) === JSON.stringify(theirs)) throw new Error('the two houses should differ');
+  const path = `/tmp/e2e-same-name-${Date.now()}.myhouse.json`;
+  writeFileSync(path, text);
+
+  const openFile = async () => {
+    await home(page);
+    const [chooser] = await Promise.all([page.waitForFileChooser({ timeout: 10000 }), page.click('[data-testid="home-open-file"]')]);
+    await chooser.accept([path]);
+    await page.waitForSelector('[data-testid="same-keep"]', { timeout: 10000 }).catch(() => { throw new Error('opening a file with the same internal name did not ask'); });
+  };
+  const answer = async id => {
+    await page.click(`[data-testid="${id}"]`);
+    await page.waitForFunction(() => !document.querySelector('[role="dialog"]'), { timeout: 20000 });
+    await sleep(500);
+  };
+  await openFile();
+  const order = await page.$$eval('.ds-dialog__foot button', xs => xs.map(x => x.dataset.testid));
+  same(order, ['same-keep', 'same-replace', 'same-cancel'], 'the order of the choices');
+  await answer('same-cancel');
+  same(await items(page, ws), mine, 'my items after Cancel');
+  same(await names(page), 1, 'workspaces after Cancel');
+
+  await openFile(); await answer('same-keep');
+  same(await items(page, ws), mine, 'my items after Keep both');
+  same(await items(page, `${ws}-2`), theirs, 'the items of the copy');
+  same(await names(page), 2, 'workspaces after Keep both');
+
+  // the same question for a shared link, on the phone too
+  if (vp === 'phone') await page.setViewport(VP.phone);
+  const one = JSON.parse(text); one.blobs = {}; delete one.files['blobs/manifest.yaml']; delete one.files[`versions/${ws}.yaml`];
+  await page.goto(`${base}#/open/${gzipSync(JSON.stringify(one)).toString('base64url')}`, { waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('[data-testid="same-keep"]', { timeout: 15000 }).catch(() => { throw new Error('a shared link with the same internal name did not ask'); });
+  await answer('same-keep');
+  await page.setViewport(VP.desktop);
+  same(await names(page), 3, 'workspaces after the shared link');
+  same(await items(page, ws), mine, 'my items after the shared link');
+
+  await openFile(); await answer('same-replace');
+  same(await items(page, ws), theirs, 'my items after Replace mine');
+  return { ws, mine: mine.length, theirs: theirs.length };
 };
 
 const puppeteer = await loadPuppeteer();

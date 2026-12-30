@@ -97,8 +97,10 @@ export interface ProjectRuntime {
   history(limit?: number): Promise<{ id: string; message: string; at: string }[]>;
   /** .myhouse.json: every workspace (a full backup of this device), or with `workspace` that workspace only (#857). */
   exportBundle(opts?: { workspace?: string }): Promise<Blob>;
-  /** Import a .myhouse.json; with `workspaces`, only those of the file (#857). */
-  importBundle(file: File, opts?: { workspaces?: string[] }): Promise<{ workspaces: string[] }>;
+  /** Import a .myhouse.json; with `workspaces`, only those of the file (#857). `existing` says what happens when a
+   *  workspace of the file has the internal name of one that is already here: 'replace' (default) replaces it, 'copy'
+   *  adds it beside the existing one, 'ask' writes nothing and returns the ones in the way as `existing`. */
+  importBundle(file: File, opts?: { workspaces?: string[]; existing?: 'replace' | 'copy' | 'ask' }): Promise<{ workspaces: string[]; existing?: { id: string; name: string }[] }>;
 
   component(id: ComponentId): LoadedComponent | undefined;
   find(query: string): { kind: 'component' | 'element'; id: string; label: string; urn?: Urn }[];

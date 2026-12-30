@@ -125,6 +125,10 @@ BrowserBlobStore and IdbDraftStore. React: `RuntimeProvider`, `useRuntime()` (sn
   save with nothing to save returns the current version.
 - `stageFile` → `blobs/<sha256>` (the documents plugin adds the entry with its own command). `blobUrl` → the blob store.
 - `exportBundle()` holds the saved version (not the draft). `importBundle(file)` reloads the list and the open workspace.
+  Every screen that opens a file or a shared link passes `existing: 'ask'`: when a workspace with the same internal name is
+  here, nothing is written and the person chooses (keep both, replace, cancel). Without it the import replaces, which only the
+  owner's house link does. `'copy'` gives the workspace a new internal name and rewrites the addresses (`<ws>/<item>#<id>`)
+  and output hashes stored in it (`runtime/transfer.ts` `copyBeside`).
 - `find(q)` searches component names/ids and element ids/names in parts (URN `<ws>/<component>#<id>`), up to 50 results.
 - `test fakes`: `runtime/fakes.ts` (`fakeRegistry`, `FakeEngine`, `FakeEngineEx` with the approved extras).
 

@@ -15,7 +15,7 @@ import {
 import { BlobManifestSchema, SLUG, WorkspaceSchema, type BlobManifest } from '../store/schema';
 import { parseYaml, toCanonicalYaml } from '../store/yaml';
 import { sha256Hex } from '../store/bytes';
-import { canReadBinary } from '../store/versioned';
+import { canReadBinary, StoreConflictError } from '../store/versioned';
 import { exportBundle as exportStoreBundle, importBundle as importStoreBundle, parseBundle, stringifyBundle } from '../store/bundle';
 import {
   applyChangeset, applyCommand, createEnvelopes, describeCommand, undoApplied, type Applied, type BusContext, type CommandInput,
@@ -1004,11 +1004,24 @@ export function createRuntime(deps: RuntimeDeps): Runtime {
     return new Blob([stringifyBundle(bundle)], { type: 'application/json' });
   }
 
-  async function importBundle(file: File, opts: { workspaces?: string[] } = {}): Promise<{ workspaces: string[] }> {
-    const all = parseBundle(await file.text());
+  async function importBundle(file: File, opts: { workspaces?: string[]; existing?: 'replace' | 'copy' | 'ask' } = {}, tries = 3): Promise<{ workspaces: string[]; existing?: { id: string; name: string }[] }> {
+    const all = parseBundle(await file.text()), tr = await import('./transfer');
     // #857: a file with several workspaces imports only the ones the user picked
-    const bundle = opts.workspaces ? (await import('./transfer')).workspaceBundle(all, opts.workspaces) : all;
-    const r = await importStoreBundle(store, branch, bundle, { message: `Import ${file.name || 'bundle'}` });
+    let bundle = opts.workspaces ? tr.workspaceBundle(all, opts.workspaces) : all;
+    const base = await store.head(branch);
+    if (opts.existing === 'ask' || opts.existing === 'copy') {
+      // the store decides, not the list on screen: another tab may have added the workspace a moment ago
+      const { here, taken } = await tr.inTheWay(store, base, bundle);
+      if (taken.length && opts.existing === 'ask') return { workspaces: [], existing: taken };
+      if (taken.length) bundle = await tr.copyBeside(bundle, here, taken.map(w => w.id), st => createEngine({ purityCheck: false }).evaluate(upgradeState(st), registry));
+    }
+    let r: { workspaces: string[] };
+    try { r = await importStoreBundle(store, branch, bundle, { message: `Import ${file.name || 'bundle'}`, base }); }
+    catch (e) {
+      // something was saved meanwhile (autosave, another tab): look again at what is here now
+      if (e instanceof StoreConflictError && tries > 1) return importBundle(file, opts, tries - 1);
+      throw e;
+    }
     await listWorkspaces();
     if (open && r.workspaces.includes(open.ws)) await openWorkspace(open.ws);
     return { workspaces: r.workspaces };
@@ -1292,7 +1305,7 @@ export function createRuntime(deps: RuntimeDeps): Runtime {
     save,
     // #864: the open workspace's saves only (the store holds every workspace); with none open, the whole log
     history: async limit => (open ? (await historyOf({ ...(limit ? { limit } : {}) })).map(({ id, message, at }) => ({ id, message, at })) : store.log(branch, limit)),
-    exportBundle, importBundle,
+    exportBundle, importBundle: (file, opts) => importBundle(file, opts),
     component: (id): LoadedComponent | undefined => open?.state.components[id],
     find,
     conflicts: () => open?.conflicted ?? [],
