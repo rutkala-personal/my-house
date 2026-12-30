@@ -1,6 +1,6 @@
 // Global overlays: the Ctrl K command search (top-bar field with its dropdown), Problems panel (reached from Ctrl K
 // and status chips, no top-bar button in v2), Save-version dialog, autosave, conflicts, Assistant placeholder.
-import { bindUndo, stepRoute } from './undoBind';
+import { bindUndo, discardWithUndo, stepRoute } from './undoBind';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { Problem } from '../core/model';
 import { Banner, Button, Dialog, EmptyState, I, Icon, Input, Pane, Pill, Segmented, Select, SEVERITY, cx } from '../sdk/ui/kit';
@@ -17,7 +17,7 @@ import { fixCommand } from '../sdk/problems';
 import { explorer } from './explorerHost';
 import { notifier, notify, saveStatus } from './notify/notify';
 import { createAutosaver } from './notify/autosave';
-import { editMode, hasUnsaved } from './editMode';
+import { editMode, hasUnsaved, saveSession } from './editMode';
 
 interface PalItem { id: string; group: string; label: string; hint?: string; icon?: React.ReactNode; run(): void; disabled?: string }
 
@@ -308,7 +308,7 @@ export function SaveDialog() {
     if (!name.trim()) { setErr(t('ver.nameRequired')); return; }
     setBusy(true);
     try {
-      const r = rx.nameVersion ? await rx.nameVersion(name.trim()) : await runtime.save(name.trim());
+      const r = await saveSession(runtime, () => rx.nameVersion ? rx.nameVersion(name.trim()) : runtime.save(name.trim()));
       saveStatus.saved(); notify({ kind: 'result', text: t('ver.named', { name: name.trim(), v: r.version }) }); overlays.setSave(false);
     } catch (e) { setErr((e as Error).message); }
     finally { setBusy(false); }
@@ -316,10 +316,10 @@ export function SaveDialog() {
   return (
     <Dialog open={overlays.save} onClose={() => overlays.setSave(false)} title={t('ver.title')} closeLabel={t('c.close')} subtitle={t('ver.lead')}
       footer={<>
-        {snap.dirty && <Button variant="ghost" onClick={() => { runtime.discardDraft(); overlays.setSave(false); notify({ kind: 'result', text: t('save.discarded'), undo: bindUndo(runtime, t) }); }}>{t('save.discard')}</Button>}
+        {snap.dirty && <Button variant="ghost" data-testid="version-discard" disabled={busy} onClick={() => { const undo = discardWithUndo(runtime, t); overlays.setSave(false); notify({ kind: 'result', text: t('save.discarded'), undo }); }}>{t('save.discard')}</Button>}
         <span className="ds-grow" />
         <Button onClick={() => overlays.setSave(false)}>{t('c.cancel')}</Button>
-        <Button variant="primary" loading={busy} onClick={doSave}>{t('ver.save')}</Button></>}>
+        <Button variant="primary" data-testid="version-save" loading={busy} onClick={doSave}>{t('ver.save')}</Button></>}>
       <form onSubmit={e => { e.preventDefault(); void doSave(); }}>
         <Input label={t('ver.nameLabel')} hint={t('ver.nameHint')} value={name} onChange={e => { setName(e.target.value); setErr(null); }} data-autofocus error={err ?? undefined} />
       </form>

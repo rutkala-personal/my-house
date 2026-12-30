@@ -52,7 +52,7 @@
 //                  the pitch steps → chrome updates never re-render the 3D canvas.
 //   view-edit      (owner 2026-12-12) an empty item opens in Edit; View asks Save / Don't save / Cancel; Don't save
 //                  reverts; View has no editing tabs; Ctrl S saves; leaving asks, Save then navigates; a drawn item
-//                  opens in View; Ctrl Z does nothing in View. Every other flow runs with myhouse.itemMode = 'edit'.
+//                  opens in View; Don't save keeps a named version; Undo after Discard changes; Ctrl Z does nothing in View. Every other flow runs with myhouse.itemMode = 'edit'.
 //   per-part-undo  (owner decision m-c) walls on the floor plan → roof + pitch 45° in the 3D model → back on the plan
 //                  Undo is enabled and removes the plan's last wall; the roof keeps 45°; Ctrl Shift Z on the plan
 //                  brings the wall back.
@@ -2141,6 +2141,30 @@ FLOWS['view-edit'] = async (page, base, vp) => {
   if ((await walls()) !== w2 - 1) throw new Error(`Undo in Edit: ${w2} → ${await walls()} walls`);
   await page.focus('[data-canvas-focus]'); await ctrl('s'); await sleep(1500);
   if (/unsaved/i.test(await page.$eval('[data-testid="save-state"]', e => e.textContent))) throw new Error('Ctrl S did not save');
+  // 4b. a named version is a save too: Don't save afterwards takes back only what came later
+  const askName = async () => {
+    await ctrl('k'); await page.waitForFunction(() => document.activeElement?.getAttribute('data-testid') === 'top-search', { timeout: 3000 });
+    await page.keyboard.type('name this'); await page.waitForSelector('[data-testid="pal-c:name"]', { timeout: 5000 });
+    await page.click('[data-testid="pal-c:name"]'); await page.waitForSelector('[data-testid="version-save"]', { timeout: 5000 }); await sleep(300);
+  };
+  await draw([['1500', '0']]);
+  const named = await walls();
+  await askName(); await page.keyboard.type('Milestone'); await page.click('[data-testid="version-save"]');
+  await page.waitForFunction(() => !document.querySelector('[data-testid="version-save"]'), { timeout: 8000 }); await sleep(500);
+  await draw([['1200', '90']]);
+  if ((await walls()) <= named) throw new Error('no wall was drawn after naming the version');
+  await page.click('[data-testid="mode-view"]'); await ask();
+  await page.click('[data-testid="unsaved-discard"]'); await sleep(900);
+  if ((await walls()) !== named) throw new Error(`Don't save after a named version: ${await walls()} walls (expected ${named})`);
+  // 4c. Undo after "Discard changes" brings the discarded changes back
+  await page.click('[data-testid="mode-edit"]'); await sleep(400);
+  await draw([['1200', '90']]);
+  const drawn = await walls();
+  await askName(); await page.click('[data-testid="version-discard"]'); await sleep(600);
+  if ((await walls()) !== named) throw new Error(`Discard changes left ${await walls()} walls (expected ${named})`);
+  await page.click('[data-testid="status-undo"]'); await sleep(900);
+  if ((await walls()) !== drawn) throw new Error(`Undo after Discard changes: ${await walls()} walls (expected ${drawn})`);
+  await page.focus('[data-canvas-focus]'); await ctrl('s'); await sleep(1500);
   const saved = await walls();
   // 5. leaving with unsaved changes asks; Save then goes where the user was going
   await draw([['2000', '0']]);
