@@ -7,7 +7,7 @@ import library from './index';
 import { DEMO_LIBRARY, libraryComponent } from './fixtures';
 import { LibraryPart, latestPrice } from './model';
 import { pricePerM2 } from './labels';
-import { usedIn, filterProducts, downstream } from './usage';
+import { usedElsewhere, usedIn, filterProducts, downstream } from './usage';
 import { analyse, convexHull, decimate, guessUnit, normalisingMatrix, apply, footprintSymbol } from './geometry';
 
 const demo = () => libraryComponent(library, 'lib', DEMO_LIBRARY);
@@ -258,5 +258,26 @@ describe('Typy przegród: custom build-ups (assemblies editor)', () => {
     const types = computeOutput(lib, { ...fx.component, parts }, 'types', {}) as { wallTypes: { id: string; name: string; layers: { material: string; thickness_mm: number; function?: string }[] }[] };
     const w = types.wallTypes.find(x => x.id === 'sciana-silikat-eps')!;
     expect(w.layers.map(l => [l.material, l.thickness_mm, l.function])).toEqual([['tynk-gipsowy', 15, 'finish'], ['silikat', 240, 'structure'], ['eps', 200, 'insulation'], ['tynk-cienkowarstwowy', 5, 'finish']]);
+  });
+});
+
+describe('what uses a wall type, material or opening type (PD5)', () => {
+  const plan = { component: { workspace: 'demo', id: 'plan', name: 'Ground floor', type: { id: 'myhouse.floorplan' }, lifecycle: {}, connectors: [{ id: 'c', target: { port: 'types' }, source: { component: 'lib', port: 'types' }, policy: 'live' }] },
+    parts: { 'walls.yaml': { walls: [{ id: 'W1', type: 'wall-a' }], openings: [{ id: 'D1', type: 'door-a' }] } } } as unknown as LoadedComponent;
+  const catalog = LibraryPart.parse({
+    materials: [{ id: 'brick', name: 'Brick', kind: 'masonry' }, { id: 'cork', name: 'Cork', kind: 'other' }],
+    assemblies: [{ id: 'wall-a', kind: 'wall', name: 'Brick wall', layers: [{ material: 'brick', thickness_mm: 240 }] }, { id: 'wall-b', kind: 'wall', name: 'Spare wall', layers: [{ material: 'brick', thickness_mm: 120 }] }],
+    openingTypes: [{ id: 'door-a', kind: 'door', name: 'Door A', nominal: { width_mm: 800, height_mm: 2000 } }, { id: 'door-b', kind: 'door', name: 'Door B', nominal: { width_mm: 900, height_mm: 2000 } }],
+  });
+  const project = { components: { plan } } as unknown as ProjectState;
+  it('names the plan of a used wall type and opening type, the build-ups of a material, and nothing for an unused one', () => {
+    expect(usedElsewhere(project, 'lib', catalog, 'wall-a')).toEqual(['Ground floor']);
+    expect(usedElsewhere(project, 'lib', catalog, 'door-a')).toEqual(['Ground floor']);
+    expect(usedElsewhere(project, 'lib', catalog, 'brick')).toEqual(['Brick wall', 'Spare wall']);
+    for (const id of ['wall-b', 'door-b', 'cork']) expect(usedElsewhere(project, 'lib', catalog, id)).toEqual([]);
+  });
+  it('an item that is not connected to the catalog does not count', () => {
+    const other = { ...plan, component: { ...plan.component, connectors: [] } } as unknown as LoadedComponent;
+    expect(usedElsewhere({ components: { plan: other } } as unknown as ProjectState, 'lib', catalog, 'wall-a')).toEqual([]);
   });
 });

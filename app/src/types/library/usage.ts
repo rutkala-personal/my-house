@@ -20,6 +20,9 @@ export function downstream(project: ProjectState, libId: string): Map<string, bo
   return out;
 }
 
+/** A regular expression that finds `id` as a whole word. */
+const mention = (id: string) => new RegExp(`(^|[^A-Za-z0-9._-])${id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^A-Za-z0-9._-])`);
+
 /** Product id → components whose parts reference it (by id with word boundaries or by URN). */
 export function usedIn(project: ProjectState, libId: string, lib: Pick<LibraryPart, 'products'>): Map<string, Use[]> {
   const res = new Map<string, Use[]>(lib.products.map(p => [p.id, []]));
@@ -28,11 +31,19 @@ export function usedIn(project: ProjectState, libId: string, lib: Pick<LibraryPa
     const lc = project.components[id];
     const text = JSON.stringify(lc.parts);
     for (const p of lib.products) {
-      const re = new RegExp(`(^|[^A-Za-z0-9._-])${p.id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^A-Za-z0-9._-])`);
-      if (re.test(text)) res.get(p.id)!.push({ component: id, name: lc.component.name, type: lc.component.type.id, direct });
+      if (mention(p.id).test(text)) res.get(p.id)!.push({ component: id, name: lc.component.name, type: lc.component.type.id, direct });
     }
   }
   return res;
+}
+
+/** Names of what uses a wall or slab type, material or opening type of the catalog: the connected items whose parts
+ *  mention it, and for a material the wall and slab types with a layer of it. Empty = it can be removed. */
+export function usedElsewhere(project: ProjectState, libId: string, lib: Pick<LibraryPart, 'assemblies' | 'materials'>, id: string): string[] {
+  const material = lib.materials.find(m => m.id === id), re = mention(id);
+  const types = material ? lib.assemblies.filter(a => a.layers.some(l => l.material === id || l.material === material.name)).map(a => a.name) : [];
+  const items = [...downstream(project, libId).keys()].map(k => project.components[k]).filter(lc => re.test(JSON.stringify(lc.parts))).map(lc => lc.component.name);
+  return [...types, ...items];
 }
 
 export interface ProductFilter { text?: string; category?: string; supplier?: string; size?: string; priceMin?: number; priceMax?: number; usedOnly?: boolean; tag?: string }

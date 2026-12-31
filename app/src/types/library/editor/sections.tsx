@@ -15,12 +15,23 @@ export function Footprint({ pts, label }: { pts: [number, number][]; label: stri
   </svg>;
 }
 
-export function Section({ section, lib, run, ro }: { section: Exclude<Collection, 'products' | 'assemblies'>; lib: LibraryPart; run: Run; ro: boolean }) {
+/** Why a used entry stays: the names of what uses it. */
+export function InUse({ name, by }: { name: string; by: string[] }) {
+  return <p className="lib-inuse" role="alert" data-testid="lib-in-use">{`“${name}” was not removed: it is used in ${by.slice(0, 5).join(', ')}${by.length > 5 ? ` and ${by.length - 5} more` : ''}. Choose something else there first.`}</p>;
+}
+
+export function Section({ section, lib, run, ro, usersOf }: { usersOf(id: string): string[]; section: Exclude<Collection, 'products' | 'assemblies'>; lib: LibraryPart; run: Run; ro: boolean }) {
   const [name, setName] = useState('');
   const [extra, setExtra] = useState('');
   const [kind, setKind] = useState('');
   const ids = (c: Collection) => lib[c].map(x => x.id);
-  const remove = (verb: string, id: string) => run(`library.remove${verb}`, { id });
+  const [kept, setKept] = useState<{ section: string; name: string; by: string[] }>();
+  const remove = (verb: string, id: string) => {
+    // a used material or opening type stays: without it the walls and openings that use it would change
+    const entry = section === 'materials' || section === 'openingTypes' ? lib[section].find(x => x.id === id) : undefined, by = entry ? usersOf(id) : [];
+    setKept(entry && by.length ? { section, name: entry.name, by } : undefined);
+    if (!by.length) run(`library.remove${verb}`, { id });
+  };
   const del = (verb: string, id: string) => !ro && <button className="lib-link" aria-label={`Remove ${id}`} onClick={() => remove(verb, id)}>✕</button>;
   const add = (e: { preventDefault(): void }) => {
     e.preventDefault();
@@ -62,6 +73,7 @@ export function Section({ section, lib, run, ro }: { section: Exclude<Collection
     <tbody>{lib.patterns.map(p => <tr key={p.id}><td>{p.name} <span className="meta">{p.id}</span></td><td>{kinds.patterns.find(k => k[0] === p.kind)?.[1]}</td><td className="r">{p.offset ?? ''}</td><td className="r">{p.angleDeg ?? ''}</td><td>{del('Pattern', p.id)}</td></tr>)}</tbody></table>;
   return <>
     <h2>{SECTION_LABEL[section]}</h2>
+    {kept?.section === section && <InUse name={kept.name} by={kept.by} />}
     {lib[section].length ? body : <div className="lib-empty">{`No ${SECTION_LABEL[section].toLowerCase()} yet.`}</div>}
     {!ro && <form className="lib-bar" onSubmit={add}>
       <label>{'Name'}<input value={name} onChange={e => setName(e.target.value)} required /></label>
