@@ -1,8 +1,8 @@
 # Feasibility study: my-house
 
-31 December 2026, for the specification closed that day (646 requirements). It replaces the study of 29 December. All choices are Claude's decisions under the owner's standing rule, not the owner's approval, except where "owner" stands. Compared for each part: fit, licence, cost, upkeep, and what happens when it disappears.
+31 December 2026, for the specification closed that day (685 requirements). It replaces the study of 29 December. The jobs taken over from the four rivals (39 new and 10 changed requirements) were added the same day; section 5a holds what was tried for them. All choices are Claude's decisions under the owner's standing rule, not the owner's approval, except where "owner" stands. Compared for each part: fit, licence, cost, upkeep, and what happens when it disappears.
 
-**Result:** the product can be built. The part most likely to fail, two people working live on one house, was tried on Cloudflare and works ([risk-trial.md](risk-trial.md)). Nothing paid is needed for the first release.
+**Result:** the product can be built. The part most likely to fail, two people working live on one house, was tried on Cloudflare and works. Of the jobs taken over from the rivals the riskiest, a realistic picture made on the person's own device, was tried too ([risk-trial.md](risk-trial.md) has both). Nothing paid is needed for the first release, and none of the jobs from the rivals costs the owner money except the two that use AI.
 
 ## 1. What was tried on 31 December
 All of it on the real Cloudflare account, with invented data, then deleted.
@@ -10,7 +10,7 @@ All of it on the real Cloudflare account, with invented data, then deleted.
 | Question | Answer |
 |---|---|
 | Can the account be used without paying? | Yes. It is on the free plan: Cloudflare refuses a paid-only setting with "not supported for the Free plan". Workers, Durable Objects with SQLite, D1 (also with its data kept in the EU) and text AI all ran. |
-| Do two people on one house work? | Yes, all 43 checks of the last run passed: [risk-trial.md](risk-trial.md). |
+| Do two people on one house work? | Yes, all 43 checks of the last run passed: [risk-trial.md](risk-trial.md), part 2. |
 | Do the drawing rules run in the server? | Yes, the command code of today's application, unchanged, 1.5 MB with React in it, started in 44 to 65 ms. |
 | Does sign-in (better-auth) run on D1? | Yes, on the free plan. |
 | Is there an assistant that costs nothing? | Yes, see section 3. |
@@ -165,10 +165,60 @@ Single requirements that go their own way:
 - DC-029 | take three.js | Its own writers for GLB and OBJ work on the 3D model that is there already. If it stopped, the version in use goes on working. | MIT | free | https://github.com/mrdoob/three.js
 - PF-048 | reuse spec-engine-template accessibility check, test users and scenario steps | Shared parts of our own lab; my-house already uses two of them.
 
+The jobs taken over from the rivals, one line for each requirement. "Tried" means section 5a.
+- SH-053 | build | Measuring needs the corners, edges and faces that snapping knows already; in 3D the pick gives the point.
+- SH-054 | build | One more list in the item of the plan and of the wall view, which nothing publishes, so it cannot reach a print or a count.
+- SH-055 | build | A rule on where our tools show; a script compares the gallery and the start page before and after.
+- PF-066 | take Cloudflare Workers AI | The same service, adapter and ledger as PF-029. Our own code pastes only the marked part into the earlier picture, so the rest stays the same to the point even when the model changes it. Not tried: it stays closed with PF-029 until the trial of AI pictures. | service terms | not known before the trial; the price is shown before each try | https://developers.cloudflare.com/workers-ai/platform/pricing/
+- ID-019 | build | By rules, free, on the device; not by AI. Tried: rules that divide a rectangle freely give lawful but poor plans, so the rules start from a collection of base layouts of our own. See section 5a, point 4.
+- ID-020 | build | A variant is there already; a proposal is one command that makes one.
+- LD-077 | build | The position of the sun and the shadows of the 3D view are built; the sun has to enter through the window openings and the place has to come from LD-069.
+- LD-069 | build | Built; a missing place gets no answer instead of a guess, and the home keeps town and north.
+- BL-159 | build | One more number at a wall. No ready part knows our walls.
+- BL-160 | build | Each tool gets an answer; the table is in 02_ARCH.md, section 4.10.
+- BL-161 | build | Two more shapes in the stairs we have.
+- BL-158 | build | An outline and a height are pieces the 3D scene draws today.
+- BL-117 | build | Boxing is the own shape of BL-158 with a start value.
+- BL-121 | build | Saved views exist; they get the sun, the variant and the list of hidden parts.
+- IN-021 | build | The same movement as IR-071; the command goes to the installation.
+- IR-071 | build | Moving, picking and snapping belong to our item model. First the two 3D scenes become one.
+- IR-072 | build | A small calculation on outlines, the same for plan and 3D.
+- IR-080 | build | One more step of "Furnish this room", which works by rules today.
+- IR-079 | build | Rules over our own units, with the distances of the research (R-309, R-311, R-312).
+- IR-073 | build | Our own tile layout runs on a copy, and the one count (AN-044) compares.
+- IR-074 | build | The state of the order is in our own list.
+- IR-075 | build | Strips exist as bands; frames, corners and the checkerboard are added to the same layout.
+- IR-076 | build | A stored list of rules that surfaces point to.
+- IR-077 | build | Joints exist for each product; now also for a surface, a room and the home.
+- IR-078 | build | Reads the finish of a surface and gives the command for another.
+- IR-051 | build | Built; it learns to skip and to act as a replacement.
+- IR-056 | build | Our own surfaces and their finishes.
+- PR-031 | build | A count of the colours of a picture, about a hundred lines; a package would only add the names, and ours must be these thirteen in two languages.
+- PR-003 | build | Built; two more filters.
+- PR-033 | build | Three numbers and a small text file. The realistic picture reads IES through the part taken for DC-045.
+- PR-030 | build | Moving the picture by half and blending the seam is a small piece of image work on the device. Not tried on real photos.
+- PR-032 | build | The definition moves out of the placed thing; bought products work this way already.
+- PR-019 | build | Built; a shape can also be an own outline.
+- AN-050 | build | The parts are worked out for the 3D view of a built-in today.
+- AN-049 | build | Rules over our own model.
+- DC-048 | build | The unevenness is a few lines of code on our own drawings. Rough.js (MIT) draws flat shapes only, would not help in 3D, and could not keep written sizes apart.
+- DC-044 | build | The lamps are in the lighting item; the 3D scene lights them.
+- DC-045 | take three-gpu-pathtracer 0.0.23 with three-mesh-bvh | Following light through a room on the graphics chip is years of work and exactly what this part does. Tried, see risk-trial.md. It works with the three.js we have, and with the older graphics interface that every browser has. The version stays fixed: 0.0.24 needs a newer three.js, and the newest one needs WebGPU and calls itself not yet stable. If it stops, the version in use goes on working; if a browser breaks it, the ordinary picture stays. | MIT, both | free | https://github.com/gkjohnson/three-gpu-pathtracer
+- DC-046 | take three-gpu-pathtracer 0.0.23 with three-mesh-bvh | The same part has a camera that looks all around; the viewer is a sphere in our own 3D view, and the data for other viewers is a short text in the file. Not tried by itself. | MIT, both | free | https://github.com/gkjohnson/three-gpu-pathtracer
+- DC-047 | build | The browser records the picture of the 3D view by itself (MediaRecorder); tried. No package for making videos is needed.
+- DC-049 | build | Moves the camera we have between stored scenes.
+- DC-051 | take three.js | It writes the file for iPhone and iPad (USDZ) and opens the camera view of Chrome on Android from the page itself. Tried up to the file, not on a phone, see section 5a. model-viewer (Apache-2.0) does the same but brings a second 3D program of its own into the application. | MIT | free | https://github.com/mrdoob/three.js
+- DC-050 | build | Our own pages, wall views and legends.
+- FL-016 | build | Tried on invented plans, see section 5a. The lines come from pdf.js, which is used already; turning them into walls is ours.
+- FL-017 | build | Tracing by hand is built. For the proposal by AI no model is chosen: general ones find the right number of doors and windows in about half of the cases (R-581). It stays closed until a trial shows that correcting is quicker than tracing.
+- WS-015 | build | Two more switches at a link.
+- PF-025 | build | Our own list of what is free.
+
 ## 5. The way of each requirement on the whole product
 - QU-001 | build | Met by how the application and its server are built, and checked by script.
 - QU-002 | build | Met by how the application and its server are built, and checked by script.
 - QU-003 | build | Met by how the application and its server are built, and checked by script.
+- QU-005 | build | Test users and scenario steps of our lab (see PF-048), run for each job on the live product.
 - QU-004 | build | Built in the existing application; the logic is our own.
 - QP-001 | build | Met by how the application and its server are built, and checked by script.
 - SH-034 | build | Built in the existing application; the logic is our own.
@@ -197,9 +247,19 @@ Single requirements that go their own way:
 - QP-002 | build | Met by how the application and its server are built, and checked by script.
 - QE-001 | build | Met by how the application and its server are built, and checked by script.
 
+## 5a. What was tried for the jobs from the rivals
+All with invented data on 31 December; the code is thrown away.
+
+1. **Realistic picture (DC-044 to DC-046):** works, better than expected. A furnished room of 1,280 × 720 points is good to look at after 17 to 32 seconds, by day and in the evening, in Chrome on a Mac with an M1 chip (measured), and after 34 to 38 seconds in the browser engine of the iPhone (simulated on the same Mac). Safari on that Mac gave no picture, and the cause is not found; such a browser gets the ordinary picture. For that the scene is unpacked first and the picture smoothed by about 60 lines of our own. No real phone and no Windows computer was measured. Pictures, times and what went wrong: [risk-trial-picture.md](risk-trial-picture.md).
+2. **Walls from a PDF with lines (FL-016): works on our own test drawings.** One house of 10 walls and 16 openings, drawn in six ways: plain double lines, hatched walls, filled walls, door swings made of short lines, broken lines, and a sheet turned by 12 degrees. Each time every wall was found in its right place; two pairs in one line came out as one wall each. 15 of 16 openings were found (missed: one door at the end of a wall), and nothing was invented: furniture, floor tiles and rows of sizes were not taken for walls. It took at most 0.2 seconds. The reader we have must first give curves as well, not only straight lines. **Not tried: a drawing of a real developer,** curved or slanting walls. So the person sees and corrects every proposal, as FL-016 asks, and the test set of the release needs real drawings whose owners allow it.
+3. **Camera view (DC-051): the file works, the phone is not tried.** A sofa of the 3D scene became a USDZ file on the device in 5 ms, 18 KB, 60 triangles, in metres and in its true size; the limits are 10 MB and 100,000 triangles (R-574). iPhone and iPad open such a file from the page itself. Chrome on Android shows it from the page through WebXR. Only Google's own viewer, for Android browsers without WebXR, wants an [address with HTTPS](https://developers.google.com/ar/develop/scene-viewer), and [people report](https://discourse.threejs.org/t/passing-a-glb-model-from-three-js-to-model-viewer-ar-scene/30861) that it does not take a file from the page. The same people report changes between iOS versions. So the public address for an hour is the exception, not the rule. Before the tasks of release 6 are written it is tried on one real iPhone and one real Android phone.
+4. **Plans from a brief (ID-019): rules work, but not alone.** Free division of a rectangle into rooms, checked for sizes, windows and access. A house of 110 m² gave 23 lawful plans out of 20,000 tries in 0.1 seconds, and all of them were the same idea turned around: long narrow bedrooms in a row beside a corridor. A flat of 58 m² gave none. **Decision: rules, starting from a collection of at least 20 base layouts of our own, which are stretched to the wished areas; no AI.** Paid AI would cost money for each try, and a third of the plans of one generator had rooms of a shape hardly ever built (R-578). Fewer than three proposals is an allowed answer, and none is one with a reason. Whether a couple would keep such a plan is not shown. A trial with the base layouts comes before the tasks of release 6; if no tester would go on from a proposal, the job is changed or left out in the specification.
+5. **Film (DC-047): works.** The browser recorded five seconds of the ordinary 3D view to a video file (WebM; MP4 was offered too) without any package. Recording runs in real time, so a slow device drops pictures: 111 were kept of 120 at 24 a second. Tried in Chrome on a computer without a graphics chip only.
+
 ## 6. Not checked
 1. Whether another of the owner's products has code to reuse beyond the list of the lab (CATALOG.md); this work reads only that list.
 2. Sign-in with Google, e-mail sending, Paddle's conditions, the price of a domain.
 3. How much computing time sign-in and live work take on Cloudflare: its statistics showed no figures yet.
 4. The daily limits under real use, and what other projects in the account use.
 5. The terms of Bimstore (PR-022); it stays out until they are checked.
+6. For the jobs from the rivals: a real phone and a Windows computer of the middle class (the realistic picture and the camera view), a developer's PDF, real photos as a finish (PR-030), changing part of an AI picture (PF-066), a scan read by AI (FL-017).
