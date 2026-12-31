@@ -208,7 +208,7 @@ async function join(old, now) {
     items.push({ attrs: { 'data-file': path, 'data-state': 'left-out' }, text: path });
   }
 
-  if (Object.keys(files).length === 0) return { moved: false, items };
+  if (Object.keys(files).length === 0) return { moved: false, items, added };
 
   const joinedId = 'v' + randomHex(10);
   const haveBlob = new Set(now.blobs.map(([k]) => k));
@@ -236,7 +236,7 @@ async function join(old, now) {
       writes.drafts.push([k, { ...v, baseVersion: joinedId }]);
     }
   }
-  return { moved: true, writes, items };
+  return { moved: true, writes, items, added };
 }
 
 function writeAll(db, names, rows) {
@@ -264,6 +264,173 @@ function writeAll(db, names, rows) {
   });
 }
 
+// The records that count for one project, read from the old database: its texts in every version, its drafts, the files
+// and waiting files its texts and drafts name, and every version. Also the paths of its files.
+const HEX = /blobs\/([0-9a-f]{64})/g;
+function ownedBy(id, old) {
+  const objs = new Map(old.objects);
+  const texts = new Set();
+  for (const [, c] of old.commits) {
+    for (const [path, oid] of Object.entries(c?.tree ?? {})) {
+      if (path.startsWith(`workspaces/${id}/`)) texts.add(oid);
+    }
+  }
+  const drafts = old.drafts.filter(([k]) => k.split('@')[0] === id);
+  let named = '';
+  for (const oid of texts) named += objs.get(oid)?.text ?? '';
+  for (const [, v] of drafts) named += JSON.stringify(v);
+  const hexes = new Set([...named.matchAll(HEX)].map((m) => m[1]));
+  const paths = new Set([...hexes].map((h) => `blobs/${h}`));
+  const files = new Set();
+  for (const [, c] of old.commits) {
+    for (const [path, oid] of Object.entries(c?.tree ?? {})) {
+      if (paths.has(path)) files.add(oid);
+    }
+  }
+  const waiting = old.blobs
+    .filter(([k, v]) => {
+      const h = k.match(/[0-9a-f]{64}/);
+      return (h !== null && hexes.has(h[0])) || JSON.stringify(v?.ref ?? null).includes(id);
+    })
+    .map(([k]) => k);
+  return {
+    keys: {
+      commits: old.commits.map(([k]) => k),
+      objects: [...new Set([...texts, ...files])],
+      drafts: drafts.map(([k]) => k),
+      blobs: waiting,
+    },
+    paths,
+  };
+}
+
+// SHA-256 of a record with its keys in sorted order; Blobs and bytes count with their content, type and name.
+async function canon(v) {
+  if (v instanceof Blob) {
+    return { $blob: await sha256Hex(new Uint8Array(await v.arrayBuffer())), type: v.type, name: v.name ?? null };
+  }
+  if (v instanceof Uint8Array) return { $bytes: await sha256Hex(v) };
+  if (Array.isArray(v)) return Promise.all(v.map(canon));
+  if (v !== null && typeof v === 'object') {
+    const out = {};
+    for (const k of Object.keys(v).sort()) {
+      if (v[k] !== undefined) out[k] = await canon(v[k]);
+    }
+    return out;
+  }
+  return v;
+}
+async function digest(v) {
+  return sha256Hex(JSON.stringify(await canon(v)) ?? 'null');
+}
+
+// The content of a text or file record.
+async function contentOf(v) {
+  if (typeof v?.text === 'string') return v.text;
+  if (v?.bytes instanceof Blob) return new Uint8Array(await v.bytes.arrayBuffer());
+  if (v?.bytes instanceof Uint8Array) return v.bytes;
+  return undefined;
+}
+
+// A text or file must fit its own name, "sha256:" and the SHA-256 of its content.
+async function nameFits(key, value) {
+  const m = /^sha256:([0-9a-f]{64})$/.exec(key);
+  if (m === null) return true;
+  const content = await contentOf(value);
+  return content !== undefined && (await sha256Hex(content)) === m[1];
+}
+
+// A draft's base changed by the join is left out of the comparison.
+const withoutBase = (table, v) => (table === 'drafts' && v ? { ...v, baseVersion: undefined } : v);
+
+// The text of a file in the newest version of "main" of one read of the databases.
+function textOfMain(rows, path) {
+  const refs = new Map(rows.refs);
+  const commits = new Map(rows.commits);
+  const objs = new Map(rows.objects);
+  const tree = commits.get(refs.get('main'))?.tree ?? {};
+  const id = tree[path];
+  return id === undefined ? undefined : objs.get(id)?.text;
+}
+
+// The entries of blobs/manifest.yaml in the newest version, by path.
+function manifestOf(rows) {
+  try {
+    const text = textOfMain(rows, MANIFEST);
+    const blobs = text === undefined ? [] : (parseYaml(text)?.blobs ?? []);
+    return new Map(blobs.map((e) => [e.path, e]));
+  } catch (e) {
+    return new Map();
+  }
+}
+
+function indexOf(rows) {
+  return {
+    commits: new Map(rows.commits),
+    objects: new Map(rows.objects),
+    drafts: new Map(rows.drafts),
+    blobs: new Map(rows.blobs),
+  };
+}
+
+// The records of one added project that differ between the old database and the new one, named.
+async function differencesOf(id, old, oldMaps, backMaps, oldManifest, backManifest) {
+  const diffs = [];
+  const owned = ownedBy(id, old);
+  for (const [table, keys] of Object.entries(owned.keys)) {
+    for (const key of keys) {
+      const label = `${table}/${key}`;
+      const was = oldMaps[table].get(key);
+      const now = backMaps[table].get(key);
+      if (now === undefined) {
+        diffs.push(label);
+        continue;
+      }
+      if (table === 'objects' && !(await nameFits(key, now))) {
+        diffs.push(label);
+        continue;
+      }
+      if ((await digest(withoutBase(table, was))) !== (await digest(withoutBase(table, now)))) diffs.push(label);
+    }
+  }
+  for (const path of owned.paths) {
+    const was = oldManifest.get(path);
+    if (was === undefined) continue;
+    const now = backManifest.get(path);
+    if (now === undefined || (await digest(was)) !== (await digest(now))) {
+      diffs.push(`blobs/manifest.yaml: ${path}`);
+    }
+  }
+  return diffs;
+}
+
+// Reads the projects back and sets, per project, "copied" or "differs" with the records that differ; the file items stay.
+async function check(old, back, added, items) {
+  await yamlReady();
+  const oldMaps = indexOf(old);
+  const backMaps = indexOf(back);
+  const oldManifest = manifestOf(old);
+  const backManifest = manifestOf(back);
+  const out = [];
+  for (const id of [...projectsIn(old)].sort()) {
+    const wsPath = `workspaces/${id}/workspace.yaml`;
+    const name = nameFrom(textOfMain(back, wsPath) ?? textOfMain(old, wsPath), id);
+    if (!added.has(id)) {
+      out.push({ attrs: { 'data-project': id, 'data-state': 'left-out' }, text: name });
+      continue;
+    }
+    const diffs = await differencesOf(id, old, oldMaps, backMaps, oldManifest, backManifest);
+    out.push({
+      attrs: { 'data-project': id, 'data-state': diffs.length === 0 ? 'copied' : 'differs' },
+      text: diffs.length === 0 ? `${name}: copied` : `${name}: differs: ${diffs.join(', ')}`,
+    });
+  }
+  for (const item of items) {
+    if (item.attrs['data-file'] !== undefined) out.push(item);
+  }
+  return out;
+}
+
 async function bring() {
   let old;
   try {
@@ -283,8 +450,10 @@ async function bring() {
     if (projectsIn(now).size === 0) {
       await writeAll(next, FIRST, old);
       await writeAll(next, LAST, old);
+      const back = await readAll(next);
+      const items = await check(old, back, projectsIn(old), []);
       next.close();
-      setResult('done', TEXT.copied);
+      setResult('done', TEXT.copied, items);
       return;
     }
     await yamlReady();
@@ -293,8 +462,10 @@ async function bring() {
       await writeAll(next, FIRST, joined.writes);
       await writeAll(next, LAST, joined.writes);
     }
+    const back = await readAll(next);
+    const items = await check(old, back, joined.added, joined.items);
     next.close();
-    setResult('done', joined.moved ? TEXT.added : TEXT.have, joined.items);
+    setResult('done', joined.moved ? TEXT.added : TEXT.have, items);
   } catch (e) {
     if (next) next.close();
     setResult('failed', TEXT.failed);
