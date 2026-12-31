@@ -8,6 +8,7 @@ import { bindUndo } from '../../undoBind';
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import type { ComponentId } from '../../../core/model';
 import { Button, Dialog, I, Icon, Input, SearchBox, Select, Skeleton, StateView, cx, detailsText } from '../../../sdk/ui/kit';
+import { readPrice } from '../../../sdk/ui/length';
 import { useShell } from '../../context';
 import { notify } from '../../notify/notify';
 import { R } from '../../router';
@@ -256,10 +257,11 @@ function ProductDialog({ wsId, libId, libName, edit, taken, onClose, onSaved }: 
   const nameRef = useRef<HTMLDivElement>(null);
   useEffect(() => { nameRef.current?.querySelector('input')?.focus(); }, []);
   const num = (s: string) => { const v = Number(s.replace(',', '.')); return s.trim() && Number.isFinite(v) && v > 0 ? v : undefined; };
-  const amount = num(f.amount);
+  const price = readPrice(f.amount), amount = price.kind === 'value' && price.value > 0 ? price.value : undefined;
   const errs = {
     name: !f.name.trim() ? t('cat.f.nameErr') : undefined,
-    amount: f.amount.trim() && amount === undefined ? t('cat.f.amountErr') : undefined,
+    amount: price.kind === 'unclear' ? (price.options ? t('cat.f.amountWhich', { a: price.options[0], b: price.options[1] }) : t('cat.f.amountDecimals'))
+      : f.amount.trim() && amount === undefined ? t('cat.f.amountErr') : undefined,
     source: amount !== undefined && !f.source.trim() ? t('cat.f.sourceErr') : undefined,
   };
   const save = () => {
@@ -271,20 +273,20 @@ function ProductDialog({ wsId, libId, libName, edit, taken, onClose, onSaved }: 
       ...(f.supplier.trim() ? { supplier: f.supplier.trim() } : {}), ...(f.nominal.trim() ? { nominal: f.nominal.trim() } : {}),
       ...(w && h ? { actual_mm: { w, h } } : {}),
     };
-    const price = amount !== undefined ? { amount, currency: 'PLN', unit: f.unit, date: new Date().toISOString().slice(0, 10), source: f.source.trim() } : undefined;
+    const entry = amount !== undefined ? { amount, currency: 'PLN', unit: f.unit, date: new Date().toISOString().slice(0, 10), source: f.source.trim() } : undefined;
     const target = `${wsId}/${libId}`;
     try {
       if (edit) {
         const unset = (['supplier', 'nominal', 'actual_mm'] as const).filter(k => !(k in fields));
         const cmds = [{ type: 'library.updateProduct', target, payload: { id: edit.id, patch: fields, ...(unset.length ? { unset } : {}) } },
-          ...(price ? [{ type: 'library.addPrice', target, payload: { id: edit.id, price } }] : [])];
+          ...(entry ? [{ type: 'library.addPrice', target, payload: { id: edit.id, price: entry } }] : [])];
         runtime.transact(t('cat.saved', { name: fields.name }), cmds as never);
         notify({ kind: 'result', text: t('cat.saved', { name: fields.name }), undo: bindUndo(runtime, t) });
         onSaved(edit.id);
       } else {
         const id = newId(fields.name, taken);
         runtime.dispatch({ type: 'library.putProduct', target, label: t('cat.added', { name: fields.name }),
-          payload: { id, ...fields, prices: price ? [price] : [], assets: [], tags: [], status: 'project' } } as never);
+          payload: { id, ...fields, prices: entry ? [entry] : [], assets: [], tags: [], status: 'project' } } as never);
         notify({ kind: 'result', text: t('cat.added', { name: fields.name }), undo: bindUndo(runtime, t) });
         onSaved(id);
       }

@@ -23,6 +23,7 @@
 .co-price:hover { border-color: var(--control-border-hover); }
 .co-price:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
 .co-price.is-bad { border-color: var(--danger-line); }
+.co-ask { max-width: 13rem; margin-left: auto; color: var(--danger-fg); font-size: 0.75rem; white-space: normal; }
 .co-price::placeholder { color: var(--ink-3); }
 .co-from { color: var(--ink-2); }
 .co-sup { color: var(--ink-2); }
