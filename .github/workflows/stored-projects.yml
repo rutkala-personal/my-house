@@ -143,7 +143,7 @@ jobs:
           persist-credentials: false
       - run: bash docs/dev/stored/kept.sh delete "$NAME"
 
-  build:
+  nothing-to-build: # not `build`: that is the name of the app's own check
     if: inputs.action == 'build'
     runs-on: ubuntu-latest
     timeout-minutes: 5
