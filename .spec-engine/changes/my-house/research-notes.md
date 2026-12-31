@@ -133,3 +133,52 @@ Beside research.md, for the questions and the specification. "Our proposal" and 
 - Refused the script: help of RoomSketcher, Miro, Leica, Dwell, Houzz UK, podatki.gov.pl.
 - Real use: no study of couples designing together was found, only a survey by Houzz read second-hand (USA, UK). No Polish figures.
 - Limits on current iPhones and iPads (picture size, clearing of storage) not tried on a device. Apple's guidelines were not read.
+
+## The wish of 31 December: better than four rivals (V1 to V26)
+
+Findings R-486 to R-591. The jobs V1 to V26 are in section 13 of input.md, their owners in initial-spec.md. No rival was tried by hand; what a maker says about its own quality is a claim.
+Nothing is decided here: the questions step does that.
+
+### What changes the product
+1. **A realistic picture without AI is possible in a browser, but nobody shows how long a furnished room takes** (V16). The library fits: three-gpu-pathtracer 0.0.23 is free, works with the three.js version of the product and with its materials (R-562). The only times found are for single products on strong computers (R-564), and there is none for a phone. The newest version is faster on paper but needs WebGPU, which not every common browser has (R-563, R-566). **This is the riskiest part of the wish, so the trial of step 2.6 should be this one:** one furnished room by day and in the evening, on a mid-range computer and on a phone. The picture all around (V17) comes from the same part (R-562, R-567).
+2. **Furniture in 3D needs only two movements: along the floor and around the upright axis.** Free turning is what people find hard (R-529). WCAG asks for a way without dragging for each move (R-530), which on a phone is the more exact way anyway: tap, tap, or type the distance (R-535, V8).
+3. **Helper lines are clutter as soon as the drawing is done** (R-532, R-533). SketchUp leaves it to the person to hide them. Ours are never printed or exported (our proposal); measuring leaves nothing behind (R-534).
+4. **Replacing a tile is not only a change of picture.** Tiles on one surface need the same calibre and shade (R-523), and a decor has a size of its own (R-524). CAD Decor swaps only tiles of the same size (R-486). Ours should count the surface again for another size and say what changes; when the old tile is ordered, it warns first (our proposal).
+5. **A photo becomes a finish without AI** when edges are joined and the person types the size (R-492, R-536, R-537). It works for even patterns; one striking knot shows its repeat, so the product shows the surface with several repeats before saving (our proposal).
+6. **An evening picture shows mood, not whether the light is enough** (R-561). The product then needs two numbers for a lamp, lumen and kelvin. They stand in the EU data sheet and on the box (R-543, R-544), and three.js takes lumens directly (R-558). Real light shapes from IES files do not work with today's way of drawing (R-559). The estimate in lux stays beside the picture; today it guesses the lumens from the watts (app/src/types/lighting/compute.ts).
+7. **An arc costs more than it looks.** The formats are no obstacle: IFC and DXF both hold it (R-545, R-547), and one extra number on a wall is enough. But every tool has to answer for it; even Archicad leaves arcs out of a helper (R-549). So arcs only with a list of what each tool does with them.
+8. **Reading a plan is a draft that a person corrects** (R-580). General AI models count doors and windows right only about half of the time (R-581); a plan without a dimension has no true size (R-583). Vector PDFs are the better start (R-582), and the product reads their lines already. The known training set is not free for a product that is sold (R-585), so an own recognition model is out.
+9. **Proposed plans must be checked, not trusted** (V20): in one study a third of the generated plans had a room of a shape that built homes hardly have (R-578). Checking each proposal against the building rules and room proportions before it is shown is where my-house can be better than Homestyler, whose page promises no such check (R-506).
+10. **AI that costs money for each use:** $5 a month pay about 100 changed pictures (R-586) or 16 to 20 models from a photo (R-587) for all users together. The free model needs a computer no couple has (R-589), and the results have weak spots (R-588). Our advice: V23 only as a paid extra, V24 not at all for now.
+
+### Answers to "Look at for the wish"
+**Workspace.** A scene names the variant it shows and keeps no copy (our reasoning from R-552). Proposals not chosen stay as variants until the person deletes them (R-415, R-416).
+**Ideas.** Homestyler asks only for the number of rooms (R-506); that this is enough for a good plan is not shown. Checks: point 9. When none passes, the product says which rule stopped them (R-451 to R-453).
+**Land.** The sun needs a place, a date and north (R-193, R-556). A flat without a plot is asked for its town and where north is (our proposal); the hour is a slider (R-195, R-512).
+**Building.**
+- Arcs: point 7. Plasterboard has least radii (R-548), good for a hint. How tiles are counted on an arc: no source; unknown. Treads of curved stairs: R-134.
+- An own shape is exported as what it is, or else as IfcBuildingElementProxy (R-551); it carries a material and is counted like the rest (our proposal).
+- A scene stores "all but these parts", so new walls appear and a missing part does no harm (R-552). It changes only when the person says so (R-553).
+- Sun through windows: one parallel light gives the sharp part (R-557); light coming back from walls comes only with the realistic picture.
+- Walls read or proposed arrive as ordinary walls in one step to undo: our rule; no source needed.
+**Installations.** The connection point keeps the place, the product keeps lumen, kelvin and angle (point 6).
+**Interior.** One scene and the same command as in the plan: our rule; parts for it R-590, R-591. Distances: Archicad shows only the nearest things in a fixed order of kinds (R-528), Homestyler six directions (R-527); for furniture on the floor at most four, to the nearest wall or thing (our proposal). Replacing: point 4. A saved layout on a wall of another size: CAD Decor says nothing (R-488); unknown, our decision. Kitchen proposals: IKEA shows several, then lets the person change them (R-525); Planner 5D fills a drawn line (R-526); the rules are there already (R-309, R-311, R-312).
+**Products.** Photo: point 5. Colours: groups by calculation (R-540), a chip with its word (R-539), words such as "grey" in the search too (R-538). Copies: a copy made its own no longer follows (R-500, R-541). Figma's middle way (R-542) is more than couples need. Light data: point 6; under which terms the EU register may be read by a program is unknown.
+**Analysis.** Difference in cuts, packs and cost before a replacement: the count exists (R-347 to R-352). For the joiner: net size, number, board, edges with banding, direction of the grain (R-575 to R-577); waste, saw cut and cutting plan are the joiner's. A proposed plan without materials is judged on rooms, light and stairs, the rest says "could not be judged" (R-353).
+**Documents.** Pictures: points 1 and 6. A film from the ordinary 3D view can be made where the browser allows it (R-569). Playing scenes: length of move and stay (R-554), always with a pause (R-555). A hand-drawn look: clean lines, not rough ones (R-570), from ready parts (R-571). Drawing set: R-386, R-572. Camera: one GLB file serves Android and iPhone (R-573), for single things; a furnished home is too heavy (R-574). A picture that no longer fits the house says so (R-381).
+**Files.** Point 8.
+**Shell.** With a finger: a copy of the covered spot beside it (R-531) or a cursor apart from the finger (R-445). Two dozen tools: show by need (R-454), no tour (R-455).
+**Platform.** Costs: point 10. A 3D scene that stays fast on a phone while it is edited: no measured source for a home; to be seen in the trial.
+
+### Topics that do not apply
+- V3, V11, V25 have no rule of law of their own. V1 to V6 and V22 have no standard that was read; the norm for tiles, PN-EN 14411, is sold.
+- V23 and V24: marking of AI pictures is covered by R-483 and R-484.
+
+### Stays unknown
+- Time and quality of a realistic picture of a furnished room on a mid-range computer and on any phone. No source; the trial has to show it.
+- How far the lines of a PDF lead to walls without AI, and how exact the rivals' recognition is.
+- Whether rules alone, without AI, give plans a couple would keep.
+- Which pages a tiler, a kitchen maker and an electrician really use: two texts of one price portal, no tradesperson. The order form of a Polish board supplier was not found (page gone).
+- Terms of the EU light register; least radius for tiles; the shape of the glow of real fittings.
+- Refused the script here: W3C pages (the same text was read in the W3C's own source), RoomSketcher's help on failed recognition, TU Eindhoven's study on how true pictures of light are, Knauf on bendable boards.
+- Prices of the rivals were not compared, and no person of the target group was watched.

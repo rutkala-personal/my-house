@@ -702,5 +702,220 @@
 - R-485 | Platform | standard | "the child is at least 16 years old" | https://gdpr-info.eu/art-8-gdpr/ | 2026-12-30
   Limit: Consent for online services; a country may set a lower age. The Polish age was not looked up. Terms can simply ask for adults.
 
+<!-- The wish of 31 December 2026 to be better than four rivals (input.md, section 13, V1 to V26). R-486 to R-522: what the makers say. From R-523: how it is done well,
+     standards and layout. No rival was tried by hand. -->
+- R-486 | Interior | product | "perfect for color replacement of the entire collection while maintaining the arrangement" | https://cadprojekt.com.pl/zasoby/pdf/instrukcje/obslugi/eng/O-Visualisation-Tiles-and-Grouts.pdf | 2026-12-31
+  Limit: V1. CAD Decor: singly, on one area or in the whole design. "Tile substitution is only possible for tiles of the same size!" The manual says it was written for the older 32-bit version.
+- R-487 | Interior | product | "arranges decorations in a frame with corners;" | https://cadprojekt.com.pl/zasoby/pdf/instrukcje/obslugi/eng/O-Visualisation-Tiles-and-Grouts.pdf | 2026-12-31
+  Limit: V2. Decor tiles in stripes, a frame, a frame with corners or along a path. Tiles also go on in strips, a frame or a checkerboard.
+- R-488 | Interior | product | "the set prepared in this way can be applied to the other walls in the project" | https://cadprojekt.com.pl/zasoby/pdf/instrukcje/obslugi/eng/O-Visualisation-Tiles-and-Grouts.pdf | 2026-12-31
+  Limit: V2. CAD Decor. The manual was written for the older 32-bit version. What happens on a wall of another size is not said.
+- R-489 | Interior | product | "changing the width and color of the joints can also be done simultaneously throughout the project" | https://cadprojekt.com.pl/zasoby/pdf/instrukcje/obslugi/eng/O-Visualisation-Tiles-and-Grouts.pdf | 2026-12-31
+  Limit: V3. CAD Decor, the same manual.
+- R-490 | Interior | product | "allows the waste from a cut tile to be used elsewhere in the" | https://cadprojekt.com.pl/zasoby/pdf/instrukcje/obslugi/eng/O-Visualisation-Tiles-and-Grouts.pdf | 2026-12-31
+  Limit: my-house does this already (app/src/types/cladding/compute.ts).
+- R-491 | Products | product | "Filtrowanie płytek po wymiarach, nazwie, kolorze, producencie, kolekcji" | https://cadprojekt.com.pl/zasoby/pdf/opisy-techniczne/porownanie-funcji-pl.pdf | 2026-12-31
+  Limit: V6. CAD Decor, a table that compares its versions.
+- R-492 | Products | product | "Upload a clear material image, select the area you want the AI to recognize, and enter the actual dimensions of one texture unit." | https://www.homestyler.com/forum/view/2094270295577980930 | 2026-12-31
+  Limit: V5. Homestyler AI Texturer: the size is typed by the person. How well it works is the maker's claim.
+- R-493 | Interior | product | "Nowe „Narzędzie pobierania materiału” („pipeta”) pozwala pobrać" | https://nowastrona.cadprojekt.com.pl/zasoby/pdf/opisy-techniczne/Nowosci-CAD-Decor-PRO.pdf | 2026-12-31
+  Limit: V4. CAD Decor PRO 3.0. Homestyler has the same as applying the current material to the same models.
+- R-494 | Interior | product | "Explore a furnished room from different angles in the Homestyler app and move furniture directly in the 3D view." | https://www.homestyler.com/about/updates | 2026-12-31
+  Limit: V7. A line of the release notes, about the phone app.
+- R-495 | Interior | product | "you can generate an entire furniture arrangement and customize its layout, dimensions, materials, and individual parts" | https://support.planner5d.com/en/articles/19246408-about-kitchen-wardrobes | 2026-12-31
+  Limit: V21. Planner 5D, on the web; it uses no AI credits. Which rules it follows for a good kitchen is not said.
+- R-496 | Interior | product | "Homestyler automatically adds matching accessories so you don’t have to pick each one by hand." | https://www.homestyler.com/about/updates | 2026-12-31
+  Limit: V21. A line of the release notes.
+- R-497 | Analysis | product | "Rozmieszczenie formatki na arkuszach w ekonomiczny sposób" | https://cadprojekt.com.pl/zasoby/pdf/opisy-techniczne/porownanie-funcji-pl.pdf | 2026-12-31
+  Limit: V22. CAD Rozkrój and PRO, for joiners who cut the boards themselves.
+- R-498 | Workspace | product | "Duplicate a room to compare two furniture layouts." | https://www.homestyler.com/about/updates | 2026-12-31
+  Limit: V20. A line of the release notes. Whole rooms are copied, not a variant of one room.
+- R-499 | Products | product | "Editing the definition changes every component instance in a model." | https://help.sketchup.com/en/sketchup/editing-components | 2026-12-31
+  Limit: V10. SketchUp components.
+- R-500 | Products | product | "Editing just the instance makes that component unique" | https://help.sketchup.com/en/sketchup/editing-components | 2026-12-31
+  Limit: V10. SketchUp. The copy gets a definition of its own and no longer follows the others.
+- R-501 | Building | product | "SketchUp saves each of these properties in the scene you create." | https://help.sketchup.com/en/sketchup/creating-scenes | 2026-12-31
+  Limit: V13. view, styles, fog, shadows, section cuts and hidden parts.
+- R-502 | Building | product | "Added the function of drawing arc walls." | https://www.homestyler.com/about/updates | 2026-12-31
+  Limit: V12. A line of the release notes.
+- R-503 | Building | product | "Add a curved staircase to connect floors or use fan-shaped steps to bridge a change in floor level." | https://www.homestyler.com/about/updates | 2026-12-31
+  Limit: V12. A line of the release notes. Nothing is said about rules for treads.
+- R-504 | Shell | product | "Create Guide Lines – The default Tape Measure functionality. With this mode you can create guide lines to help you draw with precision." | https://help.sketchup.com/en/sketchup-desktop-20261 | 2026-12-31
+  Limit: V9. SketchUp for desktop.
+- R-505 | Shell | product | "Measurement tool supported in 3D and roam views." | https://www.homestyler.com/about/updates | 2026-12-31
+  Limit: V9. A line of the release notes.
+- R-506 | Ideas | product | "Set the required number of bedrooms, bathrooms, kitchens, and other main spaces." | https://www.homestyler.com/forum/view/2094270295577980930 | 2026-12-31
+  Limit: V20. AI Planner. The page promises no check against building rules.
+- R-507 | Files | product | "Upload a Plan lets you turn an existing 2D floor plan into an editable Planner 5D project using AI-powered recognition." | https://support.planner5d.com/en/articles/18525576-about-upload-a-plan | 2026-12-31
+  Limit: V19. Maker's claim; how exact it is, is not said here. See R-580 to R-583.
+- R-508 | Files | product | "Floor plan uploads now support PDF files for both single-story and multi-story plans." | https://www.homestyler.com/about/updates | 2026-12-31
+  Limit: V19. A line of the release notes.
+- R-509 | Files | product | "Home Scanner is available on supported iOS devices with LiDAR and Android devices with the required ARCore capabilities" | https://support.planner5d.com/en/articles/16109431-about-home-scan | 2026-12-31
+  Limit: V19. Needs an installed app. my-house runs in a browser and reads the result of a RoomPlan scan (IR-006).
+- R-510 | Documents | product | "Path tracing jest dokładniejszy od Radiosity i może dawać efekty nie do odróżnienia od prawdziwych" | https://nowastrona.cadprojekt.com.pl/zasoby/pdf/opisy-techniczne/Nowosci-CAD-Decor-PRO.pdf | 2026-12-31
+  Limit: V16. Maker's own claim; a paid module on a Windows computer.
+- R-511 | Documents | product | "Regulacja barwy, natężenia, kąta świecenia" | https://cadprojekt.com.pl/zasoby/pdf/opisy-techniczne/porownanie-funcji-pl.pdf | 2026-12-31
+  Limit: V15. CAD Decor. Which light data a lamp carries is not said.
+- R-512 | Land | product | "Controls the time of day: the far left represents dawn, and the far right represents dusk." | https://support.planner5d.com/en/articles/10581171-how-to-set-up-sunlight-for-render | 2026-12-31
+  Limit: V14. A slider without a date or a place, so it is a mood and not the sun of that home.
+- R-513 | Land | product | "From detailed shadow studies to illuminance analyses and daylight factor analyses" | https://design8.com/en/news/sketchup-2026-2-packed-with-new-possibilities/ | 2026-12-31
+  Limit: V14. A reseller's page about SketchUp 2026.2.
+- R-514 | Documents | product | "For example, a Walkthrough with 4 cameras costs 320 AI credits." | https://support.planner5d.com/en/articles/10581383-about-360-walkthrough-render | 2026-12-31
+  Limit: V17. Planner 5D. The realistic pictures of this rival cost credits.
+- R-515 | Documents | product | "wizualizacje artystyczne (szkic, akwarela, olej, kredka)" | https://cadprojekt.com.pl/zasoby/pdf/opisy-techniczne/porownanie-funcji-pl.pdf | 2026-12-31
+  Limit: V18. CAD Decor: an effect on the finished picture.
+- R-516 | Documents | product | "Strony tytułowe, rzuty, wizualizacje, wyceny" | https://cadprojekt.com.pl/zasoby/pdf/opisy-techniczne/porownanie-funcji-pl.pdf | 2026-12-31
+  Limit: V25. CAD Decor: contents of its printed set.
+- R-517 | Platform | product | "Users can generate and continuously refine editable 3D design solutions using natural-language instructions" | https://www.homestyler.com/about/updates | 2026-12-31
+  Limit: V20. A line of the release notes.
+- R-518 | Platform | product | "Mask over certain areas of your generated image to erase, add, or sketch elements." | https://help.sketchup.com/en/sketchup-desktop-20261 | 2026-12-31
+  Limit: V23. SketchUp AI Render.
+- R-519 | Platform | product | "users can add, repaint, or remove items in a render without changing the whole image" | https://planner5d.com/blog/ai-studio-interior-design-workflow/ | 2026-12-31
+  Limit: V23. Planner 5D AI Studio, the maker's blog.
+- R-520 | Platform | product | "AI Modeler uses these views to create a 3D model for your room." | https://www.homestyler.com/about/updates | 2026-12-31
+  Limit: V24. A line of the release notes.
+- R-521 | Products | product | "Export your materials list to see prices and shopping links for eligible products in your design." | https://www.homestyler.com/about/updates | 2026-12-31
+  Limit: Only for products that Homestyler sells or links.
+- R-522 | Shell | product | "A clearer overview of beginner tasks and training programs makes it easier to find your first lesson" | https://www.homestyler.com/about/updates | 2026-12-31
+  Limit: A line of the release notes.
+- R-523 | Interior | practice | "Dla płytek układanych na jednej powierzchni kaliber i odcień powinny być takie same" | https://paradyz.com/Pliki_do_pobrania/Instrukcje/instrukcja-montazu-i-przeznaczenia-produktow-2021-07.pdf | 2026-12-31
+  Limit: V1. A tile maker, manual of 2021. So a tile that is already ordered may only be replaced together with its whole surface, and a later top-up needs the same calibre and shade.
+- R-524 | Interior | practice | "Dekoracje płytek ściennych (listwy, dekory) mogą różnić się odcieniem i wymiarem od płytek bazowych" | https://www.tubadzin.pl/pakiet-korzysci/Pakiet-Korzysci-Tubadzin-Warunki-gwarancji-01-11-2022.pdf | 2026-12-31
+  Limit: V2. Another tile maker. A decor has a size of its own, so a frame or a strip cannot simply take the grid of the base tile.
+- R-525 | Interior | layout | "Click one of the other kitchen suggestions (with visible differences)" | https://www.ikea.com/be/en/planners/ikea-kitchen-planner-quick-guide-pub515d8bc0 | 2026-12-31
+  Limit: V21. A step-by-step guide of IKEA: space, then several proposals, then changes. It shows that more than one proposal is offered, not how they are made.
+- R-526 | Interior | layout | "draw furniture along existing walls" | https://support.planner5d.com/en/articles/19246408-about-kitchen-wardrobes | 2026-12-31
+  Limit: V21. Planner 5D: the person draws the line along the wall, also around a corner, and the units fill it.
+- R-527 | Interior | layout | "guides showing the distance in the six directions to the surfaces of the room" | https://www.homestyler.com/forum/view/1486236369221472258 | 2026-12-31
+  Limit: V8. Homestyler, 3D positioning. Six numbers in 3D; furniture on the floor needs at most four (our view).
+- R-528 | Interior | practice | "pop-up guides that show dynamic distances from surrounding" | https://help.graphisoft.com/AC/29/INT/_AC29_Help/030_Interaction/030_Interaction-65.htm | 2026-12-31
+  Limit: V8. Archicad 29, for walls, beams, columns and openings, not for furniture.
+- R-529 | Interior | practice | "Rotating 3D objects is a difficult task" | https://vvise.iat.sfu.ca/user/data/papers/touchrot.pdf | 2026-12-31
+  Limit: V7. A study on tablets, about free turning in all directions. Furniture stands on the floor and needs only a turn about the upright axis (our reading), which avoids the problem.
+- R-530 | Shell | standard | "All functionality that uses a dragging movement for operation can be achieved by a single pointer without dragging" | https://raw.githubusercontent.com/w3c/wcag/main/guidelines/sc/22/dragging-movements.html | 2026-12-31
+  Limit: V7, V8, V9, V11. WCAG 2.2, 2.5.7, level AA, in the source of the W3C; dragging that is essential is left out. So each move also needs tap and tap, or a typed distance.
+- R-531 | Shell | practice | "places it in a non-occluded location" | https://projects.csail.mit.edu/hci-reading/papers/chi2007-vogel.pdf | 2026-12-31
+  Limit: V9. The study of 2007 on "Shift": while the finger covers a small target, a copy of that spot is shown beside it. Small devices of that time.
+- R-532 | Shell | practice | "Guide lines and guide points can add clutter to a model" | https://help.sketchup.com/en/3d-warehouse/avoiding-guides | 2026-12-31
+  Limit: V9. SketchUp advises to delete helper lines before a model is shared.
+- R-533 | Shell | layout | "You can temporarily hide and unhide individual or multiple guides without removing them from your model" | https://help.sketchup.com/en/using-guides | 2026-12-31
+  Limit: V9. SketchUp: hide one or all, delete one or all. Whether helper lines appear in its prints is not said on the page.
+- R-534 | Shell | layout | "once the measurement command ends, the size will disappear" | https://www.homestyler.com/forum/view/1504036106145800193 | 2026-12-31
+  Limit: V9. Homestyler, notes of 2021: measuring leaves nothing behind.
+- R-535 | Shell | layout | "tap on any outer point of the object to select the corner you want to use to measure your distance" | https://help.magicplan.app/measure-the-distance-between-objects-and-walls/other-objects | 2026-12-31
+  Limit: V9. A phone app: corners light up, tap one, tap the other. No dragging.
+- R-536 | Products | practice | "This material tiles well because it follows a grid-like pattern and there aren’t specific points that draw focus" | https://experienceleague.adobe.com/en/docs/substance-3d-sampler/using/filters/tools/make-it-tile | 2026-12-31
+  Limit: V5. Adobe Sampler, a professional tool that joins edges without generating a new picture. A photo with one striking knot or vein will show its repeat.
+- R-537 | Products | practice | "simply shooting on an overcast day or in a shaded area" | https://blog.polyhaven.com/?p=977 | 2026-12-31
+  Limit: V5. Advice for scanning surfaces; it also lays a measure beside the surface, for the size. For the hint shown before a photo is taken.
+- R-538 | Products | practice | "up to 12% of all users’ search queries include a color keyword" | https://baymard.com/research-articles/color-and-variation-searches | 2026-12-31
+  Limit: V6. Tests in shops for clothes and home goods. The picture in the list must show the colour that was asked for.
+- R-539 | Products | layout | "Swatches should include a tooltip or label for accessibility" | https://baymard.com/learn/ecommerce-filter-ui | 2026-12-31
+  Limit: V6. A colour chip never stands without its word.
+- R-540 | Products | practice | "doing a good job at predicting perceived lightness, chroma and hue" | https://bottosson.github.io/posts/oklab/ | 2026-12-31
+  Limit: V6. The author of the colour space Oklab about it. It lets a colour be sorted into named groups by calculation. Where "beige" ends and "grey" begins stays our choice.
+- R-541 | Products | product | "No longer apply any changes made to the component, to that object" | https://help.figma.com/hc/en-us/articles/360038665754 | 2026-12-31
+  Limit: V10. Figma, for drawings on a screen: what a detached copy loses.
+- R-542 | Products | practice | "It’s not possible to make changes to the underlying structure of an instance" | https://help.figma.com/hc/en-us/articles/360039150733 | 2026-12-31
+  Limit: V10. Figma has a middle way: a copy keeps its own colour or text and follows the rest. For couples "all the same" or "this one is different" is enough (our view).
+- R-543 | Products | standard | "Correlated colour temperature, rounded to the nearest 100 K" | https://eprel.ec.europa.eu/fiches/lightsources/Fiche_1948468_EN.pdf | 2026-12-31
+  Limit: V15. The EU data sheet of one lamp. It also has the useful luminous flux in lumen, the angle it is measured in and the colour rendering. Every light source sold in the EU needs such a sheet (our knowledge; the regulation was not opened at EUR-Lex). It is about the bulb, not about the fitting around it.
+- R-544 | Products | product | "Via application programming interfaces (API), EPREL can provide parameter values on thousands of products" | https://energy-efficient-products.ec.europa.eu/what-eprel_en | 2026-12-31
+  Limit: V15. The EU register of these sheets. Terms, key and use by a private product were not found. Typing two numbers from the box always works.
+- R-545 | Building | standard | "IfcTrimmedCurve with BasisCurve of Type IfcCircle" | https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcWall.htm | 2026-12-31
+  Limit: V12. IFC 4.3 knows a wall with layers along an arc of a circle. No other curve is named there.
+- R-546 | Building | standard | "A stair flight with a circular or elliptic walking line" | https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcStairFlightTypeEnum.htm | 2026-12-31
+  Limit: V12. SPIRAL; CURVED and WINDER are kinds of their own. The Polish tread rule for them is R-134.
+- R-547 | Building | standard | "The bulge value defines the ratio of the arc sagitta (versine) to half line segment length" | https://ezdxf.readthedocs.io/en/stable/dxfentities/lwpolyline.html | 2026-12-31
+  Limit: V12. How DXF holds an arc between two points: one number on the first point. Manual of a DXF library, not of Autodesk. Two corners and this one number are enough for a wall in our model too (our proposal).
+- R-548 | Building | practice | "Minimalne promienie gięcia wynoszą: 100 cm dla płyty o grubości 6,5 mm; 200 cm dla płyty o grubości 9,5 mm; 275 cm dla płyty o grubości 12,5 mm" | https://muratordom.pl/wnetrza/prace-wykonczeniowe/budowa-sciany-krzywoliniowej-luki-i-zaokraglenia-z-gips-kartonu-aa-QyPd-EFWo-T3Rj.html | 2026-12-31
+  Limit: V12. A building magazine, plasterboard only. The page also names wetting and cutting for tighter arcs. Good for a hint, no rule.
+- R-549 | Building | practice | "Curved elements are not supported" | https://help.graphisoft.com/AC/29/INT/_AC29_Help/030_Interaction/030_Interaction-65.htm | 2026-12-31
+  Limit: V12. Even Archicad 29 leaves arcs out of one of its helpers. A sign of how much arcs cost: every tool has to say what it does with them.
+- R-550 | Building | layout | "Kliknij trzy punkty na obwodzie ściany" | https://help.graphisoft.com/AC/26/POL/_AC26_Help/040_ElementsVB/040_ElementsVB-9.htm | 2026-12-31
+  Limit: V12. Archicad 26, one of three ways: centre and radius, three points, or touching what is there. For couples: draw a straight wall, then pull its middle (our proposal).
+- R-551 | Building | standard | "without having a predefined meaning of the special type" | https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcBuildingElementProxy.htm | 2026-12-31
+  Limit: V11. The place in IFC for an own shape that is no wall, slab or stair. A shape that is one of these should be exported as that.
+- R-552 | Building | standard | "A list of components to hide when" | https://raw.githubusercontent.com/buildingSMART/BCF-XML/release_3_0/Documentation/README.md | 2026-12-31
+  Limit: V13. BCF 3.0, the open format for views of a building model: either all is shown but a list, or nothing but a list. With "all but a list" a new wall is seen in an old scene, and a part that is gone does no harm (our reading).
+- R-553 | Building | product | "Updates the selected scene to the current view" | https://help.sketchup.com/en/sketchup/creating-scenes | 2026-12-31
+  Limit: V13. SketchUp: a scene changes only when the person says so.
+- R-554 | Documents | product | "You can also adjust how many seconds SketchUp will use to make a transition" | https://help.sketchup.com/en/sketchup/animating-scenes | 2026-12-31
+  Limit: V13. Playing scenes: length of the move and of the stay, and export as a video file.
+- R-555 | Documents | standard | "lasts more than five seconds" | https://raw.githubusercontent.com/w3c/wcag/main/guidelines/sc/20/pause-stop-hide.html | 2026-12-31
+  Limit: V13, V17. WCAG 2.2.2, level A: what moves by itself needs a pause.
+- R-556 | Land | practice | "It matches the accuracy and conventions of" | https://raw.githubusercontent.com/mourner/suncalc/master/README.md | 2026-12-31
+  Limit: V14. SunCalc gives height and direction of the sun for a place and a time; free licence (BSD, 2 clauses). It needs a place and a date, as R-193 says. A flat without a plot needs only the town and where north is.
+- R-557 | Land | practice | "the sun is far enough away that its position can be considered to be infinite, and all light rays coming from it are parallel" | https://threejs.org/docs/pages/DirectionalLight.html | 2026-12-31
+  Limit: V14. three.js, the library the product draws with: one such light gives sharp sun and shadow through windows. Light that comes back from walls is not in it, so a room off the sun looks too dark or is lit evenly by guess.
+- R-558 | Documents | product | "Power is the luminous power of the light measured in lumens (lm)" | https://threejs.org/docs/pages/PointLight.html | 2026-12-31
+  Limit: V15. three.js takes the lumens of a lamp as they stand on the box.
+- R-559 | Documents | product | "Can only be used with WebGPURenderer" | https://threejs.org/docs/pages/IESSpotLight.html | 2026-12-31
+  Limit: V15. The light shape of a real fitting (IES file) works only with the newer way of drawing, which the product does not use.
+- R-560 | Documents | practice | "A light color between 2,700 and 3,000 Kelvin will get you there" | https://www.coolblue.nl/en/advice/what-light-color-do-i-need.html | 2026-12-31
+  Limit: V15. A shop, on living rooms; 3,000 to 4,000 for kitchens. For the start value of a lamp without data.
+- R-561 | Documents | practice | "image media currently cannot transmit factors such as glare or adaptation" | https://www.archdaily.com/402163/light-matters-when-light-cheats?video=true | 2026-12-31
+  Limit: V15, V16. A lighting column of 2013. So an evening picture shows mood and where light falls, not whether it is bright enough; the estimate in lux says that.
+- R-562 | Documents | product | "The project requires use of WebGL2" | https://cdn.jsdelivr.net/npm/three-gpu-pathtracer@0.0.23/README.md | 2026-12-31
+  Limit: V16, V17. three-gpu-pathtracer 0.0.23 of June 2024, free licence (MIT). It asks for three.js 0.151 or later, so it fits the 0.170 of the product; 0.0.24 needs 0.180. Its limits: only standard materials (the product uses these) and no geometry repeated as instances. It also makes a picture all around (EquirectCamera). No word on phones.
+- R-563 | Documents | product | "The WebGPU path tracer is not yet stable" | https://raw.githubusercontent.com/gkjohnson/three-gpu-pathtracer/main/README.md | 2026-12-31
+  Limit: V16. The same library today: newer, with noise removal, and with three.js 0.187 or later.
+- R-564 | Documents | practice | "requiring approximately 10 ms per sample on suitable hardware, taking approximately two seconds to render an image with 200 samples" | https://arxiv.org/html/2407.19977v1 | 2026-12-31
+  Limit: V16. A study of 2024 with another path tracer, on an M1 Max and an RTX 3080, with single products and not rooms. A room lit through a window needs many more samples, and a mid-range computer is slower. Nothing found for phones: the trial must measure it.
+- R-565 | Documents | product | "It denoises path-traced images on the GPU, in browsers" | https://raw.githubusercontent.com/pissang/oidn-web/main/README.md | 2026-12-31
+  Limit: V16. Noise removal, free licence (MIT; its data Apache 2.0). It needs WebGPU. It smooths and can wipe out a fine joint or grain (our knowledge).
+- R-566 | Documents | standard | "This feature is not Baseline because it does not work in some of the most widely-used browsers" | https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API | 2026-12-31
+  Limit: V16. WebGPU on 31 December 2026. So a realistic picture needs the older way as a second path, or says that this device cannot make one.
+- R-567 | Documents | standard | "Google products currently only support equirectangular projection for photo spheres" | https://developers.google.com/streetview/spherical-metadata | 2026-12-31
+  Limit: V17. The common form of a picture all around, with the data that tells viewers so.
+- R-568 | Documents | product | "Pannellum is distributed under the MIT License" | https://raw.githubusercontent.com/mpetroff/pannellum/master/readme.md | 2026-12-31
+  Limit: V17. A small viewer. The product draws with three.js already and can show such a picture itself.
+- R-569 | Documents | standard | "This feature is not Baseline because it does not work in some of the most widely-used browsers" | https://developer.mozilla.org/en-US/docs/Web/API/VideoEncoder | 2026-12-31
+  Limit: V17. Making a video file in the browser. Current Chrome, Edge, Firefox on a computer and Safari from version 26 have it, Firefox on Android has not (caniuse.com/webcodecs), so it can be offered where it works. A film at 24 pictures a second needs 240 pictures for ten seconds: with realistic pictures too slow, with the ordinary 3D view not.
+- R-570 | Documents | practice | "respondents generally ranked realistic, “clean” hand sketches the highest over other types of sketches" | https://dspace.mit.edu/entities/publication/77070a17-8481-4895-995b-f04deaf816ef | 2026-12-31
+  Limit: V18. A study of 2011 with three objects, not homes. Clean lines, not rough ones.
+- R-571 | Documents | product | "lets you draw in a sketchy, hand-drawn-like, style" | https://roughjs.com/ | 2026-12-31
+  Limit: V18. Rough.js, free licence (MIT), for flat drawings. For 3D the edges have to be worked out first.
+- R-572 | Documents | practice | "rzut instalacji elektrycznej i wodno-kanalizacyjnej, projekt układu podłóg, rozwinięcia ścian z uwzględnieniem kolorystyki i materiałów" | https://cenauslug.pl/dom-i-ogrod/rysunki-techniczne-dla-ekip-wykonawczych | 2026-12-31
+  Limit: V25. A price portal, on drawings for the builders; with R-386 the contents of a set. No tradesperson was asked.
+- R-573 | Documents | product | "the USDZ will instead be auto-generated when the user clicks the AR button on iOS to launch Quick Look" | https://modelviewer.dev/examples/augmentedreality/ | 2026-12-31
+  Limit: V26. model-viewer of Google, free licence (Apache 2.0): from one GLB file to the camera view of Android and of iPhone and iPad. Its setting ar-scale "fixed" keeps the real size.
+- R-574 | Documents | standard | "The recommended limit is 100,000 triangles" | https://developers.google.com/ar/develop/scene-viewer | 2026-12-31
+  Limit: V26. Android; also at most 10 MB. A sofa fits, a furnished home does not without thinning out.
+- R-575 | Analysis | practice | "wygenerowana lista materiałów uwzględnia czysty wymiar formatek (netto)" | https://cenauslug.pl/kalkulatory/generator-listy-materialow-do-zabudowy-kuchennej-wylicz-plyty-obrzeza-i-okucia | 2026-12-31
+  Limit: V22. A price portal: the list has net sizes, and the workshop adds waste, saw cut and edges. That is the border between the couple and the joiner.
+- R-576 | Analysis | practice | "rzeczywisty odpad technologiczny może wzrosnąć nawet do 30-35%" | https://cenauslug.pl/kalkulatory/generator-listy-materialow-do-zabudowy-kuchennej-wylicz-plyty-obrzeza-i-okucia | 2026-12-31
+  Limit: V22. The same page, for fronts whose grain runs on from one to the next. So the direction of the grain belongs in the list.
+- R-577 | Analysis | layout | "there is no “Edge Banding” columns after the columns of the Finished dimension" | https://forums.sketchup.com/t/opencutlist-no-edge-banding-columns/153109.md | 2026-12-31
+  Limit: V22. A user of OpenCutList misses them: finished size and the edges with banding are what is looked for in a parts list. A Polish order form was looked for and not found.
+- R-578 | Ideas | practice | "refuses 5 per cent of RPLAN apartments and 33.7 per cent of House-GAN++ plans" | https://arxiv.org/abs/2611.00063 | 2026-12-31
+  Limit: V20. A study of November 2026: a third of the plans of one trained generator has a room of a shape that built homes hardly ever have. An older generator, flats, not Polish.
+- R-579 | Ideas | practice | "necessary but not sufficient for architectural validity" | https://arxiv.org/html/2611.00063 | 2026-12-31
+  Limit: V20. The same study quotes the makers of a newer generator about their own scores. So each proposal is checked by our own rules, and rooms by their proportions, before it is shown.
+- R-580 | Files | practice | "In practice the output is a draft that a person then corrects in an editor" | https://arxiv.org/html/2608.25608 | 2026-12-31
+  Limit: V19. A study of August 2026 on plans read from pictures. What counts is how much the person has to correct.
+- R-581 | Files | practice | "remains unsolved (often 0.40-0.55 accuracy)" | https://arxiv.org/abs/2601.04819 | 2026-12-31
+  Limit: V19. January 2026: general AI models counting doors and windows on drawings. The count was right in about half of the cases.
+- R-582 | Files | practice | "Vector files embed structural information that AI tools can analyze" | https://www.homestyler.com/article/essential-checks-for-uploading-pdf-floor-plans | 2026-12-31
+  Limit: V19. Homestyler advises vector PDFs over scans, one floor on a page, and one true measure. The product reads the lines of such a PDF already (app/src/types/underlay/render/pdf-core.ts). No source was found that says how far lines alone lead to walls.
+- R-583 | Files | product | "Without them, we cannot reproduce the plan while maintaining the desired dimensions" | https://support.planner5d.com/en/articles/18525576-about-upload-a-plan | 2026-12-31
+  Limit: V19. Planner 5D: a plan without dimensions gives no true sizes. So the scale is always confirmed by the person (R-431).
+- R-584 | Files | layout | "enter a known measurement from your original floor plan" | https://support.planner5d.com/en/articles/14434484-how-to-upload-a-floor-plan | 2026-12-31
+  Limit: V19. Planner 5D: choose the plans on the page, give each its storey, then set the scale when it is not found.
+- R-585 | Files | standard | "CubiCasa5K is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License" | https://raw.githubusercontent.com/CubiCasa/CubiCasa5k/master/LICENSE | 2026-12-31
+  Limit: V19. The best-known set of plans for training may not be used in a product that is sold. A model trained on it carries the same doubt (our reading, not legal advice).
+- R-586 | Platform | product | "next generation inpainting/outpainting model" | https://fal.ai/models/fal-ai/flux-pro/v1/fill/llms.txt | 2026-12-31
+  Limit: V23. The page gives $0.05 for each megapixel as its price: $5 pay for about 100 pictures of one megapixel a month for all users together (our sum). Its own claim about quality; not tried on a room. A changed part is still an AI picture and is marked so (R-483).
+- R-587 | Platform | product | "Your request will cost **$0.25** for 512p resolution, **$0.30** for 1024p resolution" | https://fal.ai/models/fal-ai/trellis-2/llms.txt | 2026-12-31
+  Limit: V24. A 3D model from a photo, one paid service of several. $5 pay for 16 to 20 models a month for all users together (our sum). So only as a paid extra, or not at all.
+- R-588 | Platform | practice | "generated furniture may contain noisy surfaces, missing structures, weak symmetry, broken thin parts" | https://arxiv.org/html/2606.27923 | 2026-12-31
+  Limit: V24. Alibaba, June 2026, about the state of such models before its own. A model from a photo has no true size either: the typed size of the product decides (R-341).
+- R-589 | Platform | standard | "An NVIDIA GPU with at least 24GB of memory is necessary" | https://huggingface.co/microsoft/TRELLIS.2-4B | 2026-12-31
+  Limit: V24. The free model of Microsoft (MIT) cannot run on the device of a couple, so V24 always costs money for each use.
+- R-590 | Platform | product | "Casting 500 rays against an 80,000 polygon model at 60fps" | https://raw.githubusercontent.com/gkjohnson/three-mesh-bvh/master/README.md | 2026-12-31
+  Limit: V7, V8, V9. A part that finds quickly what is under the finger in 3D and how far away it is; free licence (MIT). The maker does not say on which device.
+- R-591 | Platform | practice | "can define in which steps the 3D object should be rotated" | https://threejs.org/docs/pages/TransformControls.html | 2026-12-31
+  Limit: V7. three.js has ready handles for moving and turning, with steps. They know nothing of walls; the product has that logic for the plan (app/src/types/furnishing/snap.ts).
+
 <!-- Checked by a second session: research-check.md. R-19, R-20 and R-440 were dropped.
 Open gaps: "Stays unknown" in research-notes.md. The largest: Polish Norms (paid, not read), real use by couples, terms of shops, the maker's and payment companies' contracts. -->
