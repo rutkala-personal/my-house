@@ -53,6 +53,13 @@
         "link": "https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaJuKojeKD9ZSga3T662xW2C#cmsg_01S86adQzN7gmme4HyAwyGTaVZrDv6NVpoQmbeD2bnQnQC",
         "date": "2026-12-31"
       }
+    },
+    "backlog": {
+      "seal": "4ae8317b8cc6aebbce003c21dbed6555577c102f6614b17af2c52ee4a79b051d",
+      "report": {
+        "link": "https://github.com/rutkala-personal/my-house/pull/1303",
+        "date": "2026-12-31"
+      }
     }
   },
   "sets": [

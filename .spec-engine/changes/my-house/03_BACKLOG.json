@@ -1,6 +1,689 @@
 {
  "tickets": [
   {
+   "ticket_id": "SHELL-082",
+   "title": "\"Don't save\" undoes only the item that is open",
+   "release": 1,
+   "objective": "In app/src/shell/editMode.ts, revertSession takes the item whose edit session ends and takes back the steps made in this session that changed it, each as a whole, so that what the same step changed elsewhere goes back too, and keeps every other step (SH-015). When a later kept change stands on such a step, both stay and revertSession returns what it could not take back (fault S3). A repair of the present version: it changes no stored form, so reverting the change is the way back.",
+   "module": "Shell",
+   "feature": "View and Edit mode",
+   "requirements": [
+    "SH-015"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/shell/editMode.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-082-1",
+     "given": "item A in Edit; a wall added in A, then a change made in item B",
+     "when": "\"Don't save\" is chosen for A",
+     "then": "the wall is gone and B keeps its change",
+     "examples": [
+      {
+       "input": "walls added left in A",
+       "result": "0"
+      },
+      {
+       "input": "change in B",
+       "result": "kept"
+      }
+     ]
+    },
+    {
+     "id": "S-SHELL-082-2",
+     "given": "a step that changed both A and B, then a separate change in B",
+     "when": "\"Don't save\" is chosen for A",
+     "then": "the step is taken back in both and the separate change stays",
+     "examples": [
+      {
+       "input": "changes of the step left in A or B",
+       "result": "0"
+      },
+      {
+       "input": "separate change in B",
+       "result": "kept"
+      }
+     ]
+    },
+    {
+     "id": "S-SHELL-082-3",
+     "given": "a step in A, then a later change in B that stands on it",
+     "when": "\"Don't save\" is chosen for A",
+     "then": "both stay and the step is reported as not taken back",
+     "examples": [
+      {
+       "input": "steps lost",
+       "result": "0"
+      },
+      {
+       "input": "reported",
+       "result": "the step in A"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-083",
+   "title": "\"Don't save\" is told which item is open",
+   "release": 1,
+   "objective": "In app/src/shell/editor/useEditMode.tsx pass the item whose edit session ends to revertSession, and when it returns steps it could not take back, show a message that names the item changed later (fault S3). A repair of the present version: it changes no stored form, so reverting the change is the way back.",
+   "module": "Shell",
+   "feature": "View and Edit mode",
+   "requirements": [
+    "SH-015"
+   ],
+   "depends_on": [
+    "SHELL-082"
+   ],
+   "target_files": [
+    "app/src/shell/editor/useEditMode.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-083-1",
+     "given": "item A in Edit; a wall added in A, then a change made in item B",
+     "when": "\"Don't save\" is chosen for A",
+     "then": "the wall is gone and B keeps its change",
+     "examples": [
+      {
+       "input": "walls added left in A",
+       "result": "0"
+      },
+      {
+       "input": "change in B",
+       "result": "kept"
+      }
+     ]
+    },
+    {
+     "id": "S-SHELL-083-2",
+     "given": "a later change in B that stands on a step made in A",
+     "when": "\"Don't save\" is chosen for A",
+     "then": "both stay and a message says so",
+     "examples": [
+      {
+       "input": "message",
+       "result": "names item B"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-084",
+   "title": "The Catalog page form keeps prices and identities as meant",
+   "release": 1,
+   "objective": "In app/src/shell/pages/catalog/CatalogPage.tsx, ProductDialog reads the amount by the rule of the other price forms: a comma followed by exactly three digits after a whole part that does not start with 0 (\"1,200\"), and any price with more than two decimals, is not stored and a message asks what was meant; \"1,200.00\" is 1200 (fault AL7). A new product gets its identity from newId with a random ending, so that it never takes the identity of a removed one (fault PD4). A repair of the present version: it changes no stored form, so reverting the change is the way back.",
+   "module": "Shell",
+   "feature": "Design tool basics",
+   "requirements": [
+    "SH-026"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/shell/pages/catalog/CatalogPage.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-084-1",
+     "given": "the add-product dialog",
+     "when": "\"1,200\" is typed as price and saved",
+     "then": "nothing is stored and the person is asked",
+     "examples": [
+      {
+       "input": "stored",
+       "result": "nothing"
+      },
+      {
+       "input": "message",
+       "result": "asks: 1200 or 1.20?"
+      }
+     ]
+    },
+    {
+     "id": "S-SHELL-084-2",
+     "given": "the same dialog",
+     "when": "\"1,200.00\", \"1,20\" and \"1200,5\" are typed in turn",
+     "then": "each is stored as meant",
+     "examples": [
+      {
+       "input": "stored",
+       "result": "1200, 1.2, 1200.5"
+      }
+     ]
+    },
+    {
+     "id": "S-SHELL-084-3",
+     "given": "a product \"Sofa\" that furniture uses is removed",
+     "when": "a new product \"Sofa\" is added on the Catalog page",
+     "then": "it has another identity",
+     "examples": [
+      {
+       "input": "identity",
+       "result": "differs from the removed one"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "PLAT-050",
+   "title": "Give the new version names of its own for everything stored",
+   "release": 1,
+   "objective": "Write app/src/store/namespace.js, a plain script that the publishing program puts first into the pages of the new version, except \"bring.html\". It gives every localStorage and sessionStorage key, cache, lock and channel name the prefix \"mhn.\", opens \"myhouse-next\" instead of \"myhouse-store\" and \"mhn.myhouse-underlay-tiles\" instead of \"myhouse-underlay-tiles\". When \"myhouse-next\" holds no project and \"myhouse-store\" does, it shows one line in Polish and English with links to \"bring.html\" and to the present version. To see whether \"myhouse-store\" holds a project it uses the browser's own indexedDB.open, kept from before the renaming, reads only, and aborts the opening in onupgradeneeded when the database did not exist, so that it is never created.",
+   "module": "Platform",
+   "feature": "Keeping work safe",
+   "requirements": [
+    "PF-061",
+    "PF-060"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/store/namespace.js"
+   ],
+   "new_files": [
+    "app/src/store/namespace.js"
+   ],
+   "started_by": [
+    "by hand: node app/src/store/publishSite.mjs"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PLAT-050-1",
+     "given": "a page that loaded the script first",
+     "when": "a value is stored and both databases are opened",
+     "then": "all land under new names",
+     "examples": [
+      {
+       "input": "key",
+       "result": "mhn.myhouse.x"
+      },
+      {
+       "input": "databases",
+       "result": "myhouse-next and mhn.myhouse-underlay-tiles"
+      }
+     ]
+    },
+    {
+     "id": "S-PLAT-050-2",
+     "given": "the new version empty, two projects in the present one",
+     "when": "it is opened",
+     "then": "it says where the projects are",
+     "examples": [
+      {
+       "input": "links",
+       "result": "bring.html and the present version"
+      }
+     ]
+    },
+    {
+     "id": "S-PLAT-050-3",
+     "given": "a browser without the present database",
+     "when": "the new version is opened",
+     "then": "no \"myhouse-store\" is created",
+     "examples": [
+      {
+       "input": "databases named myhouse-store",
+       "result": "0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "PLAT-051",
+   "title": "Copy the projects of the present version into the new one",
+   "release": 1,
+   "objective": "Write app/src/store/bringProjects.js and app/src/store/bring.html, a page of the new version that PLAT-054 publishes without namespace.js and that therefore uses both real database names. Its button copies every record of \"myhouse-store\" (the tables objects, commits, refs, blobs and drafts) into \"myhouse-next\" when that holds no project, a deleted one still in the 30 day bin counted as a project. It only reads \"myhouse-store\", and aborts the opening in onupgradeneeded when that database does not exist, so that it is never created.",
+   "module": "Platform",
+   "feature": "Keeping work safe",
+   "requirements": [
+    "PF-061",
+    "PF-060"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/store/bringProjects.js",
+    "app/src/store/bring.html"
+   ],
+   "new_files": [
+    "app/src/store/bringProjects.js",
+    "app/src/store/bring.html"
+   ],
+   "started_by": [
+    "app/src/store/bring.html"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PLAT-051-1",
+     "given": "two projects, one with history and an unsaved draft, and an empty new version",
+     "when": "the button is pressed",
+     "then": "every record is in \"myhouse-next\" and the present database is unchanged",
+     "examples": [
+      {
+       "input": "records missing",
+       "result": "0"
+      },
+      {
+       "input": "records changed in myhouse-store",
+       "result": "0"
+      }
+     ]
+    },
+    {
+     "id": "S-PLAT-051-2",
+     "given": "a browser that never used the present version",
+     "when": "the button is pressed",
+     "then": "the page says there is nothing to copy and no database is created for it",
+     "examples": [
+      {
+       "input": "databases named myhouse-store",
+       "result": "0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "PLAT-053",
+   "title": "Test that the two versions never touch each other's data",
+   "release": 1,
+   "objective": "Write app/src/store/isolationCheck.mjs, which serves a built site in Chromium, creates a project at /, records every stored entry, runs the main flows under /next/ (create, draw, save, reload, copy the projects), records again and fails when an earlier entry changed or a new one does not have a new name; then the same from /next/ towards /. It also runs once in a fresh browser that opens /next/ before /, and, after the copy, opens a copied project in the new version.",
+   "module": "Platform",
+   "feature": "Keeping work safe",
+   "requirements": [
+    "PF-061"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/store/isolationCheck.mjs"
+   ],
+   "new_files": [
+    "app/src/store/isolationCheck.mjs"
+   ],
+   "started_by": [
+    "by hand: node app/src/store/isolationCheck.mjs site"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PLAT-053-1",
+     "given": "a site where /next/ has its own names",
+     "when": "the check runs",
+     "then": "it passes",
+     "examples": [
+      {
+       "input": "exit",
+       "result": "0"
+      },
+      {
+       "input": "entries of / changed",
+       "result": "0"
+      }
+     ]
+    },
+    {
+     "id": "S-PLAT-053-2",
+     "given": "a site where /next/ lacks the naming script",
+     "when": "the check runs",
+     "then": "it fails and names the entries",
+     "examples": [
+      {
+       "input": "exit",
+       "result": "1"
+      },
+      {
+       "input": "output",
+       "result": "names myhouse-store"
+      }
+     ]
+    },
+    {
+     "id": "S-PLAT-053-3",
+     "given": "a fresh browser",
+     "when": "/next/ is opened first, then / and a project is created there",
+     "then": "the present version works and the copied project opens in the new one",
+     "examples": [
+      {
+       "input": "errors at /",
+       "result": "0"
+      },
+      {
+       "input": "exit",
+       "result": "0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "PLAT-057",
+   "title": "Add the old projects beside projects already in the new version",
+   "release": 1,
+   "objective": "In app/src/store/bringProjects.js, when \"myhouse-next\" already holds a project: make one new version on its \"main\" that adds the files of every old project whose folder under workspaces/ it does not hold, and every other file whose path it does not hold; a project or file already there is never replaced, and each one left out is named. Older versions of the added projects are copied too and kept under the ref \"present\"; the history list of the new version starts at the joined version. A draft or waiting file of an added project is copied, the draft with the joined version as its base. blobs/manifest.yaml is one file for all projects and holds the name and kind of every stored file: it is merged entry by entry, by the rules of mergeManifest in store/bundle.ts and read and written with store/yaml.ts, an entry already in \"myhouse-next\" winning.",
+   "module": "Platform",
+   "feature": "Keeping work safe",
+   "requirements": [
+    "PF-061",
+    "PF-060"
+   ],
+   "depends_on": [
+    "PLAT-051"
+   ],
+   "target_files": [
+    "app/src/store/bringProjects.js"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PLAT-057-1",
+     "given": "the new version holds one project of its own, the present one holds two others",
+     "when": "the button is pressed",
+     "then": "all three are listed and none is changed",
+     "examples": [
+      {
+       "input": "projects",
+       "result": "3"
+      },
+      {
+       "input": "projects replaced",
+       "result": "0"
+      }
+     ]
+    },
+    {
+     "id": "S-PLAT-057-2",
+     "given": "a project already copied and then changed in the new version",
+     "when": "the button is pressed again",
+     "then": "the changed one stays and is named as left out",
+     "examples": [
+      {
+       "input": "projects replaced",
+       "result": "0"
+      },
+      {
+       "input": "named",
+       "result": "that project"
+      }
+     ]
+    },
+    {
+     "id": "S-PLAT-057-3",
+     "given": "both versions hold photos and documents",
+     "when": "the button is pressed",
+     "then": "every copied file keeps its name and kind",
+     "examples": [
+      {
+       "input": "entries of the old projects missing from blobs/manifest.yaml",
+       "result": "0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "PLAT-058",
+   "title": "Call a project copied only when every record agrees",
+   "release": 1,
+   "objective": "In app/src/store/bringProjects.js, after copying, read every record of each project back from \"myhouse-next\", work out its SHA-256 and compare it with that of the record in \"myhouse-store\": texts and files (also against their name), versions, drafts and waiting files (a draft's base changed by the join is left out of the sum). app/src/store/bring.html shows for each project its name and \"copied\" only when all agree, else the record that differs, and lists what was left out. It also compares, for each project, the entries of its files in blobs/manifest.yaml, and names a missing or different one.",
+   "module": "Platform",
+   "feature": "Keeping work safe",
+   "requirements": [
+    "PF-061",
+    "PF-060"
+   ],
+   "depends_on": [
+    "PLAT-057"
+   ],
+   "target_files": [
+    "app/src/store/bringProjects.js",
+    "app/src/store/bring.html"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PLAT-058-1",
+     "given": "two copied projects, all records intact",
+     "when": "the check runs",
+     "then": "both are reported as copied",
+     "examples": [
+      {
+       "input": "reported copied",
+       "result": "2"
+      },
+      {
+       "input": "file entries missing or different",
+       "result": "0"
+      }
+     ]
+    },
+    {
+     "id": "S-PLAT-058-2",
+     "given": "one record in the new database is cut short before the check",
+     "when": "the check runs",
+     "then": "the record is named and its project is not reported as copied",
+     "examples": [
+      {
+       "input": "reported copied",
+       "result": "1"
+      },
+      {
+       "input": "named",
+       "result": "the damaged record"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "PLAT-054",
+   "title": "Assemble the site with the new version under /next/",
+   "release": 1,
+   "objective": "Write app/src/store/publishSite.mjs, run by \"npm run publish-site\" (app/package.json): from a built folder of the present version and the new build it makes a site with the present one unchanged at / and /app/, and the new one under /next/ with namespace.js first in every page except bring.html. The present build is built from the branch \"today\", which the architect makes from main after the repairs are merged and before any other change of the present program; a later repair of today's page is made on that branch as well as on main. It runs isolationCheck.mjs and leaves /next/ out when that fails. It bundles bringProjects.js with what that imports.",
+   "module": "Platform",
+   "feature": "Keeping work safe",
+   "requirements": [
+    "PF-060",
+    "PF-061"
+   ],
+   "depends_on": [
+    "PLAT-050",
+    "PLAT-051",
+    "PLAT-057",
+    "PLAT-058",
+    "PLAT-053"
+   ],
+   "target_files": [
+    "app/package.json",
+    "app/src/store/publishSite.mjs"
+   ],
+   "new_files": [
+    "app/src/store/publishSite.mjs"
+   ],
+   "started_by": [
+    "app/package.json"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PLAT-054-1",
+     "given": "a present build and a new build",
+     "when": "\"npm run publish-site\" runs",
+     "then": "the present files are unchanged, the new version is under /next/ and the copy page finds the present projects",
+     "examples": [
+      {
+       "input": "difference at / and /app/",
+       "result": "none"
+      },
+      {
+       "input": "first script in next/index.html",
+       "result": "namespace.js"
+      },
+      {
+       "input": "namespace.js in next/bring.html",
+       "result": "absent"
+      },
+      {
+       "input": "two projects made at /, button in bring.html",
+       "result": "both copied"
+      }
+     ]
+    },
+    {
+     "id": "S-PLAT-054-2",
+     "given": "a new build whose isolation check fails",
+     "when": "it runs",
+     "then": "/next/ is left out and / is still there",
+     "examples": [
+      {
+       "input": "folder next",
+       "result": "absent"
+      },
+      {
+       "input": "exit",
+       "result": "1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "PLAT-059",
+   "title": "Hold the rest of release 1 until the publish workflow is in place",
+   "release": 1,
+   "objective": "Write app/src/store/publishWiring.test.ts, which reads .github/workflows/app.yml and fails until it builds the present version from the branch \"today\" and calls \"npm run publish-site\". The architect changes the workflow; until then this ticket cannot pass and nothing that waits for it is started.",
+   "module": "Platform",
+   "feature": "Keeping work safe",
+   "requirements": [
+    "PF-060",
+    "PF-061"
+   ],
+   "depends_on": [
+    "PLAT-054"
+   ],
+   "target_files": [
+    "app/src/store/publishWiring.test.ts"
+   ],
+   "new_files": [
+    "app/src/store/publishWiring.test.ts"
+   ],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PLAT-059-1",
+     "given": "a workflow that publishes main alone",
+     "when": "the test runs",
+     "then": "it fails and names what is missing",
+     "examples": [
+      {
+       "input": "result",
+       "result": "failed, names publish-site"
+      }
+     ]
+    },
+    {
+     "id": "S-PLAT-059-2",
+     "given": "the workflow with branch \"today\" and publish-site",
+     "when": "the test runs",
+     "then": "it passes",
+     "examples": [
+      {
+       "input": "result",
+       "result": "passed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "PLAT-060",
+   "title": "Write down how the two versions are published",
+   "release": 1,
+   "objective": "Write app/src/store/PUBLISHING.md: which branch each address is built from, how a repair reaches today's page and how to go back to the earlier publishing.",
+   "module": "Platform",
+   "feature": "Keeping work safe",
+   "requirements": [
+    "PF-060"
+   ],
+   "depends_on": [
+    "PLAT-059"
+   ],
+   "target_files": [
+    "app/src/store/PUBLISHING.md"
+   ],
+   "new_files": [
+    "app/src/store/PUBLISHING.md"
+   ],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PLAT-060-1",
+     "given": "the publish workflow in place",
+     "when": "the file is read",
+     "then": "it names both addresses, their branches and the way back",
+     "examples": [
+      {
+       "input": "names",
+       "result": "\"today\", \"main\", /, /next/"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "ticket_id": "CORE-001",
    "title": "Move history and conflicts out of the runtime",
    "release": 1,
@@ -10,7 +693,9 @@
    "requirements": [
     "WS-041"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-059"
+   ],
    "target_files": [
     "app/src/runtime/runtime.ts",
     "app/src/runtime/runtimeHistory.ts"
@@ -246,7 +931,7 @@
    "module": "Workspace",
    "feature": "History and versions",
    "requirements": [
-    "SH-019"
+    "WS-041"
    ],
    "depends_on": [
     "CORE-005"
@@ -296,7 +981,9 @@
    "requirements": [
     "WS-030"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-059"
+   ],
    "target_files": [
     "app/src/shell/canvas/Canvas.tsx",
     "app/src/shell/canvas/CanvasParts.tsx"
@@ -427,7 +1114,9 @@
    "requirements": [
     "SH-014"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-059"
+   ],
    "target_files": [
     "app/src/shell/editor/EditorHost.tsx",
     "app/src/shell/editor/useEditorFrame.ts"
@@ -467,13 +1156,15 @@
    "ticket_id": "PLAT-034",
    "title": "Let any code ask for the current language",
    "release": 1,
-   "objective": "In app/src/sdk/i18n.ts add setLocale(locale) and currentLocale() (default \"pl\" until set).",
+   "objective": "In app/src/sdk/i18n.ts add setLocale(locale) and currentLocale() (default \"pl\" until set), and setUnit(unit) and currentUnit() for the chosen length unit (mm, cm or m; default \"mm\" until set).",
    "module": "Platform",
    "feature": "Commands and changesets",
    "requirements": [
     "SH-025"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-059"
+   ],
    "target_files": [
     "app/src/sdk/i18n.ts"
    ],
@@ -607,7 +1298,9 @@
    "requirements": [
     "WS-012"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-059"
+   ],
    "target_files": [
     "app/src/shell/NewItemGallery.tsx"
    ],
@@ -646,7 +1339,9 @@
    "requirements": [
     "SH-048"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-059"
+   ],
    "target_files": [
     "app/src/shell/css/theme.ts",
     "app/src/shell/css/dark.css"
@@ -741,7 +1436,9 @@
    "requirements": [
     "SH-039"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-059"
+   ],
    "target_files": [
     "app/src/sdk/ui/index.ts",
     "app/src/sdk/ui/grid.ts"
@@ -785,7 +1482,9 @@
    "requirements": [
     "SH-041"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-059"
+   ],
    "target_files": [
     "app/src/sdk/ui/index.ts",
     "app/src/sdk/ui/clipboard.ts"
@@ -829,7 +1528,9 @@
    "requirements": [
     "SH-043"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-059"
+   ],
    "target_files": [
     "app/src/sdk/ui/index.ts",
     "app/src/sdk/ui/align.ts"
@@ -873,7 +1574,9 @@
    "requirements": [
     "SH-042"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-059"
+   ],
    "target_files": [
     "app/src/sdk/ui/index.ts",
     "app/src/sdk/ui/groups.ts"
@@ -911,13 +1614,15 @@
    "ticket_id": "CORE-015",
    "title": "A resting palm does not draw while a pen is used",
    "release": 1,
-   "objective": "In app/src/sdk/ui/CanvasView.tsx, while a pen is down or was used in the last second, ignore touch pointers for drawing; two-finger zoom stays.",
+   "objective": "In app/src/sdk/ui/CanvasView.tsx, while a pen is down or was used in the last second, a touch pointer never draws: one finger or a resting palm only moves the sheet, two fingers still zoom. Without a pen the finger draws as today (SH-047).",
    "module": "Platform",
    "feature": "Commands and changesets",
    "requirements": [
     "SH-047"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-059"
+   ],
    "target_files": [
     "app/src/sdk/ui/CanvasView.tsx"
    ],
@@ -932,7 +1637,7 @@
      "id": "S-CORE-015-1",
      "given": "a drawing on a tablet with a stylus",
      "when": "the pen is down and a palm touches the screen",
-     "then": "only the pen draws",
+     "then": "only the pen draws and the touch moves the sheet",
      "examples": [
       {
        "input": "pointerdown pen, then pointerdown touch, move both",
@@ -1022,7 +1727,9 @@
    "requirements": [
     "WS-004"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-059"
+   ],
    "target_files": [
     "app/src/shell/pages/workspace.tsx"
    ],
@@ -1065,9 +1772,9 @@
   },
   {
    "ticket_id": "CORE-018",
-   "title": "Say what will be created before making helper items",
+   "title": "Announce the helper items that were created",
    "release": 1,
-   "objective": "In app/src/shell/NewComponentSheet.tsx, when the chosen card (a room, or \"Build new\") would create more than the one item asked for, show the list of items that will be made with \"Create\" and \"Cancel\" before anything is created.",
+   "objective": "In app/src/shell/NewComponentSheet.tsx, when creating the chosen card makes more than the one item asked for, create them at once, show one message that names each new item, and make one undo remove them all. No question is asked before (WS-005).",
    "module": "Workspace",
    "feature": "Workspaces and items",
    "requirements": [
@@ -1090,27 +1797,23 @@
      "id": "S-CORE-018-1",
      "given": "a workspace without a building model",
      "when": "a card that also needs helper items is chosen",
-     "then": "the person sees the list before anything is made",
+     "then": "the items are created without a question and one message names each of them",
      "examples": [
       {
-       "input": "the dialog",
-       "result": "the asked item and each helper by name"
-      },
-      {
-       "input": "press Cancel",
-       "result": "nothing is created"
+       "input": "messages shown",
+       "result": "one, naming every item that was created"
       }
      ]
     },
     {
      "id": "S-CORE-018-2",
-     "given": "a card that creates one item",
-     "when": "it is chosen",
-     "then": "no question is asked",
+     "given": "the items just created",
+     "when": "Undo is used once",
+     "then": "all of them are gone",
      "examples": [
       {
-       "input": "the workspace",
-       "result": "one new item"
+       "input": "items in the workspace",
+       "result": "the same as before the card was chosen"
       }
      ]
     }
@@ -1120,7 +1823,7 @@
    "ticket_id": "CORE-019",
    "title": "Deleted workspaces are kept for 30 days",
    "release": 1,
-   "objective": "Write app/src/runtime/workspaceTrash.ts and use it in app/src/runtime/runtimeWorkspaces.ts: deleteWorkspace marks the workspace as deleted with the date instead of removing it, listWorkspaces leaves it out, listDeletedWorkspaces() returns id, name and deletedAt of the deleted ones, restoreWorkspace(id) brings one back, and it is removed for good after 30 days.",
+   "objective": "Write app/src/runtime/workspaceTrash.ts and use it in app/src/runtime/runtimeWorkspaces.ts: deleteWorkspace marks the workspace as deleted with the date instead of removing it, listWorkspaces leaves it out, listDeletedWorkspaces() returns id, name and deletedAt of the deleted ones, restoreWorkspace(id) brings one back, and it is removed for good after 30 days. Its history and its unsaved draft are kept with it until it is removed for good. Comments are not stored by the program today, so they are not part of this ticket.",
    "module": "Workspace",
    "feature": "Workspaces and items",
    "requirements": [
@@ -1148,7 +1851,7 @@
      "id": "S-CORE-019-1",
      "given": "a workspace \"Test house\"",
      "when": "it is deleted and restored the next day",
-     "then": "it is back with its items",
+     "then": "it is back with its items, history and unsaved draft",
      "examples": [
       {
        "input": "deleteWorkspace then listWorkspaces",
@@ -1178,7 +1881,7 @@
    "ticket_id": "CORE-020",
    "title": "Bring back a deleted workspace from the list",
    "release": 1,
-   "objective": "On the Workspaces list in app/src/shell/pages/hubs.tsx add \"Recently deleted\" / \"Ostatnio usunięte\" with the days left and a \"Restore\" button, and say in the delete question that it can be brought back for 30 days (English keys in app/src/shell/i18n/project.ts; the list comes from runtime.listDeletedWorkspaces(); Polish in the SHELL-008 ticket).",
+   "objective": "On the Workspaces list in app/src/shell/pages/hubs.tsx add \"Recently deleted\" / \"Ostatnio usunięte\" with the date on which each is removed for good and a \"Restore\" button, and say in the delete question that it can be brought back for 30 days (English keys in app/src/shell/i18n/project.ts; the list comes from runtime.listDeletedWorkspaces(); Polish in the SHELL-008 ticket).",
    "module": "Workspace",
    "feature": "Workspaces and items",
    "requirements": [
@@ -1269,7 +1972,7 @@
    "ticket_id": "CORE-021",
    "title": "A reload never overwrites a newer save",
    "release": 1,
-   "objective": "A reload must report as conflicts every item changed both in the stored draft and in the newer saved version, as Save does. openWorkspace already asks upstreamConflict; the fault (#924) is that elementDiff in app/src/runtime/history.ts reports only records with an id or key when a part has any, so a changed title beside them is not seen. Make elementDiff report changed plain fields too.",
+   "objective": "A reload must report as conflicts every item changed both in the stored draft and in the newer saved version, as Save does. openWorkspace already asks upstreamConflict; the fault (#924) is that elementDiff in app/src/runtime/history.ts reports only records with an id or key when a part has any, so a changed title beside them is not seen. Make elementDiff report changed plain fields too, and make upstreamConflict in app/src/runtime/upstreamConflict.ts count a field named in a command payload, not only an element id in its values.",
    "module": "Workspace",
    "feature": "History and versions",
    "requirements": [
@@ -1280,7 +1983,8 @@
     "CORE-022"
    ],
    "target_files": [
-    "app/src/runtime/history.ts"
+    "app/src/runtime/history.ts",
+    "app/src/runtime/upstreamConflict.ts"
    ],
    "new_files": [],
    "started_by": [],
@@ -1373,86 +2077,6 @@
    ]
   },
   {
-   "ticket_id": "CORE-024",
-   "title": "Redo survives a reload",
-   "release": 1,
-   "objective": "Store the redo steps with the draft: in app/src/commands/drafts.ts add them to Draft, and in app/src/runtime/runtimeDraft.ts write them when the draft is persisted after undo and redo.",
-   "module": "Workspace",
-   "feature": "History and versions",
-   "requirements": [
-    "SH-019"
-   ],
-   "depends_on": [
-    "CORE-001",
-    "CORE-039"
-   ],
-   "target_files": [
-    "app/src/commands/drafts.ts",
-    "app/src/runtime/runtimeDraft.ts"
-   ],
-   "new_files": [],
-   "started_by": [],
-   "remove": [],
-   "divide": [],
-   "read": [],
-   "uses": [],
-   "acceptance_criteria_gherkin": [
-    {
-     "id": "S-CORE-024-1",
-     "given": "two edits and one undo",
-     "when": "the draft is persisted",
-     "then": "it holds the redo step",
-     "examples": [
-      {
-       "input": "stored draft redo steps",
-       "result": "1"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "ticket_id": "CORE-040",
-   "title": "Bring the redo steps back after a reload",
-   "release": 1,
-   "objective": "In app/src/runtime/runtimeWorkspaces.ts, when a stored draft is loaded on the same saved version, restore its redo steps.",
-   "module": "Workspace",
-   "feature": "History and versions",
-   "requirements": [
-    "SH-019"
-   ],
-   "depends_on": [
-    "CORE-024"
-   ],
-   "target_files": [
-    "app/src/runtime/runtimeWorkspaces.ts"
-   ],
-   "new_files": [],
-   "started_by": [],
-   "remove": [],
-   "divide": [],
-   "read": [],
-   "uses": [],
-   "acceptance_criteria_gherkin": [
-    {
-     "id": "S-CORE-040-1",
-     "given": "a reload after two edits and one undo",
-     "when": "Redo is pressed",
-     "then": "the undone edit returns",
-     "examples": [
-      {
-       "input": "Redo is enabled",
-       "result": "yes"
-      },
-      {
-       "input": "after Redo",
-       "result": "both edits are there"
-      }
-     ]
-    }
-   ]
-  },
-  {
    "ticket_id": "SHELL-001",
    "title": "Come back to an item in the mode you left",
    "release": 1,
@@ -1460,9 +2084,12 @@
    "module": "Shell",
    "feature": "View and Edit mode",
    "requirements": [
-    "SH-016"
+    "SH-014"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-059",
+    "SHELL-083"
+   ],
    "target_files": [
     "app/src/shell/editMode.ts",
     "app/src/shell/editor/useEditMode.tsx"
@@ -1514,7 +2141,9 @@
    "requirements": [
     "SH-036"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-059"
+   ],
    "target_files": [
     "app/src/shell/chrome.tsx",
     "app/src/shell/i18n/shell.ts"
@@ -1548,7 +2177,7 @@
    "ticket_id": "SHELL-054",
    "title": "Tell the code which language was chosen",
    "release": 1,
-   "objective": "In app/src/shell/context.tsx call setLocale (sdk/i18n.ts) with the chosen locale before anything is drawn.",
+   "objective": "In app/src/shell/context.tsx call setLocale (sdk/i18n.ts) with the chosen locale, and setUnit with the chosen unit (display.units), before anything is drawn and again when either changes.",
    "module": "Shell",
    "feature": "Design tool basics",
    "requirements": [
@@ -1591,7 +2220,9 @@
    "requirements": [
     "SH-049"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-059"
+   ],
    "target_files": [
     "app/src/main.tsx",
     "app/src/shell/support.ts"
@@ -1647,7 +2278,9 @@
    "requirements": [
     "SH-035"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-059"
+   ],
    "target_files": [
     "app/src/shell/pages/help.tsx",
     "app/src/shell/router.ts"
@@ -1699,7 +2332,9 @@
    "requirements": [
     "BL-123"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-059"
+   ],
    "target_files": [
     "app/src/shell/editor/SplitHost.tsx"
    ],
@@ -1734,7 +2369,9 @@
    "requirements": [
     "QU-001"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-059"
+   ],
    "target_files": [
     "app/src/shell/dev/DemoEditor.tsx"
    ],
@@ -1861,7 +2498,9 @@
    "requirements": [
     "BL-150"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-059"
+   ],
    "target_files": [
     "app/src/flows/stages.ts"
    ],
@@ -2020,7 +2659,9 @@
    "requirements": [
     "WS-028"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-059"
+   ],
    "target_files": [
     "app/src/shell/i18n/project.ts"
    ],
@@ -2307,7 +2948,9 @@
    "requirements": [
     "QU-002"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-059"
+   ],
    "target_files": [
     "app/package.json",
     "app/scripts/untranslated.mjs"
@@ -2884,7 +3527,8 @@
    ],
    "depends_on": [
     "CORE-033",
-    "CORE-024"
+    "CORE-001",
+    "CORE-039"
    ],
    "target_files": [
     "app/src/runtime/partUndo.ts",
@@ -4653,7 +5297,9 @@
    "requirements": [
     "WS-030"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-059"
+   ],
    "target_files": [
     "app/src/shell/pages/Dependencies.tsx"
    ],
@@ -4767,7 +5413,9 @@
    "requirements": [
     "QU-001"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-059"
+   ],
    "target_files": [
     "app/src/sdk/ui/interiors/interiors.css"
    ],
@@ -4796,13 +5444,16 @@
    "ticket_id": "SHELL-051",
    "title": "Show keyboard focus on switches and selected entries",
    "release": 1,
-   "objective": "In app/src/shell/css/chrome.css keep the focus ring on .is-on, .is-selected and [aria-current] buttons, whose shadow replaces it today (WCAG 2.2 AA; known faults are listed in docs/dev/a11y/a11y-baseline.json).",
+   "objective": "In app/src/shell/css/chrome.css keep the focus ring on .is-on, .is-selected and [aria-current] buttons, whose shadow replaces it today (WCAG 2.2 AA; known faults are listed in docs/dev/a11y/a11y-baseline.json). Take the entries these fixes close off docs/dev/a11y/a11y-baseline.json (SH-027); the architect removes what is left of it before the release.",
    "module": "Shell",
-   "feature": "Every screen size",
+   "feature": "Accessibility and keyboard",
    "requirements": [
-    "QU-001"
+    "QU-001",
+    "SH-027"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-059"
+   ],
    "target_files": [
     "app/src/shell/css/chrome.css"
    ],
@@ -4838,7 +5489,6 @@
     "QU-001"
    ],
    "depends_on": [
-    "CORE-006",
     "CORE-006"
    ],
    "target_files": [
@@ -4949,7 +5599,9 @@
    "requirements": [
     "WS-033"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-059"
+   ],
    "target_files": [
     "app/src/shell/notify/PartBanner.tsx",
     "app/src/shell/css/editor.css"
@@ -4989,7 +5641,9 @@
    "requirements": [
     "WS-038"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-059"
+   ],
    "target_files": [
     "app/src/shell/editor/CompareView.tsx",
     "app/src/shell/editor/compareNames.ts"
@@ -5234,7 +5888,9 @@
    "requirements": [
     "QU-004"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-059"
+   ],
    "target_files": [
     "app/src/shell/searchWords.ts"
    ],
@@ -5269,7 +5925,9 @@
    "requirements": [
     "QU-004"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-059"
+   ],
    "target_files": [
     "app/src/shell/ObjectExplorer.tsx"
    ],
@@ -5304,7 +5962,9 @@
    "requirements": [
     "QU-004"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-060"
+   ],
    "target_files": [
     "app/src/shell/stages/overview.ts"
    ],
@@ -5339,7 +5999,9 @@
    "requirements": [
     "QU-004"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-060"
+   ],
    "target_files": [
     "app/src/shell/rooms/join.ts"
    ],
@@ -5374,7 +6036,9 @@
    "requirements": [
     "QU-004"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-060"
+   ],
    "target_files": [
     "app/src/shell/rooms/join.ts"
    ],
@@ -5409,7 +6073,9 @@
    "requirements": [
     "QU-004"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-060"
+   ],
    "target_files": [
     "app/src/shell/rooms/bring.ts"
    ],
@@ -5448,7 +6114,9 @@
    "requirements": [
     "QU-004"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-060"
+   ],
    "target_files": [
     "app/src/shell/rooms/bring.ts"
    ],
@@ -5478,41 +6146,6 @@
    ]
   },
   {
-   "ticket_id": "CORE-046",
-   "title": "\"Create room\" works with the shown sizes",
-   "release": 1,
-   "objective": "In app/src/shell/NewComponentSheet.tsx enable \"Create room\" when the displayed default sizes are valid, without retyping. (issue #898; reported 14 to 15 December, so run the check first: if it passes, close the issue.)",
-   "module": "Workspace",
-   "feature": "Workspaces and items",
-   "requirements": [
-    "QU-004"
-   ],
-   "depends_on": [],
-   "target_files": [
-    "app/src/shell/NewComponentSheet.tsx"
-   ],
-   "new_files": [],
-   "started_by": [],
-   "remove": [],
-   "divide": [],
-   "read": [],
-   "uses": [],
-   "acceptance_criteria_gherkin": [
-    {
-     "id": "S-CORE-046-1",
-     "given": "the room form as it opens",
-     "when": "the button is read",
-     "then": "it is enabled",
-     "examples": [
-      {
-       "input": "Create room",
-       "result": "enabled"
-      }
-     ]
-    }
-   ]
-  },
-  {
    "ticket_id": "SHELL-068",
    "title": "Warn when a room is already used",
    "release": 1,
@@ -5522,7 +6155,9 @@
    "requirements": [
     "QU-004"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-060"
+   ],
    "target_files": [
     "app/src/shell/rooms/plan.ts"
    ],
@@ -5548,6 +6183,2390 @@
    ]
   },
   {
+   "ticket_id": "SHELL-069",
+   "title": "Every rail icon has a visible label",
+   "release": 1,
+   "objective": "The rail already writes every label; app/src/shell/css/chrome.css and app/src/shell/css/editor.css hide it in the compact rail. Show it there, under the icon.",
+   "module": "Shell",
+   "feature": "Navigation",
+   "requirements": [
+    "SH-004"
+   ],
+   "depends_on": [
+    "PLAT-060"
+   ],
+   "target_files": [
+    "app/src/shell/css/chrome.css",
+    "app/src/shell/css/editor.css"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-069-1",
+     "given": "the rail in compact form",
+     "when": "it is drawn",
+     "then": "every button shows its name",
+     "examples": [
+      {
+       "input": "buttons without visible text",
+       "result": "0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-070",
+   "title": "A tab with a value being typed stays open",
+   "release": 1,
+   "objective": "In app/src/shell/TabBar.tsx, the keep test given to openTab also keeps an item where a field value is being typed, so that opening more tabs does not close it.",
+   "module": "Shell",
+   "feature": "Navigation",
+   "requirements": [
+    "SH-005"
+   ],
+   "depends_on": [
+    "PLAT-060"
+   ],
+   "target_files": [
+    "app/src/shell/TabBar.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-070-1",
+     "given": "the tab limit is reached and the oldest tab holds a value being typed in a field",
+     "when": "one more item is opened",
+     "then": "that tab stays and the next oldest without unfinished work closes",
+     "examples": [
+      {
+       "input": "the tab with the typed value",
+       "result": "open"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-071",
+   "title": "List commands that appear twice in one ribbon",
+   "release": 1,
+   "objective": "Write app/src/shell/dev/duplicateCommands.ts with duplicateCommands(layout), which returns every command that appears more than once in one item's ribbon, \"More tools\" included.",
+   "module": "Shell",
+   "feature": "Ribbon and panes",
+   "requirements": [
+    "SH-013"
+   ],
+   "depends_on": [
+    "PLAT-060"
+   ],
+   "target_files": [
+    "app/src/shell/dev/duplicateCommands.ts"
+   ],
+   "new_files": [
+    "app/src/shell/dev/duplicateCommands.ts"
+   ],
+   "started_by": [
+    "by hand: npx vitest run src/shell"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-071-1",
+     "given": "a ribbon layout with Export in two groups",
+     "when": "duplicateCommands runs",
+     "then": "Export is returned",
+     "examples": [
+      {
+       "input": "result",
+       "result": "[\"Export\"]"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-072",
+   "title": "Each command appears once in the ribbon",
+   "release": 1,
+   "objective": "In app/src/shell/editor/v2/ribbonLayout.ts remove second places of a command so that duplicateCommands returns an empty list for every item type.",
+   "module": "Shell",
+   "feature": "Ribbon and panes",
+   "requirements": [
+    "SH-013"
+   ],
+   "depends_on": [
+    "SHELL-071"
+   ],
+   "target_files": [
+    "app/src/shell/editor/v2/ribbonLayout.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-072-1",
+     "given": "the ribbon layouts of all item types",
+     "when": "duplicateCommands runs on each",
+     "then": "nothing is listed",
+     "examples": [
+      {
+       "input": "duplicates",
+       "result": "none"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-073",
+   "title": "Repeated messages merge while an editor is open",
+   "release": 1,
+   "objective": "In app/src/shell/notify/notify.ts, merge identical messages in a row also in the status line shown under an open editor (fault S10).",
+   "module": "Shell",
+   "feature": "Notifications and undo",
+   "requirements": [
+    "SH-017"
+   ],
+   "depends_on": [
+    "PLAT-060"
+   ],
+   "target_files": [
+    "app/src/shell/notify/notify.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-073-1",
+     "given": "an editor is open",
+     "when": "the same message comes three times",
+     "then": "one message shows with the count",
+     "examples": [
+      {
+       "input": "message",
+       "result": "ends with \"(×3)\""
+      },
+      {
+       "input": "messages shown",
+       "result": "1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-074",
+   "title": "A refused undo offers to show the change",
+   "release": 1,
+   "objective": "In app/src/shell/undoScope.ts a refused undo also carries the item of the later change, and app/src/shell/undoBind.ts adds \"Show\" to the message outside an editor, which opens that item. Inside an editor \"Show\" comes in a later release.",
+   "module": "Shell",
+   "feature": "Notifications and undo",
+   "requirements": [
+    "SH-018"
+   ],
+   "depends_on": [
+    "PLAT-060"
+   ],
+   "target_files": [
+    "app/src/shell/undoScope.ts",
+    "app/src/shell/undoBind.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-074-1",
+     "given": "a change that cannot be undone because of a later change in another item",
+     "when": "Undo is pressed outside an editor",
+     "then": "the message names the change and offers \"Show\"",
+     "examples": [
+      {
+       "input": "action",
+       "result": "Show, opening that item"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-075",
+   "title": "A command that cannot be done says what is missing",
+   "release": 1,
+   "objective": "In app/src/shell/editor/v2/common.tsx, a ribbon button whose command cannot run stays clickable and on click shows the reason in words, never only a grey button.",
+   "module": "Shell",
+   "feature": "Notifications and undo",
+   "requirements": [
+    "SH-052"
+   ],
+   "depends_on": [
+    "PLAT-060"
+   ],
+   "target_files": [
+    "app/src/shell/editor/v2/common.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-075-1",
+     "given": "nothing is selected on the drawing",
+     "when": "the grey \"Delete\" button is clicked",
+     "then": "a message says what is missing",
+     "examples": [
+      {
+       "input": "message",
+       "result": "says to select something first"
+      },
+      {
+       "input": "silent clicks",
+       "result": "0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-077",
+   "title": "The tests refuse a text that has one language",
+   "release": 1,
+   "objective": "In app/src/shell/i18n.test.ts, which runs in CI, read the real text catalogue and fail when a key lacks English or Polish.",
+   "module": "Shell",
+   "feature": "Language and units",
+   "requirements": [
+    "SH-024"
+   ],
+   "depends_on": [
+    "SHELL-007",
+    "SHELL-008"
+   ],
+   "target_files": [
+    "app/src/shell/i18n.test.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-077-1",
+     "given": "the real catalogue",
+     "when": "the tests run",
+     "then": "every key has both languages",
+     "examples": [
+      {
+       "input": "keys with one language",
+       "result": "0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-076",
+   "title": "The tests refuse a remark that has one language",
+   "release": 1,
+   "objective": "In app/src/shell/i18n.test.ts compute the remarks of the example projects with every item type and fail when a remark lacks a Polish or an English title or body and is not on a list, written into the test, of those that lack it today (faults AL13, LA13, PD10). So no new one can appear while the translations are made; before the release the architect empties the list.",
+   "module": "Shell",
+   "feature": "Issues and comments",
+   "requirements": [
+    "SH-022"
+   ],
+   "depends_on": [
+    "SHELL-077"
+   ],
+   "target_files": [
+    "app/src/shell/i18n.test.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-076-1",
+     "given": "the example projects and the list of today",
+     "when": "the tests run",
+     "then": "they pass",
+     "examples": [
+      {
+       "input": "remarks with one language off the list",
+       "result": "0"
+      }
+     ]
+    },
+    {
+     "id": "S-SHELL-076-2",
+     "given": "a new remark in one language only",
+     "when": "the tests run",
+     "then": "they fail and name it",
+     "examples": [
+      {
+       "input": "result",
+       "result": "failed, names the remark"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "PLAT-036",
+   "title": "Read typed numbers by one rule",
+   "release": 1,
+   "objective": "In app/src/sdk/parseLength.ts read typed numbers, in the language of currentLocale() (sdk/i18n.ts), by the rule of SH-051: in Polish a comma and a point are decimal marks and a space parts thousands; in English the point is the decimal mark, a comma parts thousands, and a comma that cannot part thousands is a decimal mark. The same rule is written into the two other readers, sdk/ui/kit/parse.ts and kernel/length.ts, in the same way, each by the ticket that changes it (faults K10, K15). A group of thousands never starts with 0, so \"0,035\" stays 0.035.",
+   "module": "Platform",
+   "feature": "Commands and changesets",
+   "requirements": [
+    "SH-026"
+   ],
+   "depends_on": [
+    "PLAT-034",
+    "SHELL-054"
+   ],
+   "target_files": [
+    "app/src/sdk/parseLength.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PLAT-036-1",
+     "given": "English, a field in millimetres",
+     "when": "\"2,650\" is read",
+     "then": "it is two thousand six hundred and fifty",
+     "examples": [
+      {
+       "input": "value",
+       "result": "2650"
+      },
+      {
+       "input": "\"0,035\"",
+       "result": "0.035"
+      }
+     ]
+    },
+    {
+     "id": "S-PLAT-036-2",
+     "given": "English",
+     "when": "\"2,5\" is read",
+     "then": "it is two and a half",
+     "examples": [
+      {
+       "input": "value",
+       "result": "2.5"
+      }
+     ]
+    },
+    {
+     "id": "S-PLAT-036-3",
+     "given": "Polish",
+     "when": "\"1 200,50\" is read",
+     "then": "it is one thousand two hundred and a half",
+     "examples": [
+      {
+       "input": "value",
+       "result": "1200.5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "PLAT-037",
+   "title": "Number fields show how they read a number",
+   "release": 1,
+   "objective": "In app/src/sdk/ui/kit/parse.ts, the reader of the number fields, apply the same rule as sdk/parseLength.ts (it stays a separate file so that the start file stays small); app/src/sdk/ui/kit/form.tsx shows the read value with its unit while typing and keeps the decimals that were typed (faults K10, K15). The language is that of currentLocale() (sdk/i18n.ts).",
+   "module": "Platform",
+   "feature": "Commands and changesets",
+   "requirements": [
+    "SH-026"
+   ],
+   "depends_on": [
+    "PLAT-036"
+   ],
+   "target_files": [
+    "app/src/sdk/ui/kit/parse.ts",
+    "app/src/sdk/ui/kit/form.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PLAT-037-1",
+     "given": "a number field in millimetres, English",
+     "when": "\"2,650\" is typed",
+     "then": "the field shows how it read it",
+     "examples": [
+      {
+       "input": "shown",
+       "result": "2 650 mm"
+      }
+     ]
+    },
+    {
+     "id": "S-PLAT-037-2",
+     "given": "the same field",
+     "when": "120.35 is typed and left",
+     "then": "the decimals stay",
+     "examples": [
+      {
+       "input": "shown",
+       "result": "120.35"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-078",
+   "title": "The shortcut list is made from the shortcuts that work",
+   "release": 1,
+   "objective": "In app/src/shell/editor/v2/toolKeys.ts export shortcutList(), made from the table ACTIONS in sdk/ui/keyboard.ts with the chosen key scheme, and show that list in app/src/shell/pages/help.tsx. The single letters that other editors give their own commands (for example P and G for the plot) are not in this table and are not listed.",
+   "module": "Shell",
+   "feature": "Design tool basics",
+   "requirements": [
+    "SH-044"
+   ],
+   "depends_on": [
+    "PLAT-060"
+   ],
+   "target_files": [
+    "app/src/shell/editor/v2/toolKeys.ts",
+    "app/src/shell/pages/help.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-078-1",
+     "given": "the table of keys holds W for the wall tool",
+     "when": "the help page is opened with no editor open",
+     "then": "it lists W with that tool",
+     "examples": [
+      {
+       "input": "listed keys",
+       "result": "include W"
+      }
+     ]
+    },
+    {
+     "id": "S-SHELL-078-2",
+     "given": "a tool without a key",
+     "when": "the list is opened",
+     "then": "it is not listed",
+     "examples": [
+      {
+       "input": "entries without a key",
+       "result": "0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-047",
+   "title": "Errors in land items count in the project phases",
+   "release": 1,
+   "objective": "In app/src/flows/stages.ts, the project phases count the errors of terrain, surroundings, map, catalogue and every other land item, the same as \"To fix\" does (fault W6).",
+   "module": "Workspace",
+   "feature": "Stages",
+   "requirements": [
+    "WS-025"
+   ],
+   "depends_on": [
+    "PLAT-060"
+   ],
+   "target_files": [
+    "app/src/flows/stages.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-047-1",
+     "given": "a workspace with one error in Terrain and none elsewhere",
+     "when": "the project phases are read",
+     "then": "the phase of the land shows one remark",
+     "examples": [
+      {
+       "input": "remarks of that phase",
+       "result": "1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-048",
+   "title": "The Next step points to errors in land items",
+   "release": 1,
+   "objective": "In app/src/flows/status.ts, the Next step goes to the top \"To fix\" remark also when it is in terrain, surroundings, map or catalogue (fault W6).",
+   "module": "Workspace",
+   "feature": "Templates and workflows",
+   "requirements": [
+    "WS-021"
+   ],
+   "depends_on": [
+    "PLAT-060"
+   ],
+   "target_files": [
+    "app/src/flows/status.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-048-1",
+     "given": "a workspace whose only error is in Terrain",
+     "when": "the Next step is read",
+     "then": "it points to that error",
+     "examples": [
+      {
+       "input": "next step",
+       "result": "the error in Terrain"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-049",
+   "title": "Every saved workflow task is kept and shown",
+   "release": 1,
+   "objective": "In app/src/flows/model.ts and app/src/flows/settings.ts, an edit that would take a workflow over a limit (30 starters, 60 tasks, the length of a name or a description) is refused with a message that names the limit. A stored workflow that is already over a limit is still read and shown complete, and no later edit removes it (faults W2, W4).",
+   "module": "Workspace",
+   "feature": "Templates and workflows",
+   "requirements": [
+    "WS-022"
+   ],
+   "depends_on": [
+    "PLAT-060"
+   ],
+   "target_files": [
+    "app/src/flows/model.ts",
+    "app/src/flows/settings.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-049-1",
+     "given": "a stored workflow with 31 starters",
+     "when": "the workflows are read and another one is edited",
+     "then": "it is shown with all 31 and is still stored",
+     "examples": [
+      {
+       "input": "starters shown",
+       "result": "31"
+      },
+      {
+       "input": "workflows deleted",
+       "result": "0"
+      }
+     ]
+    },
+    {
+     "id": "S-CORE-049-2",
+     "given": "a workflow with 60 tasks",
+     "when": "one more task is added",
+     "then": "it is refused with the reason and the 60 stay",
+     "examples": [
+      {
+       "input": "message",
+       "result": "names the limit of 60"
+      },
+      {
+       "input": "tasks",
+       "result": "60"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-050",
+   "title": "Deleting a task keeps the workflow",
+   "release": 1,
+   "objective": "In app/src/flows/settings.ts, removeTask also takes the starters that point to the removed task off the workflow (fault W3).",
+   "module": "Workspace",
+   "feature": "Templates and workflows",
+   "requirements": [
+    "WS-022"
+   ],
+   "depends_on": [
+    "CORE-049"
+   ],
+   "target_files": [
+    "app/src/flows/settings.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-050-1",
+     "given": "a saved workflow with a starter for task A",
+     "when": "task A is removed",
+     "then": "the workflow still opens with its other tasks",
+     "examples": [
+      {
+       "input": "workflow shown",
+       "result": "yes"
+      },
+      {
+       "input": "starters pointing to A",
+       "result": "0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-051",
+   "title": "Two estimates for one house are not added together",
+   "release": 1,
+   "objective": "In app/src/shell/stages/overview.ts, when one house has more than one cost estimate, total and rows by stage come from one estimate only: the one named in workspace.settings.chosenEstimate, else the newest. app/src/shell/stages/StagesPage.tsx names it and lets the person choose another, which is stored there (fault W8).",
+   "module": "Workspace",
+   "feature": "Stages",
+   "requirements": [
+    "WS-026"
+   ],
+   "depends_on": [
+    "PLAT-060"
+   ],
+   "target_files": [
+    "app/src/shell/stages/overview.ts",
+    "app/src/shell/stages/StagesPage.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-051-1",
+     "given": "two estimates of 1080 zł for one house",
+     "when": "the Construction stages page is read",
+     "then": "it shows one of them, named",
+     "examples": [
+      {
+       "input": "total",
+       "result": "1080 zł"
+      }
+     ]
+    },
+    {
+     "id": "S-CORE-051-2",
+     "given": "the same page",
+     "when": "the other estimate is chosen",
+     "then": "total and rows come from it and the choice is kept",
+     "examples": [
+      {
+       "input": "settings.chosenEstimate",
+       "result": "the chosen id"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-053",
+   "title": "History reaches every save",
+   "release": 1,
+   "objective": "In app/src/runtime/runtimeHistory.ts, read the history of a part through all saves of its workspace, not only the last 200 of the whole store (fault F5). The same holds for opening and restoring an old version, which search only the last 500 saves today.",
+   "module": "Workspace",
+   "feature": "History and versions",
+   "requirements": [
+    "WS-041"
+   ],
+   "depends_on": [
+    "CORE-001"
+   ],
+   "target_files": [
+    "app/src/runtime/runtimeHistory.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-053-1",
+     "given": "a part saved once, then 250 saves in other workspaces",
+     "when": "its History is opened",
+     "then": "the save is listed",
+     "examples": [
+      {
+       "input": "entries",
+       "result": "1"
+      }
+     ]
+    },
+    {
+     "id": "S-CORE-053-2",
+     "given": "a version followed by 600 saves elsewhere",
+     "when": "it is opened and restored",
+     "then": "both work",
+     "examples": [
+      {
+       "input": "result",
+       "result": "the old content, no \"not found\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-054",
+   "title": "A new workspace with an old name starts with empty history",
+   "release": 1,
+   "objective": "In app/src/runtime/runtimeWorkspaces.ts give every new workspace an identity that no earlier one had, so that history, drafts and saved versions of a deleted workspace of the same name do not come with it (fault F4).",
+   "module": "Workspace",
+   "feature": "History and versions",
+   "requirements": [
+    "WS-041"
+   ],
+   "depends_on": [
+    "CORE-005",
+    "CORE-019"
+   ],
+   "target_files": [
+    "app/src/runtime/runtimeWorkspaces.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-054-1",
+     "given": "a workspace \"Test house\" with two saves is deleted",
+     "when": "a new \"Test house\" is created",
+     "then": "its History is empty",
+     "examples": [
+      {
+       "input": "entries",
+       "result": "0"
+      },
+      {
+       "input": "id",
+       "result": "differs from the deleted one"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-055",
+   "title": "An export carries the unsaved changes",
+   "release": 1,
+   "objective": "In app/src/runtime/runtimeSave.ts, exporting a workspace includes its unsaved changes, so that the file holds what is on the screen.",
+   "module": "Workspace",
+   "feature": "History and versions",
+   "requirements": [
+    "WS-043"
+   ],
+   "depends_on": [
+    "CORE-003"
+   ],
+   "target_files": [
+    "app/src/runtime/runtimeSave.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-055-1",
+     "given": "a workspace with one saved wall and one unsaved wall",
+     "when": "it is exported and the file is opened elsewhere",
+     "then": "both walls are there",
+     "examples": [
+      {
+       "input": "walls",
+       "result": "2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-057",
+   "title": "The bin shows when an item is removed for good",
+   "release": 1,
+   "objective": "In app/src/shell/pages/workspace.tsx, RecycleBin shows for each deleted item the date on which it is removed, 30 days after the stored date of deletion.",
+   "module": "Workspace",
+   "feature": "History and versions",
+   "requirements": [
+    "WS-044"
+   ],
+   "depends_on": [
+    "PLAT-060"
+   ],
+   "target_files": [
+    "app/src/shell/pages/workspace.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-057-1",
+     "given": "an item deleted on 1 March 2027",
+     "when": "the bin is opened",
+     "then": "it shows 31 March 2027",
+     "examples": [
+      {
+       "input": "date shown",
+       "result": "31 March 2027"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "PLAT-038",
+   "title": "No contract carries placeholder text as a code",
+   "release": 1,
+   "objective": "In app/src/contracts/classification-data.ts replace placeholder codes such as \"IfcRoof.<form>\" by a real code or none, and refuse placeholder text in app/src/contracts/classification.ts (fault K23).",
+   "module": "Platform",
+   "feature": "Contracts and plugins",
+   "requirements": [
+    "PF-009"
+   ],
+   "depends_on": [
+    "PLAT-060"
+   ],
+   "target_files": [
+    "app/src/contracts/classification-data.ts",
+    "app/src/contracts/classification.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PLAT-038-1",
+     "given": "the classification table",
+     "when": "every code is read",
+     "then": "none holds \"<\" or joined names",
+     "examples": [
+      {
+       "input": "codes with \"<\"",
+       "result": "0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "PLAT-039",
+   "title": "A large area of one paint is counted at once",
+   "release": 1,
+   "objective": "In app/src/contracts/r2b.ts, cansFor stops at the first exact combination and searches only a bounded range, so that any area is counted in under one second (fault K21).",
+   "module": "Platform",
+   "feature": "Performance budgets",
+   "requirements": [
+    "PF-015"
+   ],
+   "depends_on": [
+    "PLAT-060"
+   ],
+   "target_files": [
+    "app/src/contracts/r2b.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PLAT-039-1",
+     "given": "900 m2, two coats, 12 m2 a litre, 10 % waste, can sizes 10, 5, 2.5, 1 and 0.5 l",
+     "when": "the cans are counted",
+     "then": "the answer comes in under one second",
+     "examples": [
+      {
+       "input": "time",
+       "result": "under 1000 ms"
+      },
+      {
+       "input": "litres bought",
+       "result": "at least 165"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "PLAT-040",
+   "title": "Measure the plan speed on a phone-like run",
+   "release": 1,
+   "objective": "In app/scripts/phone-speed.mjs also build a plan of 200 walls and 20,000 underlay lines and print the time to rebuild it and to snap, with the processor slowed.",
+   "module": "Platform",
+   "feature": "Performance budgets",
+   "requirements": [
+    "PF-015"
+   ],
+   "depends_on": [
+    "PLAT-012"
+   ],
+   "target_files": [
+    "app/scripts/phone-speed.mjs"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PLAT-040-1",
+     "given": "the built app",
+     "when": "the script runs",
+     "then": "it also prints both times",
+     "examples": [
+      {
+       "input": "output",
+       "result": "two more lines: rebuild ms and snap ms"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "PLAT-041",
+   "title": "The publish check reads file contents for house data",
+   "release": 1,
+   "objective": "Write app/src/store/publishedCheck.mjs and add it to the \"build\" script in app/package.json after check-dist, so that the build fails when a built JavaScript, JSON or HTML file holds house data (fault NM4): the text of a bundle, that is \"format\":\"myhouse.bundle/1\" followed by a \"files\" object with at least one path under \"workspaces/\". The program's own code that names the format without such data passes.",
+   "module": "Platform",
+   "feature": "Quality gates",
+   "requirements": [
+    "PF-018"
+   ],
+   "depends_on": [
+    "PLAT-060"
+   ],
+   "target_files": [
+    "app/package.json",
+    "app/src/store/publishedCheck.mjs"
+   ],
+   "new_files": [
+    "app/src/store/publishedCheck.mjs"
+   ],
+   "started_by": [
+    "app/package.json"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PLAT-041-1",
+     "given": "a built JavaScript file that holds the text of a bundle with one workspace file",
+     "when": "\"npm run build\" reaches the check",
+     "then": "the build fails and names the file",
+     "examples": [
+      {
+       "input": "exit",
+       "result": "1"
+      },
+      {
+       "input": "output",
+       "result": "names the file"
+      }
+     ]
+    },
+    {
+     "id": "S-PLAT-041-2",
+     "given": "the built app without house data, which holds the format name in its code",
+     "when": "the check runs",
+     "then": "it passes",
+     "examples": [
+      {
+       "input": "exit",
+       "result": "0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "PLAT-043",
+   "title": "Make stored test projects of every earlier form",
+   "release": 1,
+   "objective": "Write app/src/migrate/earlierForms.ts with earlierForms(), one invented project for each earlier form of stored data: one for each step in the migrations of the floor plan, model, survey, section, finishes, schedule and documents types, one for each step in doc/migrate.ts and one from before the split of the land item (landSplit). No real house data.",
+   "module": "Platform",
+   "feature": "Keeping work safe",
+   "requirements": [
+    "PF-063"
+   ],
+   "depends_on": [
+    "PLAT-060"
+   ],
+   "target_files": [
+    "app/src/migrate/earlierForms.ts"
+   ],
+   "new_files": [
+    "app/src/migrate/earlierForms.ts"
+   ],
+   "started_by": [
+    "by hand: npx vitest run src/migrate"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PLAT-043-1",
+     "given": "the list of earlier forms",
+     "when": "earlierForms() is read",
+     "then": "there is one project for each form and each opens",
+     "examples": [
+      {
+       "input": "projects",
+       "result": "one for every step of the seven type migrations, of doc/migrate.ts and of landSplit"
+      },
+      {
+       "input": "open errors",
+       "result": "0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "PLAT-045",
+   "title": "Refuse to write into newer data",
+   "release": 1,
+   "objective": "Write app/src/store/form.ts with FORM, the number of the form in which the program stores data; it starts at 2, so that projects saved without a number (which count as 1, also imported older files) are copied before their first upgrade, and is raised by one with every new migration step of an item type or of doc/migrate.ts. app/src/store/versioned.ts keeps with each saved workspace the FORM that wrote it (none counts as 1) and refuses a save into a workspace with a higher number with \"this version is too old\", so it stays readable and unchanged.",
+   "module": "Platform",
+   "feature": "Keeping work safe",
+   "requirements": [
+    "PF-063"
+   ],
+   "depends_on": [
+    "PLAT-043"
+   ],
+   "target_files": [
+    "app/src/store/versioned.ts",
+    "app/src/store/form.ts"
+   ],
+   "new_files": [
+    "app/src/store/form.ts"
+   ],
+   "started_by": [
+    "app/src/store/versioned.ts"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PLAT-045-1",
+     "given": "a stored workspace with a form number above FORM",
+     "when": "it is opened and a change is saved",
+     "then": "it can be read and the save is refused with the reason",
+     "examples": [
+      {
+       "input": "writes",
+       "result": "0"
+      },
+      {
+       "input": "message",
+       "result": "says this version is too old"
+      }
+     ]
+    },
+    {
+     "id": "S-PLAT-045-2",
+     "given": "a workspace saved before this change",
+     "when": "it is saved",
+     "then": "the save works and it carries FORM",
+     "examples": [
+      {
+       "input": "form kept",
+       "result": "FORM"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "PLAT-044",
+   "title": "Keep a tested copy before stored data takes a new form",
+   "release": 1,
+   "objective": "Write app/src/store/beforeCopy.ts and call it from app/src/store/browser.ts before the first save into a workspace whose stored form number is below FORM: copy the whole workspace as \"before-<form>\", that is its saved files and history, its unsaved drafts and waiting files (the tables \"drafts\" and \"blobs\", read directly from the browser database) and its stored files, then read every record back and compare its SHA-256. The save goes ahead only when all agree.",
+   "module": "Platform",
+   "feature": "Keeping work safe",
+   "requirements": [
+    "PF-063"
+   ],
+   "depends_on": [
+    "PLAT-045"
+   ],
+   "target_files": [
+    "app/src/store/browser.ts",
+    "app/src/store/beforeCopy.ts"
+   ],
+   "new_files": [
+    "app/src/store/beforeCopy.ts"
+   ],
+   "started_by": [
+    "app/src/store/browser.ts"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PLAT-044-1",
+     "given": "a workspace of an earlier form with an unsaved draft and a file waiting for a save",
+     "when": "it is saved in the new form and the copy is put back",
+     "then": "it opens exactly as before, draft and file included",
+     "examples": [
+      {
+       "input": "difference",
+       "result": "none"
+      }
+     ]
+    },
+    {
+     "id": "S-PLAT-044-2",
+     "given": "a copy in which one record reads back differently",
+     "when": "the save is tried",
+     "then": "nothing is written into the workspace and the reason is said",
+     "examples": [
+      {
+       "input": "writes",
+       "result": "0"
+      },
+      {
+       "input": "message",
+       "result": "says the copy could not be checked"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "PLAT-046",
+   "title": "Trial: join today's plot items and get back to before",
+   "release": 1,
+   "objective": "Write app/src/migrate/joinTrial.ts with joinSiteItems(workspace), which joins the plot, map, terrain, surroundings and garden items of one stored workspace into one, keeps every element id, history link and comment, gives a second id to a repeated one and rewrites its references, and lists what cannot be joined, keeping it as it was. Run it on invented projects only; nothing in the app calls it. This trial must pass before any ticket that makes Exterior design one item (LD-002) is written.",
+   "module": "Platform",
+   "feature": "Keeping work safe",
+   "requirements": [
+    "PF-063"
+   ],
+   "depends_on": [
+    "PLAT-044"
+   ],
+   "target_files": [
+    "app/src/migrate/joinTrial.ts"
+   ],
+   "new_files": [
+    "app/src/migrate/joinTrial.ts"
+   ],
+   "started_by": [
+    "by hand: npx vitest run src/migrate"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PLAT-046-1",
+     "given": "an invented project with two terrain items, a plot and a garden that share one element id",
+     "when": "the items are joined",
+     "then": "both terrains are kept, the repeated id has a new one and no reference is broken",
+     "examples": [
+      {
+       "input": "terrains",
+       "result": "2"
+      },
+      {
+       "input": "broken references",
+       "result": "0"
+      }
+     ]
+    },
+    {
+     "id": "S-PLAT-046-2",
+     "given": "the same project, joined",
+     "when": "the copy made before the step is put back",
+     "then": "every item, comment and history entry is as before",
+     "examples": [
+      {
+       "input": "difference",
+       "result": "none"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "PLAT-047",
+   "title": "Trial: join floor plans and 3D model and get back to before",
+   "release": 1,
+   "objective": "Write app/src/migrate/joinTrialBuilding.ts with joinBuildingItems(workspace), which joins the floor plans and the building model of one house in one stored workspace into one item, keeps every element id, history link and comment, and lists what cannot be joined, keeping it as it was. Run it on invented projects only; nothing in the app calls it. This trial must pass before any ticket that makes the Building item out of stored items is written.",
+   "module": "Platform",
+   "feature": "Keeping work safe",
+   "requirements": [
+    "PF-063"
+   ],
+   "depends_on": [
+    "PLAT-044"
+   ],
+   "target_files": [
+    "app/src/migrate/joinTrialBuilding.ts"
+   ],
+   "new_files": [
+    "app/src/migrate/joinTrialBuilding.ts"
+   ],
+   "started_by": [
+    "by hand: npx vitest run src/migrate"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PLAT-047-1",
+     "given": "an invented house with two floor plans and one building model",
+     "when": "the items are joined",
+     "then": "one item holds both storeys and the model, with no broken reference",
+     "examples": [
+      {
+       "input": "items",
+       "result": "1"
+      },
+      {
+       "input": "storeys",
+       "result": "2"
+      },
+      {
+       "input": "broken references",
+       "result": "0"
+      }
+     ]
+    },
+    {
+     "id": "S-PLAT-047-2",
+     "given": "the same house, joined",
+     "when": "the copy made before the step is put back",
+     "then": "every item, comment and history entry is as before",
+     "examples": [
+      {
+       "input": "difference",
+       "result": "none"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "PLAT-048",
+   "title": "Trial: join the items of one room and get back to before",
+   "release": 1,
+   "objective": "Write app/src/migrate/joinTrialInterior.ts with joinInteriorItems(workspace), which joins the furniture, kitchen, bathroom and finishes of one room in one stored workspace into one item with layers, keeps every element id, history link and comment, keeps two items of one kind, and lists what cannot be joined, keeping it as it was. Run it on invented projects only; nothing in the app calls it. This trial must pass before any ticket that makes the Interior design item out of stored items is written.",
+   "module": "Platform",
+   "feature": "Keeping work safe",
+   "requirements": [
+    "PF-063"
+   ],
+   "depends_on": [
+    "PLAT-044"
+   ],
+   "target_files": [
+    "app/src/migrate/joinTrialInterior.ts"
+   ],
+   "new_files": [
+    "app/src/migrate/joinTrialInterior.ts"
+   ],
+   "started_by": [
+    "by hand: npx vitest run src/migrate"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PLAT-048-1",
+     "given": "an invented room with a furniture item, a kitchen item and a finishes item",
+     "when": "the items are joined",
+     "then": "one item holds three layers with no broken reference",
+     "examples": [
+      {
+       "input": "items",
+       "result": "1"
+      },
+      {
+       "input": "layers",
+       "result": "3"
+      },
+      {
+       "input": "broken references",
+       "result": "0"
+      }
+     ]
+    },
+    {
+     "id": "S-PLAT-048-2",
+     "given": "the same room, joined",
+     "when": "the copy made before the step is put back",
+     "then": "every item, comment and history entry is as before",
+     "examples": [
+      {
+       "input": "difference",
+       "result": "none"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-079",
+   "title": "Touch areas on a phone are at least 1 cm",
+   "release": 1,
+   "objective": "In app/src/shell/css/phone.css give every button, tab and handle under 600 px a touch area of at least 44 by 44 px, without moving what is drawn.",
+   "module": "Shell",
+   "feature": "Every screen size",
+   "requirements": [
+    "SH-033"
+   ],
+   "depends_on": [
+    "SHELL-049"
+   ],
+   "target_files": [
+    "app/src/shell/css/phone.css"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-079-1",
+     "given": "the app at a width of 390 px",
+     "when": "the buttons of the editor are measured",
+     "then": "none is smaller than the limit",
+     "examples": [
+      {
+       "input": "buttons under 44 px wide or high",
+       "result": "0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-080",
+   "title": "The field being typed in stays above the keyboard",
+   "release": 1,
+   "objective": "Write app/src/shell/phone/keepVisible.ts, which on a phone scrolls the focused field above the on-screen keyboard (window.visualViewport), and load it from app/src/shell/main.tsx.",
+   "module": "Shell",
+   "feature": "Every screen size",
+   "requirements": [
+    "SH-033"
+   ],
+   "depends_on": [
+    "PLAT-060"
+   ],
+   "target_files": [
+    "app/src/shell/main.tsx",
+    "app/src/shell/phone/keepVisible.ts"
+   ],
+   "new_files": [
+    "app/src/shell/phone/keepVisible.ts"
+   ],
+   "started_by": [
+    "app/src/shell/main.tsx"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-080-1",
+     "given": "a phone 390 by 844 whose keyboard takes the lower 340 px",
+     "when": "a field near the bottom gets the focus",
+     "then": "the field is scrolled into the visible part",
+     "examples": [
+      {
+       "input": "bottom of the field",
+       "result": "at most 504 px"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-058",
+   "title": "Compare two scenarios by area and cost",
+   "release": 1,
+   "objective": "In app/src/runtime/scenarios.ts add compareFigures(name): apply that scenario to a copy of the state, never to the workspace, recompute it and return its net area and cost total. app/src/shell/pages/WorkspaceScenarios.tsx shows both side by side above the list of differing items, with names and no codes (WS-038). A picture of each comes in a later release (WS-039).",
+   "module": "Workspace",
+   "feature": "Options and variants",
+   "requirements": [
+    "WS-039"
+   ],
+   "depends_on": [
+    "CORE-029"
+   ],
+   "target_files": [
+    "app/src/runtime/scenarios.ts",
+    "app/src/shell/pages/WorkspaceScenarios.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-058-1",
+     "given": "two saved scenarios with different floor tiles",
+     "when": "\"Compare\" is chosen",
+     "then": "both show area and cost side by side",
+     "examples": [
+      {
+       "input": "columns",
+       "result": "2"
+      },
+      {
+       "input": "rows",
+       "result": "net area, cost, items that differ"
+      }
+     ]
+    },
+    {
+     "id": "S-CORE-058-2",
+     "given": "the same",
+     "when": "the comparison is closed",
+     "then": "the workspace is unchanged",
+     "examples": [
+      {
+       "input": "unsaved changes",
+       "result": "0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-060",
+   "title": "The export returns the names of the files it leaves out",
+   "release": 1,
+   "objective": "In app/src/runtime/transfer.ts, shareableBundle returns the names of the files it left out because of their licence, and app/src/runtime/runtimeSave.ts keeps them for the caller to read after the export.",
+   "module": "Workspace",
+   "feature": "History and versions",
+   "requirements": [
+    "WS-043"
+   ],
+   "depends_on": [
+    "CORE-055"
+   ],
+   "target_files": [
+    "app/src/runtime/transfer.ts",
+    "app/src/runtime/runtimeSave.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-060-1",
+     "given": "a workspace with a file whose licence forbids sharing",
+     "when": "it is exported",
+     "then": "the name of that file can be read",
+     "examples": [
+      {
+       "input": "left out",
+       "result": "the file name"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-081",
+   "title": "After an export say which files stayed behind",
+   "release": 1,
+   "objective": "In app/src/shell/overlays.tsx, downloadBundle shows a message that names every file the export left out.",
+   "module": "Shell",
+   "feature": "Notifications and undo",
+   "requirements": [
+    "SH-017"
+   ],
+   "depends_on": [
+    "CORE-060"
+   ],
+   "target_files": [
+    "app/src/shell/overlays.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-081-1",
+     "given": "an export that left one file out",
+     "when": "the download starts",
+     "then": "a message names it",
+     "examples": [
+      {
+       "input": "message",
+       "result": "holds the file name"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "PLAT-049",
+   "title": "Lengths typed on the drawing follow the same number rule",
+   "release": 1,
+   "objective": "In app/src/kernel/length.ts, the reader of lengths typed on the drawing, take the language as an argument (\"pl\" when none is given) and apply the same rule as sdk/parseLength.ts; app/src/sdk/ui/length.ts passes currentLocale() (fault K15).",
+   "module": "Platform",
+   "feature": "Commands and changesets",
+   "requirements": [
+    "SH-026"
+   ],
+   "depends_on": [
+    "PLAT-036"
+   ],
+   "target_files": [
+    "app/src/kernel/length.ts",
+    "app/src/sdk/ui/length.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PLAT-049-1",
+     "given": "English, millimetres",
+     "when": "\"2,650\" is typed for a wall length",
+     "then": "it is 2650 mm",
+     "examples": [
+      {
+       "input": "value",
+       "result": "2650"
+      }
+     ]
+    },
+    {
+     "id": "S-PLAT-049-2",
+     "given": "Polish",
+     "when": "\"2,65 m\" is typed",
+     "then": "it is 2.65 m",
+     "examples": [
+      {
+       "input": "value",
+       "result": "2650 mm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "PLAT-052",
+   "title": "Offer the way back to the copy made before a new form",
+   "release": 1,
+   "objective": "On app/src/store/bring.html list the copies named \"before-<form>\" and let the person put one back, through app/src/store/bringProjects.js, after a question; the state it replaces is kept as a further copy.",
+   "module": "Platform",
+   "feature": "Keeping work safe",
+   "requirements": [
+    "PF-063"
+   ],
+   "depends_on": [
+    "PLAT-058",
+    "PLAT-044"
+   ],
+   "target_files": [
+    "app/src/store/bringProjects.js",
+    "app/src/store/bring.html"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PLAT-052-1",
+     "given": "one workspace with a copy from before a step",
+     "when": "the copy is put back",
+     "then": "it opens as before the step and the newer state is kept",
+     "examples": [
+      {
+       "input": "copies listed afterwards",
+       "result": "2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "PLAT-055",
+   "title": "Remove an old copy only after 30 days and three openings",
+   "release": 1,
+   "objective": "In app/src/store/beforeCopy.ts count for each copy the page loads in which its workspace was read without an error, told by app/src/store/browser.ts, and remove a copy only when it is 30 days old and counts three.",
+   "module": "Platform",
+   "feature": "Keeping work safe",
+   "requirements": [
+    "PF-063"
+   ],
+   "depends_on": [
+    "PLAT-044"
+   ],
+   "target_files": [
+    "app/src/store/beforeCopy.ts",
+    "app/src/store/browser.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PLAT-055-1",
+     "given": "a copy that is 31 days old after two openings",
+     "when": "the clean-up runs",
+     "then": "it is kept",
+     "examples": [
+      {
+       "input": "copies",
+       "result": "1"
+      }
+     ]
+    },
+    {
+     "id": "S-PLAT-055-2",
+     "given": "the same copy after a third opening",
+     "when": "the clean-up runs",
+     "then": "it is removed",
+     "examples": [
+      {
+       "input": "copies",
+       "result": "0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "PLAT-056",
+   "title": "A new form of stored data cannot forget the form number",
+   "release": 1,
+   "objective": "Write app/src/migrate/form.test.ts, which counts the migration steps of the floor plan, model, survey, section, finishes, schedule and documents types and of doc/migrate.ts and fails when the total differs from the total recorded for the present FORM.",
+   "module": "Platform",
+   "feature": "Keeping work safe",
+   "requirements": [
+    "PF-063"
+   ],
+   "depends_on": [
+    "PLAT-045"
+   ],
+   "target_files": [
+    "app/src/migrate/form.test.ts"
+   ],
+   "new_files": [
+    "app/src/migrate/form.test.ts"
+   ],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PLAT-056-1",
+     "given": "a type gains a migration step and FORM stays",
+     "when": "the tests run",
+     "then": "they fail and say to raise FORM",
+     "examples": [
+      {
+       "input": "result",
+       "result": "failed, names FORM"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-061",
+   "title": "Move the saved canvases out of the diagram",
+   "release": 1,
+   "objective": "Move the reading and storing of saved canvases (saved, cur, commitCanvases) from app/src/shell/canvas/Canvas.tsx into the new file app/src/shell/canvas/useSavedCanvases.ts, exported as useSavedCanvases, and use it from Canvas.tsx. Behaviour and texts stay exactly as they are.",
+   "module": "Workspace",
+   "feature": "Templates and workflows",
+   "requirements": [
+    "WS-022"
+   ],
+   "depends_on": [
+    "CORE-043"
+   ],
+   "target_files": [
+    "app/src/shell/canvas/Canvas.tsx",
+    "app/src/shell/canvas/useSavedCanvases.ts"
+   ],
+   "new_files": [
+    "app/src/shell/canvas/useSavedCanvases.ts"
+   ],
+   "started_by": [
+    "app/src/shell/canvas/Canvas.tsx"
+   ],
+   "remove": [],
+   "divide": [
+    "app/src/shell/canvas/Canvas.tsx"
+   ],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-061-1",
+     "given": "Canvas.tsx holds this code itself",
+     "when": "the code is moved into useSavedCanvases.ts",
+     "then": "Canvas.tsx imports useSavedCanvases and the existing tests pass unchanged",
+     "examples": [
+      {
+       "input": "search Canvas.tsx for \"useSavedCanvases\"",
+       "result": "found: imported from ./useSavedCanvases and used"
+      },
+      {
+       "input": "npx vitest run src/shell/canvas",
+       "result": "every test passes with no test file changed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-059",
+   "title": "Storing a card place keeps the task of a new item",
+   "release": 1,
+   "objective": "In app/src/shell/canvas/useSavedCanvases.ts, storing the place of a card builds the settings from the workspace as it is at that moment (runtime.getSnapshot()), not from the last drawing, so the task assigned to a new item stays (fault W5).",
+   "module": "Workspace",
+   "feature": "Templates and workflows",
+   "requirements": [
+    "WS-022"
+   ],
+   "depends_on": [
+    "CORE-061"
+   ],
+   "target_files": [
+    "app/src/shell/canvas/useSavedCanvases.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-059-1",
+     "given": "a saved connections canvas in a workspace with a workflow",
+     "when": "an item is created on it and its place is stored",
+     "then": "the item keeps its task",
+     "examples": [
+      {
+       "input": "task of the new item",
+       "result": "the assigned one"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "ANA-005",
+   "title": "A price typed in the estimate is never changed without a word",
+   "release": 1,
+   "objective": "In app/src/types/costs/editor.tsx read prices with a function of their own, parsePrice; quantities keep parseNum. A comma followed by exactly three digits after a whole part that does not start with 0, without further decimals (\"1,200\"), and any price with more than two decimals is not stored: a message under the field asks what was meant. The rule needs no language; \"1,200.00\" is 1200, and the full rule of SH-051 comes with release 2 (fault AL7). A repair of the present version: it changes no stored form, so reverting the change is the way back.",
+   "module": "Analysis",
+   "feature": "Cost estimate",
+   "requirements": [
+    "AN-032"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/types/costs/editor.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-ANA-005-1",
+     "given": "the price field",
+     "when": "\"1,200\" is typed",
+     "then": "nothing is stored and the person is asked",
+     "examples": [
+      {
+       "input": "stored",
+       "result": "unchanged"
+      },
+      {
+       "input": "message",
+       "result": "asks: 1200 or 1.20?"
+      }
+     ]
+    },
+    {
+     "id": "S-ANA-005-2",
+     "given": "the same field",
+     "when": "\"1,200.00\", \"1,20\" and \"1200,5\" are typed in turn",
+     "then": "each is stored as meant",
+     "examples": [
+      {
+       "input": "stored",
+       "result": "1200, 1.2, 1200.5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "PROD-009",
+   "title": "A price typed in the Catalog is never changed without a word",
+   "release": 1,
+   "objective": "In app/src/types/library/editor/ProductProps.tsx the price form (Prices) reads the amount with a function of its own; num of fields.tsx stays as it is, so that other values such as thermal conductivity \"0,035\" do not change. A comma followed by exactly three digits after a whole part that does not start with 0, without further decimals (\"1,200\"), and any price with more than two decimals is not stored: a message under the field asks what was meant. The rule needs no language; \"1,200.00\" is 1200, and the full rule of SH-051 comes with release 2 (fault AL7). A repair of the present version: it changes no stored form, so reverting the change is the way back.",
+   "module": "Products",
+   "feature": "Prices",
+   "requirements": [
+    "PR-010"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/types/library/editor/ProductProps.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PROD-009-1",
+     "given": "the price field",
+     "when": "\"1,200\" is typed",
+     "then": "nothing is stored and the person is asked",
+     "examples": [
+      {
+       "input": "stored",
+       "result": "unchanged"
+      },
+      {
+       "input": "message",
+       "result": "asks: 1200 or 1.20?"
+      }
+     ]
+    },
+    {
+     "id": "S-PROD-009-2",
+     "given": "the same field",
+     "when": "\"1,200.00\", \"1,20\" and \"1200,5\" are typed in turn",
+     "then": "each is stored as meant",
+     "examples": [
+      {
+       "input": "stored",
+       "result": "1200, 1.2, 1200.5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "PROD-010",
+   "title": "A removed product never gives its identity to a new one",
+   "release": 1,
+   "objective": "In app/src/types/library/commands.ts, newProductId adds a random ending to the name, and addProduct in app/src/types/library/editor/Editor.tsx uses it instead of uniqueId, so that no later product gets the identity of a removed one (fault PD4). A repair of the present version: it changes no stored form, so reverting the change is the way back.",
+   "module": "Products",
+   "feature": "Catalogue and products",
+   "requirements": [
+    "PR-001"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/types/library/commands.ts",
+    "app/src/types/library/editor/Editor.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PROD-010-1",
+     "given": "a product \"Sofa\" that furniture uses is removed",
+     "when": "a new product \"Sofa\" is added",
+     "then": "it has another identity and the furniture does not show it",
+     "examples": [
+      {
+       "input": "identity",
+       "result": "differs from the removed one"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "PROD-013",
+   "title": "Find where a wall type, material or opening type is used",
+   "release": 1,
+   "objective": "In app/src/types/library/usage.ts add usedElsewhere(project, libId, catalog, id): the names of the components connected to the catalog whose parts hold that identity, and of the wall build-ups of the catalog that use that material.",
+   "module": "Products",
+   "feature": "Catalogue and products",
+   "requirements": [
+    "PR-001"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/types/library/usage.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PROD-013-1",
+     "given": "a wall build-up used by a plan",
+     "when": "it is looked up",
+     "then": "the plan is named",
+     "examples": [
+      {
+       "input": "result",
+       "result": "the name of the plan"
+      }
+     ]
+    },
+    {
+     "id": "S-PROD-013-2",
+     "given": "a material used by a wall build-up",
+     "when": "it is looked up",
+     "then": "the build-up is named",
+     "examples": [
+      {
+       "input": "result",
+       "result": "the name of the build-up"
+      }
+     ]
+    },
+    {
+     "id": "S-PROD-013-3",
+     "given": "an unused opening type",
+     "when": "it is looked up",
+     "then": "nothing is named",
+     "examples": [
+      {
+       "input": "result",
+       "result": "empty"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "PROD-011",
+   "title": "A material or opening type in use cannot be removed",
+   "release": 1,
+   "objective": "In app/src/types/library/editor/Editor.tsx hand to Section a function made from usedElsewhere (usage.ts), and in app/src/types/library/editor/sections.tsx keep a material or opening type that is used and say where (fault PD5). A repair of the present version: it changes no stored form, so reverting the change is the way back.",
+   "module": "Products",
+   "feature": "Catalogue and products",
+   "requirements": [
+    "PR-001"
+   ],
+   "depends_on": [
+    "PROD-013",
+    "PROD-010"
+   ],
+   "target_files": [
+    "app/src/types/library/editor/Editor.tsx",
+    "app/src/types/library/editor/sections.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PROD-011-1",
+     "given": "an opening type used by a plan",
+     "when": "\"Remove\" is chosen",
+     "then": "it stays and the message names the plan",
+     "examples": [
+      {
+       "input": "removed",
+       "result": "0"
+      },
+      {
+       "input": "message",
+       "result": "names the plan"
+      }
+     ]
+    },
+    {
+     "id": "S-PROD-011-2",
+     "given": "an unused material",
+     "when": "\"Remove\" is chosen",
+     "then": "it is removed",
+     "examples": [
+      {
+       "input": "removed",
+       "result": "1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "INT-015",
+   "title": "Choosing another skirting keeps the typed height",
+   "release": 1,
+   "objective": "In app/src/types/cladding/commands.impl.ts, choosing another skirting product keeps the height and profile the surface already has; 60 mm is used only when it has none (fault I7). A repair of the present version: it changes no stored form, so reverting the change is the way back.",
+   "module": "Interior",
+   "feature": "Finishes and tiles",
+   "requirements": [
+    "IR-050"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/types/cladding/commands.impl.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-INT-015-1",
+     "given": "a surface with skirting 80 mm high",
+     "when": "another skirting product is chosen",
+     "then": "the height stays",
+     "examples": [
+      {
+       "input": "height",
+       "result": "80 mm"
+      }
+     ]
+    },
+    {
+     "id": "S-INT-015-2",
+     "given": "a surface without skirting",
+     "when": "a skirting product is chosen",
+     "then": "the usual height is used",
+     "examples": [
+      {
+       "input": "height",
+       "result": "60 mm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "LAND-014",
+   "title": "Move the terrain import out of the plot editor",
+   "release": 1,
+   "objective": "Move fetchTerrain and the terrain part of the file imports from app/src/types/site/editor.tsx into the new file app/src/types/site/terrainImport.ts, exported as useTerrainImport, and use it from editor.tsx. Behaviour and texts stay exactly as they are.",
+   "module": "Land",
+   "feature": "Terrain",
+   "requirements": [
+    "LD-037"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/types/site/editor.tsx",
+    "app/src/types/site/terrainImport.ts"
+   ],
+   "new_files": [
+    "app/src/types/site/terrainImport.ts"
+   ],
+   "started_by": [
+    "app/src/types/site/editor.tsx"
+   ],
+   "remove": [],
+   "divide": [
+    "app/src/types/site/editor.tsx"
+   ],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-LAND-014-1",
+     "given": "editor.tsx holds this code itself",
+     "when": "the code is moved into terrainImport.ts",
+     "then": "editor.tsx imports useTerrainImport and the existing tests pass unchanged",
+     "examples": [
+      {
+       "input": "search editor.tsx for \"useTerrainImport\"",
+       "result": "found: imported from ./terrainImport and used"
+      },
+      {
+       "input": "npx vitest run src/types/site",
+       "result": "every test passes with no test file changed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "LAND-015",
+   "title": "A second terrain file does not replace the first without a word",
+   "release": 1,
+   "objective": "In app/src/types/site/terrainImport.ts, when the plot already has a terrain, ask \"Replace the terrain?\" before an import or a fetch replaces it; \"No\" changes nothing, and after \"Yes\" one undo brings the earlier terrain back. A repair of the present version: it changes no stored form, so reverting the change is the way back.",
+   "module": "Land",
+   "feature": "Terrain",
+   "requirements": [
+    "LD-037"
+   ],
+   "depends_on": [
+    "LAND-014"
+   ],
+   "target_files": [
+    "app/src/types/site/terrainImport.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-LAND-015-1",
+     "given": "a plot with a terrain from file A",
+     "when": "file B is imported and \"No\" is chosen",
+     "then": "the terrain of A stays",
+     "examples": [
+      {
+       "input": "terrain",
+       "result": "from A"
+      }
+     ]
+    },
+    {
+     "id": "S-LAND-015-2",
+     "given": "the same",
+     "when": "\"Yes\" is chosen, then Undo",
+     "then": "the terrain of A is back",
+     "examples": [
+      {
+       "input": "terrain",
+       "result": "from A"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "PROD-012",
+   "title": "A product added from a source never takes an old identity",
+   "release": 1,
+   "objective": "In app/src/types/library/editor/AddFrom.tsx, save gives a single new product (upload, page, open library, shape, drawing) its identity from newProductId before it is stored, with its 3D model under the same identity. \"All generic shapes\" keeps its fixed identities, which mean the same shape. A repair of the present version: it changes no stored form, so reverting the change is the way back.",
+   "module": "Products",
+   "feature": "Catalogue and products",
+   "requirements": [
+    "PR-001"
+   ],
+   "depends_on": [
+    "PROD-010"
+   ],
+   "target_files": [
+    "app/src/types/library/editor/AddFrom.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PROD-012-1",
+     "given": "a product \"Chair\" from a file that furniture uses is removed",
+     "when": "the same file is added again",
+     "then": "it has another identity and the furniture does not show it",
+     "examples": [
+      {
+       "input": "identity",
+       "result": "differs from the removed one"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "PROD-014",
+   "title": "A wall type in use cannot be removed",
+   "release": 1,
+   "objective": "In app/src/types/library/editor/Editor.tsx hand the same function to AssembliesSection, and in app/src/types/library/assemblies-editor.tsx keep a wall build-up that is used and say where (fault PD5). A repair of the present version: it changes no stored form, so reverting the change is the way back.",
+   "module": "Products",
+   "feature": "Catalogue and products",
+   "requirements": [
+    "PR-001"
+   ],
+   "depends_on": [
+    "PROD-011"
+   ],
+   "target_files": [
+    "app/src/types/library/editor/Editor.tsx",
+    "app/src/types/library/assemblies-editor.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PROD-014-1",
+     "given": "a wall build-up used by a plan",
+     "when": "\"Remove\" is chosen",
+     "then": "it stays and the message names the plan",
+     "examples": [
+      {
+       "input": "removed",
+       "result": "0"
+      },
+      {
+       "input": "message",
+       "result": "names the plan"
+      }
+     ]
+    },
+    {
+     "id": "S-PROD-014-2",
+     "given": "an unused wall build-up",
+     "when": "\"Remove\" is chosen",
+     "then": "it is removed",
+     "examples": [
+      {
+       "input": "removed",
+       "result": "1"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "ticket_id": "BUILD-001",
    "title": "Move the keyboard handling out of the plan editor",
    "release": 1,
@@ -5557,7 +8576,9 @@
    "requirements": [
     "BL-079"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-059"
+   ],
    "target_files": [
     "app/src/types/floorplan/editor/Editor.tsx",
     "app/src/types/floorplan/editor/editorKeys.ts"
@@ -5645,7 +8666,7 @@
    "ticket_id": "BUILD-003",
    "title": "Move the on-drawing panels out of the plan editor",
    "release": 1,
-   "objective": "Move the on-drawing panels from app/src/types/floorplan/editor/Editor.tsx into the new file app/src/types/floorplan/editor/EditorPanels.tsx, exported as EditorPanels, and call it from the editor. Behaviour, texts and keyboard handling stay exactly as they are. Code to move: the JSX inside the fp-canvas block after PlanCanvas: the screen-reader counts, both \"add a room by size\" blocks, the value box, the dimension chips, the underlay rescale chips, the height legend, the decision bar, the context menu and the message.",
+   "objective": "Move the on-drawing panels from app/src/types/floorplan/editor/Editor.tsx into the new file app/src/types/floorplan/editor/EditorPanels.tsx, exported as EditorPanels, and call it from the editor. Behaviour, texts and keyboard handling stay exactly as they are. Code to move: the JSX inside the fp-canvas block after PlanCanvas: the screen-reader counts, both \"add a room by size\" blocks with the RoomBySizeForm function they use, the value box, the dimension chips, the underlay rescale chips, the height legend, the decision bar, the context menu and the message.",
    "module": "Building",
    "feature": "Flats",
    "requirements": [
@@ -5891,7 +8912,9 @@
    "requirements": [
     "BL-123"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-059"
+   ],
    "target_files": [
     "app/src/types/model/editor/ModelEditor.tsx",
     "app/src/types/model/editor/useModelViewer.ts"
@@ -6079,9 +9102,11 @@
    "module": "Building",
    "feature": "Structure and other elements",
    "requirements": [
-    "BL-118"
+    "BL-107"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-059"
+   ],
    "target_files": [
     "app/src/types/model/railings.ts",
     "app/src/types/model/editor/Panels.tsx"
@@ -6196,7 +9221,9 @@
    "requirements": [
     "BL-025"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-059"
+   ],
    "target_files": [
     "app/src/types/floorplan/commands.impl.ts"
    ],
@@ -6235,7 +9262,9 @@
    "requirements": [
     "BL-017"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-059"
+   ],
    "target_files": [
     "app/src/types/floorplan/editor/tools/wall.ts"
    ],
@@ -6286,7 +9315,9 @@
    "requirements": [
     "BL-026"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-059"
+   ],
    "target_files": [
     "app/src/types/floorplan/editor/PropsPane.tsx"
    ],
@@ -6436,7 +9467,9 @@
    "requirements": [
     "BL-054"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-059"
+   ],
    "target_files": [
     "app/src/types/floorplan/drawing.ts"
    ],
@@ -6580,7 +9613,7 @@
    "ticket_id": "BUILD-022",
    "title": "Ask for the roof shape when the first storey is drawn",
    "release": 1,
-   "objective": "With the house helpers EditorPanels already receives from useHouseActions (show nothing when the workspace has no building model), write app/src/types/floorplan/editor/roofPrompt.ts with shouldAskRoof(state), true when the lowest storey has a closed outline, the person has just left wall drawing, the house has no roof and has not answered before, and never for a single room's own plan. In app/src/types/floorplan/editor/EditorPanels.tsx show a small prompt \"Dach?\" / \"Roof?\" with Flat, Gable, Hip and \"Not now\". A shape adds that roof to the building model as one undo step; \"Not now\" adds nothing and is remembered for this house.",
+   "objective": "With the house helpers EditorPanels already receives from useHouseActions (show nothing when the workspace has no building model), write app/src/types/floorplan/editor/roofPrompt.ts with shouldAskRoof(state), true when the lowest storey has a closed outline, the person has just left wall drawing, the house has no roof and has not answered before, and never for a single room's own plan. In app/src/types/floorplan/editor/EditorPanels.tsx show a small prompt \"Dach?\" / \"Roof?\" with Flat, Gable, Hip and \"Not now\". A shape adds that roof to the building model as one undo step; \"Not now\" adds nothing and is remembered for this house. A flat (BL-148) is not asked.",
    "module": "Building",
    "feature": "Roofs",
    "requirements": [
@@ -6648,7 +9681,9 @@
    "requirements": [
     "BL-081"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-059"
+   ],
    "target_files": [
     "app/src/types/floorplan/editor/chrome.ts"
    ],
@@ -7241,7 +10276,9 @@
    "requirements": [
     "WS-006"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-059"
+   ],
    "target_files": [
     "app/src/types/documents/editor.tsx"
    ],
@@ -7284,7 +10321,9 @@
    "requirements": [
     "BL-062"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-059"
+   ],
    "target_files": [
     "app/src/types/model/adapter.ts",
     "app/src/types/model/scene/levels.ts"
@@ -7336,7 +10375,9 @@
    "requirements": [
     "BL-094"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-059"
+   ],
    "target_files": [
     "app/src/types/model/scene3d.ts"
    ],
@@ -8257,7 +11298,7 @@
    "ticket_id": "FILES-002",
    "title": "Polish in underlay/editor.tsx, survey/compute.ts",
    "release": 1,
-   "objective": "Show every text of app/src/types/underlay/editor.tsx and app/src/types/survey/compute.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface. Length fields follow the chosen unit (mm, cm or m) instead of a fixed \"mm\".",
+   "objective": "Show every text of app/src/types/underlay/editor.tsx and app/src/types/survey/compute.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface. Length fields follow the chosen unit (mm, cm or m) instead of a fixed \"mm\". Ask the chosen unit with currentUnit() from app/src/sdk/i18n.ts.",
    "module": "Files",
    "feature": "Documents and photos",
    "requirements": [
@@ -8267,7 +11308,8 @@
    ],
    "depends_on": [
     "PLAT-001",
-    "PLAT-034"
+    "PLAT-034",
+    "SHELL-054"
    ],
    "target_files": [
     "app/src/types/underlay/editor.tsx",
@@ -8314,7 +11356,7 @@
    "ticket_id": "FILES-003",
    "title": "Polish in survey/editor.tsx, underlay/compute.ts",
    "release": 1,
-   "objective": "Show every text of app/src/types/survey/editor.tsx and app/src/types/underlay/compute.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface. Length fields follow the chosen unit (mm, cm or m) instead of a fixed \"mm\".",
+   "objective": "Show every text of app/src/types/survey/editor.tsx and app/src/types/underlay/compute.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface. Length fields follow the chosen unit (mm, cm or m) instead of a fixed \"mm\". Ask the chosen unit with currentUnit() from app/src/sdk/i18n.ts.",
    "module": "Files",
    "feature": "Documents and photos",
    "requirements": [
@@ -8323,7 +11365,8 @@
     "SH-026"
    ],
    "depends_on": [
-    "FILES-002"
+    "FILES-002",
+    "SHELL-054"
    ],
    "target_files": [
     "app/src/types/survey/editor.tsx",
@@ -8370,7 +11413,7 @@
    "ticket_id": "FILES-004",
    "title": "Polish in photos/editor.tsx, underlay/commands.ts",
    "release": 1,
-   "objective": "Show every text of app/src/types/photos/editor.tsx and app/src/types/underlay/commands.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface. Length fields follow the chosen unit (mm, cm or m) instead of a fixed \"mm\".",
+   "objective": "Show every text of app/src/types/photos/editor.tsx and app/src/types/underlay/commands.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface. Length fields follow the chosen unit (mm, cm or m) instead of a fixed \"mm\". Ask the chosen unit with currentUnit() from app/src/sdk/i18n.ts.",
    "module": "Files",
    "feature": "Documents and photos",
    "requirements": [
@@ -8379,7 +11422,8 @@
     "SH-026"
    ],
    "depends_on": [
-    "FILES-003"
+    "FILES-003",
+    "SHELL-054"
    ],
    "target_files": [
     "app/src/types/photos/editor.tsx",
@@ -8943,7 +11987,7 @@
    "ticket_id": "INT-008",
    "title": "Polish in cladding/commands.ts, cladding/editor/PropsPane.tsx",
    "release": 1,
-   "objective": "Show every text of app/src/types/cladding/commands.ts and app/src/types/cladding/editor/PropsPane.tsx in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface. Length fields follow the chosen unit (mm, cm or m) instead of a fixed \"mm\".",
+   "objective": "Show every text of app/src/types/cladding/commands.ts and app/src/types/cladding/editor/PropsPane.tsx in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface. Length fields follow the chosen unit (mm, cm or m) instead of a fixed \"mm\". Ask the chosen unit with currentUnit() from app/src/sdk/i18n.ts.",
    "module": "Interior",
    "feature": "Room start",
    "requirements": [
@@ -8952,7 +11996,8 @@
     "SH-026"
    ],
    "depends_on": [
-    "INT-007"
+    "INT-007",
+    "SHELL-054"
    ],
    "target_files": [
     "app/src/types/cladding/commands.ts",
@@ -8999,14 +12044,15 @@
    "ticket_id": "DOCS-010",
    "title": "Section fields follow the chosen unit",
    "release": 1,
-   "objective": "In app/src/types/section/editor.tsx the depth, ground, foundation, roof layer and cut fields use the chosen unit (mm, cm or m) instead of a fixed \"mm\".",
+   "objective": "In app/src/types/section/editor.tsx the depth, ground, foundation, roof layer and cut fields use the chosen unit (mm, cm or m) instead of a fixed \"mm\". Ask the chosen unit with currentUnit() from app/src/sdk/i18n.ts.",
    "module": "Documents",
    "feature": "Sheets and print",
    "requirements": [
     "SH-026"
    ],
    "depends_on": [
-    "PLAT-001"
+    "PLAT-001",
+    "SHELL-054"
    ],
    "target_files": [
     "app/src/types/section/editor.tsx"
@@ -9038,7 +12084,7 @@
    "release": 1,
    "objective": "Show every text of app/src/types/site/ui/PropsPane.tsx and app/src/types/site/ui/ListPane.tsx in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Land",
-   "feature": "Land items family",
+   "feature": "Exterior design item",
    "requirements": [
     "SH-025",
     "QU-002"
@@ -9082,7 +12128,7 @@
    "release": 1,
    "objective": "Show every text of app/src/types/site/compute.ts and app/src/types/site/ui/balance.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Land",
-   "feature": "Land items family",
+   "feature": "Exterior design item",
    "requirements": [
     "SH-025",
     "QU-002"
@@ -9125,7 +12171,7 @@
    "release": 1,
    "objective": "Show every text of app/src/types/site/commands.ts and app/src/types/site/drawing.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Land",
-   "feature": "Land items family",
+   "feature": "Exterior design item",
    "requirements": [
     "SH-025",
     "QU-002"
@@ -9168,7 +12214,7 @@
    "release": 1,
    "objective": "Show every text of app/src/types/site/View3D.tsx and app/src/types/site/search.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Land",
-   "feature": "Land items family",
+   "feature": "Exterior design item",
    "requirements": [
     "SH-025",
     "QU-002"
@@ -9211,7 +12257,7 @@
    "release": 1,
    "objective": "Show every text of app/src/types/site/boundary.ts and app/src/types/site/land.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Land",
-   "feature": "Land items family",
+   "feature": "Exterior design item",
    "requirements": [
     "SH-025",
     "QU-002"
@@ -9254,7 +12300,7 @@
    "release": 1,
    "objective": "Show every text of app/src/types/site/model.ts and app/src/types/site/checks.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Land",
-   "feature": "Land items family",
+   "feature": "Exterior design item",
    "requirements": [
     "SH-025",
     "QU-002"
@@ -9297,7 +12343,7 @@
    "release": 1,
    "objective": "Show every text of app/src/types/site/ui/chrome.ts and app/src/types/site/split.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface.",
    "module": "Land",
-   "feature": "Land items family",
+   "feature": "Exterior design item",
    "requirements": [
     "SH-025",
     "QU-002"
@@ -9382,7 +12428,7 @@
    "ticket_id": "PROD-002",
    "title": "Polish in library/editor/ProductProps.tsx, library/sources/licence.ts",
    "release": 1,
-   "objective": "Show every text of app/src/types/library/editor/ProductProps.tsx and app/src/types/library/sources/licence.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface. Length fields follow the chosen unit (mm, cm or m) instead of a fixed \"mm\".",
+   "objective": "Show every text of app/src/types/library/editor/ProductProps.tsx and app/src/types/library/sources/licence.ts in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface. Length fields follow the chosen unit (mm, cm or m) instead of a fixed \"mm\". Ask the chosen unit with currentUnit() from app/src/sdk/i18n.ts.",
    "module": "Products",
    "feature": "Catalogue and products",
    "requirements": [
@@ -9391,7 +12437,8 @@
     "SH-026"
    ],
    "depends_on": [
-    "PROD-001"
+    "PROD-001",
+    "SHELL-054"
    ],
    "target_files": [
     "app/src/types/library/editor/ProductProps.tsx",
@@ -9700,7 +12747,7 @@
    "ticket_id": "BUILD-050",
    "title": "Polish in model/editor/ModelOverlays.tsx",
    "release": 1,
-   "objective": "Show every text of app/src/types/model/editor/ModelOverlays.tsx in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface. Length fields follow the chosen unit (mm, cm or m) instead of a fixed \"mm\".",
+   "objective": "Show every text of app/src/types/model/editor/ModelOverlays.tsx in Polish when Polish is chosen and in English otherwise, by the locale the file receives; where it receives none, by currentLocale() from app/src/sdk/i18n.ts, asked at the moment the text is made. Default names already saved in a project are not rewritten and command examples stay as they are. Terms must match the rest of the interface. Length fields follow the chosen unit (mm, cm or m) instead of a fixed \"mm\". Ask the chosen unit with currentUnit() from app/src/sdk/i18n.ts.",
    "module": "Building",
    "feature": "Walls",
    "requirements": [
@@ -9711,7 +12758,8 @@
    "depends_on": [
     "BUILD-049",
     "BUILD-011",
-    "BUILD-029"
+    "BUILD-029",
+    "SHELL-054"
    ],
    "target_files": [
     "app/src/types/model/editor/ModelOverlays.tsx"
@@ -9850,12 +12898,13 @@
    "release": 1,
    "objective": "Move every English text still in app/src/types/site/editor.tsx into the new file app/src/types/site/siteStrings.ts, with its Polish, and use them by the locale. No behaviour changes.",
    "module": "Land",
-   "feature": "Land items family",
+   "feature": "Exterior design item",
    "requirements": [
     "QU-002"
    ],
    "depends_on": [
-    "LAND-007"
+    "LAND-007",
+    "LAND-014"
    ],
    "target_files": [
     "app/src/types/site/editor.tsx",
@@ -10257,7 +13306,9 @@
    "requirements": [
     "QU-001"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-059"
+   ],
    "target_files": [
     "app/src/types/cladding/cladding.css"
    ],
@@ -10288,11 +13339,13 @@
    "release": 1,
    "objective": "In app/src/types/site/site.css make the focus ring of .st-map visible and keep .st-start from covering the focused drawing (WCAG 2.2 AA; known faults are listed in docs/dev/a11y/a11y-baseline.json).",
    "module": "Land",
-   "feature": "Land items family",
+   "feature": "Exterior design item",
    "requirements": [
     "QU-001"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-059"
+   ],
    "target_files": [
     "app/src/types/site/site.css"
    ],
@@ -10323,7 +13376,7 @@
    "release": 1,
    "objective": "In app/src/types/site/ui/PropsPane.tsx put only terms and descriptions inside the dl (WCAG 2.2 AA; known faults are listed in docs/dev/a11y/a11y-baseline.json).",
    "module": "Land",
-   "feature": "Land items family",
+   "feature": "Exterior design item",
    "requirements": [
     "QU-001"
    ],
@@ -10360,7 +13413,7 @@
    "release": 1,
    "objective": "Move code from app/src/types/site/editor.tsx into the new file app/src/types/site/siteSelection.ts, exported as useSiteSelection, and use it from editor.tsx. Behaviour, texts and public exports stay exactly as they are. Code to move: the selected object, the keyboard handling and what only they use.",
    "module": "Land",
-   "feature": "Land items family",
+   "feature": "Exterior design item",
    "requirements": [
     "SH-041"
    ],
@@ -10620,7 +13673,7 @@
    "release": 1,
    "objective": "In app/src/types/site/siteSelection.ts let Shift+click select several objects on the plot and use the drawing kit (sdk/ui grid, clipboard, groups and align) for them: a grid to keep to, Ctrl C / Ctrl V / Ctrl D, Ctrl G and align.",
    "module": "Land",
-   "feature": "Land items family",
+   "feature": "Exterior design item",
    "requirements": [
     "SH-039",
     "SH-041",
@@ -10677,7 +13730,9 @@
    "requirements": [
     "QU-004"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-059"
+   ],
    "target_files": [
     "app/src/types/lighting/editor.tsx"
    ],
@@ -10712,7 +13767,9 @@
    "requirements": [
     "QU-004"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-059"
+   ],
    "target_files": [
     "app/src/types/schedule/commands.impl.ts"
    ],
@@ -10747,7 +13804,9 @@
    "requirements": [
     "QU-004"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-059"
+   ],
    "target_files": [
     "app/src/types/sheet/editor/export.ts"
    ],
@@ -10778,11 +13837,13 @@
    "release": 1,
    "objective": "Make the Map view and the Site view take the minimum setback of a boundary from the same function in app/src/types/site/boundary.ts. (issue #865; reported 14 to 15 December, so run the check first: if it passes, close the issue.)",
    "module": "Land",
-   "feature": "Land items family",
+   "feature": "Exterior design item",
    "requirements": [
     "QU-004"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-059"
+   ],
    "target_files": [
     "app/src/types/site/boundary.ts"
    ],
@@ -10817,7 +13878,9 @@
    "requirements": [
     "QU-004"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-059"
+   ],
    "target_files": [
     "app/src/types/library/editor/ProductProps.tsx"
    ],
@@ -10852,7 +13915,9 @@
    "requirements": [
     "QU-004"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-059"
+   ],
    "target_files": [
     "app/src/types/furnishing/compute.ts"
    ],
@@ -10887,7 +13952,9 @@
    "requirements": [
     "QU-004"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-059"
+   ],
    "target_files": [
     "app/src/types/costs/editor.tsx"
    ],
@@ -10911,43 +13978,6 @@
       {
        "input": "total",
        "result": "recalculated"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "ticket_id": "BUILD-061",
-   "title": "\"Room by size\" uses the typed name",
-   "release": 1,
-   "objective": "Make \"Room by size\" create the room with the name typed in the form (app/src/types/floorplan/editor/EditorPanels.tsx). (issue #876; reported 14 to 15 December, so run the check first: if it passes, close the issue.)",
-   "module": "Building",
-   "feature": "Flats",
-   "requirements": [
-    "QU-004"
-   ],
-   "depends_on": [
-    "BUILD-003"
-   ],
-   "target_files": [
-    "app/src/types/floorplan/editor/EditorPanels.tsx"
-   ],
-   "new_files": [],
-   "started_by": [],
-   "remove": [],
-   "divide": [],
-   "read": [],
-   "uses": [],
-   "acceptance_criteria_gherkin": [
-    {
-     "id": "S-BUILD-061-1",
-     "given": "the form with name \"Kitchen\"",
-     "when": "the room is created",
-     "then": "it is called Kitchen",
-     "examples": [
-      {
-       "input": "room name",
-       "result": "\"Kitchen\""
       }
      ]
     }
@@ -11000,7 +14030,9 @@
    "requirements": [
     "QU-004"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-059"
+   ],
    "target_files": [
     "app/src/types/sheet/editor/PropsPane.tsx"
    ],
@@ -11039,7 +14071,9 @@
    "requirements": [
     "QU-004"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-060"
+   ],
    "target_files": [
     "app/src/types/model/compute.ts"
    ],
@@ -11065,6 +14099,43 @@
    ]
   },
   {
+   "ticket_id": "CORE-046",
+   "title": "\"Create room\" works with the shown sizes",
+   "release": 1,
+   "objective": "In the \"room by size\" form (RoomBySizeForm, in app/src/types/floorplan/editor/EditorPanels.tsx) enable \"Create room\" when the displayed default sizes are valid, without retyping. (issue #898; reported 14 to 15 December, so run the check first: if it passes, close the issue.)",
+   "module": "Building",
+   "feature": "Rooms",
+   "requirements": [
+    "QU-004"
+   ],
+   "depends_on": [
+    "BUILD-003"
+   ],
+   "target_files": [
+    "app/src/types/floorplan/editor/EditorPanels.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-046-1",
+     "given": "the room form as it opens",
+     "when": "the button is read",
+     "then": "it is enabled",
+     "examples": [
+      {
+       "input": "Create room",
+       "result": "enabled"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "ticket_id": "BUILD-064",
    "title": "Command search shows the real slab thickness",
    "release": 1,
@@ -11074,7 +14145,9 @@
    "requirements": [
     "QU-004"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-060"
+   ],
    "target_files": [
     "app/src/types/model/commands.ts"
    ],
@@ -11109,7 +14182,9 @@
    "requirements": [
     "QU-004"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-060"
+   ],
    "target_files": [
     "app/src/types/section/compute.ts"
    ],
@@ -11144,7 +14219,9 @@
    "requirements": [
     "QU-004"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-060"
+   ],
    "target_files": [
     "app/src/types/floorplan/commands.impl.ts"
    ],
@@ -11164,6 +14241,296 @@
       {
        "input": "message",
        "result": "\"A wall moves sideways; drag its end to make it longer\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "BUILD-066",
+   "title": "A wall move that empties a room is refused with the reason",
+   "release": 1,
+   "objective": "In app/src/types/floorplan/commands.impl.ts, when a wall is moved by a typed distance or a thickness is changed, the joined walls keep the outline closed; a change that would leave a room with 0 m2 is refused and the message says which room and why (issues #955, #986).",
+   "module": "Building",
+   "feature": "Walls",
+   "requirements": [
+    "BL-010"
+   ],
+   "depends_on": [
+    "PLAT-060"
+   ],
+   "target_files": [
+    "app/src/types/floorplan/commands.impl.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-066-1",
+     "given": "a room 3000 mm wide and 2000 mm deep inside four walls",
+     "when": "one of the two 3000 mm long walls is moved 2000 mm into the room",
+     "then": "the move is refused and the walls stay where they were",
+     "examples": [
+      {
+       "input": "message",
+       "result": "names the room that would have no area"
+      },
+      {
+       "input": "walls changed",
+       "result": "0"
+      }
+     ]
+    },
+    {
+     "id": "S-BUILD-066-2",
+     "given": "the same room",
+     "when": "a wall is moved 500 mm into the room by a typed distance",
+     "then": "the outline stays closed",
+     "examples": [
+      {
+       "input": "open wall ends",
+       "result": "0"
+      },
+      {
+       "input": "inside width or depth on that axis",
+       "result": "500 mm smaller"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "BUILD-067",
+   "title": "Splitting a wall keeps corner-placed openings in their place",
+   "release": 1,
+   "objective": "In app/src/types/floorplan/commands.impl.ts, floorplan.splitWall also moves openings that are placed from a room corner to the piece that holds them, at the same place in the building, and refuses a cut through any opening with the reason (fault B1).",
+   "module": "Building",
+   "feature": "Walls",
+   "requirements": [
+    "BL-013"
+   ],
+   "depends_on": [
+    "PLAT-060"
+   ],
+   "target_files": [
+    "app/src/types/floorplan/commands.impl.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-067-1",
+     "given": "a wall with a window placed from a room corner, beyond the point of the cut",
+     "when": "the wall is split",
+     "then": "the window belongs to the second piece and has not moved",
+     "examples": [
+      {
+       "input": "host of the window",
+       "result": "the second piece"
+      },
+      {
+       "input": "place of the window in the building",
+       "result": "unchanged"
+      }
+     ]
+    },
+    {
+     "id": "S-BUILD-067-2",
+     "given": "the same wall",
+     "when": "it is split in the middle of the window",
+     "then": "nothing changes and the reason is given",
+     "examples": [
+      {
+       "input": "message",
+       "result": "says an opening is in the way"
+      },
+      {
+       "input": "walls",
+       "result": "1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "BUILD-068",
+   "title": "Deleting a wall removes the annotations tied to it",
+   "release": 1,
+   "objective": "In app/src/types/floorplan/commands.impl.ts, floorplan.deleteElements on a wall also removes the annotations bound to its faces, as it already does for its dimensions, and frees walls attached to it, all in one undo step (fault B2).",
+   "module": "Building",
+   "feature": "Walls",
+   "requirements": [
+    "BL-014"
+   ],
+   "depends_on": [
+    "PLAT-060"
+   ],
+   "target_files": [
+    "app/src/types/floorplan/commands.impl.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-068-1",
+     "given": "a wall with one door and one annotation bound to its face",
+     "when": "the wall is deleted",
+     "then": "door and annotation are gone",
+     "examples": [
+      {
+       "input": "annotations left that refer to the wall",
+       "result": "0"
+      }
+     ]
+    },
+    {
+     "id": "S-BUILD-068-2",
+     "given": "the same, just deleted",
+     "when": "Undo is used once",
+     "then": "wall, door and annotation are back",
+     "examples": [
+      {
+       "input": "elements",
+       "result": "the same as before"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "BUILD-071",
+   "title": "A door and a window never land on each other",
+   "release": 1,
+   "objective": "In app/src/types/floorplan/commands.impl.ts, floorplan.addOpening places a new opening at the nearest free place of the wall when the asked place overlaps another opening, and refuses with the reason when the wall has no free run that is wide enough (fault S8).",
+   "module": "Building",
+   "feature": "Doors and windows",
+   "requirements": [
+    "BL-029"
+   ],
+   "depends_on": [
+    "PLAT-060"
+   ],
+   "target_files": [
+    "app/src/types/floorplan/commands.impl.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-071-1",
+     "given": "a 4000 mm wall with a door in the middle",
+     "when": "a 1200 mm window is placed in the middle",
+     "then": "the window stands beside the door",
+     "examples": [
+      {
+       "input": "overlap",
+       "result": "0 mm"
+      }
+     ]
+    },
+    {
+     "id": "S-BUILD-071-2",
+     "given": "a 1500 mm wall with a 900 mm door",
+     "when": "a 900 mm window is placed on it",
+     "then": "it is refused and nothing changes",
+     "examples": [
+      {
+       "input": "message",
+       "result": "says there is no room on the wall"
+      },
+      {
+       "input": "openings",
+       "result": "1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "BUILD-072",
+   "title": "A wide door is not drawn as a garage door",
+   "release": 1,
+   "objective": "In app/src/types/model/scene3d.ts, isGarageDoor returns true only for a door whose operation is overhead or whose name says garage; the width decides nothing (fault B3).",
+   "module": "Building",
+   "feature": "Doors and windows",
+   "requirements": [
+    "BL-034"
+   ],
+   "depends_on": [
+    "PLAT-060"
+   ],
+   "target_files": [
+    "app/src/types/model/scene3d.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-072-1",
+     "given": "a hinged door 2400 mm wide named \"Door\"",
+     "when": "the 3D model is built",
+     "then": "it is drawn as a door with a leaf, not as a garage panel",
+     "examples": [
+      {
+       "input": "isGarageDoor",
+       "result": "false"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "BUILD-076",
+   "title": "Say how much went with a deleted wall",
+   "release": 1,
+   "objective": "In app/src/types/floorplan/editor/objectActions.ts, after deleting walls show one message with the number of openings, dimensions and annotations that went with them.",
+   "module": "Building",
+   "feature": "Walls",
+   "requirements": [
+    "BL-014"
+   ],
+   "depends_on": [
+    "BUILD-068"
+   ],
+   "target_files": [
+    "app/src/types/floorplan/editor/objectActions.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-BUILD-076-1",
+     "given": "a wall with one door and one dimension",
+     "when": "it is deleted from its menu",
+     "then": "a message says what went",
+     "examples": [
+      {
+       "input": "message",
+       "result": "names 1 opening and 1 dimension"
       }
      ]
     }
