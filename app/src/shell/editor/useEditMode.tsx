@@ -73,8 +73,14 @@ export function useEditMode({ ws, id, name, enabled, startsEmpty, report }: Edit
     } finally { setBusy(false); }
   };
   const discard = () => {
-    revertSession(runtime);
+    const parts = runtime.getSnapshot().current?.components ?? {};
+    const kept = revertSession(runtime);   // of the item whose session is open (editMode.get().id)
     editMode.end();
+    if (kept.length) {
+      const by = [...new Set(kept.map(k => k.part).filter((p): p is string => p !== undefined && p !== id))].map(p => (p ? parts[p]?.component.name ?? p : t('undo.projectPart')));
+      const what = [...new Set(kept.map(k => k.step?.label).filter(Boolean))].map(l => `“${l}”`).join(', ');
+      notify({ kind: 'transient', text: by.length && what ? t('edm.keptUnder', { what, part: by.join(', ') }) : t('edm.keptSome', { name }) });
+    }
     // the draft is the saved version again: mark it clean (a save with nothing to write)
     void rx.save(undefined, { auto: true }).catch(() => undefined);
   };
