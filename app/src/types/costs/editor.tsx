@@ -1,12 +1,13 @@
 // Cost estimate editor: the priced lines are the canvas (one table grouped by the item they come from); a price and a
 // line's VAT rate are set straight in their cells. Your own lines (labour, transport…) – typed or following a drawn
 // quantity – and the estimate's VAT rate live in Properties.
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import './commands.impl';   // the command bodies (lazy chunk) are always there while the editor is open
 import './costs.css';
 import type { EditorProps, Json } from '../../sdk';
 import { frameOf, readPart, useEditorChrome } from '../../sdk';
 import { Button, Input, PropsSection, Select, StateView } from '../../sdk/ui/kit';
+import { priceQuestion, readPrice, type PriceEntry } from '../../sdk/ui/length';
 import { estimate, unitText, type CostRow, type PriceFrom } from './compute';
 import { STAGE_LABEL, stageOptions } from '../../contracts/stageLabels';
 import { useStageFilter } from '../../sdk/stageFilter';
@@ -65,17 +66,27 @@ function showRow(key: string) {
   el?.focus();
 }
 
-/** A number typed into a cell: Enter or leaving it saves; Esc restores; empty = back to the listed price. */
+/** A price typed into a cell: Enter or leaving it saves; Esc restores; empty = back to the listed price. A price that can
+ *  mean two things is not saved: the text stays and the question stands under it. */
 function PriceCell({ value, placeholder, label, onSave, disabled }: { value: number | null; placeholder: string; label: string; onSave(v: number | null): void; disabled: boolean }) {
   const shown = value === null ? '' : value.toFixed(2);
-  const [text, setText] = useState(shown), typed = useRef(false);
+  const [text, setText] = useState(shown), typed = useRef(false), askId = useId();
+  const [ask, setAsk] = useState<Extract<PriceEntry, { kind: 'unclear' }> | null>(null);
   useEffect(() => { if (!typed.current) setText(shown); }, [shown]);
-  const bad = Number.isNaN(parseNum(text));
-  return <input className={`co-price${bad ? ' is-bad' : ''}`} inputMode="decimal" aria-label={label} aria-invalid={bad || undefined} value={text} placeholder={placeholder} disabled={disabled}
+  const bad = !!ask || readPrice(text).kind === 'invalid';
+  const leave = () => {
+    if (text === shown) { typed.current = false; return; }
+    const p = readPrice(text);
+    if (p.kind === 'unclear') { setAsk(p); return; }
+    typed.current = false;
+    if (p.kind === 'invalid') setText(shown); else onSave(p.kind === 'value' ? p.value : null);
+  };
+  return <><input className={`co-price${bad ? ' is-bad' : ''}`} inputMode="decimal" aria-label={label} aria-invalid={bad || undefined} aria-describedby={ask ? askId : undefined} value={text} placeholder={placeholder} disabled={disabled}
     onFocus={e => e.currentTarget.select()}
-    onChange={e => { typed.current = true; setText(e.target.value); }}
-    onBlur={() => { const v = parseNum(text); typed.current = false; if (Number.isNaN(v)) { setText(shown); return; } if (text !== shown) onSave(v); }}
-    onKeyDown={e => { if (e.key === 'Enter') e.currentTarget.blur(); if (e.key === 'Escape') { e.stopPropagation(); typed.current = false; setText(shown); } }} />;
+    onChange={e => { typed.current = true; setAsk(null); setText(e.target.value); }}
+    onBlur={leave}
+    onKeyDown={e => { if (e.key === 'Enter') e.currentTarget.blur(); if (e.key === 'Escape') { e.stopPropagation(); typed.current = false; setAsk(null); setText(shown); } }} />
+    {ask && <div id={askId} className="co-ask" role="alert">{priceQuestion(ask)}</div>}</>;
 }
 
 export default function CostsEditor(props: EditorProps) {
@@ -184,8 +195,8 @@ function CostsProps({ part, readOnly, run, e, basis, nameOf }: { part: CostsPart
   const [link, setLink] = useState(''), [stage, setStage] = useState('');
   const linkable = e.rows.filter(r => !r.extra);
   const linked = linkable.find(r => r.key === link);
-  const q = linked ? linked.qty : parseNum(qty), p = parseNum(price);
-  const ok = !!item.trim() && q !== null && !Number.isNaN(q) && p !== null && !Number.isNaN(p);
+  const q = linked ? linked.qty : parseNum(qty), typed = readPrice(price), p = typed.kind === 'value' ? typed.value : null;
+  const ok = !!item.trim() && q !== null && !Number.isNaN(q) && p !== null;
   const add = () => {
     if (!ok) return;
     run('costs.putLine', { item: item.trim(), unit: linked ? (UNITS as readonly string[]).includes(linked.unit) ? linked.unit : unit : unit, qty: q, price: p, ...(linked ? { link } : { basis }), ...(stage ? { stage } : {}) }, `Add ${item.trim()}`);
@@ -201,7 +212,7 @@ function CostsProps({ part, readOnly, run, e, basis, nameOf }: { part: CostsPart
         ? <p className="co-hint">The quantity follows {linked.item}: it changes when the drawing changes.</p>
         : <><Input label="Quantity" inputMode="decimal" value={qty} disabled={readOnly} onChange={ev => setQty(ev.target.value)} />
           <Select label="Unit" value={unit} disabled={readOnly} onChange={v => setUnit(v as ExtraLine['unit'])} options={UNITS.map(u => ({ value: u, label: unitText(u) }))} /></>}
-      <Input label="Unit price (net PLN)" inputMode="decimal" value={price} placeholder="0.00" disabled={readOnly} onChange={ev => setPrice(ev.target.value)} onKeyDown={ev => { if (ev.key === 'Enter') add(); }} />
+      <Input label="Unit price (net PLN)" inputMode="decimal" value={price} placeholder="0.00" disabled={readOnly} error={typed.kind === 'unclear' ? priceQuestion(typed) : undefined} onChange={ev => setPrice(ev.target.value)} onKeyDown={ev => { if (ev.key === 'Enter') add(); }} />
       <Select label="Construction stage" value={stage} disabled={readOnly} onChange={setStage} options={[{ value: '', label: 'None' }, ...stageOptions().filter(o => o.value)]} />
       <Button variant="primary" icon={ICON.add} disabled={readOnly || !ok} onClick={add}>Add line</Button>
     </PropsSection>

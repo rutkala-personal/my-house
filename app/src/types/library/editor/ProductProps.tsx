@@ -6,6 +6,7 @@ import { useRef, useState } from 'react';
 import type { EditorProps } from '../../../sdk';
 import { hostExtras } from '../../../sdk';
 import { Button, Checkbox, FieldList, Input, NumberField, PropsSection, Select, StateView } from '../../../sdk/ui/kit';
+import { priceQuestion, readPrice } from '../../../sdk/ui/length';
 import { CATEGORIES, FINISH_SPEC, type Product } from '../model';
 import { CATEGORY_LABEL, pricePerM2, sourceOf } from '../labels';
 import { CHANNEL_LABEL, LICENCES, licenceLine, licenceOf } from '../sources/licence';
@@ -13,7 +14,7 @@ import type { Use } from '../usage';
 import { SpecForm } from '../specform';
 import { starterLibrary } from '../starter';
 import { Footprint } from './sections';
-import { TextField, money, num, perUnit } from './fields';
+import { TextField, money, perUnit } from './fields';
 
 type Run = (type: string, payload: unknown) => void;
 export const STATUS_LABEL: Record<Product['status'], string> = { project: 'Shortlisted', ordered: 'Ordered', measured: 'Measured', assumed: 'Assumed', to_verify: 'To verify', derived: 'Worked out' };
@@ -107,7 +108,7 @@ export function sourceLine(p: Product): string {
 
 function Prices({ p, ro, run, m2 }: { p: Product; ro: boolean; run: Run; m2?: number }) {
   const [price, setPrice] = useState({ amount: '', unit: p.category === 'tile' || p.category === 'board' ? 'm2' : 'pcs', date: today(), source: '', supplier: p.supplier ?? '' });
-  const amount = num(price.amount);
+  const typed = readPrice(price.amount), amount = typed.kind === 'value' ? typed.value : undefined;
   const add = () => {
     if (amount === undefined || !price.source.trim()) return;
     run('library.addPrice', { id: p.id, price: { amount, currency: 'PLN', unit: price.unit, date: price.date, source: price.source.trim(), ...(price.supplier.trim() ? { supplier: price.supplier.trim() } : {}) } });
@@ -122,7 +123,7 @@ function Prices({ p, ro, run, m2 }: { p: Product; ro: boolean; run: Run; m2?: nu
       : <p className="lib-meta">No price yet.</p>}
     {m2 !== undefined && <p className="lib-meta">About {money(m2)} zł/m² now.</p>}
     {!ro && <form className="lib-form" onSubmit={e => { e.preventDefault(); add(); }}>
-      <Input label="Amount (zł)" inputMode="decimal" value={price.amount} onChange={e => setPrice({ ...price, amount: e.target.value })} data-testid="lib-price-amount" />
+      <Input label="Amount (zł)" inputMode="decimal" value={price.amount} error={typed.kind === 'unclear' ? priceQuestion(typed) : undefined} onChange={e => setPrice({ ...price, amount: e.target.value })} data-testid="lib-price-amount" />
       <Select label="Per" value={price.unit} onChange={v => setPrice({ ...price, unit: v })} options={UNITS.map(([v, l]) => ({ value: v, label: l }))} />
       <Input label="Date" type="date" value={price.date} onChange={e => setPrice({ ...price, date: e.target.value })} />
       <Input label="Supplier" value={price.supplier} onChange={e => setPrice({ ...price, supplier: e.target.value })} />

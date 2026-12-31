@@ -34,6 +34,8 @@
 //                  "Used in this project" → Add product → Finishes uses the catalog → the product laid from the Finishes
 //                  Catalog pane → the Catalog lists the product as used in Finishes → a file with the same id, "Load the
 //                  basic catalog" and "Clear the catalog" leave the own products there.
+//   price-typed    "1,200" typed as a price (Catalog page, Catalog item, cost estimate) is never stored as 1.20: the field asks
+//                  what was meant; "1,200.00", "1,20" and "1200,5" are stored as meant.
 //   shell-nav      ux-v2 S1b: Home → Projects (rail) → project → part via the rail → switch part via the breadcrumb →
 //                  Ctrl K "floor plan" → Enter; never more than one transient message on screen.
 //   sheet-export   (ux-v2 S4c) a plan + a section → New part "Sheets for print" → the drawings are ready to place
@@ -1046,6 +1048,68 @@ const FLOWS = {
     await page.click('[data-testid="lib-clear-cancel"]'); await sleep(300);
     if ((await catalogNow()).length !== names.length) throw new Error('"Keep it" did not keep the catalog');
     return { ws, finishes: fin, total, tiles: tiles.length, picked };
+  },
+
+  async 'price-typed'(page, base, vp) {
+    if (vp === 'phone') return { skipped: 'typing prices is computer work' };
+    const ws = await startTemplate(page, base, 'one-room', undefined, { stay: true });
+    const fill = async (sel, text) => { await page.click(sel, { clickCount: 3 }); await page.keyboard.press('Backspace'); await page.type(sel, text); };
+    const asks = async (where, sel) => {
+      const m = await page.$$eval(sel, els => els.map(e => e.textContent).join(' '));
+      if (!/1200 or 1\.20\?/.test(m)) throw new Error(`${where}: "1,200" was not asked about (message: "${m}")`);
+    };
+    const same = (where, got, want) => { if (JSON.stringify(got) !== JSON.stringify(want)) throw new Error(`${where}: ${JSON.stringify(got)} instead of ${JSON.stringify(want)}`); };
+    // 1. the Catalog page: a new product
+    await page.click('[data-testid="rail-catalog"]');
+    await page.waitForSelector('[data-testid="cat-start-basic"], [data-testid="cat-add"]', { timeout: 15000 });
+    if (await page.$('[data-testid="cat-start-basic"]')) await page.click('[data-testid="cat-start-basic"]');
+    await page.waitForSelector('[data-testid="cat-add"]', { timeout: 15000 });
+    const shownPrice = () => page.$eval('[data-testid="cat-details"]', e => e.textContent.match(/([\d,]+\.\d\d) zł/)?.[1]);
+    await page.click('[data-testid="cat-add"]'); await page.waitForSelector('[data-testid="cat-f-name"]', { timeout: 5000 });
+    await page.type('[data-testid="cat-f-name"]', 'Priced tile'); await page.type('[data-testid="cat-f-source"]', 'Quote 1');
+    await page.type('[data-testid="cat-f-amount"]', '1,200'); await page.click('[data-testid="cat-dlg-save"]'); await sleep(500);
+    if (!(await page.$('[data-testid="cat-f-amount"]'))) throw new Error(`the Catalog page stored "1,200" as ${await shownPrice()}`);
+    await asks('Catalog page', '[data-testid="cat-dialog"] .ds-error');
+    await fill('[data-testid="cat-f-amount"]', '1,200.00'); await page.click('[data-testid="cat-dlg-save"]');
+    await page.waitForFunction(() => /Priced tile/.test(document.querySelector('[data-testid="cat-detail-name"]')?.textContent ?? ''), { timeout: 5000 });
+    same('Catalog page', await shownPrice(), '1,200.00');
+    // 2. the price form of the Catalog item
+    await page.goto(`${base}#/w/${encodeURIComponent(ws)}/c/catalog`, { waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('[data-testid^="lib-card-priced-tile"]', { timeout: 15000 });
+    await page.click('[data-testid^="lib-card-priced-tile"]'); await page.waitForSelector('[data-testid="lib-price-amount"]', { timeout: 5000 });
+    const prices = () => page.$$eval('.lib-table tbody tr td:nth-child(2)', els => els.map(e => e.textContent.split(' ')[0]));
+    await page.type('[data-testid="lib-price-source"]', 'Quote 2');
+    await page.type('[data-testid="lib-price-amount"]', '1,200'); await page.keyboard.press('Enter'); await sleep(400);
+    same('Catalog item after "1,200"', await prices(), ['1,200.00']);
+    await asks('Catalog item', '.lib-form .ds-error');
+    for (const [typed, want] of [['1,200.00', '1,200.00'], ['1,20', '1.20'], ['1200,5', '1,200.50']]) {
+      await fill('[data-testid="lib-price-amount"]', typed); await fill('[data-testid="lib-price-source"]', 'Quote 3'); await page.keyboard.press('Enter'); await sleep(400);
+      same(`Catalog item after "${typed}"`, (await prices()).at(-1), want);
+    }
+    // 3. the cost estimate: a line of your own, then its cell
+    await page.goto(`${base}#/create?ws=${encodeURIComponent(ws)}`, { waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('[data-testid="type-myhouse.costs"]', { timeout: 15000 });
+    await page.evaluate(() => document.querySelector('[data-testid="type-myhouse.costs"]')?.click()); await sleep(800);
+    await page.evaluate(() => { const b = [...document.querySelectorAll('[data-testid="new-create-open"]')].filter(x => !x.disabled); b.at(-1)?.click(); });
+    await page.waitForSelector('.co', { timeout: 15000 }); await openPane(page, 'props');
+    const field = async label => { const id = await page.evaluate(l => [...document.querySelectorAll('label')].find(x => x.textContent === l)?.htmlFor, label); return `[id="${id}"]`; };
+    const lines = () => page.$$eval('.co-price', els => els.map(e => e.value));
+    await page.type(await field('What'), 'Tiling labour'); await page.type(await field('Unit price (net PLN)'), '1,200'); await page.keyboard.press('Enter'); await sleep(400);
+    same('Cost estimate after adding a line at "1,200"', await lines(), []);
+    await asks('Cost estimate, new line', '.ds-error');
+    await fill(await field('Unit price (net PLN)'), '1,200.00'); await page.keyboard.press('Enter'); await sleep(400);
+    same('Cost estimate, new line', await lines(), ['1200.00']);
+    const total = () => page.$eval('.co-card strong', e => e.textContent);
+    await fill('.co-price', '3,400'); await page.keyboard.press('Enter'); await sleep(400);
+    same('Cost estimate total after "3,400" in a cell', await total(), '1,200.00 PLN');
+    const cellMsg = await page.$eval('.co-ask', e => e.textContent).catch(() => '');
+    if (!/3400 or 3\.40\?/.test(cellMsg)) throw new Error(`Cost estimate cell: "3,400" was not asked about ("${cellMsg}")`);
+    for (const [typed, want] of [['3,400.00', '3,400.00 PLN'], ['1,20', '1.20 PLN'], ['1200,5', '1,200.50 PLN']]) {
+      await fill('.co-price', typed); await page.keyboard.press('Enter'); await sleep(400);
+      same(`Cost estimate total after "${typed}"`, await total(), want);
+    }
+    if (await page.$('.co-ask')) throw new Error('the question stays after a clear price');
+    return { ws };
   },
 
   async 'shell-nav'(page, base, vp) {
