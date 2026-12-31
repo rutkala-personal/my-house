@@ -4,7 +4,7 @@
    "ticket_id": "SHELL-082",
    "title": "\"Don't save\" undoes only the item that is open",
    "release": 1,
-   "objective": "In app/src/shell/editMode.ts, revertSession undoes the steps made in this session that changed the item whose edit session ends, each as a whole, so that what the same step changed elsewhere goes back too, and keeps every other step (SH-015). When a later kept change stands on such a step, both stay and a message says so; app/src/shell/editor/useEditMode.tsx gives it that item (fault S3). A repair of the present version: it changes no stored form, so reverting the change is the way back.",
+   "objective": "In app/src/shell/editMode.ts, revertSession takes the item whose edit session ends and takes back the steps made in this session that changed it, each as a whole, so that what the same step changed elsewhere goes back too, and keeps every other step (SH-015). When a later kept change stands on such a step, both stay and revertSession returns what it could not take back (fault S3). A repair of the present version: it changes no stored form, so reverting the change is the way back.",
    "module": "Shell",
    "feature": "View and Edit mode",
    "requirements": [
@@ -12,8 +12,7 @@
    ],
    "depends_on": [],
    "target_files": [
-    "app/src/shell/editMode.ts",
-    "app/src/shell/editor/useEditMode.tsx"
+    "app/src/shell/editMode.ts"
    ],
    "new_files": [],
    "started_by": [],
@@ -51,6 +50,138 @@
       {
        "input": "separate change in B",
        "result": "kept"
+      }
+     ]
+    },
+    {
+     "id": "S-SHELL-082-3",
+     "given": "a step in A, then a later change in B that stands on it",
+     "when": "\"Don't save\" is chosen for A",
+     "then": "both stay and the step is reported as not taken back",
+     "examples": [
+      {
+       "input": "steps lost",
+       "result": "0"
+      },
+      {
+       "input": "reported",
+       "result": "the step in A"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-083",
+   "title": "\"Don't save\" is told which item is open",
+   "release": 1,
+   "objective": "In app/src/shell/editor/useEditMode.tsx pass the item whose edit session ends to revertSession, and when it returns steps it could not take back, show a message that names the item changed later (fault S3). A repair of the present version: it changes no stored form, so reverting the change is the way back.",
+   "module": "Shell",
+   "feature": "View and Edit mode",
+   "requirements": [
+    "SH-015"
+   ],
+   "depends_on": [
+    "SHELL-082"
+   ],
+   "target_files": [
+    "app/src/shell/editor/useEditMode.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-083-1",
+     "given": "item A in Edit; a wall added in A, then a change made in item B",
+     "when": "\"Don't save\" is chosen for A",
+     "then": "the wall is gone and B keeps its change",
+     "examples": [
+      {
+       "input": "walls added left in A",
+       "result": "0"
+      },
+      {
+       "input": "change in B",
+       "result": "kept"
+      }
+     ]
+    },
+    {
+     "id": "S-SHELL-083-2",
+     "given": "a later change in B that stands on a step made in A",
+     "when": "\"Don't save\" is chosen for A",
+     "then": "both stay and a message says so",
+     "examples": [
+      {
+       "input": "message",
+       "result": "names item B"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "SHELL-084",
+   "title": "The Catalog page form keeps prices and identities as meant",
+   "release": 1,
+   "objective": "In app/src/shell/pages/catalog/CatalogPage.tsx, ProductDialog reads the amount by the rule of the other price forms: a comma followed by exactly three digits after a whole part that does not start with 0 (\"1,200\"), and any price with more than two decimals, is not stored and a message asks what was meant; \"1,200.00\" is 1200 (fault AL7). A new product gets its identity from newId with a random ending, so that it never takes the identity of a removed one (fault PD4). A repair of the present version: it changes no stored form, so reverting the change is the way back.",
+   "module": "Shell",
+   "feature": "Design tool basics",
+   "requirements": [
+    "SH-026"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/shell/pages/catalog/CatalogPage.tsx"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-SHELL-084-1",
+     "given": "the add-product dialog",
+     "when": "\"1,200\" is typed as price and saved",
+     "then": "nothing is stored and the person is asked",
+     "examples": [
+      {
+       "input": "stored",
+       "result": "nothing"
+      },
+      {
+       "input": "message",
+       "result": "asks: 1200 or 1.20?"
+      }
+     ]
+    },
+    {
+     "id": "S-SHELL-084-2",
+     "given": "the same dialog",
+     "when": "\"1,200.00\", \"1,20\" and \"1200,5\" are typed in turn",
+     "then": "each is stored as meant",
+     "examples": [
+      {
+       "input": "stored",
+       "result": "1200, 1.2, 1200.5"
+      }
+     ]
+    },
+    {
+     "id": "S-SHELL-084-3",
+     "given": "a product \"Sofa\" that furniture uses is removed",
+     "when": "a new product \"Sofa\" is added on the Catalog page",
+     "then": "it has another identity",
+     "examples": [
+      {
+       "input": "identity",
+       "result": "differs from the removed one"
       }
      ]
     }
@@ -128,7 +259,7 @@
    "ticket_id": "PLAT-051",
    "title": "Copy the projects of the present version into the new one",
    "release": 1,
-   "objective": "Write app/src/store/bringProjects.js and app/src/store/bring.html, a page of the new version that PLAT-054 publishes without namespace.js and that therefore uses both real database names. Its button copies every record of \"myhouse-store\" (the tables objects, commits, refs, blobs and drafts) into \"myhouse-next\" when that holds no project. It only reads \"myhouse-store\", and aborts the opening in onupgradeneeded when that database does not exist, so that it is never created.",
+   "objective": "Write app/src/store/bringProjects.js and app/src/store/bring.html, a page of the new version that PLAT-054 publishes without namespace.js and that therefore uses both real database names. Its button copies every record of \"myhouse-store\" (the tables objects, commits, refs, blobs and drafts) into \"myhouse-next\" when that holds no project, a deleted one still in the 30 day bin counted as a project. It only reads \"myhouse-store\", and aborts the opening in onupgradeneeded when that database does not exist, so that it is never created.",
    "module": "Platform",
    "feature": "Keeping work safe",
    "requirements": [
@@ -261,7 +392,7 @@
    "ticket_id": "PLAT-057",
    "title": "Add the old projects beside projects already in the new version",
    "release": 1,
-   "objective": "In app/src/store/bringProjects.js, when \"myhouse-next\" already holds a project: make one new version on its \"main\" that adds the files of every old project whose folder under workspaces/ it does not hold, and every other file whose path it does not hold; a project or file already there is never replaced, and each one left out is named. Older versions of the added projects are copied too and kept under the ref \"present\"; the history list of the new version starts at the joined version. A draft or waiting file of an added project is copied, the draft with the joined version as its base.",
+   "objective": "In app/src/store/bringProjects.js, when \"myhouse-next\" already holds a project: make one new version on its \"main\" that adds the files of every old project whose folder under workspaces/ it does not hold, and every other file whose path it does not hold; a project or file already there is never replaced, and each one left out is named. Older versions of the added projects are copied too and kept under the ref \"present\"; the history list of the new version starts at the joined version. A draft or waiting file of an added project is copied, the draft with the joined version as its base. blobs/manifest.yaml is one file for all projects and holds the name and kind of every stored file: it is merged entry by entry, by the rules of mergeManifest in store/bundle.ts and read and written with store/yaml.ts, an entry already in \"myhouse-next\" winning.",
    "module": "Platform",
    "feature": "Keeping work safe",
    "requirements": [
@@ -312,6 +443,18 @@
        "result": "that project"
       }
      ]
+    },
+    {
+     "id": "S-PLAT-057-3",
+     "given": "both versions hold photos and documents",
+     "when": "the button is pressed",
+     "then": "every copied file keeps its name and kind",
+     "examples": [
+      {
+       "input": "entries of the old projects missing from blobs/manifest.yaml",
+       "result": "0"
+      }
+     ]
     }
    ]
   },
@@ -319,7 +462,7 @@
    "ticket_id": "PLAT-058",
    "title": "Call a project copied only when every record agrees",
    "release": 1,
-   "objective": "In app/src/store/bringProjects.js, after copying, read every record of each project back from \"myhouse-next\", work out its SHA-256 and compare it with that of the record in \"myhouse-store\": texts and files (also against their name), versions, drafts and waiting files (a draft's base changed by the join is left out of the sum). app/src/store/bring.html shows for each project its name and \"copied\" only when all agree, else the record that differs, and lists what was left out.",
+   "objective": "In app/src/store/bringProjects.js, after copying, read every record of each project back from \"myhouse-next\", work out its SHA-256 and compare it with that of the record in \"myhouse-store\": texts and files (also against their name), versions, drafts and waiting files (a draft's base changed by the join is left out of the sum). app/src/store/bring.html shows for each project its name and \"copied\" only when all agree, else the record that differs, and lists what was left out. It also compares, for each project, the entries of its files in blobs/manifest.yaml, and names a missing or different one.",
    "module": "Platform",
    "feature": "Keeping work safe",
    "requirements": [
@@ -349,6 +492,10 @@
       {
        "input": "reported copied",
        "result": "2"
+      },
+      {
+       "input": "file entries missing or different",
+       "result": "0"
       }
      ]
     },
@@ -374,7 +521,7 @@
    "ticket_id": "PLAT-054",
    "title": "Assemble the site with the new version under /next/",
    "release": 1,
-   "objective": "Write app/src/store/publishSite.mjs, run by \"npm run publish-site\" (app/package.json): from a built folder of the present version and the new build it makes a site with the present one unchanged at / and /app/, and the new one under /next/ with namespace.js first in every page except bring.html. The present build is built from the branch \"today\", which the architect makes from main after the repairs are merged and before any other change of the present program; a later repair of today's page is made on that branch as well as on main. It runs isolationCheck.mjs and leaves /next/ out when that fails.",
+   "objective": "Write app/src/store/publishSite.mjs, run by \"npm run publish-site\" (app/package.json): from a built folder of the present version and the new build it makes a site with the present one unchanged at / and /app/, and the new one under /next/ with namespace.js first in every page except bring.html. The present build is built from the branch \"today\", which the architect makes from main after the repairs are merged and before any other change of the present program; a later repair of today's page is made on that branch as well as on main. It runs isolationCheck.mjs and leaves /next/ out when that fails. It bundles bringProjects.js with what that imports.",
    "module": "Platform",
    "feature": "Keeping work safe",
    "requirements": [
@@ -1940,8 +2087,8 @@
     "SH-014"
    ],
    "depends_on": [
-    "SHELL-082",
-    "PLAT-059"
+    "PLAT-059",
+    "SHELL-083"
    ],
    "target_files": [
     "app/src/shell/editMode.ts",
@@ -7172,7 +7319,7 @@
    "ticket_id": "PLAT-045",
    "title": "Refuse to write into newer data",
    "release": 1,
-   "objective": "Write app/src/store/form.ts with FORM, the number of the form in which the program stores data; it is raised by one with every new migration step of an item type or of doc/migrate.ts. app/src/store/versioned.ts keeps with each saved workspace the FORM that wrote it (none counts as 1) and refuses a save into a workspace with a higher number with \"this version is too old\", so it stays readable and unchanged.",
+   "objective": "Write app/src/store/form.ts with FORM, the number of the form in which the program stores data; it starts at 2, so that projects saved without a number (which count as 1, also imported older files) are copied before their first upgrade, and is raised by one with every new migration step of an item type or of doc/migrate.ts. app/src/store/versioned.ts keeps with each saved workspace the FORM that wrote it (none counts as 1) and refuses a save into a workspace with a higher number with \"this version is too old\", so it stays readable and unchanged.",
    "module": "Platform",
    "feature": "Keeping work safe",
    "requirements": [
@@ -7183,7 +7330,6 @@
    ],
    "target_files": [
     "app/src/store/versioned.ts",
-    "app/src/store/form.ts",
     "app/src/store/form.ts"
    ],
    "new_files": [

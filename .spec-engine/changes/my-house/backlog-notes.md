@@ -333,5 +333,17 @@
 
 <!-- Third look on 31 December 2026, by the same reader: the 319 issues at commit cf6b38d, changed and new ones only. All other answers are accepted. Only what must be corrected before the step closes stands here. -->
 - PLAT-057 | "and every other file whose path it does not hold; a project or file already there is never replaced" | R-06, saved projects: blobs/manifest.yaml is one file for all projects and holds the name and kind of every stored file. When the new version has files of its own, that path is taken, so the entries of the old projects are left out: their photos and documents arrive without name and kind, and PLAT-058 does not see it. Merge this file entry by entry, as store/bundle.ts (mergeManifest) and runtime/transfer.ts do, let PLAT-058 compare the entries of each project, and add the scenario "both versions hold files: every copied file keeps its name and kind".
+  Answer: Fixed. PLAT-057 merges blobs/manifest.yaml entry by entry and has the scenario; PLAT-058 compares each project's entries.
 - PROD-009 | "the price form (Prices) reads the amount with a function of its own" | R-02, silent damage (fault AL7), missed in my first two readings: the Catalog page has a second price form, ProductDialog in shell/pages/catalog/CatalogPage.tsx, with a num of its own (line 258). "1,200" is still saved there as 1.20 without a word. Add an issue for that file with the same rule.
+  Answer: Fixed. SHELL-084 is new, for CatalogPage.tsx, with the same rule.
 - PROD-010 | "so that no later product gets the identity of a removed one" | R-02, silent damage (fault PD4), missed in my first two readings: the same dialog gives a new product its identity with newId (CatalogPage.tsx 285, shell/pages/catalog/model.ts 181), which gives the identity of a removed product again. Add it to the issue for that dialog or give it one of its own.
+  Answer: Fixed in the same ticket: SHELL-084 gives a new product an identity with a random ending.
+
+## First part of the run (Claude's decision, not the owner's approval)
+
+Name these when release 1 is run in parts; the plan script adds what they wait for. No run is started yet: no money limit is set.
+
+1. Repairs of today's page: ANA-005, INT-015, LAND-014, LAND-015, PROD-009, PROD-010, PROD-011, PROD-012, PROD-014, SHELL-082, SHELL-083, SHELL-084.
+2. Publishing under /next/: PLAT-050, PLAT-051, PLAT-057, PLAT-058, PLAT-053, PLAT-054.
+3. Then the architect makes the branch "today" and changes .github/workflows/app.yml.
+4. Then PLAT-059 and PLAT-060, which free the rest.
