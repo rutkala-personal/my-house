@@ -52,6 +52,7 @@ export function useEditMode({ ws, id, name, enabled, startsEmpty, report }: Edit
   const [pending, setPending] = useState<null | (() => void)>(null);
   const [busy, setBusy] = useState(false);
   const live = useRef({ report, t }); live.current = { report, t };
+  const openItem = useRef('');
 
   const undoIds = () => runtime.getSnapshot().undo.map(c => c.id);
   /** Entering Edit: an unsaved draft from before (another page, a crash, a new item's setup) is saved FIRST, so no
@@ -59,7 +60,8 @@ export function useEditMode({ ws, id, name, enabled, startsEmpty, report }: Edit
   const enter = () => {
     if (!runtime.getSnapshot().dirty) { editMode.begin(ws, id, undoIds()); return; }
     setEntering(true);
-    void rx.save(undefined, { auto: true }).catch(() => undefined).finally(() => { setEntering(false); editMode.begin(ws, id, undoIds()); });
+    // the item can be closed before the save ends: no session for an item that is no longer open
+    void rx.save(undefined, { auto: true }).catch(() => undefined).finally(() => { setEntering(false); if (openItem.current === `${ws}/${id}`) editMode.begin(ws, id, undoIds()); });
   };
   const save = async (): Promise<boolean> => {
     setBusy(true);
@@ -114,7 +116,10 @@ export function useEditMode({ ws, id, name, enabled, startsEmpty, report }: Edit
     return () => { editMode.saveHandler = null; editMode.leaveGuard = null; };
   }, [editing, ws, id]); // eslint-disable-line react-hooks/exhaustive-deps
   // the item closes (another item, another page): its session ends; anything still unsaved is autosaved as before
-  useEffect(() => () => { autoFor.current = ''; if (editMode.isEditing(ws, id)) editMode.end(); }, [ws, id]);
+  useEffect(() => {
+    openItem.current = `${ws}/${id}`;
+    return () => { openItem.current = ''; autoFor.current = ''; if (editMode.isEditing(ws, id)) editMode.end(); };
+  }, [ws, id]);
 
   const dirty = editing && snap.dirty && hasUnsaved(runtime);
   const actions: ReactNode = !enabled ? null : editing ? <>

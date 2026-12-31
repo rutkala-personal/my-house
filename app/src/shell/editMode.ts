@@ -54,6 +54,13 @@ export const editMode = {
     session = { ...session, entry: new Set(undoIds) };
     emit();
   },
+  /** A change the app made by itself (a connection added on first open, a type upgrade) joins the session's starting
+   *  point: it is not the user's unsaved work, and Don't save leaves it (#1021). */
+  adopt(changeset: string) {
+    if (!session || !changeset) return;
+    session = { ...session, entry: new Set([...session.entry, changeset]) };
+    emit();
+  },
   end() {
     if (!session) return;
     session = null;

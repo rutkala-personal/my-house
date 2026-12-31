@@ -3,6 +3,7 @@
 import { Suspense, lazy, useEffect, useRef } from 'react';
 import { useShell } from './context';
 import { ext } from './rt';
+import { editMode } from './editMode';
 import { amendCreateCommands } from '../flows/assign';
 import { startingPointAmender } from '../flows/stages';
 
@@ -72,7 +73,7 @@ export function TypeUpgrades() {
           if (now?.workspace.id !== ws) return;
           const plan = await pl.upgrade(now);                     // re-planned on the current state
           if (!plan?.commands.length || runtime.getSnapshot().current !== now) continue;
-          runtime.transact(plan.label, plan.commands as never);
+          editMode.adopt(runtime.transact(plan.label, plan.commands as never));
         } catch (e) {
           console.warn(`Could not bring ${pl.manifest.id} up to date in this workspace`, e);   // never blocks opening it
         }

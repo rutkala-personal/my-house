@@ -65,6 +65,20 @@ describe("Don't save after a named version", () => {
   });
 });
 
+describe('A change the app makes by itself (#1021)', () => {
+  it("is not the user's unsaved work, and Don't save leaves it", async () => {
+    const { rt, add, notes } = await setup();
+    const [ws, a] = [rt.getSnapshot().current!.workspace.id, editMode.get()!.id];
+    const own = rt.transact('Show the stairs', [{ type: 'source.addNote', target: `${ws}/${a}`, payload: { text: 'by the app' } } as never]);
+    editMode.adopt(own);
+    expect(hasUnsaved(rt)).toBe(false);
+    add('by the user');
+    expect(hasUnsaved(rt)).toBe(true);
+    revertSession(rt);
+    expect(notes()).toEqual(['by the app']);
+  });
+});
+
 describe('Undo after Discard changes', () => {
   it('brings back the changes, the undo history and the stored draft', async () => {
     const { rt, add, notes, reopened } = await setup();
