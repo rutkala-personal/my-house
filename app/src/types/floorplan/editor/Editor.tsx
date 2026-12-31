@@ -185,7 +185,7 @@ export default function FloorplanEditor(props: EditorProps) {
     stairsAsked.current = true;
     const key = `myhouse.floorplan.stairs.${ws}/${compId}`;
     try { if (globalThis.localStorage?.getItem(key)) return; globalThis.localStorage?.setItem(key, '1'); } catch { /* ignore */ }
-    props.transact('Show the stairs', [{ type: 'core.connect', payload: { connector: stairLink } as unknown as Json, label: 'Show the stairs' }]);
+    props.transact('Show the stairs', [{ type: 'core.connect', payload: { connector: stairLink } as unknown as Json, label: 'Show the stairs' }], { byApp: true });
   }, [stairLink, readOnly, ws, compId]); // eslint-disable-line react-hooks/exhaustive-deps
   // usability round 3: furniture, fixtures and kitchen units of the items that use this plan's rooms, shown on the plan.
   // Connected when the plan opens; each link once per browser, so an Undo of it is not fought.
@@ -193,7 +193,7 @@ export default function FloorplanEditor(props: EditorProps) {
   useEffect(() => {
     if (!furnLinks.length || readOnly || !props.transact) return;
     const fresh = furnLinks.filter(k => { const key = `myhouse.floorplan.furniture.${ws}/${compId}/${k.source.component}`; try { if (globalThis.localStorage?.getItem(key)) return false; globalThis.localStorage?.setItem(key, '1'); } catch { /* ignore */ } return true; });
-    if (fresh.length) props.transact('Show the furniture', fresh.map(k => ({ type: 'core.connect', payload: { connector: k } as unknown as Json, label: 'Show the furniture' })));
+    if (fresh.length) props.transact('Show the furniture', fresh.map(k => ({ type: 'core.connect', payload: { connector: k } as unknown as Json, label: 'Show the furniture' })), { byApp: true });
   }, [furnLinks, readOnly, ws, compId]); // eslint-disable-line react-hooks/exhaustive-deps
   const tolerance = useMemo(() => { const k = component.component.connectors.find(c => c.target.port === 'measurements'); const v = k?.options?.tolerance_mm; return typeof v === 'number' ? v : 5; }, [component.component.connectors]);
   const mlines = useMemo(() => measureLines(inputs, sol), [inputs, sol]);

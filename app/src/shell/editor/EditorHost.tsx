@@ -419,8 +419,12 @@ export function EditorHost({ ws, id, params: routeParams, secondary }: { ws: str
     explain: (urn: string, field?: string) => whyStore.open({ urn: urn.includes('/') || !urn.includes('#') ? urn : `${ws}/${urn}`, ...(field ? { field } : {}) }),
     outputOf: (component: string, port: string) => outputs[component.split('/').pop()!]?.[port],
     sourcePayload: (connectorId: string) => unfilteredSource(c.connectors, outputs, connectorId),
-    transact: (label: string, cmds: EditorCommand[]) => {
-      try { const tid = own(() => runtime.transact(label, normalizeEditorCommands(ws, c.id, cmds))); setError(null); return tid; }
+    transact: (label: string, cmds: EditorCommand[], opts?: { byApp?: boolean }) => {
+      try {
+        const tid = own(() => runtime.transact(label, normalizeEditorCommands(ws, c.id, cmds)));
+        if (opts?.byApp) editMode.adopt(tid);
+        setError(null); return tid;
+      }
       catch (e) { setError((e as Error).message); return ''; }
     },
   };

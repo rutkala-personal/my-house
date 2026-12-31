@@ -58,6 +58,7 @@
 //   view-edit      (owner 2026-12-12) an empty item opens in Edit; View asks Save / Don't save / Cancel; Don't save
 //                  reverts; View has no editing tabs; Ctrl S saves; leaving asks, Save then navigates; a drawn item
 //                  opens in View; Don't save keeps a named version; Undo after Discard changes; Ctrl Z does nothing in View. Every other flow runs with myhouse.itemMode = 'edit'.
+//   app-change     (#1021) a change the app makes by itself (the plan connecting the stairs) offers no Save and no question.
 //   second-terrain a second terrain file asks "Replace the terrain?"; "No" keeps the first one, "Yes" then Undo brings it back.
 //   dont-save-one  the plan and a cost estimate side by side: a wall drawn, then a price changed; "Don't save" on the plan
 //                  takes back the wall only, also after a reload.
@@ -2300,6 +2301,28 @@ FLOWS['host-canvas'] = async function hostCanvas(page, base, vp) {
 
 // View / Edit mode (owner request 2026-12-12, Power BI style). Runs WITHOUT the suite's automation switch
 // (myhouse.itemMode = 'edit'), as a person uses the app.
+FLOWS['app-change'] = async (page, base, vp) => {
+  if (vp === 'phone') return { skipped: 'the phone views items only (S6p): no Edit mode there' };
+  // #1021: the floor plan connects the model's stairs by itself on its first open. That is the app's change, so
+  // opening a plan whose setup is already saved must offer no Save and ask nothing on the way out.
+  const ws = await startTemplate(page, base, 'new-house', undefined, { stay: true });
+  await page.goto(`${base}#/w/${encodeURIComponent(ws)}/deps`, { waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('[data-node]', { timeout: 15000 });
+  const plan = (await componentIds(page)).find(n => /plan|rzut/i.test(n));
+  if (!plan) throw new Error('the new-house template has no floor plan');
+  await sleep(6000);   // autosave has stored the new project
+  await page.goto(`${base}#/w/${encodeURIComponent(ws)}/c/${encodeURIComponent(plan)}`, { waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('[data-testid="mode-edit"], [data-testid="mode-save"]', { timeout: 15000 });
+  if (await page.$('[data-testid="mode-edit"]')) await page.click('[data-testid="mode-edit"]');
+  await sleep(2500);
+  const off = await page.$eval('[data-testid="mode-save"]', b => b.getAttribute('aria-disabled'));
+  if (off !== 'true') throw new Error('Save is offered although nothing was changed');
+  await page.click('[data-testid="mode-view"]');
+  await sleep(500);
+  if (await page.$('[data-testid="unsaved-save"]')) throw new Error('leaving asks although nothing was changed');
+  return {};
+};
+
 FLOWS['view-edit'] = async (page, base, vp) => {
   if (vp === 'phone') return { skipped: 'the phone views items only (S6p): no Edit mode there' };
   const ws = await startTemplate(page, base, 'new-house');
@@ -2572,7 +2595,7 @@ try {
     const page = await ctx.newPage();
     await setLocale(page, LOCALE);                            // explicit UI locale (E2E_LOCALE, default 'en')
     // items open in Edit and autosave as before View / Edit modes (shell/editMode.ts); 'view-edit' runs without it
-    if (name !== 'view-edit' && name !== 'deps-current' && name !== 'use-in-new' && name !== 'land-add-discard' && name !== 'dont-save-one') await page.evaluateOnNewDocument(() => { try { localStorage.setItem('myhouse.itemMode', 'edit'); } catch { /* storage blocked */ } });
+    if (name !== 'view-edit' && name !== 'app-change' && name !== 'deps-current' && name !== 'use-in-new' && name !== 'land-add-discard' && name !== 'dont-save-one') await page.evaluateOnNewDocument(() => { try { localStorage.setItem('myhouse.itemMode', 'edit'); } catch { /* storage blocked */ } });
     const errors = [];
     page.on('pageerror', e => errors.push(String(e.message ?? e)));
     if (process.env.E2E_DEBUG) { page.on("console", m => { if (m.type() === "error" || m.type() === "warning") console.log("console:", m.text().slice(0, 300)); }); page.on("pageerror", e => console.log("pageerror:", String(e.message ?? e).slice(0, 300))); }

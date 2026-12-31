@@ -131,8 +131,9 @@ export interface EditorProps {
   /** R1: open another component's editor focused on elements (lineage "jump to source"). */
   openComponent?(component: string, select?: Urn[]): void;
   /** R2: several commands (core.* workspace/component commands and plugin commands on any component) as ONE changeset /
-   *  one undo step – "Użyj jako…", "room sheets for all rooms", the bathroom fit-out. Returns the changeset id. */
-  transact?(label: string, commands: { type: string; target?: string; payload: Json; label?: string }[]): string;
+   *  one undo step – "Użyj jako…", "room sheets for all rooms", the bathroom fit-out. Returns the changeset id.
+   *  `byApp`: the editor made the change by itself, not the user, so it is not unsaved work (#1021). */
+  transact?(label: string, commands: { type: string; target?: string; payload: Json; label?: string }[], opts?: { byApp?: boolean }): string;
   /** R2: "Why is this value what it is?" for an element ('ws/comp#R07.S2', optional field 'netArea_m2'). */
   explain?(urn: Urn, field?: string): void;
   /** R2: read-only last output of any component of the open workspace. */
