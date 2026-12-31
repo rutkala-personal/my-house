@@ -30,30 +30,36 @@ The owner's twelve answers (Q-1 to Q-12) and Claude's 85 decisions (Q-13 to Q-64
 ### 1.8 Apportioning of requirements
 Releases are set with the backlog (step 7), in the order the owner chose: drawing, working together, AI, permit drawings, the rest; the neighbourhood plan is in the last one. Everything here is ordered, not dropped. What was left out of the text of 29 December, with the reason for each, is in section 5 and in [specification-changes.md](specification-changes.md).
 
-**The wish of 31 December** (section 13 of [input.md](input.md)): the owner wants the best features of Homestyler, Planner 5D, SketchUp and CAD Decor in the present core. 25 of its 26 jobs are taken over. Which ones, how, and when is Claude's decision, not the owner's. The rule: the owner's order of releases stays; a job comes in the first release that has what it needs; and of those, only what a couple uses in the first evenings comes before working together. The numbers are those of `releases.json`: 1 drawing, 2 the rest of Building, 3 accounts and sharing, 4 AI, 5 permit drawings and analysis, 6 the rest. The backlog step puts them there; until then nothing in the backlog changes. Release 1 is not touched.
+**The wish of 31 December** (section 13 of [input.md](input.md)): the owner wants the best features of Homestyler, Planner 5D, SketchUp and CAD Decor in the present core. 25 of its 26 jobs are taken over. Which ones, how, and when is Claude's decision, not the owner's. The rule: the owner's order of releases stays, and a job comes with the release its subject belongs to, or later when something it needs comes later. There are three exceptions. What a couple uses in the first evenings comes in release 2, before working together. Replacing finishes comes with the one count and not with the rest of Interior. What is pleasant or rare, and not needed to build, comes in the last release. The numbers are those of `releases.json`: 1 drawing, 2 the rest of Building, 3 accounts and sharing, 4 AI, 5 permit drawings and analysis, 6 the rest. The backlog step puts them there; until then nothing in the backlog changes. Release 1 is not touched.
 
 | Release | Job | Requirements | Why then | Where a couple meets it |
 | :--- | :--- | :--- | :--- | :--- |
 | 2 | V7 furniture moved in 3D | IR-071 | The first minutes with a rival consist of this | at once, in 3D |
 | 2 | V8 free distances | IR-072 | Belongs to moving; useless apart from it | at once, while moving |
 | 2 | V9 measuring, helper lines | SH-053, SH-054 | Needed for every drawing | measuring at once, helper lines one step in |
+| 2 | V19 a PDF with lines becomes walls | FL-016 | Whoever has the plan of their home as a file starts with it; it is free and needs neither AI nor payments | when a plan is uploaded |
 | 2 | V11 own shapes | BL-158, AN-049, PR-019 | Boxing (BL-117) is in this release and would otherwise be built twice | one step in |
-| 4 | V19 a plan becomes walls | FL-016, FL-017 | Both ways share one screen for correcting; the paid one needs payments | when a plan is uploaded |
+| 4 | V19 a scan or photo becomes walls | FL-017 | AI is paid use, so it needs payments; it uses the screen of FL-016 | when a plan is uploaded |
 | 4 | V23 part of an AI picture | PF-066 | Needs AI pictures and payments | at an AI picture |
-| 5 | V1 replace a finish, V3 joints, V4 pick up a material | IR-073, IR-074, IR-077, IR-078 | The preview is worth something only with the one count (AN-044) | at the surface chosen |
+| 5 | V1 replace a finish, V3 joints, V4 pick up a material | IR-073, IR-074, IR-077, IR-078 | The preview is worth something only with the one count (AN-044), and the counting of finishes has to be corrected for that count anyway | at the surface chosen |
 | 5 | V13 scenes | BL-121, DC-049 | Needs links (3) and variants (2) | one step in |
 | 5 | V14 sun in the rooms | LD-077, LD-069 | Comes with the hours of sun (LD-075) | at once, in 3D |
 | 5 | V15 evening light | DC-044, PR-033, IN-021 | Needs the installations | in a room with lamps |
 | 5 | V16 realistic picture | DC-045 | The riskiest part; the trial in the design comes first | at a view |
 | 6 | V21 proposed kitchen or wardrobe | IR-079 | Interior, first part of the release | at the kitchen or wardrobe tool |
-| 6 | V2 decors and layouts, V5 photo as finish, V6 colour and collection, V10 equal copies | IR-075, IR-076, PR-030, PR-003, PR-031, PR-032 | Interior, first part of the release | one step in; colour at once in the Catalog |
+| 6 | V2 decors and layouts, V5 photo as finish, V6 colour and collection, V10 equal copies | IR-075, IR-076, PR-030, PR-003, PR-031, PR-032 | They wait for nothing; they belong to Interior and Products, which the owner's order puts here, and a couple can do without them in the first evenings. First part of the release | one step in; colour at once in the Catalog |
+| 6 | accessories by one command (R-496) | IR-080 | Interior, first part of the release | after "Furnish this room" |
 | 6 | V25 drawings of a room, V22 parts list | DC-050, AN-050 | Need the room sheets, second part | when drawings are made |
 | 6 | V20 proposed plans | ID-019, ID-020 | Needs the Brief (6) and the checks (5) | in the Brief |
 | 6 | V17 all around and film, V18 hand-drawn look | DC-046, DC-047, DC-048 | Pleasant, not needed to build | one step in |
 | 6 | V12 arcs, curved and spiral stairs | BL-159, BL-160, BL-161 | Rare in a home, and touches every tool that meets a wall | one step in |
 | 6 | V26 seen through the camera | DC-051 | Last: one thing at a time, and it depends on the phone | at a thing, on a phone or tablet |
 
-These existing requirements have to come earlier than planned, because a job above needs them: IR-013, IR-015 and IR-025 in release 2; FL-010 and BL-087 in 4; IR-047, IR-050, IR-051, IR-056, IR-058, IR-059 and LD-069 in 5. V24, a 3D model from a photo, is left out (Q-70). Two more hold for all jobs: SH-055 (tools stay out of the way) and QU-005 (when a job is done).
+These existing requirements have to come earlier than planned, because a job above needs them: IR-013, IR-015, IR-025, FL-010 and BL-087 in release 2; IR-047, IR-050, IR-051, IR-056, IR-058, IR-059 and LD-069 in 5. V24, a 3D model from a photo, is left out (Q-70).
+
+**The ready library** of furniture and tiles is a main strength of these tools and was missing in the list of 26. What is taken: generic things and finishes in real sizes with gaps filled (PR-002, PR-008), open libraries (PR-015), a real product from a shop page, a file or an own list (PR-014, PR-016 to PR-018, PR-021), its 3D model where a file exists (IR-024), and Bimstore if it passes its check (PR-022). They keep the releases they have. What is not taken: a stock of our own with very many models of furniture, and the tile collections of Polish makers. The tile makers have to agree first, and nobody is contacted without the owner (input.md, section 13). Furniture has the same obstacle: a catalogue or its models may not be copied as a whole without the maker or the shop (R-334, R-335), the terms of BIMobject forbid it (R-336), and buying or building a stock costs money that nobody has set aside. So a couple finds fewer ready things here than at the rivals. That is a real disadvantage; it changes when the owner allows asking makers or sets money aside.
+
+Two more hold for all jobs: SH-055 (tools stay out of the way) and QU-005 (when a job is done).
 
 ### 1.9 Definitions
 Item: one piece of work with its own tools, such as a floor plan or a kitchen. Workspace: the set of items of one house or flat. Built: it exists today. Change: it exists in part or with a fault; the text says how it must be, and "To change" names what is missing; without it the whole text is what must hold after the change. New: not built. Fault names such as AL1 are in section 12 of [input.md](input.md). Law: a rule of a regulation. Advice: a recommendation with its source, never shown as law. Variant: one of several solutions for a part of the house. Bin: where deleted things stay for 30 days. Purchase: one product in one colour, bought in whole packs.
@@ -1628,7 +1634,7 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: new
   Source: issue #450, proposal
 
-- BL-158 A person draws an outline and pulls it to a height, or types it, at a height above the floor, with a material for its faces. At the start they say whether it is part of the house (platform, half wall, boxing) or furniture; that decides whether Building or Project products owns it, and it can be changed later without drawing it again. Its volume and faces are counted like others (AN-044). Nothing can be rounded, turned on an axis or cut out of it.
+- BL-158 A person draws an outline and pulls it to a height, or types it, at a height above the floor, with a material for its faces. At the start they say whether it is part of the house (platform, half wall, boxing) or furniture; that decides whether Building or Project products owns it, and it can be changed later without drawing it again. Its volume and the area of its faces show at the shape itself, and are counted like others once there is the one count (AN-044); until then the estimate names it as not counted. Nothing can be rounded, turned on an axis or cut out of it.
   Status: new
   Source: R-551, proposal
 
@@ -1935,6 +1941,10 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 - IR-018 Furnish this room. One command places a standard set by room function on free walls, keeping doors and existing items clear.
   Status: built
   Source: existing app/src/types/furnishing/furnish.test.ts, issue #501
+
+- IR-080 After "Furnish this room", or on a room furnished by hand, one command adds matching accessories (lamp, rug, curtains, plants, pictures) in the style of the room. They are generic things like the others: they keep doors and passages clear, can be changed, and one undo removes them all. They are named as not chosen, and enter the cost and the order list only when a real product takes their place.
+  Status: new
+  Source: R-496, proposal
 
 - IR-019 The floor plan draws the furniture of its own rooms with names. To change: rooms are matched by identity, so none is missing on a second storey (fault I10).
   Status: change
@@ -2580,7 +2590,7 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: new
   Source: R-309
 
-- AN-049 An own shape (BL-158) stands in the way in checks like a wall or a thing, and the height of a room is measured above a platform. Where a rule on areas does not speak of such a shape, the check says "could not be judged".
+- AN-049 An own shape (BL-158) stands in the way in checks like a wall or a thing, and the height of a room is measured above a platform. Where a rule on areas does not speak of such a shape, the check says "could not be judged" (AN-042); until that answer exists, the shape itself says that its effect on areas is not judged.
   Status: new
   Source: R-353, R-354, proposal
 
@@ -2937,7 +2947,7 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: new
   Source: proposal
 
-- QU-005 Each job taken over from the rivals (table in 1.8) counts as done when a test user who does not know the product finishes it in the live product without help, on a computer and on a phone, and the result is right in the plan, in 3D and in the quantities, where the job shows there. Neither the product nor its pages claim to be better than a named rival.
+- QU-005 Each job taken over from the rivals (table in 1.8) counts as done when a test user who does not know the product finishes it in the live product without help, on a computer, on a tablet and on a phone, and the result is right in the plan, in 3D and in the quantities, where the job shows there. One job is not for all three: the camera view (DC-051) is tried on a tablet and a phone. Neither the product nor its pages claim to be better than a named rival.
   Status: new
   Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaKrruN45WphuUZ7sbqLf1FD#cmsg_01S86adQzN7gmme4HyAwyGTaKrruN45WphuUZ7sbqLf1FD, proposal
 
@@ -3065,7 +3075,7 @@ The service is watched, backed up and costed with a limit (see Platform). Buildi
 Built requirements: the existing tests. Changed ones: a scripted test that fails on today's code for each "To change" and each fault named. New ones: scripted tests written before the code (step 11), measurement for speed and availability, tester agents for use by a first-time user. The count and the cost of purchases have a test of their own over all lists and drawings (AN-046), and stored data has one for the way back (PF-063). Drawing functions are tested on a common computer, tablet and phone. The jobs taken over from the rivals are tried by test users as QU-005 says. The owner judges the live product.
 
 ## 5. Supporting information
-Counts: 684 requirements: 213 built, 153 to change, 318 new. 51 name words or an answer of the owner, 206 a finding of the research, 303 a proposal of Claude.
+Counts: 685 requirements: 213 built, 153 to change, 319 new. 51 name words or an answer of the owner, 207 a finding of the research, 304 a proposal of Claude.
 
 Weak points:
 - Most requirements still rest on an issue. Issues were written by Claude under the owner's account; some quote a wish of the owner without a link. Where nobody but Claude stands behind a new or changed requirement, it says "proposal". A requirement counts as the owner's only where it links to a message or an answered card; further December answers are matched in owner-check.md; many of these combine the answer with a proposal.
@@ -3076,7 +3086,8 @@ Weak points:
 - Four decisions in questions.md are not followed, because the owner had already answered: Q-17 (now the first change stays and the second person chooses, WS-049), Q-24 (now "Project phase", WS-028), Q-40 (now one Exterior design item, LD-001) and Q-48 (the neighbourhood plan stays as an option, NB-001). An owner's answer comes before a decision of Claude. Claude still sees a cost in two of them: a question at a clash interrupts the second person, and one item for the outside is larger than two; WS-049 and LD-001 are written to keep both small.
 - The names are "Catalog" and "Project products", not "Shop" and "basket", which the owner had offered as loose examples (Q-56).
 - The wish of 31 December is one general sentence. Its requirements rest on what makers say about themselves, on findings and on proposals of Claude; only QU-005 names the owner's words, because no single feature was chosen by the owner. No rival was tried by hand.
-- Taking 25 of 26 jobs is much for a product that is to stay plain. SH-055 and the late releases are the answer to it; if test users get lost, V2, V10, V12, V17, V18 and V26 are the first to be questioned again.
+- **Whether my-house is better than the four is not tested and stays unknown.** QU-005 shows only that a job can be done here. The owner judges it on the live product. Trying the same jobs in the rivals would need accounts there, and for some of them money, which only the owner can allow.
+- Taking 25 of 26 jobs, and accessories besides, is much for a product that is to stay plain. SH-055 and the late releases are the answer to it; if test users get lost, V2, V10, V12, V17, V18 and V26 are the first to be questioned again.
 - Not known yet, for the trial in the design: how long a realistic picture takes and on which devices (DC-045), whether proposals from a scan are quicker than tracing (FL-017), whether plans made by rules are ones a couple would keep (ID-019), and whether the camera view needs a public file (DC-051). One hour for that file is a proposal.
 - Made public by a job of this wish: scenes and pictures that the owner adds to a link (WS-015), and one model file for the camera view, only after a yes (DC-051).
 - "A ready 3D model" (BL-157) is read as a ready example house that can be changed. Starting from any 3D file is not promised.

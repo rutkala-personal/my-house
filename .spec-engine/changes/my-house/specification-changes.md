@@ -371,15 +371,17 @@ AN-001, AN-002, AN-004, AN-005, AN-006, AN-007, AN-013, AN-019, AN-021, AN-022, 
 
 ## Later on 31 December: the wish to be better than four rivals
 
-Compared with the text above, which stays as it was. 646 requirements before, 684 now: 38 added, none dropped, 10 changed. The release of each job, with the reason, is in section 1.8 of the specification.
+Compared with the text above, which stays as it was. 646 requirements before, 685 now: 39 added, none dropped, 10 changed. The release of each job, with the reason, is in section 1.8 of the specification.
 
 ### Where each settled question went
 
 Q-70 (PF-025, section 5), Q-71 (section 5), Q-72 (QU-005), Q-73 (SH-055), Q-74 (IR-071, IN-021), Q-75 (IR-072), Q-76 (SH-053, SH-054), Q-77 (IR-073, IR-051, IR-056), Q-78 (IR-074), Q-79 (IR-075), Q-80 (IR-076), Q-81 (IR-077), Q-82 (IR-078), Q-83 (PR-030), Q-84 (PR-003, PR-031), Q-85 (PR-032), Q-86 (BL-158, AN-049, BL-117, PR-019), Q-87 (BL-159, BL-160, BL-161), Q-88 (BL-121), Q-89 (DC-049, WS-015), Q-90 (LD-069, LD-075, LD-077), Q-91 (DC-044), Q-92 (PR-033), Q-93 (DC-045), Q-94 (DC-046, DC-047), Q-95 (DC-048), Q-96 (DC-050), Q-97 (DC-051), Q-98 (IR-079), Q-99 (FL-016, FL-017), Q-100 (ID-019, ID-020), Q-101 (PF-066), Q-102 (AN-050).
 
+IR-080 (accessories by one command, R-496) comes from no question. It was missed there and is decided in the specification, after the second reader found it. The ready library of furniture and tiles was missed too; section 1.8 says what is taken and what is not.
+
 ### Added
 
-SH-053, SH-054, SH-055, PF-066, ID-019, ID-020, LD-077, BL-159, BL-160, BL-161, BL-158, IN-021, IR-071, IR-072, IR-079, IR-073, IR-074, IR-075, IR-076, IR-077, IR-078, PR-031, PR-033, PR-030, PR-032, AN-050, AN-049, DC-048, DC-044, DC-045, DC-046, DC-047, DC-049, DC-051, DC-050, FL-016, FL-017, QU-005.
+SH-053, SH-054, SH-055, PF-066, ID-019, ID-020, LD-077, BL-159, BL-160, BL-161, BL-158, IN-021, IR-080, IR-071, IR-072, IR-079, IR-073, IR-074, IR-075, IR-076, IR-077, IR-078, PR-031, PR-033, PR-030, PR-032, AN-050, AN-049, DC-048, DC-044, DC-045, DC-046, DC-047, DC-049, DC-051, DC-050, FL-016, FL-017, QU-005.
 
 ### Changed
 
@@ -408,8 +410,8 @@ The release that `releases.json` holds today, and the one that section 1.8 asks 
 | PR-019 | none | 2 | none |
 | BL-121 | none | 5 | none |
 | PR-003 | none | 6 | none |
-| FL-010 | 6 | 4 | none |
-| BL-087 | 6 | 4 | none |
+| FL-010 | 6 | 2 | none |
+| BL-087 | 6 | 2 | none |
 | IR-047 | 6 | 5 | none |
 | IR-050 | 6 | 5 | INT-015 |
 | IR-051 | 6 | 5 | none |
