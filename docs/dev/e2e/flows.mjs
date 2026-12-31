@@ -2,6 +2,8 @@
 What a person does in the program, as short words for the check of two versions beside each other (PLAT-053, PLAT-054)
 and for the workflow stored-projects.yml. `base` is the address of one version and ends with "/". The projects are
 invented. Nothing is put into the storage by hand: every entry comes from the program itself. Computer screen, 1440 x 900.
+Use one page in each profile: a page behind another one stands still, and a word that waits in it never ends
+(or call page.bringToFront() before).
 */
 import { dump } from './browser.mjs';
 
