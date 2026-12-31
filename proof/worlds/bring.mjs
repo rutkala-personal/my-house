@@ -22,6 +22,10 @@ What the page promises to a check (agreed on 31 December 2026, a decision of Cla
 - A project is every folder under workspaces/ in the newest version of "main", also one marked as deleted.
 - Texts and files (table objects) may be written first, in several steps. Versions, refs, drafts and waiting files are
   written last, in one transaction, so that a copy that breaks off leaves no project and the button can be pressed again.
+
+The records: objects "sha256:<hex of its text or bytes>" -> { text } or { bytes }; commits id -> the version; refs name -> id;
+drafts "<project>@<branch>" -> { workspace, branch, baseVersion, updatedAt, changesets }; blobs path -> { bytes: Blob, ref }.
+blobs/manifest.yaml: { schema: 'myhouse.blobs/1', blobs: [{ sha256, path, size, mime, name }], sources: { id: entry } }.
 */
 import { existsSync, readFileSync } from 'node:fs';
 import { bundle, dump, withBrowser } from '../../docs/dev/e2e/browser.mjs';

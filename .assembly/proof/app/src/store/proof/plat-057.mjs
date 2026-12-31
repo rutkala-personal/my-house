@@ -7,7 +7,10 @@
 // - A waiting file (table blobs) or draft is copied only when "myhouse-next" has none under its key; a draft only for an added project.
 //   Helpers: app/src/store/yaml.ts, app/src/store/schema.ts, app/src/store/bytes.ts. mergeManifest is not exported: write it here.
 // - Nothing to add: no new version, no change at all.
-// - A new blobs/manifest.yaml is made as mergeManifest in app/src/store/bundle.ts does (same header, sorted by path); also when the new version has none yet.
+// - blobs/manifest.yaml, form in bring.mjs: "blobs" is joined by path (sorted with localeCompare), "sources" by id; also when the
+//   new version has none. Header 'my-house blob manifest (myhouse.blobs/1) – canonical file written by the app.'
+//   When it gains no entry its stored text stays as it is.
+// - A new object stands under "sha256:" and sha256Hex of its text. Before the first parseYaml: await yamlReady().
 export const PROVES = ["app/src/store/bringProjects.js"];
 import { report, same } from '../../../../proof/worlds/cases.mjs';
 import { differences, newest, projects, treeOf } from '../../../../docs/dev/e2e/browser.mjs';
@@ -48,7 +51,7 @@ await report([
   ['S-PLAT-057-2', 'projects replaced 0: nothing at all is changed by the second press', look('again', (c) => same([differences(c.was.now, c.now), differences(c.now, c.was.now), /changed here/.test(newest(c.now)['workspaces/anna/components/photos/files.yaml'])], [[], [], true]))],
   ['S-PLAT-057-2', 'named: that project, by its name', look('again', (c) => same([states(c), /Dom Anny/.test(c.said.projects.anna?.text)], [{ anna: 'left-out', lato: 'left-out' }, true]))],
   ['S-PLAT-057-2', 'one changed here, one missing: only the missing one is added, the draft of the other stays', look('mixed', (c) => same([part(c.now, 'anna'), part(c.now, 'lato'), c.now.tables.drafts['anna@main#tab-1'], states(c).anna], [part(c.was.now, 'anna'), part(c.old, 'lato'), c.was.now.tables.drafts['anna@main#tab-1'], 'left-out']))],
-  ['S-PLAT-057-3', 'entries of the old projects missing from blobs/manifest.yaml: 0', look('beside', (c) => same([Object.keys(c.entries.old).length, Object.keys(c.entries.now).length, Object.entries(c.entries.old).filter(([p, e]) => same(c.entries.now[p], e) !== true).length], [2, 3, 0]))],
+  ['S-PLAT-057-3', 'entries of the old projects missing from blobs/manifest.yaml: 0', look('beside', (c) => same([Object.keys(c.now.tables.objects).filter((k) => !/^sha256:[0-9a-f]{64}$/.test(k)).length, Object.keys(c.entries.old).length, Object.keys(c.entries.now).length, Object.entries(c.entries.old).filter(([p, e]) => same(c.entries.now[p], e) !== true).length], [0, 2, 3, 0]))],
   ['S-PLAT-057-3', 'the same when the new version has no list of files yet', look('bare', (c) => same(c.entries.now, c.entries.old))],
   ['S-PLAT-057-3', 'the same picture on both sides keeps the name it has in the new version', look('clash', (c) => same(Object.values(c.entries.now).map((e) => e.name).sort(), ['moja nazwa.jpg', 'umowa działki.pdf']))],
 ]);
