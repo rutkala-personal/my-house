@@ -22,7 +22,8 @@
     "app/src/shell/NewComponentSheet.tsx",
     "app/src/shell/pages/WorkspaceScenarios.tsx",
     "app/src/shell/pages/WorkspaceMilestones.tsx",
-    "app/src/shell/itemGallery.test.ts"
+    "app/src/shell/itemGallery.test.ts",
+    "app/src/sync"
    ],
    "mayImport": [
     "Platform",
@@ -86,7 +87,9 @@
     "app/src/shell/searchWords.test.ts",
     "app/src/shell/searchWords.ts",
     "app/src/shell/sources",
-    "app/src/shell/staleBuild.ts", "app/src/shell/support.ts", "app/src/shell/i18n/pl",
+    "app/src/shell/staleBuild.ts",
+    "app/src/shell/support.ts",
+    "app/src/shell/i18n/pl",
     "app/src/shell/tabs.test.ts",
     "app/src/shell/tabs.ts",
     "app/src/shell/templates.test.ts",
@@ -209,7 +212,9 @@
    "name": "Building",
    "paths": [
     "app/src/types/floorplan",
-    "app/src/types/model"
+    "app/src/types/model",
+    "app/src/types/building",
+    "app/src/types/walltypes"
    ],
    "mayImport": [
     "Platform"
@@ -234,7 +239,8 @@
     "app/src/types/kitchen",
     "app/src/types/bathroom",
     "app/src/types/furnishing",
-    "app/src/types/cladding"
+    "app/src/types/cladding",
+    "app/src/types/interior"
    ],
    "mayImport": [
     "Platform"
@@ -254,7 +260,8 @@
    "paths": [
     "app/src/types/schedule",
     "app/src/types/costs",
-    "app/src/types/checks"
+    "app/src/types/checks",
+    "app/src/types/count"
    ],
    "mayImport": [
     "Platform"
@@ -266,7 +273,8 @@
     "app/src/types/section",
     "app/src/types/sheet",
     "app/src/types/render",
-    "app/src/types/permit"
+    "app/src/types/permit",
+    "app/src/types/roomsheet"
    ],
    "mayImport": [
     "Platform"
@@ -304,19 +312,21 @@
    "member",
    "item_right",
    "share_link",
-   "snapshot",
-   "upload",
-   "comment",
-   "product",
+   "invitation",
    "ai_usage",
-   "subscription",
-   "security_event",
    "credit_ledger",
    "owner_budget",
+   "subscription",
    "webhook_event",
+   "security_event",
+   "deletion",
+   "report",
    "command_log",
    "applied_command",
-   "workspace_state"
+   "item_part",
+   "clash",
+   "comment",
+   "upload"
   ],
   "tool": [
    "vite",
@@ -327,7 +337,6 @@
   ],
   "package": [
    "3d-tiles-renderer",
-   "@anthropic-ai/sdk",
    "@types/js-yaml",
    "@types/node",
    "@types/react",
@@ -344,14 +353,15 @@
    "typescript",
    "vite",
    "vitest",
-   "zod"
+   "zod",
+   "perfect-freehand",
+   "web-ifc",
+   "@cloudflare/workers-types"
   ],
   "key": [
    "AUTH_SECRET",
    "OAUTH_CLIENT_ID",
    "OAUTH_CLIENT_SECRET",
-   "ANTHROPIC_API_KEY",
-   "FAL_KEY",
    "PAYMENT_API_KEY",
    "PAYMENT_WEBHOOK_SECRET",
    "CLOUDFLARE_API_TOKEN",
@@ -372,7 +382,16 @@
    "geojson",
    "gml",
    "glb",
-   "zip"
+   "zip",
+   "xlsx",
+   "obj",
+   "shp",
+   "kml",
+   "kmz",
+   "tif",
+   "asc",
+   "xyz",
+   "wms"
   ]
  },
  "storedData": [
