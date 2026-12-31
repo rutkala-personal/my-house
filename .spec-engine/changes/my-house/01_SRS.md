@@ -1,6 +1,6 @@
 # Software requirements specification: my-house
 
-First written 29 December 2026, corrected 31 December 2026. Step 5 of `LIFECYCLE.md`. This text rests on the review of all code (input.md), the research of all modules and the settled questions. Everything decided in it beyond the owner's twelve answers is Claude's decision under the owner's standing rule that Claude takes every decision it can recommend. The owner has not read or approved this text. The owner's approvals of 29 December were given for the text as it was then and are not carried over. What was added, changed, moved and dropped, with the tasks it touches: [specification-changes.md](specification-changes.md).
+First written 29 December 2026, corrected 31 December 2026. Step 5 of `LIFECYCLE.md`. This text rests on the review of all code (input.md), the research of all modules and the settled questions. Everything decided in it beyond the owner's own words and answered cards is Claude's decision under the owner's standing rule that Claude takes every decision it can recommend. The owner has not read or approved this text. The owner's approvals of 29 December were given for the text as it was then and are not carried over. What was added, changed, moved and dropped, with the tasks it touches: [specification-changes.md](specification-changes.md).
 
 ## 1. Introduction
 
@@ -15,8 +15,7 @@ It extends the existing browser application, which today keeps projects in one p
 
 ### 1.4 Product functions
 Core: Workspace (items, links, history, working together), Shell (the shared interface), Platform (data, accounts, payments, AI, privacy, running the service).
-Modules: Ideas, Land, Building, Installations, Interior, Products, Analysis, Documents, Files.
-The module "Neighbourhood plan" of the initial specification has no functions: it is left out until someone asks for it (Q-48). What may be built on the plot and what stands next door belongs to Land.
+Modules: Ideas, Land, Building, Installations, Interior, Products, Analysis, Documents, Files, Neighbourhood plan (optional, hidden until switched on). What may be built on the plot and what stands next door belongs to Land.
 
 ### 1.5 User characteristics
 First: creative people and couples designing their own home, with no drawing training. They get plain screens with professional depth behind them.
@@ -26,10 +25,10 @@ Also: architects, interior designers and others who deliver real projects with i
 Polish building law: two rule sets, the regulation in force since 1 December 2026 and the 2002 rules, which the investor may still choose until about 20 March 2028 (R-177). Personal data law (GDPR) once the service holds other people's data. Browser storage can be removed by the browser. AI and servers cost money for every user. Map and product data belong to their providers.
 
 ### 1.7 Assumptions and dependencies
-The owner's twelve answers (Q-1 to Q-12) and Claude's 52 decisions (Q-13 to Q-64) are in [questions.md](questions.md). Five facts only the owner knows stay unknown and are not guessed (Q-65 to Q-69): sign-up for others stays closed until the first is given, and nothing is sold until the second is. Needed from outside: map and parcel services, product pages, an AI service, a payment provider, hosting. None of the last three is chosen.
+The owner's twelve answers (Q-1 to Q-12) and Claude's 52 decisions (Q-13 to Q-64) are in [questions.md](questions.md); four of the 52 are not followed, see section 5. Five facts only the owner knows stay unknown and are not guessed (Q-65 to Q-69): sign-up for others stays closed until the first is given, and nothing is sold until the second is. Needed from outside: map and parcel services, product pages, an AI service, a payment provider and hosting. The owner chose Cloudflare for hosting and Paddle for payments (29 December). The AI service is not chosen; the design does that. Whether Paddle accepts the owner as a seller is not checked (Q-66).
 
 ### 1.8 Apportioning of requirements
-Releases are set with the backlog (step 7). Nothing is dropped, only ordered.
+Releases are set with the backlog (step 7), in the order the owner chose: drawing, working together, AI, permit drawings, the rest; the neighbourhood plan is in the last one. Everything here is ordered, not dropped. What was left out of the text of 29 December, with the reason for each, is in section 5 and in [specification-changes.md](specification-changes.md).
 
 ### 1.9 Definitions
 Item: one piece of work with its own tools, such as a floor plan or a kitchen. Workspace: the set of items of one house or flat. Built: it exists today. Change: it exists in part or with a fault; the text says how it must be, and "To change" names what is missing; without it the whole text is what must hold after the change. New: not built. Fault names such as AL1 are in section 12 of [input.md](input.md). Law: a rule of a regulation. Advice: a recommendation with its source, never shown as law. Variant: one of several solutions for a part of the house. Bin: where deleted things stay for 30 days. Purchase: one product in one colour, bought in whole packs.
@@ -68,7 +67,7 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: change
   Source: issue #637, R-414, proposal
 
-- WS-007 The workspace page shows Net area, Rooms, Estimated cost, To fix, the Progress strip and the Next step. To change: the estimated cost is the total of the cost estimate (AN-044), and a workspace description can be emptied (fault S4).
+- WS-007 The workspace page shows Net area, Rooms, Estimated cost, To fix, the Project phase strip and the Next step. To change: the estimated cost is the total of the cost estimate (AN-044), and a workspace description can be emptied (fault S4).
   Status: change
   Source: existing app/src/shell/pages/dependencies.test.ts, issue #639, proposal
 
@@ -98,9 +97,9 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 ##### Feature: Sharing and collaboration
 
-- WS-014 Work stays on the device first and syncs with the person's account; anyone can sign up.
+- WS-014 Work stays on the device first and syncs with the person's account, which is hosted at Cloudflare; anyone can sign up.
   Status: new
-  Source: issue #640, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV#cmsg_01S86adQzN7gmme4HyAwyGTa1GiiWPboCgdq4vAvUsNhVJ, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV#cmsg_01S86adQzN7gmme4HyAwyGTa6GX97k2b7foshR6SjV5PqV, R-107
+  Source: issue #640, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV#cmsg_01S86adQzN7gmme4HyAwyGTa1GiiWPboCgdq4vAvUsNhVJ, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV#cmsg_01S86adQzN7gmme4HyAwyGTa6GX97k2b7foshR6SjV5PqV, R-107, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV#cmsg_01S86adQzN7gmme4HyAwyGTaVUTjFvZaqHYAcANwKcM4C8
 
 - WS-015 A view-only link opens a project without an invitation or an account; whoever opens it can only look. The link follows later changes of the project. It ends after 90 days unless the owner sets another date; the owner sees all links of a project in one list and can switch each one off at once. It shows drawings only; files and comments only when the owner switches them on. Until accounts exist, the share dialog says that today's link is a copy that cannot be taken back.
   Status: change
@@ -132,7 +131,7 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/shell/templates.test.ts, issue #642
 
-- WS-021 The Next step goes to the top "To fix" remark, then an empty part of the first unfinished step of Progress, then a stale part. To change: errors in the Land items count too (fault W6).
+- WS-021 The Next step goes to the top "To fix" remark, then an empty part of the first unfinished project phase, then a stale part. To change: errors in the parts of Exterior design count too (fault W6).
   Status: change
   Source: existing app/src/flows/stages.test.ts, issue #644, proposal
 
@@ -150,9 +149,9 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 ##### Feature: Stages
 
-- WS-025 A strip called "Progress" shows how far the design is: six steps for a new house, three for a renovation, each Done, remarks, In progress or Not started. It never blocks anything. To change: the name, and errors in the Land items count (fault W6).
+- WS-025 A strip called "Project phase" shows how far the design is: six phases for a new house, three for a renovation, each Done, remarks, In progress or Not started. It never blocks anything. To change: the name, and errors in the parts of Exterior design count (fault W6).
   Status: change
-  Source: existing app/src/flows/stages.test.ts, issue #646, proposal
+  Source: existing app/src/flows/stages.test.ts, issue #646, proposal, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTa2HZr3QTFTPZdzu6Q8JUFWg#cmsg_01S86adQzN7gmme4HyAwyGTa2HZr3QTFTPZdzu6Q8JUFWg
 
 - WS-026 A "Construction stages" tab lists items per stage, quantities by element stage and cost by item stage, and what is missing. To change: with two estimates for one house the page shows one chosen estimate and never their sum (fault W8).
   Status: change
@@ -162,9 +161,9 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: change
   Source: existing app/src/sdk/stageFilter.ts, issue #648, issue #883, proposal
 
-- WS-028 "Stage" means a construction stage everywhere in the interface; the strip of the design is called "Progress".
+- WS-028 "Stage" means a construction stage everywhere in the interface; the strip of the design is called "Project phase".
   Status: change
-  Source: issue #649, proposal
+  Source: issue #649, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTa2HZr3QTFTPZdzu6Q8JUFWg#cmsg_01S86adQzN7gmme4HyAwyGTa2HZr3QTFTPZdzu6Q8JUFWg
 
 ##### Feature: Dependencies
 
@@ -246,9 +245,9 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: new
   Source: proposal, R-409
 
-- WS-049 Changes of two people to different properties never clash. When both are connected and change the same property, the last value counts, and the person whose value was replaced sees it and puts it back with one tap. A change made without a connection never replaces a newer value of another person by itself: it is listed and offered. A change to something another person deleted is listed too. History keeps every value.
+- WS-049 Changes of two people to different properties never clash. When both change the same property, the first change the server accepts stays; the second person is shown both values and chooses: keep the first or put in their own. Until they choose, the first value counts, and they can go on drawing. A change made without a connection that no longer fits is listed in the same way and never dropped, also when another person deleted the thing. History keeps every value.
   Status: new
-  Source: proposal, R-402, R-403, R-404
+  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaEJBLxBUE1xDjXAF73y3qXy#cmsg_01S86adQzN7gmme4HyAwyGTaEJBLxBUE1xDjXAF73y3qXy, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV#cmsg_01S86adQzN7gmme4HyAwyGTa5ABaYQUu6w1xWdbKz78n2Z, R-402, R-404, proposal
 
 - WS-050 Undo takes back the person's own last change, not another person's.
   Status: new
@@ -412,9 +411,9 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/shell/chrome.tsx, proposal
 
-- SH-048 A person can choose a light or a dark screen.
+- SH-048 A person can choose a light or a dark screen; the drawing sheet stays white on both.
   Status: new
-  Source: proposal
+  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaEJBLxBUE1xDjXAF73y3qXy#cmsg_01S86adQzN7gmme4HyAwyGTaEJBLxBUE1xDjXAF73y3qXy, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTa2HZr3QTFTPZdzu6Q8JUFWg#cmsg_01S86adQzN7gmme4HyAwyGTa2HZr3QTFTPZdzu6Q8JUFWg
 
 - SH-049 The program states which browsers and graphics it needs and tells a person whose device does not meet them.
   Status: new
@@ -676,9 +675,9 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: new
   Source: proposal
 
-- PF-053 Terms of service, refunds and invoices are available before the first payment. The order button says that it obliges to pay, and the person agrees beforehand to digital content starting at once.
+- PF-053 Payments go through Paddle, which is the seller and handles VAT and invoices. Terms of service, refunds and invoices are available before the first payment. The order button says that it obliges to pay, and the person agrees beforehand to digital content starting at once.
   Status: new
-  Source: proposal, R-473, R-474
+  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV#cmsg_01S86adQzN7gmme4HyAwyGTaKXtBAGHKT5FhbPvWc4M3wq, R-473, R-474, proposal
 
 - PF-054 Repeated or automated misuse of sign-up, sharing and uploads is limited.
   Status: new
@@ -772,33 +771,33 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 ##### Feature: Mood board
 
-- ID-017 A Mood board item collects images, colours and products that set a style.
+- ID-017 A Mood board item collects images, colours, notes and product pins that set a style. A pinned product lands in the Project products of the workspace, so Interior design can pick it and nobody enters it twice. The board makes no other link and no suggestions.
   Status: new
-  Source: issue #793, R-61, R-428
+  Source: issue #793, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaVJtTgE9KCLPFJPDKh1ZfVQ#cmsg_01S86adQzN7gmme4HyAwyGTaTLFgiH1ikbgRJv9FVpoXAW, R-61, R-428
 
 #### Module: Land
 
-##### Feature: Land items family
+##### Feature: Exterior design item
 
-- LD-001 The outside is two items. "Plot" holds what is given: boundaries, map, terrain, neighbours and local plan. "Exterior design" holds what the couple adds: garden, drive, terraces and fences; it can have variants that share one Plot. Each can be added alone. Projects with the five items of today open with everything kept.
+- LD-001 The outside is one item, "Exterior design", with one card in the gallery: boundaries, map, terrain, neighbours, local plan, garden, drive, terraces and fences are parts inside it. A workspace can start with any one part, without the others. Variants of the garden live inside the item and share the given facts (boundaries, map, terrain, neighbours, local plan), which are stored once: a corrected boundary is right in every variant. To change: today these are separate items; projects made with them open with everything kept.
   Status: change
-  Source: existing app/src/types/site/items.ts, issue #269, proposal
+  Source: existing app/src/types/site/items.ts, issue #269, issue #964, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaXmgLdGR6PSBfcsiqYT2rKy#cmsg_01S86adQzN7gmme4HyAwyGTaDDHjyWs5BETubCy6snyAWf, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaXmgLdGR6PSBfcsiqYT2rKy#cmsg_01S86adQzN7gmme4HyAwyGTaXmgLdGR6PSBfcsiqYT2rKy, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaKy1SoPGPp1S88zn1DaoSEB#cmsg_01S86adQzN7gmme4HyAwyGTaKy1SoPGPp1S88zn1DaoSEB, proposal
 
-- LD-002 A workspace saved in any earlier form opens with its plot, map, terrain, surroundings and garden in the two items of today's rule (LD-001), in one step that can be undone. To change: the split into five items becomes a split into two.
+- LD-002 A workspace saved in any earlier form opens with its plot, map, terrain, surroundings, garden and local plan as parts of one Exterior design item (LD-001), in one step that can be undone. Two items of one kind, such as two terrains or gardens, are both kept. To change: the split into separate items becomes a join.
   Status: change
-  Source: existing app/src/migrate/landSplit.test.ts, issue #270, proposal
+  Source: existing app/src/migrate/landSplit.test.ts, issue #270, proposal, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaXmgLdGR6PSBfcsiqYT2rKy#cmsg_01S86adQzN7gmme4HyAwyGTaDDHjyWs5BETubCy6snyAWf
 
-- LD-003 Plot and Exterior design show together on one canvas, whichever of the two is open.
+- LD-003 All parts of Exterior design show together on one canvas, with a tab for each part.
   Status: change
-  Source: issue #271, proposal
+  Source: issue #271, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaXmgLdGR6PSBfcsiqYT2rKy#cmsg_01S86adQzN7gmme4HyAwyGTaDDHjyWs5BETubCy6snyAWf
 
-- LD-004 A blank-walls workspace can be connected to Land later. A floor plan drawn without a plot can be connected to a Plot added later; the plot appears under the walls.
+- LD-004 A blank-walls workspace can be connected to a plot later. A floor plan drawn without a plot can be connected to a plot added later; the plot appears under the walls.
   Status: built
-  Source: existing app/src/types/floorplan/editor/plot.test.ts, issue #272
+  Source: existing app/src/types/floorplan/editor/plot.test.ts, issue #272, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTa5gw2cxmLP5B1SRsd4BCCzT#cmsg_01S86adQzN7gmme4HyAwyGTa5gw2cxmLP5B1SRsd4BCCzT
 
-- LD-005 Several buildings on one Plot. A Plot holds N building placements, each linked to its own Building item (#796).
+- LD-005 Several buildings on one plot. The plot of an Exterior design holds N building placements, each linked to its own Building item (#796).
   Status: new
-  Source: issue #275
+  Source: issue #275, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFC2UwC66efrb8bT1dLUhuX#cmsg_01S86adQzN7gmme4HyAwyGTaFC2UwC66efrb8bT1dLUhuX
 
 ##### Feature: Building placement and north
 
@@ -880,9 +879,9 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: new
   Source: issue #287, R-186
 
-- LD-025 Plot references and places the workspace's Buildings. Separate buildings (house, garage, shed) stay separate Building items. The Plot references them and places each one; no new item type joins them and walls are never copied.
+- LD-025 The plot places the buildings of the workspace. House, garage and shed stay separate Building items; Exterior design refers to them and places each one. Walls are never copied.
   Status: new
-  Source: issue #795
+  Source: issue #795, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFC2UwC66efrb8bT1dLUhuX#cmsg_01S86adQzN7gmme4HyAwyGTaFC2UwC66efrb8bT1dLUhuX
 
 ##### Feature: Plot rules and checks
 
@@ -902,7 +901,7 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/types/site/ui/chrome.test.tsx, issue #301
 
-- LD-034 Site plan drawing for sheets at 1:500. The Plot publishes a site plan drawing with the plot, the hatched house and one distance per boundary, north-up.
+- LD-034 Site plan drawing for sheets at 1:500. The plot publishes a site plan drawing with the plot, the hatched house and one distance per boundary, north-up.
   Status: built
   Source: existing app/src/types/site/drawing.test.ts, issue #302
 
@@ -946,7 +945,7 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 ##### Feature: Map and base layers
 
-- LD-044 The Plot holds base map layers (OSM, the orthophoto of Geoportal, Google 3D tiles as a live view) with visibility, opacity, title and the credit of the source. Each map file adds its own objects and images beside the earlier ones. To change: a layer that is refused is named with the reason (fault LA14).
+- LD-044 Exterior design holds base map layers (OSM, the orthophoto of Geoportal, Google 3D tiles as a live view) with visibility, opacity, title and the credit of the source. Each map file adds its own objects and images beside the earlier ones. To change: a layer that is refused is named with the reason (fault LA14).
   Status: change
   Source: existing app/src/types/site/site.test.ts, issue #305, R-184
 
@@ -1034,13 +1033,13 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/types/site/commands.ts, issue #320
 
-- LD-066 Neighbouring buildings, trees and utility lines are one part of the Plot. To change: today they are an item of their own.
+- LD-066 Neighbouring buildings, trees and utility lines are one part of Exterior design. To change: today they are an item of their own.
   Status: change
-  Source: existing app/src/types/site/items.ts, issue #321, proposal
+  Source: existing app/src/types/site/items.ts, issue #321, proposal, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaXmgLdGR6PSBfcsiqYT2rKy#cmsg_01S86adQzN7gmme4HyAwyGTaDDHjyWs5BETubCy6snyAWf
 
-- LD-067 The surroundings on the Plot have layers (buildings, trees, utility lines) that are shown and hidden one by one.
+- LD-067 The surroundings have layers (buildings, trees, utility lines) that are shown and hidden one by one.
   Status: new
-  Source: issue #322, proposal
+  Source: issue #322, proposal, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaADy4DPAwEZAyPbB643R7RL#cmsg_01S86adQzN7gmme4HyAwyGTaADy4DPAwEZAyPbB643R7RL
 
 - LD-068 Utility lines (water, sewer, gas, power) near the plot are shown from the national register, where the service can be read from a browser; otherwise the app says so and the person draws them. Which of the two holds is tried in the design.
   Status: new
@@ -1068,9 +1067,9 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 ##### Feature: Local plan
 
-- LD-073 The rules of the local plan or of a decision on building conditions are a part of the Plot of their own, with their source and date. The app says which of the two applies to the plot, or that it is not known.
+- LD-073 The rules of the local plan or of a decision on building conditions are a part of Exterior design of their own, with their source and date. The app says which of the two applies to the plot, or that it is not known.
   Status: new
-  Source: issue #794, R-155, R-160, R-182
+  Source: issue #794, R-155, R-160, R-182, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaXmgLdGR6PSBfcsiqYT2rKy#cmsg_01S86adQzN7gmme4HyAwyGTaDDHjyWs5BETubCy6snyAWf
 
 #### Module: Building
 
@@ -1316,9 +1315,9 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/types/schedule/schedule.test.ts, issue #396
 
-- BL-058 Copy walls to the storey above. The outer walls (or chosen walls) of a storey are copied to the storey above as a start.
+- BL-058 The outer walls, or chosen walls, of a storey are copied to the storey above with their place and type. A copied wall follows the wall below until it is moved or reshaped upstairs; windows, doors and a change of type upstairs keep the link and belong to the upper storey. When the wall below is deleted, the copy and its openings stay and stop following.
   Status: new
-  Source: issue #397, proposal
+  Source: issue #397, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTa1nSKuh5EtiMS5bw6Q3kQqv#cmsg_01S86adQzN7gmme4HyAwyGTaAAne3Z5wPHncY9Bq3mQZK6, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTa1nSKuh5EtiMS5bw6Q3kQqv#cmsg_01S86adQzN7gmme4HyAwyGTaAfeoLi4QFBozWacPWqwuBm, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTa1nSKuh5EtiMS5bw6Q3kQqv#cmsg_01S86adQzN7gmme4HyAwyGTaQBHgiyVC9NHwy23NrH7b72
 
 - BL-059 Ghost of the storey below. The level below is drawn faint and not pickable.
   Status: built
@@ -1492,9 +1491,9 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: new
   Source: issue #432, proposal
 
-- BL-100 A new building gets no roof until the person picks one; the app never puts a 38° gable by itself.
+- BL-100 A new house has no roof while its first storey is being drawn. When the walls of the first storey form a closed outline and the person puts the wall tool down, one short question offers flat, gable, hip or "Not now". A shape adds that roof in one undo step; "Not now" adds nothing, and the question does not come back for that house. A flat is not asked.
   Status: new
-  Source: issue #433, proposal
+  Source: issue #433, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTa79vMhQYX6zrs9oikDY3LQw#cmsg_01S86adQzN7gmme4HyAwyGTaPyqYA5vGwsawUjc2A88XB1, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTa1nSKuh5EtiMS5bw6Q3kQqv#cmsg_01S86adQzN7gmme4HyAwyGTaCjoGuzV5YMRaSVEXedfDJe, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTa2HZr3QTFTPZdzu6Q8JUFWg#cmsg_01S86adQzN7gmme4HyAwyGTa2HZr3QTFTPZdzu6Q8JUFWg
 
 - BL-101 Canopies and porch roofs. A canopy or porch roof with posts at an entrance.
   Status: new
@@ -1520,9 +1519,9 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 ##### Feature: Structure and other elements
 
-- BL-107 Free sides of a stair get a railing by themselves; a railing can be drawn along a path with bars, glass or panels. To change: a railing of 0.9 m is allowed in a single-family house.
+- BL-107 Free sides of a stair get a railing by themselves, 0.90 m high above the nosing line; a railing drawn along a path (balcony, terrace, gallery) starts at 1.10 m, with bars, glass or panels. The height of each railing can be changed. To change: the height on a stair is fixed today.
   Status: change
-  Source: existing app/src/types/model/railings.test.ts, issue #440, R-25
+  Source: existing app/src/types/model/railings.test.ts, issue #440, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTa1nSKuh5EtiMS5bw6Q3kQqv#cmsg_01S86adQzN7gmme4HyAwyGTa3p3LCoYimiJ2oupbNL4aa9
 
 - BL-108 Posts and columns. Square or round posts with size and material, up to the wall top or a given height.
   Status: built
@@ -1582,9 +1581,9 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/types/model/scene/tools.test.ts, issue #454
 
-- BL-124 Eye-level camera and walk-through. A first-person camera at eye height with walking and collision.
+- BL-124 A first-person camera at a height of 1.6 m walks through the house and does not pass through walls.
   Status: new
-  Source: issue #456, proposal
+  Source: issue #456, proposal, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTa2HZr3QTFTPZdzu6Q8JUFWg#cmsg_01S86adQzN7gmme4HyAwyGTa2HZr3QTFTPZdzu6Q8JUFWg
 
 - BL-125 Site context in the building 3D. The building 3D shows terrain (cut under the house), neighbours and a 3D tiles backdrop when Land is connected.
   Status: built
@@ -1613,6 +1612,10 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Source: issue #479, proposal
 
 ##### Feature: Building and storeys
+
+- BL-157 A person starts a house from a ready 3D model: a new building offers a few complete example houses, shown in 3D. The chosen one opens as ordinary walls, openings, rooms, storeys and roof that can all be changed, without a plot, and is a copy that leaves the example as it was.
+  Status: new
+  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTa5gw2cxmLP5B1SRsd4BCCzT#cmsg_01S86adQzN7gmme4HyAwyGTa5gw2cxmLP5B1SRsd4BCCzT, proposal
 
 - BL-131 A workspace holds many buildings. Each has its own storeys, walls, openings and roof.
   Status: new
@@ -1646,7 +1649,7 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: new
   Source: issue #804, R-203
 
-- BL-138 Whole building and each room are built-in spaces. "Whole building" always exists as a space, and each room is automatically a one-room space. So every installation or interior target is a space, with one exception: utility connections target the Plot (#812).
+- BL-138 Whole building and each room are built-in spaces. "Whole building" always exists as a space, and each room is automatically a one-room space. So every installation or interior target is a space, with one exception: utility connections target the plot in Exterior design (IN-014).
   Status: new
   Source: issue #805
 
@@ -1768,7 +1771,7 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: new
   Source: issue #811, R-210
 
-- IN-014 Utility connections are installation items aimed at the Plot. Connections to the grid, water main, sewer and gas are installation items whose target is the Plot, the one exception to "every target is a space".
+- IN-014 Connections to the grid, water main, sewer and gas are installation items aimed at the plot in Exterior design, the one exception to "every target is a space".
   Status: new
   Source: issue #812
 
@@ -1778,9 +1781,9 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 ##### Feature: Designing the installations
 
-- IN-016 In Heating a person places the heat source, radiators, underfloor loops and pipe routes (no heat-loss sizing).
+- IN-016 In Heating a person places the heat source, manifold, radiators, underfloor loops for each room and pipe routes (no heat-loss sizing).
   Status: new
-  Source: issue #809, proposal
+  Source: issue #809, proposal, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaVJtTgE9KCLPFJPDKh1ZfVQ#cmsg_01S86adQzN7gmme4HyAwyGTaNHFJFT3NviQrSFUqXmYHAL
 
 - IN-017 In Ventilation a person places the unit, supply and extract points and ducts, gives airflow per room and sees the balance (no duct sizing).
   Status: new
@@ -1834,7 +1837,7 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: new
   Source: issue #493, proposal
 
-- IR-012 A room-only workspace does not suggest the Plot as next step. The next-step hint of a room workspace fits the room, not the house.
+- IR-012 The next step suggested in a workspace with only a room fits the room; it never suggests Exterior design or a house.
   Status: new
   Source: issue #495, proposal
 
@@ -2248,9 +2251,9 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: new
   Source: issue #470, R-27, R-48
 
-- BL-153 The program checks the height of railings (at least 0.9 m in a single-family house) and of window sills (at least 0.85 m, measured from any platform built under the window), each with the exceptions of its paragraph.
+- BL-153 In a single-family house a railing below 0.9 m gets a warning with the paragraph; from 0.9 m to below 1.1 m it gets advice that 1.1 m is safer; from 1.1 m nothing shows. A window sill below 0.85 m, measured from any platform built under the window, gets a warning. Each has the exceptions of its paragraph.
   Status: change
-  Source: issue #999, R-25, R-26, R-47, R-306
+  Source: issue #999, R-25, R-26, R-47, R-306, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTa1nSKuh5EtiMS5bw6Q3kQqv#cmsg_01S86adQzN7gmme4HyAwyGTaG82cewjozEJ3HcMncdBgQw
 
 - BL-154 The program checks that a door leaf with its fittings, and finishes, do not reduce a required clear width; sizes are measured with the finishes on.
   Status: new
@@ -2736,6 +2739,20 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: new
   Source: issue #682, proposal
 
+#### Module: Neighbourhood plan
+
+##### Feature: Neighbourhood plan
+
+- NB-001 The neighbourhood plan is a module of its own for the area around several plots. It is hidden until a person switches it on in the workspace, no other item and no step needs it, and switching it off hides it and keeps its content.
+  Status: new
+  Source: issue #341, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaPYL7AaHXrK47AEazyU98Rs#cmsg_01S86adQzN7gmme4HyAwyGTaPYL7AaHXrK47AEazyU98Rs, proposal
+
+##### Feature: Area around the plots
+
+- NB-002 The view of the module shows several plots and their buildings together, with the distances between them.
+  Status: new
+  Source: issue #341, proposal
+
 ### 3.3 Usability requirements
 - QU-001 The interface meets WCAG 2.2 level AA, checked by script and by hand before a release. It is the project's aim; for a very small operator the law may not ask it.
   Status: change
@@ -2774,12 +2791,12 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 - SH-045 A right click or a long press on an object opens the commands that fit it.
   Status: built
   Source: existing app/src/types/floorplan/editor/chrome.test.tsx, proposal
-- SH-047 While a pen is in use the pen draws and a finger moves the sheet; without a pen the finger draws. What a resting palm drew goes away with one undo.
+- SH-047 While a pen is in use, a palm or finger resting on the sheet does not draw: the pen draws and a finger moves the sheet; without a pen the finger draws. Should a mark slip through, one undo takes it away.
   Status: new
-  Source: proposal, R-424, R-425, R-426
-- WS-033 The banner about consequences appears only when a change touches a value measured on site, a product already ordered or a drawing already issued. Never more than one banner shows; it names what is touched.
+  Source: proposal, R-424, R-425, R-426, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaEJBLxBUE1xDjXAF73y3qXy#cmsg_01S86adQzN7gmme4HyAwyGTaEJBLxBUE1xDjXAF73y3qXy
+- WS-033 The banner about consequences appears only when a change touches a value measured on site, a product already ordered or a drawing already issued. Never more than one banner shows, and it is the newest; it names what is touched.
   Status: new
-  Source: issue #654, proposal
+  Source: issue #654, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTa2HZr3QTFTPZdzu6Q8JUFWg#cmsg_01S86adQzN7gmme4HyAwyGTa2HZr3QTFTPZdzu6Q8JUFWg, proposal
 - WS-038 Compare shows names, not code. The compare and duplicate views show element names and plain words.
   Status: new
   Source: issue #658, proposal
@@ -2871,16 +2888,18 @@ The service is watched, backed up and costed with a limit (see Platform). Buildi
 Built requirements: the existing tests. Changed ones: a scripted test that fails on today's code for each "To change" and each fault named. New ones: scripted tests written before the code (step 11), measurement for speed and availability, tester agents for use by a first-time user. The count and the cost of purchases have a test of their own over all lists and drawings (AN-046), and stored data has one for the way back (PF-063). Drawing functions are tested on a common computer, tablet and phone. The owner judges the live product.
 
 ## 5. Supporting information
-Counts: 643 requirements: 216 built, 150 to change, 277 new. 25 name an answer of the owner, 168 a finding of the research, 264 a proposal of Claude.
+Counts: 646 requirements: 216 built, 150 to change, 280 new. 50 name words or an answer of the owner, 167 a finding of the research, 262 a proposal of Claude.
 
 Weak points:
-- Most requirements still rest on an issue. Issues were written by Claude under the owner's account; some quote a wish of the owner without a link. Where nobody but Claude stands behind a new or changed requirement, it says "proposal". A requirement counts as the owner's only where it links to an answered card; many of these combine the answer with a proposal.
+- Most requirements still rest on an issue. Issues were written by Claude under the owner's account; some quote a wish of the owner without a link. Where nobody but Claude stands behind a new or changed requirement, it says "proposal". A requirement counts as the owner's only where it links to a message or an answered card; further December answers are matched in owner-check.md; many of these combine the answer with a proposal.
 - "Built" was checked by reading the code, except: SH-011, SH-029, SH-038, IR-001 to IR-006, IR-009, IR-019, IR-022, IR-023, IR-055, WS-002, WS-034, WS-036, WS-037, WS-040, WS-042, FL-009, DC-018, LD-036, LD-039, LD-049, LD-064, PF-017, PF-046 and PR-020. The built requirements of Building were not judged one by one, and PR-014 to PR-018 were judged without real websites. Where one of these stands as "change" now, the reason is a fault found elsewhere.
 - Not checked: Polish Norms; most of the rules of 2002; the legal meaning of a carport or shed; limits on real iPhones and iPads; whether a browser can read utility lines (LD-068); whether 8 % VAT holds for built-in furniture; how real couples use the product.
 - Numbers without an outside source are proposals: 2 seconds for live work, 90 days for a link, 30 days in the bin, 5 minutes for the first room, 99.5 % availability, 24 months for an unused account.
 - The product deletes for good: things in the bin after 30 days, an account on request or 24 months after the last sign-in with a warning first, copies after 35 days, and AI keys stored in the browser.
-- Two decisions differ from what the owner once suggested: the outside is two items and not one (Q-40), and the names are "Catalog" and "Project products", not "Shop" and "basket" (Q-56).
+- Four decisions in questions.md are not followed, because the owner had already answered: Q-17 (now the first change stays and the second person chooses, WS-049), Q-24 (now "Project phase", WS-028), Q-40 (now one Exterior design item, LD-001) and Q-48 (the neighbourhood plan stays as an option, NB-001). An owner's answer comes before a decision of Claude. Claude still sees a cost in two of them: a question at a clash interrupts the second person, and one item for the outside is larger than two; WS-049 and LD-001 are written to keep both small.
+- The names are "Catalog" and "Project products", not "Shop" and "basket", which the owner had offered as loose examples (Q-56).
+- "A ready 3D model" (BL-157) is read as a ready example house that can be changed. Starting from any 3D file is not promised.
 
-Left out: the module Neighbourhood plan (Q-48), a room from a photo (Q-53), BIMobject and Sekocenbud (Q-57), the house as built, people's own AI keys (Q-10), third-party add-ons. Replaced by newer issues before: #273, #480, #486, #487, #494, #530, #549, #550, #633, #643, #721, #738, #740.
+Left out, each by a decision of Claude unless said otherwise: redo after a reload (Q-27), a room from a photo (Q-53), BIMobject and Sekocenbud (Q-57), the house as built, people's own AI keys (the owner's answer, Q-10), third-party add-ons. Replaced by newer issues before: #273, #480, #486, #487, #494, #530, #549, #550, #633, #643, #721, #738, #740.
 
 Found in the review and no matter of the product's behaviour: the table of item types in a README is out of date (NM2), and no unit test sees what happens before the command code has loaded (NM3). Both go to the backlog. The standard lists for every product and for design tools are compared in [elements.md](elements.md).
