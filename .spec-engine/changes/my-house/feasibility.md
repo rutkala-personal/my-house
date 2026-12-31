@@ -88,7 +88,7 @@ Tried with 8 requests about an invented flat, half of them in Polish, for exampl
 - Land: Plot and parcels | build | Built with the free state services for parcels.
 - Land: Plot rules and checks | build | Rules of Polish law in our own words with a source each; the research names no ready free part.
 - Land: Terrain | build | Built with the free state height data.
-- Land: Map and base layers | build | Built; OpenStreetMap and the state orthophoto are sources, not parts. Whether utility lines can be read from a browser (LD-068) is still open: the state server refused this container.
+- Land: Map and base layers | build | Built; OpenStreetMap and the state orthophoto are sources, not parts. Utility lines (LD-068) can be read from a browser: tried on 31 December from a browser in Poland, see 02_ARCH.md, section 3.
 - Land: Garden | build | Objects on our own drawing kit.
 - Land: Surroundings | build | Built with open data.
 - Land: Sun and shadow | build | Built; the sun position is a formula.
@@ -202,4 +202,4 @@ Single requirements that go their own way:
 2. Sign-in with Google, e-mail sending, Paddle's conditions, the price of a domain.
 3. How much computing time sign-in and live work take on Cloudflare: its statistics showed no figures yet.
 4. The daily limits under real use, and what other projects in the account use.
-5. Utility lines from a browser (LD-068) and the terms of Bimstore (PR-022).
+5. The terms of Bimstore (PR-022); it stays out until they are checked.
