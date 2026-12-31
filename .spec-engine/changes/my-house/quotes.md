@@ -1,0 +1,373 @@
+<!-- Written by the workflow "research links", not by hand. A new or changed finding needs a new run. -->
+Run: https://github.com/rutkala-personal/my-house/actions/runs/52867583779
+Findings: 8a39afab12d1fc098951ac8596e73e8493640d505e0b7cab72401d366e95ad54
+
+- R-1 | on the page
+- R-2 | on the page
+- R-3 | on the page
+- R-4 | on the page
+- R-5 | on the page
+- R-6 | on the page
+- R-7 | on the page
+- R-8 | on the page
+- R-9 | on the page
+- R-10 | on the page
+- R-11 | on the page
+- R-12 | on the page
+- R-13 | on the page
+- R-14 | on the page
+- R-15 | on the page
+- R-16 | on the page
+- R-17 | on the page
+- R-18 | on the page
+- R-21 | on the page
+- R-22 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-23 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-24 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-25 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-26 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-27 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-28 | on the page
+- R-29 | on the page
+- R-30 | on the page
+- R-31 | on the page
+- R-32 | on the page
+- R-33 | on the page
+- R-34 | on the page
+- R-35 | on the page
+- R-36 | on the page
+- R-37 | on the page
+- R-38 | on the page
+- R-39 | on the page
+- R-40 | on the page
+- R-41 | on the page
+- R-42 | on the page
+- R-43 | on the page
+- R-44 | on the page
+- R-45 | on the page
+- R-46 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-47 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-48 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-49 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-130 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-131 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-132 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-133 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-134 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-135 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-136 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-137 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-138 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-139 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-140 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-141 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2023/2405/text.pdf
+- R-142 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/524/text.pdf
+- R-143 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/524/text.pdf
+- R-177 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1161/text.pdf
+- R-178 | on the page
+- R-196 | on the page
+- R-197 | on the page
+- R-198 | on the page
+- R-199 | on the page
+- R-200 | on the page
+- R-201 | on the page
+- R-202 | on the page
+- R-203 | on the page
+- R-211 | on the page
+- R-212 | on the page
+- R-62 | on the page
+- R-63 | on the page
+- R-64 | on the page
+- R-65 | on the page
+- R-66 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-67 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-68 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-69 | on the page
+- R-120 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-144 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-145 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-146 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-147 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-148 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-149 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-150 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-151 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-152 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-153 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-154 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/538/text.pdf
+- R-155 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/538/text.pdf
+- R-156 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/538/text.pdf
+- R-157 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/538/text.pdf
+- R-158 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-159 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/538/text.pdf
+- R-160 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/538/text.pdf
+- R-161 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/524/text.pdf
+- R-162 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/597/text.pdf
+- R-179 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2024/726/text.pdf
+- R-180 | on the page
+- R-181 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/781/text.pdf
+- R-182 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/538/text.pdf
+- R-183 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1389/text.pdf
+- R-184 | on the page
+- R-185 | on the page
+- R-186 | on the page
+- R-187 | on the page
+- R-188 | on the page
+- R-189 | on the page
+- R-190 | on the page
+- R-191 | on the page
+- R-192 | on the page
+- R-193 | on the page
+- R-194 | on the page
+- R-195 | on the page
+- R-70 | on the page
+- R-71 | on the page
+- R-72 | on the page
+- R-73 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-74 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-75 | on the page
+- R-118 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-163 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-164 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-165 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-166 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-167 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-168 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-169 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-170 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-171 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-172 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-173 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/524/text.pdf
+- R-174 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/524/text.pdf
+- R-175 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-176 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-204 | on the page
+- R-205 | on the page
+- R-206 | on the page
+- R-207 | on the page
+- R-208 | on the page
+- R-209 | on the page
+- R-210 | on the page
+- R-78 | on the page
+- R-79 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-119 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-124 | on the page
+- R-125 | on the page
+- R-300 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-301 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-302 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-303 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2022/1225/text.pdf
+- R-304 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-305 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-306 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-307 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-308 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-309 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-310 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf
+- R-311 | not checked | cannot read application/pdf: https://kb.nkba.org/uploads/2022/05/Kitchen-Planning-Guidelines.pdf
+- R-312 | not checked | cannot read application/pdf: https://kb.nkba.org/uploads/2022/05/Kitchen-Planning-Guidelines.pdf
+- R-313 | on the page
+- R-314 | on the page
+- R-315 | on the page
+- R-316 | on the page
+- R-317 | on the page
+- R-318 | on the page
+- R-319 | on the page
+- R-320 | on the page
+- R-321 | on the page
+- R-322 | on the page
+- R-323 | on the page
+- R-324 | on the page
+- R-82 | on the page
+- R-83 | on the page
+- R-121 | on the page
+- R-126 | on the page
+- R-325 | not checked | 403: https://www.gs1.org/1/gtinrules/en/about
+- R-326 | on the page
+- R-327 | on the page
+- R-328 | on the page
+- R-329 | on the page
+- R-330 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2023/168/text.pdf
+- R-331 | on the page
+- R-332 | on the page
+- R-333 | on the page
+- R-334 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2024/1769/text.pdf
+- R-335 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2024/1769/text.pdf
+- R-336 | on the page
+- R-337 | on the page
+- R-338 | on the page
+- R-339 | on the page
+- R-340 | on the page
+- R-341 | on the page
+- R-342 | on the page
+- R-87 | on the page
+- R-88 | on the page
+- R-122 | on the page
+- R-127 | on the page
+- R-343 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+- R-344 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+- R-345 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+- R-346 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1244/text.pdf
+- R-347 | on the page
+- R-348 | on the page
+- R-349 | on the page
+- R-350 | on the page
+- R-351 | on the page
+- R-352 | not checked | cannot read application/pdf: https://www.bricoman.pl/media/catalog/product/2/0/5/b/fuga_ceramiczna_atlas_szary_kg_20305593_techsheetsup.pdf
+- R-353 | on the page
+- R-354 | on the page
+- R-355 | on the page
+- R-356 | on the page
+- R-357 | on the page
+- R-358 | on the page
+- R-359 | on the page
+- R-360 | on the page
+- R-361 | on the page
+- R-362 | on the page
+- R-90 | on the page
+- R-91 | on the page
+- R-92 | on the page
+- R-93 | on the page
+- R-94 | on the page
+- R-363 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2022/1679/text.pdf
+- R-364 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2022/1679/text.pdf
+- R-365 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2022/1679/text.pdf
+- R-366 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2022/1679/text.pdf
+- R-367 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2022/1679/text.pdf
+- R-368 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2022/1679/text.pdf
+- R-369 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2022/1679/text.pdf
+- R-370 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2022/1679/text.pdf
+- R-371 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2022/1679/text.pdf
+- R-372 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2022/1679/text.pdf
+- R-373 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2022/1679/text.pdf
+- R-374 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2022/1679/text.pdf
+- R-375 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2022/1679/text.pdf
+- R-376 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2022/1679/text.pdf
+- R-377 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2022/1679/text.pdf
+- R-378 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2022/1679/text.pdf
+- R-379 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2022/1679/text.pdf
+- R-380 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2023/2405/text.pdf
+- R-381 | on the page
+- R-382 | on the page
+- R-383 | on the page
+- R-384 | on the page
+- R-385 | on the page
+- R-386 | on the page
+- R-387 | on the page
+- R-50 | on the page
+- R-51 | on the page
+- R-52 | on the page
+- R-53 | on the page
+- R-55 | on the page
+- R-117 | on the page
+- R-400 | on the page
+- R-401 | on the page
+- R-402 | on the page
+- R-403 | on the page
+- R-404 | on the page
+- R-405 | on the page
+- R-406 | on the page
+- R-407 | on the page
+- R-408 | on the page
+- R-409 | on the page
+- R-410 | on the page
+- R-411 | on the page
+- R-412 | on the page
+- R-413 | on the page
+- R-414 | on the page
+- R-415 | on the page
+- R-416 | on the page
+- R-417 | on the page
+- R-418 | on the page
+- R-56 | on the page
+- R-58 | on the page
+- R-59 | on the page
+- R-60 | on the page
+- R-61 | on the page
+- R-419 | on the page
+- R-420 | on the page
+- R-421 | on the page
+- R-422 | on the page
+- R-423 | on the page
+- R-424 | on the page
+- R-425 | on the page
+- R-426 | on the page
+- R-427 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2025/24/text.pdf
+- R-428 | on the page
+- R-96 | on the page
+- R-97 | on the page
+- R-98 | on the page
+- R-123 | on the page
+- R-429 | on the page
+- R-430 | on the page
+- R-431 | on the page
+- R-432 | on the page
+- R-433 | on the page
+- R-434 | on the page
+- R-435 | on the page
+- R-436 | on the page
+- R-437 | on the page
+- R-438 | on the page
+- R-439 | on the page
+- R-112 | on the page
+- R-113 | on the page
+- R-116 | on the page
+- R-128 | on the page
+- R-129 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/538/text.pdf
+- R-441 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/781/text.pdf
+- R-100 | on the page
+- R-101 | on the page
+- R-102 | on the page
+- R-103 | on the page
+- R-104 | on the page
+- R-105 | on the page
+- R-106 | on the page
+- R-442 | on the page
+- R-443 | on the page
+- R-444 | on the page
+- R-445 | on the page
+- R-446 | on the page
+- R-447 | on the page
+- R-448 | on the page
+- R-449 | on the page
+- R-450 | on the page
+- R-451 | on the page
+- R-452 | on the page
+- R-453 | on the page
+- R-454 | on the page
+- R-455 | on the page
+- R-456 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/81/text.pdf
+- R-457 | on the page
+- R-107 | on the page
+- R-108 | on the page
+- R-109 | on the page
+- R-110 | on the page
+- R-111 | on the page
+- R-458 | on the page
+- R-459 | on the page
+- R-460 | on the page
+- R-461 | on the page
+- R-462 | on the page
+- R-463 | on the page
+- R-464 | on the page
+- R-465 | on the page
+- R-466 | on the page
+- R-467 | on the page
+- R-468 | on the page
+- R-469 | on the page
+- R-470 | on the page
+- R-471 | on the page
+- R-472 | on the page
+- R-473 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1244/text.pdf
+- R-474 | not checked | cannot read application/pdf: https://api.sejm.gov.pl/eli/acts/DU/2026/1244/text.pdf
+- R-475 | on the page
+- R-476 | on the page
+- R-477 | on the page
+- R-478 | on the page
+- R-479 | on the page
+- R-480 | on the page
+- R-481 | on the page
+- R-482 | on the page
+- R-483 | on the page
+- R-484 | on the page
+- R-485 | on the page
