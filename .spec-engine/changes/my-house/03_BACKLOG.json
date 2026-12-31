@@ -200,10 +200,12 @@
    ],
    "depends_on": [],
    "target_files": [
-    "app/src/store/namespace.js"
+    "app/src/store/namespace.js",
+    "app/src/store/proof/plat-050.mjs"
    ],
    "new_files": [
-    "app/src/store/namespace.js"
+    "app/src/store/namespace.js",
+    "app/src/store/proof/plat-050.mjs"
    ],
    "started_by": [
     "by hand: node app/src/store/publishSite.mjs"
@@ -269,11 +271,13 @@
    "depends_on": [],
    "target_files": [
     "app/src/store/bringProjects.js",
-    "app/src/store/bring.html"
+    "app/src/store/bring.html",
+    "app/src/store/proof/plat-051.mjs"
    ],
    "new_files": [
     "app/src/store/bringProjects.js",
-    "app/src/store/bring.html"
+    "app/src/store/bring.html",
+    "app/src/store/proof/plat-051.mjs"
    ],
    "started_by": [
     "app/src/store/bring.html"
@@ -323,12 +327,17 @@
    "requirements": [
     "PF-061"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "PLAT-050",
+    "PLAT-051"
+   ],
    "target_files": [
-    "app/src/store/isolationCheck.mjs"
+    "app/src/store/isolationCheck.mjs",
+    "app/src/store/proof/plat-053.mjs"
    ],
    "new_files": [
-    "app/src/store/isolationCheck.mjs"
+    "app/src/store/isolationCheck.mjs",
+    "app/src/store/proof/plat-053.mjs"
    ],
    "started_by": [
     "by hand: node app/src/store/isolationCheck.mjs site"
@@ -403,9 +412,12 @@
     "PLAT-051"
    ],
    "target_files": [
-    "app/src/store/bringProjects.js"
+    "app/src/store/bringProjects.js",
+    "app/src/store/proof/plat-057.mjs"
    ],
-   "new_files": [],
+   "new_files": [
+    "app/src/store/proof/plat-057.mjs"
+   ],
    "started_by": [],
    "remove": [],
    "divide": [],
@@ -474,9 +486,12 @@
    ],
    "target_files": [
     "app/src/store/bringProjects.js",
-    "app/src/store/bring.html"
+    "app/src/store/bring.html",
+    "app/src/store/proof/plat-058.mjs"
    ],
-   "new_files": [],
+   "new_files": [
+    "app/src/store/proof/plat-058.mjs"
+   ],
    "started_by": [],
    "remove": [],
    "divide": [],
@@ -537,10 +552,12 @@
    ],
    "target_files": [
     "app/package.json",
-    "app/src/store/publishSite.mjs"
+    "app/src/store/publishSite.mjs",
+    "app/src/store/proof/plat-054.mjs"
    ],
    "new_files": [
-    "app/src/store/publishSite.mjs"
+    "app/src/store/publishSite.mjs",
+    "app/src/store/proof/plat-054.mjs"
    ],
    "started_by": [
     "app/package.json"

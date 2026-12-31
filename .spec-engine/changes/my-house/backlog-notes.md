@@ -347,3 +347,13 @@ Name these when release 1 is run in parts; the plan script adds what they wait f
 2. Publishing under /next/: PLAT-050, PLAT-051, PLAT-057, PLAT-058, PLAT-053, PLAT-054.
 3. Then the architect makes the branch "today" and changes .github/workflows/app.yml.
 4. Then PLAT-059 and PLAT-060, which free the rest.
+
+## The checks of the first part (31 December 2026, Claude's decision, not the owner's approval)
+
+PLAT-050, PLAT-051, PLAT-053, PLAT-054, PLAT-057 and PLAT-058 name their check, `app/src/store/proof/<id>.mjs`. It waits in `.assembly/proof/`; the names it relies on stand in `.assembly/agreed/` and at the top of `proof/worlds/bring.mjs`.
+
+PLAT-053 now waits for PLAT-050 and PLAT-051: its site is made of the naming script and the copy page. The longest chain (051, 057, 058, 054) stays as it was.
+
+Settled in the checks, because the tasks left it open: a copy that breaks off leaves no project behind; a record that belongs to no single project counts for every one; a file with the same content on both sides is not "left out"; removing the whole database in the new version never touches the present one; `navigator.locks.query()` hides the prefix, or a second tab would take over the unsaved draft of an open one.
+
+Open: a project made in the new version from the same start card has the id of the old one, so the old one cannot be brought. See #1384, to be added to the backlog before anything is published under /next/.
