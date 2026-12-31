@@ -38,10 +38,12 @@
       "e2e",
       "bench",
       "safety",
-      "gates"
+      "gates",
+      "stored"
     ],
     "workflows": [
-      "Build, test and publish the app"
+      "Build, test and publish the app",
+      "Keep and check stored projects"
     ]
   },
   "live": {
@@ -56,5 +58,18 @@
         "text": "my-house"
       }
     ]
+  },
+  "stored": {
+    "workflow": "stored-projects.yml",
+    "inputs": {
+      "action": "<action>",
+      "name": "<name>"
+    },
+    "build": {
+      "workflow": "stored-projects.yml",
+      "inputs": {
+        "action": "build"
+      }
+    }
   }
 }

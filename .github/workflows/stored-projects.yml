@@ -1,0 +1,151 @@
+name: Keep and check stored projects
+run-name: ${{ inputs.action && format('{0} {1}', inputs.action, inputs.name) || github.event.pull_request.title }}
+
+# Around a change that touches the projects people have saved (PF-063). They live in each person's browser, so there is no
+# table to copy: this makes invented projects with the program that is live, and proves with them, in a browser, that
+#   save     the program of main makes them; they are kept together with that program
+#   check    the program of main, now with the change, opens them and loses nothing
+#   restore  the program kept by `save` still opens them, also after the changed program had them open
+#   end      deletes what was kept
+#   build    nothing to build: nobody's projects are on a server
+# What it compares: docs/dev/stored/stored-projects.mjs. A change that gives the stored projects a new form also needs its
+# own tested way back, and the projects of the form before it are then made here too.
+# The assembly line starts it (.assembly/config.json, "stored"); it can be started by hand too.
+
+# On every pull request the job `stored` does save, check and restore in one go, because what a program has done to the
+# projects in somebody's browser cannot be taken back after it is live.
+
+on:
+  pull_request:
+    paths-ignore: ['.spec-engine/**'] # as in app.yml
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'What to do'
+        type: choice
+        options: [save, check, restore, end, build]
+        required: true
+      name:
+        description: 'The name it is kept under (letters, digits, dashes)'
+        type: string
+        default: none
+
+permissions: {}
+
+concurrency:
+  group: stored-projects-${{ inputs.name || github.event.pull_request.number }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  ACTION: ${{ inputs.action }}
+  NAME: ${{ inputs.name }}
+  GH_TOKEN: ${{ github.token }}
+  PUPPETEER_CORE: /tmp/pt/node_modules/puppeteer-core
+  CHROME: /usr/bin/google-chrome
+
+jobs:
+  stored:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: before
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm install --prefix /tmp/pt --ignore-scripts --no-save --no-audit --no-fund puppeteer-core@23
+      - name: Build the program from before and with the change
+        run: |
+          for app in before/app app; do
+            npm ci --ignore-scripts --no-audit --no-fund --prefix "$app"
+            npm run build --prefix "$app"
+          done
+      - name: Make projects with the program from before
+        run: node docs/dev/stored/stored-projects.mjs make before/app/dist /tmp/projects
+      - name: Open them with the changed program
+        run: node docs/dev/stored/stored-projects.mjs open app/dist /tmp/projects
+      - name: Open them again with the program from before
+        run: node docs/dev/stored/stored-projects.mjs open before/app/dist /tmp/projects
+
+  projects:
+    if: inputs.action == 'save' || inputs.action == 'check' || inputs.action == 'restore'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read # to fetch what an earlier run kept
+    steps:
+      - name: Refuse a name that is not plain
+        run: '[[ "$NAME" =~ ^[A-Za-z0-9-]{1,80}$ ]]'
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm install --prefix /tmp/pt --ignore-scripts --no-save --no-audit --no-fund puppeteer-core@23
+      - name: Build the program of main
+        if: inputs.action != 'restore'
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund --prefix app
+          npm run build --prefix app
+      - name: Fetch what was kept
+        if: inputs.action != 'save'
+        run: bash docs/dev/stored/kept.sh fetch "$NAME" /tmp/kept
+      - name: Make the projects and keep the program that made them
+        if: inputs.action == 'save'
+        run: |
+          node docs/dev/stored/stored-projects.mjs make app/dist /tmp/kept/projects
+          cp -r app/dist /tmp/kept/program
+      - name: Open them with the changed program
+        if: inputs.action == 'check'
+        run: node docs/dev/stored/stored-projects.mjs open app/dist /tmp/kept/projects
+      - name: Open them with the program from before the change
+        if: inputs.action == 'restore'
+        run: node docs/dev/stored/stored-projects.mjs open /tmp/kept/program /tmp/kept/projects
+      # also after a red check: `restore` has to cope with whatever the changed program left
+      - name: Pack them
+        if: always() && inputs.action != 'restore'
+        run: tar -C /tmp/kept -czf /tmp/kept.tar.gz projects program
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always() && inputs.action != 'restore'
+        with:
+          name: stored-${{ inputs.name }}
+          path: /tmp/kept.tar.gz
+          if-no-files-found: error
+          retention-days: 14
+
+  end:
+    if: inputs.action == 'end'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: write # to delete what was kept
+    steps:
+      - name: Refuse a name that is not plain
+        run: '[[ "$NAME" =~ ^[A-Za-z0-9-]{1,80}$ ]]'
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: bash docs/dev/stored/kept.sh delete "$NAME"
+
+  nothing-to-build: # not `build`: that is the name of the app's own check
+    if: inputs.action == 'build'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: echo "Nothing to build. The projects are in people's browsers, and the program brings them along when it opens them."
