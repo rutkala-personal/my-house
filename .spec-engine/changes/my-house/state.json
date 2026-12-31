@@ -3,61 +3,11 @@
   "kind": "existing",
   "steps": {
     "input": {
-      "seal": "9832a676dcfef380a50477f576c294a3f1938ae49bd2bf7f9544f80f523936d3",
+      "seal": "bd75f9b798b5571be02764bffefc5b1e6117f2441df98556bd5493da9d6d7938",
       "decision": {
-        "what": "The review of the existing product is complete: every module's code is read, the faults found are listed with their repair state, and what was not covered is named.",
-        "why": "Claude's decision under the owner's standing rule that Claude takes every decision it can recommend. It is not the owner's approval of this text; the owner has not read it. The step checks pass, and the repairs still waiting are named as not merged.",
+        "what": "The input takes up the owner's wish of 31 December to be better than Homestyler, Planner 5D, SketchUp and CAD Decor: 26 jobs that a rival does and neither the product nor the specification does are named, with what is covered already and the limits that hold.",
+        "why": "Claude's decision under the owner's standing rule that Claude takes every decision it can recommend. The wish and its words are the owner's; the comparison, the list and the reading as the best way of each job are Claude's. The owner has not read this text.",
         "link": "https://github.com/rutkala-personal/my-house/blob/main/.spec-engine/changes/my-house/input.md",
-        "date": "2026-12-30"
-      }
-    },
-    "initial": {
-      "seal": "77f2bd745e4ecad14279d4344cc1baf1a6023d8765a0d0740fea11a225f68186",
-      "decision": {
-        "what": "The initial specification names thirteen modules, what each does, what exists today and what to research; the product ends at purchases, room sheets belong to Documents, wall and opening types to Building, and checks to Analysis.",
-        "why": "Claude's decision under the owner's standing rule that Claude takes every decision it can recommend. It is not the owner's approval; the lifecycle asks for none here. Every code folder and issue category of the input has a module, and the owner's answers of 29 December stay as given.",
-        "link": "https://github.com/rutkala-personal/my-house/blob/main/.spec-engine/changes/my-house/initial-spec.md",
-        "date": "2026-12-30"
-      }
-    },
-    "research": {
-      "seal": "8094c4b2e04238a910d7ef48c7d4a54c1c219da893d107cfd4ac0a67880ebe9b",
-      "decision": {
-        "what": "The research for all thirteen modules is complete: 369 findings, of which 366 hold and 3 could not be checked; none is wrong. What stays unknown is listed in research-notes.md.",
-        "why": "Claude's decision under the owner's standing rule that Claude takes every decision it can recommend. It is not the owner's approval; the lifecycle asks for none here. Every finding was read against its source by a session that did not write it, and the two corrected last were read again by a session that had changed nothing.",
-        "link": "https://github.com/rutkala-personal/my-house/blob/main/.spec-engine/changes/my-house/research-check.md",
-        "date": "2026-12-31"
-      }
-    },
-    "questions": {
-      "seal": "3040c90cad6b3fd40a102c3957666160088af275aa0875acb8246b31a5020da3",
-      "decision": {
-        "what": "Every question the input and the research leave open is settled: 12 by the owner's own answers, 52 by Claude's decisions with their reasons, 5 stay unknown and out.",
-        "why": "Claude's decision under the owner's standing rule that Claude takes every decision it can recommend. It is not the owner's approval, and none of the 52 is recorded as the owner's answer. The smaller scope was taken where the research shows no need.",
-        "link": "https://github.com/rutkala-personal/my-house/blob/main/.spec-engine/changes/my-house/questions.md",
-        "date": "2026-12-31"
-      }
-    },
-    "specification": {
-      "seal": "1b727d8be760277539eba67a4334e37a7993a8f4cfd48f3eaa7e006996a20bc6",
-      "decision": {
-        "what": "The specification holds 646 requirements for thirteen modules: 216 built, 150 to change, 280 new. Weak points: 452 of them have neither the owner's words nor a source from outside; many built ones were read in the code but not judged one by one; Polish Norms, most rules of 2002, real iPhones and iPads and real couples were not checked; several limits are proposals; four earlier decisions (Q-17, Q-24, Q-40, Q-48) give way to answers of the owner. Section 5 lists them all.",
-        "why": "Claude's decision under the owner's standing rule that Claude takes every decision it can recommend. It is not the owner's approval: the owner has not read this text, and the approval of 29 December is not carried over. A session that wrote no part of it compared it with 88 things the owner said or chose; 16 were corrected and read again, and all are met or left out with a reason.",
-        "link": "https://claude.ai/code/session_01RVYcUxYo4pH7zWLuHQ7iun",
-        "date": "2026-12-31"
-      }
-    },
-    "design": {
-      "seal": "2d3c482ede3ab8a5e699a5581dfa1e8fa8ed9df22367409e72003a62c55cecd9",
-      "report": {
-        "link": "https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaJuKojeKD9ZSga3T662xW2C#cmsg_01S86adQzN7gmme4HyAwyGTaVZrDv6NVpoQmbeD2bnQnQC",
-        "date": "2026-12-31"
-      }
-    },
-    "backlog": {
-      "seal": "3f27fd52385676cc10a19a544ce0cc31d84e3e4fab0c8aacf9727a5ce0595464",
-      "report": {
-        "link": "https://github.com/rutkala-personal/my-house/pull/1390",
         "date": "2026-12-31"
       }
     }

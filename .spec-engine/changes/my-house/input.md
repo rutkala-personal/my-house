@@ -1,6 +1,6 @@
 # Input: review of my-house
 
-Reviewed 29 and 30 December 2026. The first pass read the issues and documents at commit ee65e52; the reading of all code ended at b848d72. Step 1 of
+Reviewed 29 and 30 December 2026. The first pass read the issues and documents at commit ee65e52; the reading of all code ended at b848d72. Section 13 was added on 31 December 2026. Step 1 of
 `LIFECYCLE.md` for an existing product: this review takes the place of the brief. It says what the product is for, what it holds, what it does today,
 what was wished for, decided, rejected and found broken. It writes no requirement and proposes nothing. The owner restarted the specification from
 here on 29 December 2026 (design steps first, the assembly line later).
@@ -50,6 +50,13 @@ The stated goal: a better tool than Homestyler, Planner 5D or SketchUp, because 
 - .github/workflows | build, test and publish the app; nightly validation on synthetic data; safety checks, the step check, issue import, branch cleanup
 - .github/SECURITY.md | how to report a security fault
 - .github/dependabot.yml | automatic update proposals for packages and actions
+- .assembly/config.json | settings of the assembly line
+- .assembly/context.md | the page of context the coder gets
+- .assembly/plan.md | which task waits for which, for the part that is built
+- .assembly/agreed | names, inputs and answers of files that several tasks use
+- .assembly/proof | checks written before the code
+- .assembly/solved | files of tasks that Claude writes
+- proof/worlds | shared helpers of the checks
 - .spec-engine/framework-commit | framework version used by the issue import and the assembly line
 - .spec-engine/gates-commit | framework version used by the step check
 - .spec-engine/brownfield | audit of the Building area only (22 December): inventory, a draft baseline of behaviour, gaps
@@ -823,6 +830,70 @@ the backlog step of the restarted specification says which stay.
 - #1282 | DOCS-013: Say what is missing when a section is empty
 - #1283 | BUILD-065: Say why a wall cannot move along itself
 
+### Imported or raised on 30 and 31 December (61)
+
+- #1310 | PLAT-050: Give the new version names of its own for everything stored
+- #1312 | PLAT-053: Test that the two versions never touch each other's data
+- #1313 | PLAT-057: Add the old projects beside projects already in the new version
+- #1314 | PLAT-058: Call a project copied only when every record agrees
+- #1315 | PLAT-054: Assemble the site with the new version under /next/
+- #1316 | PLAT-059: Hold the rest of release 1 until the publish workflow is in place
+- #1317 | PLAT-060: Write down how the two versions are published
+- #1318 | SHELL-069: Every rail icon has a visible label
+- #1319 | SHELL-070: A tab with a value being typed stays open
+- #1320 | SHELL-071: List commands that appear twice in one ribbon
+- #1321 | SHELL-072: Each command appears once in the ribbon
+- #1322 | SHELL-073: Repeated messages merge while an editor is open
+- #1323 | SHELL-074: A refused undo offers to show the change
+- #1324 | SHELL-075: A command that cannot be done says what is missing
+- #1325 | SHELL-077: The tests refuse a text that has one language
+- #1326 | SHELL-076: The tests refuse a remark that has one language
+- #1327 | PLAT-036: Read typed numbers by one rule
+- #1328 | PLAT-037: Number fields show how they read a number
+- #1329 | SHELL-078: The shortcut list is made from the shortcuts that work
+- #1330 | CORE-047: Errors in land items count in the project phases
+- #1331 | CORE-048: The Next step points to errors in land items
+- #1332 | CORE-049: Every saved workflow task is kept and shown
+- #1333 | CORE-050: Deleting a task keeps the workflow
+- #1334 | CORE-051: Two estimates for one house are not added together
+- #1335 | CORE-053: History reaches every save
+- #1336 | CORE-054: A new workspace with an old name starts with empty history
+- #1337 | CORE-055: An export carries the unsaved changes
+- #1338 | CORE-057: The bin shows when an item is removed for good
+- #1339 | PLAT-038: No contract carries placeholder text as a code
+- #1340 | PLAT-039: A large area of one paint is counted at once
+- #1341 | PLAT-040: Measure the plan speed on a phone-like run
+- #1342 | PLAT-041: The publish check reads file contents for house data
+- #1343 | PLAT-043: Make stored test projects of every earlier form
+- #1344 | PLAT-045: Refuse to write into newer data
+- #1345 | PLAT-044: Keep a tested copy before stored data takes a new form
+- #1346 | PLAT-046: Trial: join today's plot items and get back to before
+- #1347 | PLAT-047: Trial: join floor plans and 3D model and get back to before
+- #1348 | PLAT-048: Trial: join the items of one room and get back to before
+- #1349 | SHELL-079: Touch areas on a phone are at least 1 cm
+- #1350 | SHELL-080: The field being typed in stays above the keyboard
+- #1351 | CORE-058: Compare two scenarios by area and cost
+- #1352 | CORE-060: The export returns the names of the files it leaves out
+- #1353 | SHELL-081: After an export say which files stayed behind
+- #1354 | PLAT-049: Lengths typed on the drawing follow the same number rule
+- #1355 | PLAT-052: Offer the way back to the copy made before a new form
+- #1356 | PLAT-055: Remove an old copy only after 30 days and three openings
+- #1357 | PLAT-056: A new form of stored data cannot forget the form number
+- #1358 | CORE-061: Move the saved canvases out of the diagram
+- #1359 | CORE-059: Storing a card place keeps the task of a new item
+- #1370 | BUILD-066: A wall move that empties a room is refused with the reason
+- #1371 | BUILD-067: Splitting a wall keeps corner-placed openings in their place
+- #1372 | BUILD-068: Deleting a wall removes the annotations tied to it
+- #1373 | BUILD-071: A door and a window never land on each other
+- #1374 | BUILD-072: A wide door is not drawn as a garage door
+- #1375 | BUILD-076: Say how much went with a deleted wall
+- #1384 | Bring an old project whose id the new version already uses
+- #1391 | PLAT-061: Give the store its own copying of a project under a new name
+- #1392 | PLAT-062: Add an old project whose id the new version uses under a free id
+- #1393 | PLAT-063: Bring the unsaved changes of a renamed project and check its copy
+- #1394 | CORE-062: Let "Keep both" use the renaming of the store
+- #1396 | Assembly line: board and numbers
+
 ## 10. Questions the input leaves open
 
 - Who comes first: couples who want something easy, or a tool that professionals accept beside Homestyler, SketchUp and permit-design software? The sources ask for both.
@@ -1031,3 +1102,71 @@ These stay unchanged in this step. The specification corrects them.
 - Not judged: SH-011, SH-029, SH-038; IR-001 to IR-006, IR-009, IR-019, IR-022, IR-023, IR-055 (IR-041 was judged supported in the last portion);
   WS-002, WS-034, WS-036, WS-037, WS-040, WS-042; FL-009; DC-018; LD-036, LD-039, LD-049, LD-064; PF-017 and PF-046 (from workflow files only);
   PR-020 (PR-014 to PR-018 were judged without real websites). The requirements of Building were not judged one by one.
+
+## 13. A new wish of the owner: better than four rivals (31 December 2026)
+
+The owner's words: "I want my-home be better that Moestyler, Planner 5d, Sketchup and CAD Decor. I want my tool to contain as much best features from all
+tools as possible, integrating them in the current my-house core system."
+([owner, 31 Dec](https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaKrruN45WphuUZ7sbqLf1FD))
+
+**How Claude reads it.** The best way of doing each job, not every function of every tool. Couples stay first (Q-1), a fact is still entered once, and
+everything taken over is ordinary data of the product. This reading is Claude's, not the owner's.
+
+**What was compared.** The makers' own pages, manuals and release notes, read on 31 December 2026, against the 646 requirements and today's code. No rival
+was tried by hand for this; netDecor, a sister of CAD Decor, was opened on 30 December, but no tile could be placed there. What a maker says about its own quality is a claim. Sources with
+quotes come with the research step.
+
+### Already in the product or the specification, so no wish
+Plan and 3D of one model; room shapes; furnishing a room by one command; styles; tile patterns, cuts and packs, with offcuts used again; order list and
+cost estimate; built-in furniture; parametric stairs, roofs, dormers, balconies, railings, fences and pools; section box; walking through the house; saved
+camera views; a guided first room; mood board; sharing by link and live work; assistant that changes the design; AI pictures; import of a RoomPlan scan; export to DXF, IFC and
+GLB; permit drawings. **None of the four promises checks against Polish building rules on the pages read.** That stays the main difference, together with
+one count and one price.
+
+### What a rival does and neither the product nor the specification does
+
+| Name | The job | Who does it well | What my-house has |
+| :--- | :--- | :--- | :--- |
+| V1 | Swap one tile or material for another on one surface or in the whole home, with the layout kept | CAD Decor | one product on every surface of a room (IR-051), copy to similar surfaces (IR-056) |
+| V2 | Decor tiles in strips, a frame, a frame with corners or a checkerboard; a layout saved and used again | CAD Decor | grid, brick, herringbone, chevron and hand-made layouts |
+| V3 | Colour and width of joints changed everywhere at once; the grout is a product with its own colour | CAD Decor | colour and width for each finish |
+| V4 | Pick up a material in the picture and put it on another thing | CAD Decor, Homestyler | the same only for walls and openings (BL-077) |
+| V5 | A photo of a material becomes a finish with its real size | Homestyler, Planner 5D, CAD Decor | name and sizes from the file name (PR-018) |
+| V6 | Find tiles by colour and collection | CAD Decor | words, group, size, supplier and price (PR-003) |
+| V7 | Move, turn, place and swap furniture straight in 3D | Homestyler, Planner 5D, SketchUp | the 3D view of furniture is only looked at |
+| V8 | See the free distance to walls and things while moving, and type it | Homestyler, Planner 5D | offset from one corner of the wall |
+| V9 | Measure anywhere in the plan and in 3D; helper lines to draw by | SketchUp, Homestyler | dimensions, no measuring tool, no helper lines |
+| V10 | Change one copy and all equal copies change, or make one copy its own | SketchUp | only for wall and opening types and products |
+| V11 | An own simple shape: draw an outline, pull it to a height (platform, half wall, boxing, own furniture) | SketchUp, Homestyler | an own product on a ready shape (PR-019) |
+| V12 | Walls in an arc; curved and spiral stairs | Homestyler | straight walls; winders are planned (BL-105) |
+| V13 | A scene keeps the view with its cut, hidden parts, sun and variant; scenes play as a presentation | SketchUp | a saved camera view (BL-121) |
+| V14 | Sun and shadow in the house and its rooms for a day and an hour | SketchUp, Planner 5D | the sun on the plot (LD-069) |
+| V15 | The room in the evening, lit by the planned lamps, with colour and brightness of the light | CAD Decor, Homestyler | the lamps are planned, their light is not shown |
+| V16 | A realistic picture of exactly this design, without AI | CAD Decor PRO, Homestyler, Planner 5D | an image with simple light; AI pictures are paid and may change things |
+| V17 | A picture all around (360°) and a film along a path, to share | 360°: Homestyler, Planner 5D, CAD Decor PRO; moving views: all four | walking inside the app only |
+| V18 | A picture that looks drawn by hand | CAD Decor; SketchUp too, but its page did not open | nothing |
+| V19 | A plan in a picture or PDF is recognised as walls, doors and rooms | Planner 5D, Homestyler | tracing by hand; reading vector lines of a PDF (BL-085) |
+| V20 | Several proposed plans of a home from the wishes (rooms, area) | Homestyler | a room from words (IR-008); the assistant changes a design that exists |
+| V21 | A whole kitchen or wardrobe proposed for a wall and then changed | Planner 5D | units are laid one by one in runs |
+| V22 | A parts list of own cabinets for the joiner | CAD Decor PRO | sections and materials of a built-in |
+| V23 | Change only a part of an AI picture by marking it | SketchUp, Planner 5D | a new picture each time |
+| V24 | A 3D model of a thing from its photo or a few words | Homestyler, SketchUp | own shapes, files and models with a free licence |
+| V25 | The whole set of drawings of a room at once: title page, contents, plan, wall views, tiles, lists, pictures | CAD Decor | the single parts exist; a tiler set (DC-017) |
+| V26 | The thing or the room seen at its place through the phone camera | Homestyler; Planner 5D for companies | nothing |
+
+V7, V8 and V9 weigh most: the first minutes with a rival consist of them. V1, V16 and V19 follow. V20 can become better here than anywhere else, because a proposal can be
+checked against the building rules before it is shown.
+
+### Limits the answers have to keep
+- AI may cost the owner at most 5 US dollars a month in all (PF-030); V5, V19, V20, V23 and V24 count only as paid use, unless they work without AI.
+- A browser has no access to a depth scanner. A scan of a room needs another app whose file is read (IR-006).
+- A photo of a room does not become an editable room (Q-53). V19 is about a drawn plan, which is a different thing.
+- Real tile catalogues of Polish makers need their consent. Nobody is contacted without the owner; until then products come by the ways of Products.
+
+### Seen at the rivals and probably not for couples
+Cutting programs for saw machines and optimising boards (joiners); team administration, credits and an interface for other programs; contests, a public
+gallery and hiring designers; fog, AI films and artistic filters; free modelling with rounded edges, turning and cutting of bodies; an add-on shop. The questions step decides.
+
+### Files and issues it touches
+Mostly `app/src/types/cladding`, `furnishing`, `kitchen`, `library`, `floorplan`, `model`, `render`, `sheet`, `underlay` and `app/src/shell`. By their titles, no open issue asks for any of V1 to V26.
+The tasks of release 1 stay as they are.
