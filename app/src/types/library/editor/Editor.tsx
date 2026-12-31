@@ -7,7 +7,7 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import type { EditorProps, Json } from '../../../sdk';
 import { frameOf, hostExtras, inputPayloads, readPart, useEditorChrome } from '../../../sdk';
 import { Button, Checkbox, Dialog, ListRows, SearchBox, Select, StateView } from '../../../sdk/ui/kit';
-import { CATEGORIES, LIBRARY, LibraryPart, latestPrice, slug, uniqueId, type Collection, type Product } from '../model';
+import { CATEGORIES, LIBRARY, LibraryPart, latestPrice, slug, type Collection, type Product } from '../model';
 import { pricePerM2 } from '../labels';
 import { filterProducts, usedElsewhere, usedIn, type ProductFilter } from '../usage';
 import { clearFacts, importMessage, planImport, planMissing, type Incoming } from '../incoming';
@@ -18,6 +18,7 @@ import { CatalogFacts, ProductProps, categoryLabel } from './ProductProps';
 import { Section } from './sections';
 import { money, perUnit } from './fields';
 import '../library.css';
+import { newProductId } from '../commands';
 import '../commands.impl';   // installs the command bodies (lazy chunk) – an open editor always has them
 
 const AddFrom = lazy(() => import('./AddFrom'));
@@ -96,7 +97,7 @@ export default function LibraryEditor(props: EditorProps) {
   const addProduct = () => {
     if (ro) return;
     const name = 'New product';
-    const id = uniqueId(slug(name), lib.products.map(p => p.id));
+    const id = newProductId(lib, name);
     run('library.putProduct', { id, name, category: (filter.category as Product['category']) ?? 'tile', prices: [], assets: [], tags: [], status: 'project' }, 'Add product');
     setSection('products'); pick(id);
     frame?.openPane?.('props');

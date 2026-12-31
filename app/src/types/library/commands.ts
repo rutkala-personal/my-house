@@ -5,6 +5,7 @@
 import { z } from 'zod';
 import type { Parts } from '../../sdk';
 import { defineCommand, readPart, withPart, lazyCommandBodies } from '../../sdk';
+import { freshId } from '../../sdk/ids';
 import {
   Asset, Assembly, Geometry, LIBRARY, LibraryPart, Material, OpeningType, Pattern, Price, Product, SymbolDef, Template,
   type Collection, slug, uniqueId,
@@ -170,8 +171,8 @@ export const loadStarter = defineCommand<Record<string, never>>({
   examples: () => [{}],
 });
 
-/** New product id from its name (unique in the library). */
-export const newProductId = (lib: LibraryPart, name: string) => uniqueId(slug(name), lib.products.map(p => p.id));
+/** New product id from its name: never the id of another product, nor of a removed one that items still point at. */
+export const newProductId = (lib: Pick<LibraryPart, 'products'>, name: string) => freshId(slug(name), lib.products.map(p => p.id));
 
 export const commands = [
   putProduct, removeProduct, updateProduct, addPrice, removePrice, attachAsset, detachAsset, setGeometry, importLibrary,

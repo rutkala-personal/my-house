@@ -261,6 +261,21 @@ describe('Typy przegród: custom build-ups (assemblies editor)', () => {
   });
 });
 
+describe('a new product never takes the identity of a removed one (PD4)', () => {
+  it('the furniture that used the removed "Sofa" does not show the new "Sofa"', async () => {
+    const { newProductId } = await import('./commands');
+    const add = (c: LoadedComponent) => { const id = newProductId(lib(c), 'Sofa'); return { id, c: next(c, 'library.putProduct', { id, name: 'Sofa', category: 'furniture', prices: [], assets: [], tags: [], status: 'project' }) }; };
+    const first = add(next(demo(), 'library.clear', {}));
+    const cleared = next(first.c, 'library.clear', {}), second = add(cleared);
+    expect(second.id).not.toBe(first.id);
+    expect(second.id).toMatch(/^sofa-[a-z0-9]{6}$/);
+    const room = { component: { ...first.c.component, id: 'room', name: 'Room', connectors: [{ id: 'c', target: { port: 'products' }, source: { component: 'lib', port: 'products' }, policy: 'live' }] }, parts: { 'items.yaml': { items: [{ product: first.id }] } } } as unknown as LoadedComponent;
+    const project = (c: LoadedComponent) => ({ components: { lib: c, room } }) as unknown as ProjectState;
+    expect(usedIn(project(first.c), 'lib', lib(first.c)).get(first.id)).toHaveLength(1);
+    expect(usedIn(project(second.c), 'lib', lib(second.c)).get(second.id)).toHaveLength(0);
+  });
+});
+
 describe('what uses a wall type, material or opening type (PD5)', () => {
   const plan = { component: { workspace: 'demo', id: 'plan', name: 'Ground floor', type: { id: 'myhouse.floorplan' }, lifecycle: {}, connectors: [{ id: 'c', target: { port: 'types' }, source: { component: 'lib', port: 'types' }, policy: 'live' }] },
     parts: { 'walls.yaml': { walls: [{ id: 'W1', type: 'wall-a' }], openings: [{ id: 'D1', type: 'door-a' }] } } } as unknown as LoadedComponent;

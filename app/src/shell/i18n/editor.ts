@@ -29,6 +29,8 @@ export const EDITOR = {
   'edm.dontSave': "Don't save",
   'edm.unsavedTitle': 'Unsaved changes',
   'edm.unsavedBody': 'You have unsaved changes in {name}. Do you want to save them?',
+  'edm.keptUnder': 'Not taken back: {what}. {part} was changed after that, and that change needs it.',
+  'edm.keptSome': 'Some changes in {name} could not be taken back.',
   'edm.viewReason': 'You are in View mode. Select Edit to change this item.',
   // legacy adapter tab names
   'ed2.tab.insert': 'Insert',

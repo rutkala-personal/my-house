@@ -14,6 +14,9 @@ import type * as C from './commands';
 /** The payload type of a catalogue entry. */
 type P<K extends keyof typeof C> = (typeof C)[K] extends { apply: (c: never, p: never, payload: infer X) => unknown } ? X : never;
 
+/** Another skirting product keeps the height and profile the surface has; the first one is 60 mm high. */
+const otherSkirting = (d: SurfaceDesign, product: string, height_mm?: number): NonNullable<SurfaceDesign['skirting']> => ({ height_mm: 60, ...d.skirting, product, ...(height_mm !== undefined ? { height_mm } : {}) });
+
 const impl = {
   'cladding.addProduct': body<P<'addProduct'>>({ update: (_c, parts, p) => {
     const m = cl(parts), prod = LocalProduct.parse(p);
@@ -54,7 +57,7 @@ const impl = {
     // without kind / height (bathroom façade: { surface, product }) the band is a tile band over the whole surface
     const pk = p.productKind ?? 'tile', kind = bandKindFor(pk);
     const base = d ?? { surface: p.surface, bands: [] };
-    if (pk === 'skirting') return { ...base, skirting: { product: p.product, height_mm: 60 } };
+    if (pk === 'skirting') return { ...base, skirting: otherSkirting(base, p.product) };
     if (pk === 'cornice' || pk === 'profile') {
       const tk = pk === 'cornice' ? 'cornice' as const : 'edge' as const;
       return { ...base, trims: [...(base.trims ?? []).filter(t => t.kind !== tk), { kind: tk, product: p.product }] };
@@ -104,7 +107,7 @@ const impl = {
   'cladding.setSkirting': body<P<'setSkirting'>>({ update: (ctx, parts, p) => editFinish(ctx, parts, p.surface, d => {
     const base = d ?? { surface: p.surface, bands: [] };
     if (p.product === null) { const { skirting: _s, ...rest } = base; return rest.bands.length ? rest : undefined; }
-    return { ...base, skirting: { product: p.product, height_mm: p.height_mm ?? 60 } };
+    return { ...base, skirting: otherSkirting(base, p.product, p.height_mm) };
   }) }),
   'cladding.clearFinish': body<P<'clearFinish'>>({ update: (ctx, parts, p) => editFinish(ctx, parts, p.surface, d => { if (!d) throw new Error('The surface has no finish'); return undefined; }) }),
   'cladding.copyFinish': body<P<'copyFinish'>>({ update: (ctx, parts, p) => {

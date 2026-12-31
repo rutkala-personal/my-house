@@ -58,6 +58,9 @@
 //   view-edit      (owner 2026-12-12) an empty item opens in Edit; View asks Save / Don't save / Cancel; Don't save
 //                  reverts; View has no editing tabs; Ctrl S saves; leaving asks, Save then navigates; a drawn item
 //                  opens in View; Don't save keeps a named version; Undo after Discard changes; Ctrl Z does nothing in View. Every other flow runs with myhouse.itemMode = 'edit'.
+//   second-terrain a second terrain file asks "Replace the terrain?"; "No" keeps the first one, "Yes" then Undo brings it back.
+//   dont-save-one  the plan and a cost estimate side by side: a wall drawn, then a price changed; "Don't save" on the plan
+//                  takes back the wall only, also after a reload.
 //   per-part-undo  (owner decision m-c) walls on the floor plan → roof + pitch 45° in the 3D model → back on the plan
 //                  Undo is enabled and removes the plan's last wall; the roof keeps 45°; Ctrl Shift Z on the plan
 //                  brings the wall back.
@@ -533,6 +536,45 @@ const FLOWS = {
     return out;
   },
 
+  async 'second-terrain'(page, base, vp) {
+    if (vp === 'phone') return { skipped: 'importing files is computer work' };
+    const ws = await startTemplate(page, base, 'blank-plot'), at = `${base}#/w/${encodeURIComponent(ws)}/c/terrain`;
+    await page.waitForSelector('.st-map', { timeout: 20000 });
+    const button = async text => {
+      await page.waitForFunction(x => [...document.querySelectorAll('button')].some(b => b.textContent === x && !b.disabled), { timeout: 8000 }, text).catch(() => { throw new Error(`no button "${text}"`); });
+      await page.evaluate(x => [...document.querySelectorAll('button')].find(b => b.textContent === x && !b.disabled).click(), text); await sleep(900);
+    };
+    // invented heights (ESRI ASCII grid): 4 x 4 points, 10 m apart, all at one level
+    const importHeights = async level => {
+      const path = `/tmp/e2e-terrain-${level}.asc`, row = Array(4).fill(level).join(' ');
+      writeFileSync(path, ['ncols 4', 'nrows 4', 'xllcorner 500000', 'yllcorner 459300', 'cellsize 10', 'NODATA_value -9999', row, row, row, row, ''].join('\n'));
+      await (await page.waitForSelector('input[type="file"][accept*=".kml"]', { timeout: 10000 })).uploadFile(path);
+      const crs = '.st-preview select'; await page.waitForSelector(crs, { timeout: 10000 });
+      if (!(await page.$eval(crs, e => e.value))) { await page.select(crs, 'EPSG:2180'); await sleep(300); }
+      await button('Import all');
+    };
+    /** The heights the Terrain item shows, as saved. */
+    const heights = async () => {
+      await sleep(1500); await page.goto(at, { waitUntil: 'domcontentloaded' }); await page.reload({ waitUntil: 'domcontentloaded' });
+      await page.waitForFunction(() => /m above sea level/.test(document.querySelector('.st-pane')?.textContent ?? ''), { timeout: 15000 }).catch(() => { throw new Error('the Terrain item shows no heights'); });
+      return page.$eval('.st-pane', e => e.textContent.match(/([\d.]+) – [\d.]+ m above sea level/)[1]);
+    };
+    const expectLevel = async (when, want) => { const h = await heights(); if (Number(h) !== want) throw new Error(`${when}: the terrain is at ${h} m (expected ${want})`); };
+    await importHeights(101);
+    if (await page.$('[data-testid="terrain-replace"]')) throw new Error('the first terrain was asked about');
+    await expectLevel('first file', 101);
+    await importHeights(202);
+    if (!(await page.$('[data-testid="terrain-replace"]'))) await expectLevel('second file, no question asked', 101);
+    await page.click('[data-testid="terrain-keep"]'); await sleep(400);
+    await expectLevel('second file, "No"', 101);
+    await importHeights(202); await page.click('[data-testid="terrain-replace"]'); await sleep(900);
+    await page.click('[data-testid="rcmd-undo"]'); await sleep(900);
+    await expectLevel('second file, "Yes", then Undo', 101);
+    await importHeights(202); await page.click('[data-testid="terrain-replace"]');
+    await expectLevel('second file, "Yes"', 202);
+    return { ws };
+  },
+
   async 'land-add-discard'(page, base, vp) {
     if (vp === 'phone') return { skipped: 'adding land items is computer work' };
     // #866: add a Map from the Plot's Land items in Edit, then leave with "Don't save": never land on a dead link
@@ -995,8 +1037,7 @@ const FLOWS = {
     await page.click('[data-testid="cat-dlg-save"]');
     await page.waitForFunction(() => /Test tile 30×60/.test(document.querySelector('[data-testid="cat-detail-name"]')?.textContent ?? ''), { timeout: 5000 })
       .catch(() => { throw new Error('the added product is not shown in the details'); });
-    const card = await page.$('[data-testid="cat-card-product-test-tile-30-60"]');
-    if (!card) throw new Error('the added product has no card (id test-tile-30-60)');
+    const own = await page.$eval('[data-testid^="cat-card-product-test-tile-30-60"]', e => e.dataset.testid.slice('cat-card-product-'.length)).catch(() => { throw new Error('the added product has no card (id test-tile-30-60…)'); });
     // let the Finishes part use the catalog, then lay the product from its Catalog pane
     // #752: the user links the Finishes item to the Catalog here ("Use in"); nothing was linked when it was created
     if (await page.$(`[data-testid="cat-connect-${fin}"]`)) { await page.click(`[data-testid="cat-connect-${fin}"]`); await sleep(600); }
@@ -1006,20 +1047,20 @@ const FLOWS = {
     await page.waitForSelector('.cl-root', { timeout: 15000 });
     await page.waitForFunction(() => document.querySelector('[data-testid="pane-catalog"]')?.getAttribute('aria-expanded') === 'true', { timeout: 5000 })
       .catch(() => { throw new Error('the Finishes part did not open with its Catalog pane'); });
-    const prod = '[data-testid$="#test-tile-30-60"][data-testid^="cl-product-"]';
+    const prod = `[data-testid$="#${own}"][data-testid^="cl-product-"]`;
     await page.waitForSelector(prod, { timeout: 10000 }).catch(() => { throw new Error('the new product is not in the Finishes Catalog pane'); });
     await page.click(prod); await sleep(800);
     // back to the Catalog: the product is used in Finishes
     await page.click('[data-testid="rail-catalog"]');
-    await page.waitForSelector('[data-testid="cat-card-product-test-tile-30-60"]', { timeout: 10000 });
-    await page.click('[data-testid="cat-card-product-test-tile-30-60"]');
+    await page.waitForSelector(`[data-testid="cat-card-product-${own}"]`, { timeout: 10000 });
+    await page.click(`[data-testid="cat-card-product-${own}"]`);
     await page.waitForSelector(`[data-testid="cat-used-${fin}"]`, { timeout: 5000 }).catch(async () => {
       throw new Error(`the product laid in Finishes is not listed as used: ${await page.$eval('[data-testid="cat-used"]', e => e.textContent).catch(() => '?')}`);
     });
     // nothing of the user's disappears: a catalog file that uses the own product's id, loading the basic catalog over a
     // changed product, and "Clear the catalog", which asks first and says what is in use
     await page.goto(`${base}#/w/${encodeURIComponent(ws)}/c/catalog`, { waitUntil: 'domcontentloaded' });
-    await page.waitForSelector('[data-testid="lib-card-test-tile-30-60"]', { timeout: 15000 });
+    await page.waitForSelector(`[data-testid="lib-card-${own}"]`, { timeout: 15000 });
     const catalogNow = () => page.$$eval('.lib-card b', els => els.map(e => e.textContent));
     const bringFile = async (name, products) => {
       const path = `/tmp/e2e-${name}-${Date.now()}.json`;
@@ -1035,7 +1076,7 @@ const FLOWS = {
       if (!hit) throw new Error(`More tools has no "${label}"`);
       await sleep(700);
     };
-    await bringFile('clash', [{ id: 'test-tile-30-60', name: 'Mirror from a file', category: 'other' }]);
+    await bringFile('clash', [{ id: own, name: 'Mirror from a file', category: 'other' }]);
     let names = await catalogNow();
     if (!names.includes('Test tile 30×60') || !names.includes('Mirror from a file')) throw new Error(`importing a catalog file replaced the own product: ${names.join(' | ')}`);
     await page.click('[data-testid="lib-card-plytka-60x60-szara"]');
@@ -1049,6 +1090,22 @@ const FLOWS = {
     if (!/^1 of them is used in this project: Test tile 30×60\./.test(question)) throw new Error(`"Clear the catalog" does not say what is in use: ${question}`);
     await page.click('[data-testid="lib-clear-cancel"]'); await sleep(300);
     if ((await catalogNow()).length !== names.length) throw new Error('"Keep it" did not keep the catalog');
+    // a product with the name of a removed one is another product: Finishes, which used the old one, does not show it
+    const clearAll = async () => { await moreTools('Clear the catalog'); await page.click('[data-testid="lib-clear-confirm"]'); await sleep(600); };
+    const byText = (role, text) => page.evaluate((r, t) => { const b = [...document.querySelectorAll(r)].find(x => x.textContent.trim() === t); b?.click(); return !!b; }, role, text);
+    const drawShelf = async () => {   // the same drawn product, added to the empty catalog; returns its identity
+      if (!(await byText('.lib button', 'Add from a source…'))) throw new Error('the empty Catalog does not offer "Add from a source…"');
+      await page.waitForSelector('[data-testid="lib-add"]', { timeout: 10000 }); await byText('[data-testid="lib-add"] [role="tab"]', 'Draw your own');
+      await page.waitForSelector('[data-testid="lib-draw-name"]', { timeout: 5000 }); await page.type('[data-testid="lib-draw-name"]', 'Hall shelf'); await page.click('[data-testid="lib-draw-add"]'); await sleep(500);
+      await page.keyboard.press('Escape'); await sleep(400);
+      return page.$eval('.lib-card', e => e.dataset.id);
+    };
+    await clearAll(); const shelf = await drawShelf(); await clearAll(); const shelf2 = await drawShelf(); await clearAll();
+    if (shelf === shelf2) throw new Error(`a drawn product took the identity of the removed one: ${shelf2}`);
+    await page.click('[data-testid="rail-catalog"]'); await page.waitForSelector('[data-testid="cat-add"]', { timeout: 10000 }); await page.click('[data-testid="cat-add"]');
+    await page.waitForSelector('[data-testid="cat-f-name"]', { timeout: 5000 }); await page.type('[data-testid="cat-f-name"]', 'Test tile 30×60'); await page.click('[data-testid="cat-dlg-save"]');
+    await page.waitForFunction(() => /Test tile 30×60/.test(document.querySelector('[data-testid="cat-detail-name"]')?.textContent ?? ''), { timeout: 5000 });
+    if (await page.$(`[data-testid="cat-used-${fin}"]`)) throw new Error('a new product took the identity of the removed one: Finishes uses it without anyone choosing it');
     return { ws, finishes: fin, total, tiles: tiles.length, picked };
   },
 
@@ -2464,6 +2521,46 @@ FLOWS['same-name'] = async (page, base, vp) => {
   return { ws, mine: mine.length, theirs: theirs.length };
 };
 
+// "Don't save" on one item leaves what was changed in another item meanwhile (split view: the plan left, a cost estimate right)
+FLOWS['dont-save-one'] = async (page, base, vp) => {
+  if (vp === 'phone') return { skipped: 'the phone views items only (S6p): no Edit mode there' };
+  const ws = await startTemplate(page, base, 'new-house'), at = `${base}#/w/${encodeURIComponent(ws)}/c/`;
+  const plan = await page.evaluate(() => decodeURIComponent((location.hash.split('/c/')[1] ?? '').split('?')[0]));
+  await page.goto(`${base}#/create?ws=${encodeURIComponent(ws)}`, { waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('[data-testid="type-myhouse.costs"]', { timeout: 15000 });
+  await page.evaluate(() => document.querySelector('[data-testid="type-myhouse.costs"]')?.click()); await sleep(800);
+  await page.evaluate(() => { const b = [...document.querySelectorAll('[data-testid="new-create-open"]')].filter(x => !x.disabled); b.at(-1)?.click(); });
+  await page.waitForSelector('.co', { timeout: 15000 }); await sleep(800);
+  const costs = await page.evaluate(() => decodeURIComponent((location.hash.split('/c/')[1] ?? '').split('?')[0]));
+  if (!(await page.$('[data-testid="mode-save"]'))) { await page.click('[data-testid="mode-edit"]'); await sleep(500); }
+  await openPane(page, 'props');
+  const field = async label => { const id = await page.evaluate(l => [...document.querySelectorAll('label')].find(x => x.textContent === l)?.htmlFor, label); return `[id="${id}"]`; };
+  await page.type(await field('What'), 'Labour'); await page.type(await field('Unit price (net PLN)'), '100'); await page.keyboard.press('Enter'); await sleep(500);
+  await page.click('[data-testid="mode-save"]'); await sleep(1200);
+  // both side by side; the plan is the item being edited
+  await page.goto(`${at}${encodeURIComponent(plan)}?split=${encodeURIComponent(costs)}`, { waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('[data-testid="fp-count-walls"]', { timeout: 20000 }); await page.waitForSelector('.co-price', { timeout: 10000 }); await sleep(800);
+  if (!(await page.$('[data-testid="mode-save"]'))) { await page.click('[data-testid="mode-edit"]'); await sleep(500); }
+  const walls = () => countOf(page, 'fp-count-walls'), before = await walls();
+  const draw = async () => {
+    await page.focus('[data-canvas-focus]'); await page.keyboard.press('w'); await sleep(200); await page.keyboard.press('Enter'); await sleep(200);
+    await page.keyboard.type('4000'); await page.keyboard.press('Enter'); await sleep(250); await page.keyboard.press('Escape'); await sleep(900);
+  };
+  await draw();
+  const drawn = await walls();
+  if (drawn <= before) throw new Error('no wall was drawn');
+  await page.click('.co-price', { clickCount: 3 }); await page.keyboard.type('250'); await page.keyboard.press('Enter'); await sleep(700);
+  const total = () => page.$eval('.co-card strong', e => e.textContent);
+  if (await total() !== '250.00 PLN') throw new Error(`the price in the second pane was not changed: ${await total()}`);
+  await page.click('[data-testid="mode-view"]'); await page.waitForSelector('[data-testid="unsaved-discard"]', { timeout: 5000 });
+  await page.click('[data-testid="unsaved-discard"]'); await sleep(1500);
+  if ((await walls()) !== before) throw new Error(`Don't save left ${await walls()} walls on the plan (expected ${before})`);
+  if (await total() !== '250.00 PLN') throw new Error(`Don't save on the plan took back the price in the cost estimate: ${await total()}`);
+  await page.reload({ waitUntil: 'domcontentloaded' }); await page.waitForSelector('.co-price', { timeout: 20000 }); await sleep(800);
+  if (await total() !== '250.00 PLN' || (await walls()) !== before) throw new Error(`after a reload: ${await total()}, ${await walls()} walls`);
+  return { ws, plan, costs };
+};
+
 const puppeteer = await loadPuppeteer();
 const srv = await serve(dist);
 const browser = await puppeteer.launch({ executablePath: chromePath(), args: CHROME_ARGS, headless: 'new' });
@@ -2475,7 +2572,7 @@ try {
     const page = await ctx.newPage();
     await setLocale(page, LOCALE);                            // explicit UI locale (E2E_LOCALE, default 'en')
     // items open in Edit and autosave as before View / Edit modes (shell/editMode.ts); 'view-edit' runs without it
-    if (name !== 'view-edit' && name !== 'deps-current' && name !== 'use-in-new' && name !== 'land-add-discard') await page.evaluateOnNewDocument(() => { try { localStorage.setItem('myhouse.itemMode', 'edit'); } catch { /* storage blocked */ } });
+    if (name !== 'view-edit' && name !== 'deps-current' && name !== 'use-in-new' && name !== 'land-add-discard' && name !== 'dont-save-one') await page.evaluateOnNewDocument(() => { try { localStorage.setItem('myhouse.itemMode', 'edit'); } catch { /* storage blocked */ } });
     const errors = [];
     page.on('pageerror', e => errors.push(String(e.message ?? e)));
     if (process.env.E2E_DEBUG) { page.on("console", m => { if (m.type() === "error" || m.type() === "warning") console.log("console:", m.text().slice(0, 300)); }); page.on("pageerror", e => console.log("pageerror:", String(e.message ?? e).slice(0, 300))); }
