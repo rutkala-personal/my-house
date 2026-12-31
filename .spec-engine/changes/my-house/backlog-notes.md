@@ -357,3 +357,13 @@ PLAT-053 now waits for PLAT-050 and PLAT-051: its site is made of the naming scr
 Settled in the checks, because the tasks left it open: a copy that breaks off leaves no project behind; a record that belongs to no single project counts for every one; a file with the same content on both sides is not "left out"; removing the whole database in the new version never touches the present one; `navigator.locks.query()` hides the prefix, or a second tab would take over the unsaved draft of an open one.
 
 Open: a project made in the new version from the same start card has the id of the old one, so the old one cannot be brought. See #1384, to be added to the backlog before anything is published under /next/.
+
+## The wish of 31 December in the releases (31 December 2026, Claude's decision, not the owner's approval)
+
+The backlog step takes up the specification of the features taken from the four rivals. Only `releases.json` changes: no task is added, changed or dropped, because tasks are written one release at a time and release 1 is written.
+
+The 39 new requirements: the releases of section 1.8 of the specification. FL-016 stands in release 2, where its free way from a PDF comes first. SH-055 and QU-005 hold for all jobs; they stand in release 2, the first release with one of these jobs, and must be read again with each later release.
+
+Earlier than before: IR-013, IR-015, IR-025, FL-010 and BL-087 (6 to 2); IR-047, IR-050, IR-051, IR-056, IR-058, IR-059 and LD-069 (6 to 5). PR-019, BL-121 and PR-003 had no release and no task; they stand in 2, 5 and 6.
+
+When the tasks of release 2 are written, its requirements are read from the specification again, and the trials named for a release in the design come before its tasks.
