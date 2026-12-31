@@ -1,12 +1,24 @@
 # The owner's words compared with the specification
 
-Read by: https://claude.ai/code/session_01RVYcUvWLBGLEXAyAdPmNQ2
+Read by: https://claude.ai/code/session_01RVYcUwKBk3MN9UhF87MHhP
 
-First read on 31 December 2026 against 01_SRS.md at eebffbe, and points O-1 to O-16 read again the same day at b8241c8, with every other point whose requirements had changed. The reader wrote no part of the specification and changed nothing in it.
+**Third reading, 31 December 2026, against 01_SRS.md at a7a4bb8, by the session named above.** It covers the owner's wish of 10:23 UTC that day (O-89 to O-91), the older points whose requirements changed with it (O-28, O-31, O-34, O-79, O-81, O-84), and whether the 38 new requirements go against an earlier answer. This reader wrote no part of the specification and changed only this file. Result: three points were not met (O-23, O-89, O-90), each by something missing or too narrow in the text; O-91 and the six older points were met. The author corrected the three, and they were read again the same day at d56642a, with every other line that commit changed: all are met or left out with a reason that holds.
+
+**The two readings before it** were made by https://claude.ai/code/session_01RVYcUvWLBGLEXAyAdPmNQ2. First read on 31 December 2026 against 01_SRS.md at eebffbe, and points O-1 to O-16 read again the same day at b8241c8, with every other point whose requirements had changed. The reader wrote no part of the specification and changed nothing in it.
 
 Quoted are the owner's own messages, typing included, and for an answered card the words of the option the owner tapped. Each tap is recorded in the project under the owner's own account, so owner-sources.md is wrong where it says that taps cannot be seen. Posts marked [Muse] stand under the same account and were not counted as the owner's words.
 
-Result: at the first reading 16 of the 88 points were not met. The author corrected all 16, and at the second reading every point is met or left out with a reason that holds. All words and cards that 01_SRS.md names as the owner's say what they are named for, and nothing credited to the owner there was found to be invented.
+Result of those two: at the first reading 16 of the 88 points were not met. The author corrected all 16, and at the second reading every point is met or left out with a reason that holds. All words and cards that 01_SRS.md names as the owner's say what they are named for, and nothing credited to the owner there was found to be invented.
+
+## Not met at the third reading, met now
+
+- O-23 | "Everything on all three" | https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV#cmsg_01S86adQzN7gmme4HyAwyGTaJnuBPRw3kDCm8ptZFQB8xP | SH-032, SH-033, QU-005
+- O-89 | "I want my-home be better that Moestyler, Planner 5d, Sketchup and CAD Decor" | https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaKrruN45WphuUZ7sbqLf1FD#cmsg_01S86adQzN7gmme4HyAwyGTaKrruN45WphuUZ7sbqLf1FD | left out: whether it is better than the four is not tested, and section 5 says so in plain words. The owner judges it on the live product; trying the rivals needs accounts and partly money that only the owner can allow. That each job really works here is tested (QU-005)
+- O-90 | "I want my tool to contain as much best features from all tools as possible" | https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaKrruN45WphuUZ7sbqLf1FD#cmsg_01S86adQzN7gmme4HyAwyGTaKrruN45WphuUZ7sbqLf1FD | PR-008, PR-014, PR-015, PR-016, PR-017, PR-021, PR-022, IR-024, IR-080, IR-073, IR-071, DC-045, FL-016, QU-005
+
+## The wish of 31 December, met
+
+- O-91 | "integrating them in the current my-house core system" | https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaKrruN45WphuUZ7sbqLf1FD#cmsg_01S86adQzN7gmme4HyAwyGTaKrruN45WphuUZ7sbqLf1FD | SH-055, IR-071, IR-073, BL-121, BL-158, FL-016, ID-020, DC-050
 
 ## Not met at the first reading, met now
 
@@ -38,7 +50,6 @@ Result: at the first reading 16 of the 88 points were not met. The author correc
 
 - O-21 | "Couples first, depth behind" | https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV#cmsg_01S86adQzN7gmme4HyAwyGTaMy8nRsqor1vH7sd17yWv43 | SH-030, SH-031, SH-011
 - O-22 | "Full permit-design level" | https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV#cmsg_01S86adQzN7gmme4HyAwyGTaQaG6BHVXiBPGc3FLUPV3XJ | DC-033, DC-034, DC-035, DC-036, DC-037, DC-041
-- O-23 | "Everything on all three" | https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV#cmsg_01S86adQzN7gmme4HyAwyGTaJnuBPRw3kDCm8ptZFQB8xP | SH-032, SH-033
 - O-24 | "Live, at the same time" | https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV#cmsg_01S86adQzN7gmme4HyAwyGTa5ABaYQUu6w1xWdbKz78n2Z | WS-047, WS-048, WS-041, WS-051, SH-015, PF-002, PF-022
 - O-25 | "Assistant and images" | https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV#cmsg_01S86adQzN7gmme4HyAwyGTaPN1c7757Rn9KC6NubbxkBd | PF-027, PF-028, PF-029, DC-025
 - O-26 | "Houses and flats" | https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV#cmsg_01S86adQzN7gmme4HyAwyGTaN9YzucMjC7wG1CFUQvi5Rw | BL-148, BL-149, BL-150
@@ -126,7 +137,25 @@ Result: at the first reading 16 of the 88 points were not met. The author correc
 - O-87 | "draw by hand with tablets and penz byt also some predefined shapes, images etc" | https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTa79vMhQYX6zrs9oikDY3LQw#cmsg_01S86adQzN7gmme4HyAwyGTa79vMhQYX6zrs9oikDY3LQw | ID-001, ID-002, ID-003, ID-005, ID-006
 - O-88 | "other items with similar logic" | https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaXmgLdGR6PSBfcsiqYT2rKy#cmsg_01S86adQzN7gmme4HyAwyGTaXmgLdGR6PSBfcsiqYT2rKy | DC-038, FL-015, AN-030
 
-## Judged with care
+## Judged with care, third reading
+
+**The ready library (O-90).** Three minutes before the wish the owner was told where CAD Decor is strong, and the first thing named was its Polish tile catalogues (Tubądzin, Opoczno, Paradyż, Cerrad). The maker's own table lists them, and Homestyler says of its library "over 1 million 3D furniture models, lighting fixtures, decor items and textures" (https://www.homestyler.com/modelLibrary, read 31 December). my-house has generic shapes, open libraries, product links, uploads and feeds (PR-008, PR-014 to PR-017, PR-021, PR-022). input.md gives a reason for tiles that holds: the makers have to agree, and nobody is contacted without the owner. The specification does not repeat it, and for furniture there is none. At d56642a section 1.8 names it, says what is taken and what is not, and calls the smaller choice a real disadvantage. The reasons hold, with one word of care: that a catalogue may not be copied as a whole rests on the database act, and whether a given catalogue is protected a court decides (limit of R-334). Whether makers are asked, or money is set aside, stays with the owner. The accessories are now IR-080.
+
+**Better than the four (O-89).** That the pages make no claim is right, because no rival was tried by hand. It did not answer the owner's first sentence. Section 5 now says plainly that "better" is not tested and is judged by the owner on the live product. A trial that costs money or needs a new account is the owner's to allow.
+
+**The 3D model from a photo (V24).** Left out, and the reason holds: weak results, no true size, and a model file or an own shape does the job. The price alone would not be a reason, since a paid extra costs the owner nothing (PF-025) and V23 is taken on those terms.
+
+**The list of Q-71.** Left out with a reason that holds: these serve joiners, offices and makers of pictures, and couples come first (O-21). Free modelling is what SketchUp is known for, so this is the largest of them. BL-158 keeps the part a couple needs. The owner was told on 31 December at 10:31 UTC that it would be left out and has not answered; that is not an approval.
+
+**Twelve jobs in the last release.** Met. The owner asked for the features and not for a date, and the owner's own order puts the rest last. The rule above the table did not match it at a7a4bb8. At d56642a it does, with its exceptions named, and the free reading of a PDF (FL-016) moved to release 2.
+
+**Own shapes in release 2.** BL-158 counts "like others (AN-044)", but AN-044 comes in release 5. At d56642a the shape shows its own volume and faces until then, and the estimate names it as not counted.
+
+**Realistic pictures on all three devices.** DC-045 lets a weak device refuse. Met for now, because a kept picture shows everywhere and the trial decides. If phones as a rule turn out too weak, it goes against O-23 and has to be named as an exception.
+
+**Other earlier answers.** Nothing new was found to go against couples first (SH-055), no own AI keys and paid AI (PF-025, PF-066, FL-017, ID-019), the limit of 5 dollars (PF-030), one fact in one place (IN-021, IR-076, PR-032) or the view-only link (WS-015). Release 2, before sharing, now also holds furniture in 3D; section 1.8 says so and calls it Claude's decision.
+
+## Judged with care, first two readings
 
 **One item for the outside (O-1).** Met. LD-001 is one item with one card. The drawback named on the card, that a boundary fix would have to be made in every variant, is avoided because the given facts are stored once.
 
@@ -144,4 +173,4 @@ Result: at the first reading 16 of the 88 points were not met. The author correc
 
 ## Not checked
 
-The chat of the project from before 8 December 2026, a few short December threads about repairs and tests, and the chat after 17:11 UTC on 30 December. Whether requirements marked "built" really work was not tried.
+The chat of the project from before 8 December 2026, a few short December threads about repairs and tests, and whether the owner wrote inside the threads about repairs, review and earlier steps after 17:11 UTC on 30 December. For the third reading the whole project chat from then to 11:36 UTC on 31 December was read, with five threads: the comparison with the rivals, the decisions on it, its specification, and the plan and the first run of the building. Besides the wish, the owner's words there are about how the work is done, a restart, money and a permission, and not about the product. No rival was tried by hand in this reading either. Whether requirements marked "built" really work was not tried.
