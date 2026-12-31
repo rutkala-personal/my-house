@@ -45,6 +45,20 @@ describe('commands', () => {
     expect(opts(c).active).toBe('A');
     expect(() => run(c, 'cladding.option.delete', { id: 'A' })).toThrow();
   });
+  it('another skirting product keeps the height and profile the floor has; the first one gets 60 mm (I7)', () => {
+    let c = freeWallCase(cladding).component;
+    c = run(c, 'cladding.addFreeSurface', { name: 'Floor', kind: 'floor', width_mm: 3000, height_mm: 2700 });
+    const surface = 'free:F2', skirting = () => opts(c).options[0].finishes.find(f => f.surface === surface)!.skirting;
+    c = run(c, 'cladding.setSkirting', { surface, product: 'skirting-white' });
+    expect(skirting()).toEqual({ product: 'skirting-white', height_mm: 60 });
+    c = run(c, 'cladding.setTrims', { surface, skirtingHeight_mm: 80, skirtingProfile: 'ogee' });
+    c = run(c, 'cladding.setSkirting', { surface, product: 'skirting-oak' });
+    expect(skirting()).toEqual({ product: 'skirting-oak', height_mm: 80, profile: 'ogee' });
+    c = run(c, 'cladding.assignProduct', { surface, product: 'skirting-black', productKind: 'skirting' });
+    expect(skirting()).toEqual({ product: 'skirting-black', height_mm: 80, profile: 'ogee' });
+    c = run(c, 'cladding.setSkirting', { surface, product: 'skirting-black', height_mm: 100 });
+    expect(skirting()).toEqual({ product: 'skirting-black', height_mm: 100, profile: 'ogee' });
+  });
   it('start point is stored in surface coordinates (0.1 mm)', () => {
     let c = freeWallCase(cladding).component;
     c = run(c, 'cladding.setOrigin', { surface: 'free:F1', band: 'B1', origin: [123.456, 7.04] });
