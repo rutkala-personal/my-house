@@ -74,7 +74,8 @@
       "inputs": {
         "action": "build"
       }
-    }
+    },
+    "minutes": 15
   },
   "undoTried": {
     "on": "2026-12-31",
