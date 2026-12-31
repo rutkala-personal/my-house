@@ -9,7 +9,7 @@ import { frameOf, hostExtras, inputPayloads, readPart, useEditorChrome } from '.
 import { Button, Checkbox, Dialog, ListRows, SearchBox, Select, StateView } from '../../../sdk/ui/kit';
 import { CATEGORIES, LIBRARY, LibraryPart, latestPrice, slug, type Collection, type Product } from '../model';
 import { pricePerM2 } from '../labels';
-import { filterProducts, usedIn, type ProductFilter } from '../usage';
+import { filterProducts, usedElsewhere, usedIn, type ProductFilter } from '../usage';
 import { clearFacts, importMessage, planImport, planMissing, type Incoming } from '../incoming';
 import { starterLibrary } from '../starter';
 import { AssembliesSection } from '../assemblies-editor';
@@ -49,6 +49,7 @@ export default function LibraryEditor(props: EditorProps) {
   const selId = selection.map(u => u.split('#').pop()!).find(id => lib.products.some(p => p.id === id));
   const current = lib.products.find(p => p.id === selId);
   const uses = useMemo(() => usedIn(project, libId, lib), [project, libId, lib]);
+  const usersOf = (id: string) => usedElsewhere(project, libId, lib, id);
   const shown = filterProducts(lib.products, filter, uses, p => latestPrice(p)?.amount)
     .filter(p => !price || (price === 'with') === p.prices.length > 0);
   const priceFiles = inputPayloads<{ files: { blob: string; name: string }[] }>(props.inputs, 'pricelists').flatMap(x => x.files ?? []);
@@ -173,8 +174,8 @@ export default function LibraryEditor(props: EditorProps) {
 
   if (section !== 'products') return <div className="lib lib--section" data-canvas-focus tabIndex={-1} aria-label={SECTION_LABEL[section]}>{fileBox}{addDialog}{clearDialog}
     {section === 'assemblies'
-      ? <AssembliesSection lib={lib} ro={ro} apply={applyCmds} selected={asm ?? lib.assemblies[0]?.id} onSelect={setAsm} />
-      : <Section section={section} lib={lib} run={run} ro={ro} />}
+      ? <AssembliesSection lib={lib} ro={ro} apply={applyCmds} selected={asm ?? lib.assemblies[0]?.id} onSelect={setAsm} usersOf={usersOf} />
+      : <Section section={section} lib={lib} run={run} ro={ro} usersOf={usersOf} />}
   </div>;
 
   return <div className="lib">{fileBox}{addDialog}{clearDialog}

@@ -5,16 +5,24 @@
 import { useEffect, useState } from 'react';
 import { COMMON_MATERIALS, LAYER_FN, assemblyCalc, autoName, materialOf, type LayerFn } from './assemblies';
 import { slug, uniqueId, type Assembly, type LibraryPart, type Material } from './model';
+import { InUse } from './editor/sections';
 
 type Cmd = { type: string; payload: unknown };
 const fmt = (v: number, d = 3) => v.toLocaleString('en-GB', { maximumFractionDigits: d });
 
-export function AssembliesSection({ lib, ro, apply, selected, onSelect }: { lib: LibraryPart; ro: boolean; apply(label: string, cmds: Cmd[]): void; selected?: string; onSelect?(id: string | undefined): void }) {
+export function AssembliesSection({ lib, ro, apply, selected, onSelect, usersOf }: { usersOf(id: string): string[]; lib: LibraryPart; ro: boolean; apply(label: string, cmds: Cmd[]): void; selected?: string; onSelect?(id: string | undefined): void }) {
   const [own, setOwn] = useState<string | undefined>(lib.assemblies[0]?.id);
   const sel = onSelect ? selected : own;
   const setSel = (id: string | undefined) => (onSelect ? onSelect(id) : setOwn(id));
   const cur = lib.assemblies.find(a => a.id === sel) ?? lib.assemblies[0];
   const ids = lib.assemblies.map(a => a.id);
+  const [kept, setKept] = useState<{ id: string; by: string[] }>();
+  const remove = (a: Assembly) => {
+    const by = usersOf(a.id);   // a type that walls use stays: without it their build-up would change
+    setKept(by.length ? { id: a.id, by } : undefined);
+    if (by.length) return;
+    apply(`Remove “${a.name}”`, [{ type: 'library.removeAssembly', payload: { id: a.id } }]); setSel(undefined);
+  };
   const save = (a: Assembly, extra: Cmd[] = [], label?: string) => apply(label ?? `Wall or slab type “${a.name}”`, [...extra, { type: 'library.putAssembly', payload: a }]);
   const create = (kind: 'wall' | 'slab') => {
     const layers: Assembly['layers'] = kind === 'wall'
@@ -36,6 +44,7 @@ export function AssembliesSection({ lib, ro, apply, selected, onSelect }: { lib:
   return <>
     <h2>{'Wall and slab types'}</h2>
     <p className="meta">{'Layer build-ups of walls and slabs. A floor plan that uses this catalog offers these wall types.'}</p>
+    {cur && kept?.id === cur.id && <InUse name={cur.name} by={kept.by} />}
     <div className="lib-asm">
       <ul className="lib-asm-list" aria-label={'Wall and slab types'}>
         {lib.assemblies.map(a => { const c = assemblyCalc(a, lib.materials); return <li key={a.id}>
@@ -49,7 +58,7 @@ export function AssembliesSection({ lib, ro, apply, selected, onSelect }: { lib:
         <button className="lib-btn" onClick={() => create('slab')}>{'+ Slab type'}</button>
         <button className="lib-btn" disabled={!cur} onClick={duplicate}>{'Duplicate'}</button>
       </div>}
-      {cur && <AssemblyForm key={cur.id} a={cur} lib={lib} ro={ro} onSave={save} onRemove={() => { apply(`Remove “${cur.name}”`, [{ type: 'library.removeAssembly', payload: { id: cur.id } }]); setSel(undefined); }} />}
+      {cur && <AssemblyForm key={cur.id} a={cur} lib={lib} ro={ro} onSave={save} onRemove={() => remove(cur)} />}
     </div>
   </>;
 }

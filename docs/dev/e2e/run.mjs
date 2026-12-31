@@ -36,6 +36,8 @@
 //                  basic catalog" and "Clear the catalog" leave the own products there.
 //   price-typed    "1,200" typed as a price (Catalog page, Catalog item, cost estimate) is never stored as 1.20: the field asks
 //                  what was meant; "1,200.00", "1,20" and "1200,5" are stored as meant.
+//   type-in-use    a wall type a floor plan uses, and a material a wall type uses, cannot be removed from the Catalog: a
+//                  message says where they are used; unused ones go.
 //   shell-nav      ux-v2 S1b: Home → Projects (rail) → project → part via the rail → switch part via the breadcrumb →
 //                  Ctrl K "floor plan" → Enter; never more than one transient message on screen.
 //   sheet-export   (ux-v2 S4c) a plan + a section → New part "Sheets for print" → the drawings are ready to place
@@ -1167,6 +1169,52 @@ const FLOWS = {
     }
     if (await page.$('.co-ask')) throw new Error('the question stays after a clear price');
     return { ws };
+  },
+
+  async 'type-in-use'(page, base, vp) {
+    if (vp === 'phone') return { skipped: 'the Catalog and drawing are computer work' };
+    const ws = await startTemplate(page, base, 'blank-plot', undefined, { stay: true }), at = `${base}#/w/${encodeURIComponent(ws)}/c/`;
+    await page.click('[data-testid="rail-catalog"]');
+    await page.waitForSelector('[data-testid="cat-start-basic"]', { timeout: 15000 }); await page.click('[data-testid="cat-start-basic"]');
+    await page.waitForSelector('[data-testid^="cat-card-"]', { timeout: 15000 });
+    // a floor plan that takes its wall types from the Catalog, with one wall of the type "sciana-24"
+    await page.goto(`${base}#/create?ws=${encodeURIComponent(ws)}`, { waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('[data-testid="type-myhouse.floorplan"]', { timeout: 15000 });
+    await page.evaluate(() => document.querySelector('[data-testid="type-myhouse.floorplan"]')?.click()); await sleep(800);
+    await pickInputsAndCreate(page);
+    await page.waitForSelector('[data-testid="fp-count-walls"]', { timeout: 20000 }); await sleep(800);
+    const plan = await page.evaluate(() => decodeURIComponent((location.hash.split('/c/')[1] ?? '').split('?')[0]));
+    await openPane(page, 'props');
+    await page.focus('[data-canvas-focus]'); await page.keyboard.press('w'); await sleep(400);
+    const typeSelect = await page.evaluate(() => [...document.querySelectorAll('select')].find(x => [...x.options].some(o => o.value === 'sciana-24'))?.id);
+    if (!typeSelect) throw new Error('the wall tool does not offer the wall type of the Catalog');
+    await page.select(`[id="${typeSelect}"]`, 'sciana-24'); await sleep(200);
+    await page.focus('[data-canvas-focus]'); await page.keyboard.press('Enter'); await sleep(200); await page.keyboard.type('4000'); await page.keyboard.press('Enter'); await sleep(250); await page.keyboard.press('Escape'); await sleep(900);
+    if (await countOf(page, 'fp-count-walls') !== 1) throw new Error('no wall was drawn');
+    // in the Catalog: what is used stays and says where; what is not used goes
+    await page.goto(`${at}catalog`, { waitUntil: 'domcontentloaded' }); await page.waitForSelector('.lib-card', { timeout: 15000 });
+    const show = async section => {   // the view bar's section menu: "Products (13)" → "Materials (3)"
+      const click = (sel, re) => page.evaluate((q, r) => { const b = [...document.querySelectorAll(q)].find(x => new RegExp(r).test(x.textContent.trim())); b?.click(); return !!b; }, sel, re);
+      if (!(await click('button[aria-haspopup]', '^[A-Z][a-z ]+ \\(\\d+\\)$'))) throw new Error('the Catalog has no section menu');
+      await sleep(300); if (!(await click('[role^="menuitem"], [role="option"]', `^${section} \\(`))) throw new Error(`the section menu has no "${section}"`);
+      await sleep(400);
+    };
+    const press = async text => { const hit = await page.evaluate(t => { const b = [...document.querySelectorAll('.lib button')].find(x => x.textContent.trim() === t || x.getAttribute('aria-label') === t); b?.click(); return !!b; }, text); if (!hit) throw new Error(`no button "${text}"`); await sleep(500); };
+    const said = () => page.$$eval('[data-testid="lib-in-use"]', els => els.map(e => e.textContent).join(' '));
+    const types = () => page.$$eval('[data-testid^="lib-asm-"]', els => els.map(e => e.dataset.testid.slice(8)));
+    await show('Materials');
+    const materials = () => page.$$eval('.lib table tbody tr', els => els.length), all = await materials();
+    const used = await page.$$eval('.lib table tbody button', els => els.map(e => e.getAttribute('aria-label')));
+    let words = ''; for (const label of used) { await press(label); words += await said(); if (await materials() !== all) throw new Error(`a material that a wall type uses was removed: ${label}`); }
+    if (!/24/.test(words)) throw new Error(`the message does not name the wall type: "${words}"`);
+    await page.type('.lib form input', 'Cork'); await page.keyboard.press('Enter'); await sleep(400); await press('Remove cork');
+    if (await materials() !== all) throw new Error('an unused material was not removed');
+    await show('Wall and slab types'); await page.click('[data-testid="lib-asm-sciana-24"]'); await sleep(300); await press('Delete type');
+    if (!(await types()).includes('sciana-24')) throw new Error('a wall type that a floor plan uses was removed without a word');
+    if (!/Floor plan/i.test(await said())) throw new Error(`the message does not name the plan: "${await said()}"`);
+    await page.click('[data-testid="lib-asm-scianka-gk-10"]'); await sleep(300); await press('Delete type');
+    if ((await types()).includes('scianka-gk-10')) throw new Error('an unused wall type was not removed');
+    return { ws, plan };
   },
 
   async 'shell-nav'(page, base, vp) {
