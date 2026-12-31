@@ -2,6 +2,8 @@
 What a person does in the program, as short words for the check of two versions beside each other (PLAT-053, PLAT-054)
 and for the workflow stored-projects.yml. `base` is the address of one version and ends with "/". The projects are
 invented. Nothing is put into the storage by hand: every entry comes from the program itself. Computer screen, 1440 x 900.
+Use one page in each profile: a page behind another one stands still, and a word that waits in it never ends
+(or call page.bringToFront() before).
 */
 import { dump } from './browser.mjs';
 
@@ -29,7 +31,11 @@ export async function save(page) {
 export async function makeProject(page, base, w, l, { save: toSave = true } = {}) {
   await page.goto('about:blank');
   await page.goto(`${base}#/home`);
-  await (await page.waitForSelector('.sh-startcard[data-template="one-room"]', { visible: true, timeout: 30000 })).click();
+  // Home moves the card down while it opens the last project: a press before that misses the card, or the last project
+  // opens over the new one. So the card must have stood still for half a second.
+  const card = await page.waitForSelector('.sh-startcard[data-template="one-room"]', { visible: true, timeout: 30000 });
+  await page.waitForFunction((e) => { const y = e.getBoundingClientRect().y, now = performance.now(); if (e.lastY !== y) { e.lastY = y; e.since = now; } return now - e.since > 500; }, { timeout: 30000 }, card);
+  await card.click();
   await page.waitForFunction(() => /^#\/w\/[^/?]+/.test(location.hash), { timeout: 30000 });
   const ws = await page.evaluate(() => decodeURIComponent(location.hash.split('/')[2].split('?')[0]));
   await page.goto(`${base}#/w/${encodeURIComponent(ws)}/c/room-plan`);
