@@ -208,7 +208,7 @@ Pictures are mock-ups with invented data; limits and prices in them are examples
 | Editor with others present ([picture](screens/live.png)) | Colours of people at the top | Only you | "Joining" | See the next three |
 | Question at a clash ([picture](screens/live.png)) | Sheet from below; drawing goes on | - | "Sending your choice" | Choice waits in the outbox |
 | "No longer fits" ([picture](screens/offline.png)) | List of cards, grouped | Not shown | - | A change that fits nowhere can be saved as text |
-| "Not yet sent" ([picture](screens/offline.png)) | One line below the title | "All sent" | "Sending 12 changes" | No connection, or the daily limit: keep drawing |
+| "Not yet sent" ([picture](screens/not-sent.png)) | One line below the title | "All sent" | "Sending 12 changes" | No connection, or the daily limit: keep drawing |
 | Undo refused | Message with "Show" | - | - | Who changed it since, or what stands on it |
 | Access removed | Full screen | - | - | Who to ask; that the copy here was deleted; back to own projects |
 | Old tab | Full screen | - | - | "Load the new version"; unsent changes are safe |
