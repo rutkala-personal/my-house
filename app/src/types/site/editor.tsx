@@ -12,7 +12,7 @@ import type { EditorProps, Json } from '../../sdk';
 import { frameOf, hostExtras, inputPayloads, parseUrn } from '../../sdk';
 import './commands.impl';   // installs the Land command bodies (lazy chunk) – an open editor always has them
 import { useEditorChrome } from '../../sdk/frame';
-import { Banner, Button } from '../../sdk/ui/kit';
+import { Banner, Button, Dialog } from '../../sdk/ui/kit';
 import type { Urn } from '../../core/model';
 import { externalSources, type FeatureInfo, type ImportedFile, type ParcelRecord, type SourceInfo } from '../../contracts/external';
 import {
@@ -28,7 +28,8 @@ import { LAND_NAME, landSiblings, mergedLand, ownerOf, routeToItem } from './lan
 import { GARDEN, freeId, gardenKindOf, MAX_PADS, newParcelId, plotLabel, type GardenKind } from './model';
 import { MapView, type LayerIssue, type MapData, type View } from './MapView';
 import { View3D } from './View3D';
-import { areaOfInterest, boxOf, contours, fetchedFeatures, foundParcels, importedToPayloads, kmlDocument, planGrid, stampFor, terrainFromHeights } from './plan';
+import { areaOfInterest, boxOf, contours, fetchedFeatures, foundParcels, importedToPayloads, kmlDocument, stampFor } from './plan';
+import { useTerrainImport } from './terrainImport';
 import { findPlot } from './search';
 import { angleDiff, footprintCentre, placeCentred, planNorthOf, rotateKeepingCentre, rotationForNorth, withRotation } from './placement';
 import type { GeoPart } from './model';
@@ -506,14 +507,9 @@ export default function SiteEditor(props: EditorProps) {
   const onAttribution = useStableFn((a: string[]) => setAttr(a));
   const onPointer = useStableFn((p: XY | null) => setCursor(p));
 
-  const fetchTerrain = (margin: number) => guard('Fetching terrain heights…', async () => {
-    const s = firstReady('elevation');
-    if (!svc || !s) throw new Error('No terrain height source is set up – add one in Settings › Data sources.');
-    const aoi = areaOfInterest(part, crs, building?.outline ?? [], margin) ?? [view.cx - 50, view.cy - 50, view.cx + 50, view.cy + 50];
-    const g = planGrid(aoi, 1681, 1);
-    const r = await svc.elevation(s.id, { crs, points: g.nodes });
-    run('site.setTerrain', { terrain: terrainFromHeights(crs, g, r.heights, stampFor(s, nowIso(), 'import', `grid ${g.cols}×${g.rows}, step ${g.step} m`)) }, `Terrain from ${s.name}`);
-    report(`Terrain: ${g.cols} × ${g.rows} points every ${g.step} m.`, true);
+  const { fetchTerrain, importTerrain, mayReplace, asking, answer } = useTerrainImport({
+    hasTerrain: () => !!partRef.current.terrain, source: () => firstReady('elevation'), svc, crs, run, report, guard, now: nowIso,
+    area: margin => areaOfInterest(part, crs, building?.outline ?? [], margin) ?? [view.cx - 50, view.cy - 50, view.cx + 50, view.cy + 50],
   });
   const fetchFeatures = (sourceId: string, margin: number) => guard('Fetching the surroundings…', async () => {
     const s = sources.find(x => x.id === sourceId);
@@ -543,11 +539,12 @@ export default function SiteEditor(props: EditorProps) {
     const file: ImportedFile = { ...preview.file, crs: fileCrs as ImportedFile['crs'], ...(preview.file.dem ? { dem: { ...preview.file.dem, crs: preview.file.dem.crs === 'unknown' ? fileCrs as ImportedFile['crs'] : preview.file.dem.crs } } : {}) };
     const stamp = { connector: 'file.geo', source: preview.file.name, at: nowIso(), policy: 'file' as const };
     const r = importedToPayloads(file, crs, stamp, { box: areaOfInterest(part, crs, building?.outline ?? [], 60), parcelsAsOwn: !partRef.current.parcels.some(x => x.role === 'own'), into: partRef.current });
+    if (what.terrain && r.terrain && !(await mayReplace())) return;   // nothing of the file is taken; its preview stays open
     const plots = what.parcels ? r.parcels.slice(0, 50) : [], objects = what.features ? r.features.slice(0, 3000) : [];
     let image = 0, kept = (what.parcels ? r.kept.parcels : 0) + (what.features ? r.kept.features : 0);
     if (plots.length) run('site.importParcels', { parcels: plots, source: stamp }, `Plots from ${file.name}`);
     if (objects.length) run('site.importFeatures', { features: objects, source: stamp }, `Objects from ${file.name}`);
-    if (what.terrain && r.terrain) run('site.setTerrain', { terrain: r.terrain }, `Terrain from ${file.name}`);
+    if (what.terrain && r.terrain) importTerrain(r.terrain, file.name);
     if (what.image && file.image?.corners && host.stageFile) {
       const im = file.image;
       let blob: Blob;
@@ -935,6 +932,12 @@ export default function SiteEditor(props: EditorProps) {
         </div>)}
       <input ref={fileRef} type="file" hidden aria-hidden="true" tabIndex={-1} accept=".kml,.kmz,.geojson,.json,.tif,.tiff,.asc,.xyz,.txt,.dxf,.gml,.xml,.shp,.zip"
         onChange={async e => { const f = e.target.files?.[0]; if (f) openFile(f.name, new Uint8Array(await f.arrayBuffer())); e.target.value = ''; }} />
+      <Dialog open={asking} onClose={() => answer(false)} title="Replace the terrain?" footer={<>
+        <Button variant="primary" onClick={() => answer(true)} data-testid="terrain-replace">Yes, replace it</Button>
+        <Button variant="ghost" onClick={() => answer(false)} data-testid="terrain-keep">No, keep mine</Button>
+      </>}>
+        <p>The plot already has a terrain{part.terrain?.source ? ` (${part.terrain.source.source}, ${part.terrain.source.at.slice(0, 10)})` : ''}. The new one takes its place. Undo brings it back.</p>
+      </Dialog>
       <div className="ds-sr" data-st-facts="">Nearest boundary: <span data-testid="st-nearest">{near ? fmtDist(near.distance_mm) : '-'}</span> m; rotation <span data-testid="st-rotation-value">{part.geo ? n2(part.geo.rotationDeg) : '-'}</span>.</div>
     </div>
   );
