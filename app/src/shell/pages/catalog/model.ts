@@ -3,6 +3,7 @@
 // `products` – and TypeLibrary 1.1: wall, slab and opening types), filters them, and works out where an entry is used
 // (parts downstream of the catalog whose content mentions its id) and which parts can use the catalog.
 import type { ProjectState } from '../../../sdk';
+import { freshId } from '../../../sdk/ids';
 
 /** Where an entry comes from (library Product.source; E35 External sources will add 'external' providers). */
 export interface SourceInfo { kind: 'local' | 'library' | 'external'; provider?: string; ref?: string; url?: string; fetchedAt?: string }
@@ -177,13 +178,17 @@ export function consumersOf(state: ProjectState, lib: string, accepts: (typeId: 
   return out.sort((a, b) => Number(b.connected) - Number(a.connected) || a.name.localeCompare(b.name));
 }
 
-/** A product id from a name (deterministic, diacritics folded) that is not taken yet. */
+/** An id from a name (deterministic, diacritics folded) that is not taken yet. */
 export function newId(name: string, taken: Iterable<string>): string {
   const base = name.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ł/g, 'l').replace(/Ł/g, 'L').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '').toLowerCase().slice(0, 48) || 'product';
   const used = new Set(taken);
   if (!used.has(base)) return base;
   for (let i = 2; ; i++) if (!used.has(`${base}-${i}`)) return `${base}-${i}`;
 }
+
+/** The id of a new product: with a random ending, so that it is never the id of a removed product that items still
+ *  point at. */
+export const newProductId = (name: string, taken: Iterable<string>): string => freshId(newId(name, []), taken);
 
 /** The commands that add a catalog part as ONE changeset: the part (it starts with the basic catalog) and, for
  *  "Start empty", its clearing – one Undo returns to a project without a catalog. */

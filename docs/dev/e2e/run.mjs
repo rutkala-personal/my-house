@@ -993,8 +993,7 @@ const FLOWS = {
     await page.click('[data-testid="cat-dlg-save"]');
     await page.waitForFunction(() => /Test tile 30×60/.test(document.querySelector('[data-testid="cat-detail-name"]')?.textContent ?? ''), { timeout: 5000 })
       .catch(() => { throw new Error('the added product is not shown in the details'); });
-    const card = await page.$('[data-testid="cat-card-product-test-tile-30-60"]');
-    if (!card) throw new Error('the added product has no card (id test-tile-30-60)');
+    const own = await page.$eval('[data-testid^="cat-card-product-test-tile-30-60"]', e => e.dataset.testid.slice('cat-card-product-'.length)).catch(() => { throw new Error('the added product has no card (id test-tile-30-60…)'); });
     // let the Finishes part use the catalog, then lay the product from its Catalog pane
     // #752: the user links the Finishes item to the Catalog here ("Use in"); nothing was linked when it was created
     if (await page.$(`[data-testid="cat-connect-${fin}"]`)) { await page.click(`[data-testid="cat-connect-${fin}"]`); await sleep(600); }
@@ -1004,20 +1003,20 @@ const FLOWS = {
     await page.waitForSelector('.cl-root', { timeout: 15000 });
     await page.waitForFunction(() => document.querySelector('[data-testid="pane-catalog"]')?.getAttribute('aria-expanded') === 'true', { timeout: 5000 })
       .catch(() => { throw new Error('the Finishes part did not open with its Catalog pane'); });
-    const prod = '[data-testid$="#test-tile-30-60"][data-testid^="cl-product-"]';
+    const prod = `[data-testid$="#${own}"][data-testid^="cl-product-"]`;
     await page.waitForSelector(prod, { timeout: 10000 }).catch(() => { throw new Error('the new product is not in the Finishes Catalog pane'); });
     await page.click(prod); await sleep(800);
     // back to the Catalog: the product is used in Finishes
     await page.click('[data-testid="rail-catalog"]');
-    await page.waitForSelector('[data-testid="cat-card-product-test-tile-30-60"]', { timeout: 10000 });
-    await page.click('[data-testid="cat-card-product-test-tile-30-60"]');
+    await page.waitForSelector(`[data-testid="cat-card-product-${own}"]`, { timeout: 10000 });
+    await page.click(`[data-testid="cat-card-product-${own}"]`);
     await page.waitForSelector(`[data-testid="cat-used-${fin}"]`, { timeout: 5000 }).catch(async () => {
       throw new Error(`the product laid in Finishes is not listed as used: ${await page.$eval('[data-testid="cat-used"]', e => e.textContent).catch(() => '?')}`);
     });
     // nothing of the user's disappears: a catalog file that uses the own product's id, loading the basic catalog over a
     // changed product, and "Clear the catalog", which asks first and says what is in use
     await page.goto(`${base}#/w/${encodeURIComponent(ws)}/c/catalog`, { waitUntil: 'domcontentloaded' });
-    await page.waitForSelector('[data-testid="lib-card-test-tile-30-60"]', { timeout: 15000 });
+    await page.waitForSelector(`[data-testid="lib-card-${own}"]`, { timeout: 15000 });
     const catalogNow = () => page.$$eval('.lib-card b', els => els.map(e => e.textContent));
     const bringFile = async (name, products) => {
       const path = `/tmp/e2e-${name}-${Date.now()}.json`;
@@ -1033,7 +1032,7 @@ const FLOWS = {
       if (!hit) throw new Error(`More tools has no "${label}"`);
       await sleep(700);
     };
-    await bringFile('clash', [{ id: 'test-tile-30-60', name: 'Mirror from a file', category: 'other' }]);
+    await bringFile('clash', [{ id: own, name: 'Mirror from a file', category: 'other' }]);
     let names = await catalogNow();
     if (!names.includes('Test tile 30×60') || !names.includes('Mirror from a file')) throw new Error(`importing a catalog file replaced the own product: ${names.join(' | ')}`);
     await page.click('[data-testid="lib-card-plytka-60x60-szara"]');
@@ -1047,6 +1046,22 @@ const FLOWS = {
     if (!/^1 of them is used in this project: Test tile 30×60\./.test(question)) throw new Error(`"Clear the catalog" does not say what is in use: ${question}`);
     await page.click('[data-testid="lib-clear-cancel"]'); await sleep(300);
     if ((await catalogNow()).length !== names.length) throw new Error('"Keep it" did not keep the catalog');
+    // a product with the name of a removed one is another product: Finishes, which used the old one, does not show it
+    const clearAll = async () => { await moreTools('Clear the catalog'); await page.click('[data-testid="lib-clear-confirm"]'); await sleep(600); };
+    const byText = (role, text) => page.evaluate((r, t) => { const b = [...document.querySelectorAll(r)].find(x => x.textContent.trim() === t); b?.click(); return !!b; }, role, text);
+    const drawShelf = async () => {   // the same drawn product, added to the empty catalog; returns its identity
+      if (!(await byText('.lib button', 'Add from a source…'))) throw new Error('the empty Catalog does not offer "Add from a source…"');
+      await page.waitForSelector('[data-testid="lib-add"]', { timeout: 10000 }); await byText('[data-testid="lib-add"] [role="tab"]', 'Draw your own');
+      await page.waitForSelector('[data-testid="lib-draw-name"]', { timeout: 5000 }); await page.type('[data-testid="lib-draw-name"]', 'Hall shelf'); await page.click('[data-testid="lib-draw-add"]'); await sleep(500);
+      await page.keyboard.press('Escape'); await sleep(400);
+      return page.$eval('.lib-card', e => e.dataset.id);
+    };
+    await clearAll(); const shelf = await drawShelf(); await clearAll(); const shelf2 = await drawShelf(); await clearAll();
+    if (shelf === shelf2) throw new Error(`a drawn product took the identity of the removed one: ${shelf2}`);
+    await page.click('[data-testid="rail-catalog"]'); await page.waitForSelector('[data-testid="cat-add"]', { timeout: 10000 }); await page.click('[data-testid="cat-add"]');
+    await page.waitForSelector('[data-testid="cat-f-name"]', { timeout: 5000 }); await page.type('[data-testid="cat-f-name"]', 'Test tile 30×60'); await page.click('[data-testid="cat-dlg-save"]');
+    await page.waitForFunction(() => /Test tile 30×60/.test(document.querySelector('[data-testid="cat-detail-name"]')?.textContent ?? ''), { timeout: 5000 });
+    if (await page.$(`[data-testid="cat-used-${fin}"]`)) throw new Error('a new product took the identity of the removed one: Finishes uses it without anyone choosing it');
     return { ws, finishes: fin, total, tiles: tiles.length, picked };
   },
 
