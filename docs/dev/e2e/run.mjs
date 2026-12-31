@@ -56,6 +56,7 @@
 //   view-edit      (owner 2026-12-12) an empty item opens in Edit; View asks Save / Don't save / Cancel; Don't save
 //                  reverts; View has no editing tabs; Ctrl S saves; leaving asks, Save then navigates; a drawn item
 //                  opens in View; Don't save keeps a named version; Undo after Discard changes; Ctrl Z does nothing in View. Every other flow runs with myhouse.itemMode = 'edit'.
+//   second-terrain a second terrain file asks "Replace the terrain?"; "No" keeps the first one, "Yes" then Undo brings it back.
 //   dont-save-one  the plan and a cost estimate side by side: a wall drawn, then a price changed; "Don't save" on the plan
 //                  takes back the wall only, also after a reload.
 //   per-part-undo  (owner decision m-c) walls on the floor plan → roof + pitch 45° in the 3D model → back on the plan
@@ -531,6 +532,45 @@ const FLOWS = {
       out[answer] = { ws, at: await page.evaluate(() => decodeURIComponent(location.hash)) };
     }
     return out;
+  },
+
+  async 'second-terrain'(page, base, vp) {
+    if (vp === 'phone') return { skipped: 'importing files is computer work' };
+    const ws = await startTemplate(page, base, 'blank-plot'), at = `${base}#/w/${encodeURIComponent(ws)}/c/terrain`;
+    await page.waitForSelector('.st-map', { timeout: 20000 });
+    const button = async text => {
+      await page.waitForFunction(x => [...document.querySelectorAll('button')].some(b => b.textContent === x && !b.disabled), { timeout: 8000 }, text).catch(() => { throw new Error(`no button "${text}"`); });
+      await page.evaluate(x => [...document.querySelectorAll('button')].find(b => b.textContent === x && !b.disabled).click(), text); await sleep(900);
+    };
+    // invented heights (ESRI ASCII grid): 4 x 4 points, 10 m apart, all at one level
+    const importHeights = async level => {
+      const path = `/tmp/e2e-terrain-${level}.asc`, row = Array(4).fill(level).join(' ');
+      writeFileSync(path, ['ncols 4', 'nrows 4', 'xllcorner 500000', 'yllcorner 459300', 'cellsize 10', 'NODATA_value -9999', row, row, row, row, ''].join('\n'));
+      await (await page.waitForSelector('input[type="file"][accept*=".kml"]', { timeout: 10000 })).uploadFile(path);
+      const crs = '.st-preview select'; await page.waitForSelector(crs, { timeout: 10000 });
+      if (!(await page.$eval(crs, e => e.value))) { await page.select(crs, 'EPSG:2180'); await sleep(300); }
+      await button('Import all');
+    };
+    /** The heights the Terrain item shows, as saved. */
+    const heights = async () => {
+      await sleep(1500); await page.goto(at, { waitUntil: 'domcontentloaded' }); await page.reload({ waitUntil: 'domcontentloaded' });
+      await page.waitForFunction(() => /m above sea level/.test(document.querySelector('.st-pane')?.textContent ?? ''), { timeout: 15000 }).catch(() => { throw new Error('the Terrain item shows no heights'); });
+      return page.$eval('.st-pane', e => e.textContent.match(/([\d.]+) – [\d.]+ m above sea level/)[1]);
+    };
+    const expectLevel = async (when, want) => { const h = await heights(); if (Number(h) !== want) throw new Error(`${when}: the terrain is at ${h} m (expected ${want})`); };
+    await importHeights(101);
+    if (await page.$('[data-testid="terrain-replace"]')) throw new Error('the first terrain was asked about');
+    await expectLevel('first file', 101);
+    await importHeights(202);
+    if (!(await page.$('[data-testid="terrain-replace"]'))) await expectLevel('second file, no question asked', 101);
+    await page.click('[data-testid="terrain-keep"]'); await sleep(400);
+    await expectLevel('second file, "No"', 101);
+    await importHeights(202); await page.click('[data-testid="terrain-replace"]'); await sleep(900);
+    await page.click('[data-testid="rcmd-undo"]'); await sleep(900);
+    await expectLevel('second file, "Yes", then Undo', 101);
+    await importHeights(202); await page.click('[data-testid="terrain-replace"]');
+    await expectLevel('second file, "Yes"', 202);
+    return { ws };
   },
 
   async 'land-add-discard'(page, base, vp) {
