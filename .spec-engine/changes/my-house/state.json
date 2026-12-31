@@ -37,6 +37,15 @@
         "link": "https://github.com/rutkala-personal/my-house/blob/main/.spec-engine/changes/my-house/questions.md",
         "date": "2026-12-31"
       }
+    },
+    "specification": {
+      "seal": "1b727d8be760277539eba67a4334e37a7993a8f4cfd48f3eaa7e006996a20bc6",
+      "decision": {
+        "what": "The specification holds 646 requirements for thirteen modules: 216 built, 150 to change, 280 new. Weak points: 452 of them have neither the owner's words nor a source from outside; many built ones were read in the code but not judged one by one; Polish Norms, most rules of 2002, real iPhones and iPads and real couples were not checked; several limits are proposals; four earlier decisions (Q-17, Q-24, Q-40, Q-48) give way to answers of the owner. Section 5 lists them all.",
+        "why": "Claude's decision under the owner's standing rule that Claude takes every decision it can recommend. It is not the owner's approval: the owner has not read this text, and the approval of 29 December is not carried over. A session that wrote no part of it compared it with 88 things the owner said or chose; 16 were corrected and read again, and all are met or left out with a reason.",
+        "link": "https://claude.ai/code/session_01RVYcUxYo4pH7zWLuHQ7iun",
+        "date": "2026-12-31"
+      }
     }
   },
   "sets": [
