@@ -533,6 +533,197 @@
    ]
   },
   {
+   "ticket_id": "PLAT-061",
+   "title": "Give the store its own copying of a project under a new name",
+   "release": 1,
+   "objective": "Write app/src/store/copyBeside.ts, with the names agreed in .assembly/agreed/: the renaming that \"Keep both\" uses in app/src/runtime/transfer.ts (copyBeside, mapStrings and the rewriting of addresses), for programs that have no runtime, such as the page of bringProjects.js. It imports nothing from app/src/runtime, app/src/sdk or app/src/engine: fingerprints are computed by a function the caller passes, and without it nothing is computed. Every file of a renamed folder comes along: a file that serializeState does not write (such as deleted.yaml) keeps its text under the new folder.",
+   "module": "Platform",
+   "feature": "Keeping work safe",
+   "requirements": [
+    "PF-061",
+    "PF-060"
+   ],
+   "depends_on": [],
+   "target_files": [
+    "app/src/store/copyBeside.ts",
+    "app/src/store/proof/plat-061.mjs"
+   ],
+   "new_files": [
+    "app/src/store/copyBeside.ts",
+    "app/src/store/proof/plat-061.mjs"
+   ],
+   "started_by": [
+    "PLAT-062"
+   ],
+   "remove": [],
+   "divide": [],
+   "read": [
+    "app/src/runtime/transfer.ts"
+   ],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PLAT-061-1",
+     "given": "a bundle with the project \"anna\", whose id and name are taken",
+     "when": "copyBeside of the store runs without fingerprints",
+     "then": "the project is \"anna-2\" with its addresses rewritten and a free name",
+     "examples": [
+      {
+       "input": "files of the old folder missing under workspaces/anna-2/",
+       "result": "0"
+      },
+      {
+       "input": "addresses that start with \"anna/\"",
+       "result": "0"
+      }
+     ]
+    },
+    {
+     "id": "S-PLAT-061-2",
+     "given": "the same project also has deleted.yaml",
+     "when": "copyBeside of the store runs",
+     "then": "the file is under the new folder with the same text",
+     "examples": [
+      {
+       "input": "deleted.yaml under workspaces/anna-2/",
+       "result": "same text"
+      },
+      {
+       "input": "files left under workspaces/anna/",
+       "result": "0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "PLAT-062",
+   "title": "Add an old project whose id the new version uses under a free id",
+   "release": 1,
+   "objective": "In app/src/store/bringProjects.js, for an old project whose folder \"myhouse-next\" already holds, tell whether it is the same project. It was brought before when \"myhouse-next\" has the ref \"brought/<id>\", or when the first version on its \"main\" that holds workspaces/<id>/ has exactly the folder that some version in \"myhouse-store\" has; then it stays left out as today. Otherwise it is a different project: rename it with copyBeside from app/src/store/copyBeside.ts (the ids and names of \"myhouse-next\" are taken), put its folder and versions/<new id>.yaml into the joined version, and write the ref \"brought/<old id>\" holding the new id in the same transaction as the version. The element of the page keeps data-project=\"<old id>\", its text holds the new name. Items of the copy that are connected may offer an update, because no fingerprints are computed here. Versions saved before stay only under the ref \"present\" (issue #1384).",
+   "module": "Platform",
+   "feature": "Keeping work safe",
+   "requirements": [
+    "PF-061",
+    "PF-060"
+   ],
+   "depends_on": [
+    "PLAT-058",
+    "PLAT-061"
+   ],
+   "target_files": [
+    "app/src/store/bringProjects.js",
+    "app/src/store/proof/plat-062.mjs"
+   ],
+   "new_files": [
+    "app/src/store/proof/plat-062.mjs"
+   ],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [
+    "app/src/store/copyBeside.ts"
+   ],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PLAT-062-1",
+     "given": "\"anna\" in the present version and another project \"anna\" made in the new one",
+     "when": "the button is pressed",
+     "then": "both are in the new version, the old one as \"anna-2\", and the new one is as it was",
+     "examples": [
+      {
+       "input": "projects replaced",
+       "result": "0"
+      },
+      {
+       "input": "files of the old \"anna\" missing under workspaces/anna-2/",
+       "result": "0"
+      }
+     ]
+    },
+    {
+     "id": "S-PLAT-062-2",
+     "given": "that old project was brought under \"anna-2\"",
+     "when": "the button is pressed again",
+     "then": "nothing is added and it is named as left out",
+     "examples": [
+      {
+       "input": "a project \"anna-3\"",
+       "result": "none"
+      },
+      {
+       "input": "records changed",
+       "result": "0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "PLAT-063",
+   "title": "Bring the unsaved changes of a renamed project and check its copy",
+   "release": 1,
+   "objective": "In app/src/store/bringProjects.js, for a project added under a new id: copy each of its drafts under the key with the new id, with workspace and every address in its changes rewritten by the renamer of app/src/store/copyBeside.ts and the joined version as its base. Say \"copied\" only when every record agrees, read again from both databases: each file of the renamed folder has the text the renaming gives, each draft is there under its new key, and each stored file of the project is unchanged. Otherwise say \"differs\" and name what differs, as PLAT-058 does.",
+   "module": "Platform",
+   "feature": "Keeping work safe",
+   "requirements": [
+    "PF-061",
+    "PF-060"
+   ],
+   "depends_on": [
+    "PLAT-062"
+   ],
+   "target_files": [
+    "app/src/store/bringProjects.js",
+    "app/src/store/proof/plat-063.mjs"
+   ],
+   "new_files": [
+    "app/src/store/proof/plat-063.mjs"
+   ],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [
+    "app/src/store/copyBeside.ts"
+   ],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-PLAT-063-1",
+     "given": "the old \"anna\" has an unsaved draft and the new version has its own \"anna\"",
+     "when": "the button is pressed",
+     "then": "the draft belongs to \"anna-2\", and the draft of the new \"anna\" is as it was",
+     "examples": [
+      {
+       "input": "drafts of the old project missing",
+       "result": "0"
+      },
+      {
+       "input": "commands that still name \"anna/\"",
+       "result": "0"
+      }
+     ]
+    },
+    {
+     "id": "S-PLAT-063-2",
+     "given": "a stored file of the old \"anna\" reaches the new database damaged",
+     "when": "the button is pressed",
+     "then": "the project says differs and names the record",
+     "examples": [
+      {
+       "input": "state of the project",
+       "result": "\"differs\""
+      },
+      {
+       "input": "state when nothing is damaged",
+       "result": "\"copied\""
+      }
+     ]
+    }
+   ]
+  },
+  {
    "ticket_id": "PLAT-054",
    "title": "Assemble the site with the new version under /next/",
    "release": 1,
@@ -548,7 +739,8 @@
     "PLAT-051",
     "PLAT-057",
     "PLAT-058",
-    "PLAT-053"
+    "PLAT-053",
+    "PLAT-063"
    ],
    "target_files": [
     "app/package.json",
@@ -8093,6 +8285,49 @@
       {
        "input": "task of the new item",
        "result": "the assigned one"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ticket_id": "CORE-062",
+   "title": "Let \"Keep both\" use the renaming of the store",
+   "release": 1,
+   "objective": "In app/src/runtime/transfer.ts remove mapStrings and the body of copyBeside, and call copyBeside of app/src/store/copyBeside.ts with the function \"fingerprints\" that stays here. copyBeside keeps its parameters and its answer.",
+   "module": "Workspace",
+   "feature": "History and versions",
+   "requirements": [
+    "WS-043"
+   ],
+   "depends_on": [
+    "PLAT-061"
+   ],
+   "target_files": [
+    "app/src/runtime/transfer.ts"
+   ],
+   "new_files": [],
+   "started_by": [],
+   "remove": [],
+   "divide": [],
+   "read": [
+    "app/src/store/copyBeside.ts"
+   ],
+   "uses": [],
+   "acceptance_criteria_gherkin": [
+    {
+     "id": "S-CORE-062-1",
+     "given": "the program as it is today",
+     "when": "\"Keep both\" is used on a workspace file",
+     "then": "it gives what it gave before, and transfer.ts renames nothing itself",
+     "examples": [
+      {
+       "input": "the existing tests of transfer.ts",
+       "result": "pass, none changed"
+      },
+      {
+       "input": "transfer.ts defines mapStrings",
+       "result": "no"
       }
      ]
     }

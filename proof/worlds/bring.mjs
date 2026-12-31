@@ -81,6 +81,18 @@ export async function present(db) {
  *  The photo "clash" is the same picture as the one of "anna", under another name. */
 export const own = async (db, { deleted, photos = ['own'] } = {}) => save(db, { 'tenant.yaml': toCanonicalYaml({ name: 'next' }), ...project('own', 'Nowy dom', 'mine'),
   ...(deleted ? { 'workspaces/own/deleted.yaml': toCanonicalYaml({ at: '2026-12-30' }) } : {}) }, 'Create Nowy dom', photos);
+/** Another project with the id "anna", made in the new version from the same start card: its own content, photo and draft. */
+export async function twin(db) {
+  const head = await save(db, project('anna', 'Dom Anny', 'made in the new version', await photo('own')), 'Create Dom Anny', ['own']);
+  await new IdbDraftStore({ dbName: db }).save({ workspace: 'anna', branch: 'main#tab-1', baseVersion: head, updatedAt: '2026-05-03T08:00:00.000Z',
+    changesets: [{ id: 'c2', label: 'Rename', author: 'owner', at: by.at, commands: [{ id: 'k2', type: 'core.rename', target: 'anna/photos', payload: { name: 'Nowe' }, author: 'owner', at: by.at }] }] });
+}
+/** A second unsaved draft of "anna" in the present version: it adds an item that no saved version holds. */
+export async function adding(db) {
+  const head = await new BrowserStore({ dbName: db }).head('main');
+  await new IdbDraftStore({ dbName: db }).save({ workspace: 'anna', branch: 'main#tab-2', baseVersion: head, updatedAt: '2026-05-04T08:00:00.000Z',
+    changesets: [{ id: 'c3', label: 'Add', author: 'owner', at: by.at, commands: [{ id: 'k3', type: 'core.create', target: 'anna/plan', payload: { workspace: 'anna', from: 'anna/photos' }, author: 'owner', at: by.at }] }] });
+}
 /** Work in the new version on "anna" after it was copied: a saved change and another unsaved draft;
  *  "without" names a project that is removed for good before. */
 export async function change(db, without) {
