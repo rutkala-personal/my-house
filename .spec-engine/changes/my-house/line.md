@@ -49,12 +49,13 @@ The rule is LIFECYCLE.md, step 2, **"What works stays online"**: "Until the prod
 - The step check now gets the list of finished tasks. Without it a new file of a repair counted as a fault of the backlog (tried with LAND-014: F-06).
 
 ## Settings
-`.assembly/config.json` and `.assembly/context.md` are in the repository; the line's own reader accepts them. Two settings are left out on purpose, and no workflow of the line exists, so nothing can start:
+`.assembly/config.json` and `.assembly/context.md` are in the repository; the line's own reader accepts them. One setting is left out on purpose, and no workflow of the line exists, so nothing can start:
 
 | Left out | Until |
 | :--- | :--- |
 | `coder` | the owner has set a limit. Never write `build.yml` without it: the line would then turn to the free models |
-| `undoTried` | the undo was tried once on the live site: one harmless pull request in, out again, with the link to the run |
+
+**The undo was tried live on 31 December 2026** (`undoTried`): #1387 added a description to the head of the page, #1388 took it out again ([the deploy of the undo](https://github.com/rutkala-personal/my-house/actions/runs/52919949061)). Looked at before, between and after, in a separate browser with an invented saved project: the description came and went, the project showed its room each time, and none of its stored records changed. The page is the same again except for the build stamp (commit and time) and the names of the files that hold it.
 
 **The 18 tasks that touch folders with stored data** (PLAT-041, 043 to 048 and 050 to 060 without 049; 81 tasks wait for PLAT-059) are held back by a round unless the setting `stored` names a workflow. It does now: `.github/workflows/stored-projects.yml`, with `docs/dev/stored/`.
 - **What it does:** `save` makes invented projects in a browser with the program of main (a saved room, a PDF file with Polish letters in its name, a room with unsaved changes) and keeps them with that program; `check` opens them with the changed program and compares every stored record; `restore` opens what is left with the program from before; `end` deletes what was kept. There is nothing to build.
@@ -66,8 +67,8 @@ The rule is LIFECYCLE.md, step 2, **"What works stays online"**: "Until the prod
 **Also needed before a run:** the four `ANTHROPIC_` variables (`docs/runbook.md` and `docs/new-organisation.md` of the template) and the workflows of the line. The variables cannot be read from here, so whether they are set is not checked.
 
 ## Order from here
-1. The repairs above, by ordinary pull requests.
-2. Point 11: the checks of the first part (PLAT-050, 051, 053, 054, 057, 058), `stored-projects.yml`, the trial of the undo.
-3. Point 12: the plan of the first part and `build.yml`; this needs the limit. Then the branch "today" and `app.yml`, then PLAT-059 and PLAT-060, then the rest in parts.
+1. The repairs above, by ordinary pull requests. Done.
+2. Point 11: the checks of the first part (PLAT-050, 051, 053, 054, 057, 058), `stored-projects.yml`, the trial of the undo. Done on 31 December 2026 (#1385 to #1388).
+3. Point 12: the plan of the first part and `build.yml`; this needs the limit. #1384 becomes a task of the backlog here, before PLAT-059. Then the branch "today" and `app.yml`, then PLAT-059 and PLAT-060, then the rest in parts.
 
 The backlog notes name the repairs as item 1 of the first part of the run; this file replaces that item.

@@ -71,5 +71,9 @@
         "action": "build"
       }
     }
+  },
+  "undoTried": {
+    "on": "2026-12-31",
+    "proof": "https://github.com/rutkala-personal/my-house/actions/runs/52919949061"
   }
 }
