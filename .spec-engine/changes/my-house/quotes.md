@@ -1,6 +1,6 @@
 <!-- Written by the workflow "research links", not by hand. A new or changed finding needs a new run. -->
-Run: https://github.com/rutkala-personal/my-house/actions/runs/52867583779
-Findings: 8a39afab12d1fc098951ac8596e73e8493640d505e0b7cab72401d366e95ad54
+Run: https://github.com/rutkala-personal/my-house/actions/runs/52953165800
+Findings: 23a58b021498a19ab51a8c9dbceee2ba69f6fcd2423f9ec7ff6521f35dfca6f9
 
 - R-1 | on the page
 - R-2 | on the page
@@ -371,3 +371,109 @@ Findings: 8a39afab12d1fc098951ac8596e73e8493640d505e0b7cab72401d366e95ad54
 - R-483 | on the page
 - R-484 | on the page
 - R-485 | on the page
+- R-486 | not checked | cannot read application/pdf: https://cadprojekt.com.pl/zasoby/pdf/instrukcje/obslugi/eng/O-Visualisation-Tiles-and-Grouts.pdf
+- R-487 | not checked | cannot read application/pdf: https://cadprojekt.com.pl/zasoby/pdf/instrukcje/obslugi/eng/O-Visualisation-Tiles-and-Grouts.pdf
+- R-488 | not checked | cannot read application/pdf: https://cadprojekt.com.pl/zasoby/pdf/instrukcje/obslugi/eng/O-Visualisation-Tiles-and-Grouts.pdf
+- R-489 | not checked | cannot read application/pdf: https://cadprojekt.com.pl/zasoby/pdf/instrukcje/obslugi/eng/O-Visualisation-Tiles-and-Grouts.pdf
+- R-490 | not checked | cannot read application/pdf: https://cadprojekt.com.pl/zasoby/pdf/instrukcje/obslugi/eng/O-Visualisation-Tiles-and-Grouts.pdf
+- R-491 | not checked | cannot read application/pdf: https://cadprojekt.com.pl/zasoby/pdf/opisy-techniczne/porownanie-funcji-pl.pdf
+- R-492 | on the page
+- R-493 | not checked | cannot read application/pdf: https://nowastrona.cadprojekt.com.pl/zasoby/pdf/opisy-techniczne/Nowosci-CAD-Decor-PRO.pdf
+- R-494 | on the page
+- R-495 | on the page
+- R-496 | on the page
+- R-497 | not checked | cannot read application/pdf: https://cadprojekt.com.pl/zasoby/pdf/opisy-techniczne/porownanie-funcji-pl.pdf
+- R-498 | on the page
+- R-499 | on the page
+- R-500 | on the page
+- R-501 | on the page
+- R-502 | on the page
+- R-503 | on the page
+- R-504 | on the page
+- R-505 | on the page
+- R-506 | on the page
+- R-507 | on the page
+- R-508 | on the page
+- R-509 | on the page
+- R-510 | not checked | cannot read application/pdf: https://nowastrona.cadprojekt.com.pl/zasoby/pdf/opisy-techniczne/Nowosci-CAD-Decor-PRO.pdf
+- R-511 | not checked | cannot read application/pdf: https://cadprojekt.com.pl/zasoby/pdf/opisy-techniczne/porownanie-funcji-pl.pdf
+- R-512 | on the page
+- R-513 | on the page
+- R-514 | on the page
+- R-515 | not checked | cannot read application/pdf: https://cadprojekt.com.pl/zasoby/pdf/opisy-techniczne/porownanie-funcji-pl.pdf
+- R-516 | not checked | cannot read application/pdf: https://cadprojekt.com.pl/zasoby/pdf/opisy-techniczne/porownanie-funcji-pl.pdf
+- R-517 | on the page
+- R-518 | on the page
+- R-519 | on the page
+- R-520 | on the page
+- R-521 | on the page
+- R-522 | on the page
+- R-523 | not checked | cannot read application/pdf: https://paradyz.com/Pliki_do_pobrania/Instrukcje/instrukcja-montazu-i-przeznaczenia-produktow-2021-07.pdf
+- R-524 | not checked | cannot read application/pdf: https://www.tubadzin.pl/pakiet-korzysci/Pakiet-Korzysci-Tubadzin-Warunki-gwarancji-01-11-2022.pdf
+- R-525 | on the page
+- R-526 | on the page
+- R-527 | on the page
+- R-528 | on the page
+- R-529 | not checked | cannot read application/pdf: https://vvise.iat.sfu.ca/user/data/papers/touchrot.pdf
+- R-530 | on the page
+- R-531 | not checked | cannot read application/pdf: https://projects.csail.mit.edu/hci-reading/papers/chi2007-vogel.pdf
+- R-532 | on the page
+- R-533 | on the page
+- R-534 | on the page
+- R-535 | on the page
+- R-536 | on the page
+- R-537 | on the page
+- R-538 | on the page
+- R-539 | on the page
+- R-540 | on the page
+- R-541 | on the page
+- R-542 | on the page
+- R-543 | not checked | cannot read application/pdf: https://eprel.ec.europa.eu/fiches/lightsources/Fiche_1948468_EN.pdf
+- R-544 | on the page
+- R-545 | on the page
+- R-546 | on the page
+- R-547 | on the page
+- R-548 | on the page
+- R-549 | on the page
+- R-550 | on the page
+- R-551 | on the page
+- R-552 | on the page
+- R-553 | on the page
+- R-554 | on the page
+- R-555 | on the page
+- R-556 | on the page
+- R-557 | on the page
+- R-558 | on the page
+- R-559 | on the page
+- R-560 | on the page
+- R-561 | on the page
+- R-562 | on the page
+- R-563 | on the page
+- R-564 | on the page
+- R-565 | on the page
+- R-566 | on the page
+- R-567 | on the page
+- R-568 | on the page
+- R-569 | on the page
+- R-570 | on the page
+- R-571 | on the page
+- R-572 | on the page
+- R-573 | on the page
+- R-574 | on the page
+- R-575 | on the page
+- R-576 | on the page
+- R-577 | on the page
+- R-578 | on the page
+- R-579 | on the page
+- R-580 | on the page
+- R-581 | on the page
+- R-582 | on the page
+- R-583 | on the page
+- R-584 | on the page
+- R-585 | on the page
+- R-586 | on the page
+- R-587 | on the page
+- R-588 | on the page
+- R-589 | on the page
+- R-590 | on the page
+- R-591 | on the page
