@@ -19,6 +19,15 @@
         "link": "https://github.com/rutkala-personal/my-house/blob/main/.spec-engine/changes/my-house/initial-spec.md",
         "date": "2026-12-30"
       }
+    },
+    "research": {
+      "seal": "8094c4b2e04238a910d7ef48c7d4a54c1c219da893d107cfd4ac0a67880ebe9b",
+      "decision": {
+        "what": "The research for all thirteen modules is complete: 369 findings, of which 366 hold and 3 could not be checked; none is wrong. What stays unknown is listed in research-notes.md.",
+        "why": "Claude's decision under the owner's standing rule that Claude takes every decision it can recommend. It is not the owner's approval; the lifecycle asks for none here. Every finding was read against its source by a session that did not write it, and the two corrected last were read again by a session that had changed nothing.",
+        "link": "https://github.com/rutkala-personal/my-house/blob/main/.spec-engine/changes/my-house/research-check.md",
+        "date": "2026-12-31"
+      }
     }
   },
   "sets": [
