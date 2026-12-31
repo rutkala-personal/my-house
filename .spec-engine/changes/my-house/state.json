@@ -10,6 +10,9 @@
         "link": "https://github.com/rutkala-personal/my-house/blob/main/.spec-engine/changes/my-house/input.md",
         "date": "2026-12-31"
       }
+    },
+    "initial": {
+      "seal": "6a7bbd0955724b2277873ed9183d0a0906b7c6f5db0dff6231000ec0bb16673c"
     }
   },
   "sets": [
