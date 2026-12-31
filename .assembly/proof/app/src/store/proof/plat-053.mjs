@@ -1,4 +1,4 @@
-// All names, the two browsers and the lines of the output: .assembly/agreed/app/src/store/isolationCheck.mjs. The check builds
+// All names, the words of docs/dev/e2e with their parameters, the two browsers and the lines of the output: .assembly/agreed/app/src/store/isolationCheck.mjs. The check builds
 // the real program, puts it at / and under /next/ with namespace.js (PLAT-050) and bring.html (PLAT-051), and starts
 // isolationCheck.mjs on that site and on sites with one fault each.
 export const PROVES = ["app/src/store/isolationCheck.mjs"];
