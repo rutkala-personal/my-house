@@ -28,7 +28,8 @@ import { LAND_NAME, landSiblings, mergedLand, ownerOf, routeToItem } from './lan
 import { GARDEN, freeId, gardenKindOf, MAX_PADS, newParcelId, plotLabel, type GardenKind } from './model';
 import { MapView, type LayerIssue, type MapData, type View } from './MapView';
 import { View3D } from './View3D';
-import { areaOfInterest, boxOf, contours, fetchedFeatures, foundParcels, importedToPayloads, kmlDocument, planGrid, stampFor, terrainFromHeights } from './plan';
+import { areaOfInterest, boxOf, contours, fetchedFeatures, foundParcels, importedToPayloads, kmlDocument, stampFor } from './plan';
+import { useTerrainImport } from './terrainImport';
 import { findPlot } from './search';
 import { angleDiff, footprintCentre, placeCentred, planNorthOf, rotateKeepingCentre, rotationForNorth, withRotation } from './placement';
 import type { GeoPart } from './model';
@@ -506,14 +507,9 @@ export default function SiteEditor(props: EditorProps) {
   const onAttribution = useStableFn((a: string[]) => setAttr(a));
   const onPointer = useStableFn((p: XY | null) => setCursor(p));
 
-  const fetchTerrain = (margin: number) => guard('Fetching terrain heights…', async () => {
-    const s = firstReady('elevation');
-    if (!svc || !s) throw new Error('No terrain height source is set up – add one in Settings › Data sources.');
-    const aoi = areaOfInterest(part, crs, building?.outline ?? [], margin) ?? [view.cx - 50, view.cy - 50, view.cx + 50, view.cy + 50];
-    const g = planGrid(aoi, 1681, 1);
-    const r = await svc.elevation(s.id, { crs, points: g.nodes });
-    run('site.setTerrain', { terrain: terrainFromHeights(crs, g, r.heights, stampFor(s, nowIso(), 'import', `grid ${g.cols}×${g.rows}, step ${g.step} m`)) }, `Terrain from ${s.name}`);
-    report(`Terrain: ${g.cols} × ${g.rows} points every ${g.step} m.`, true);
+  const { fetchTerrain, importTerrain } = useTerrainImport({
+    source: () => firstReady('elevation'), svc, crs, run, report, guard, now: nowIso,
+    area: margin => areaOfInterest(part, crs, building?.outline ?? [], margin) ?? [view.cx - 50, view.cy - 50, view.cx + 50, view.cy + 50],
   });
   const fetchFeatures = (sourceId: string, margin: number) => guard('Fetching the surroundings…', async () => {
     const s = sources.find(x => x.id === sourceId);
@@ -547,7 +543,7 @@ export default function SiteEditor(props: EditorProps) {
     let image = 0, kept = (what.parcels ? r.kept.parcels : 0) + (what.features ? r.kept.features : 0);
     if (plots.length) run('site.importParcels', { parcels: plots, source: stamp }, `Plots from ${file.name}`);
     if (objects.length) run('site.importFeatures', { features: objects, source: stamp }, `Objects from ${file.name}`);
-    if (what.terrain && r.terrain) run('site.setTerrain', { terrain: r.terrain }, `Terrain from ${file.name}`);
+    if (what.terrain && r.terrain) importTerrain(r.terrain, file.name);
     if (what.image && file.image?.corners && host.stageFile) {
       const im = file.image;
       let blob: Blob;
