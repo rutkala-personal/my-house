@@ -31,7 +31,11 @@ export async function save(page) {
 export async function makeProject(page, base, w, l, { save: toSave = true } = {}) {
   await page.goto('about:blank');
   await page.goto(`${base}#/home`);
-  await (await page.waitForSelector('.sh-startcard[data-template="one-room"]', { visible: true, timeout: 30000 })).click();
+  // Home moves the card down while it opens the last project: a press before that misses the card, or the last project
+  // opens over the new one. So the card must have stood still for half a second.
+  const card = await page.waitForSelector('.sh-startcard[data-template="one-room"]', { visible: true, timeout: 30000 });
+  await page.waitForFunction((e) => { const y = e.getBoundingClientRect().y, now = performance.now(); if (e.lastY !== y) { e.lastY = y; e.since = now; } return now - e.since > 500; }, { timeout: 30000 }, card);
+  await card.click();
   await page.waitForFunction(() => /^#\/w\/[^/?]+/.test(location.hash), { timeout: 30000 });
   const ws = await page.evaluate(() => decodeURIComponent(location.hash.split('/')[2].split('?')[0]));
   await page.goto(`${base}#/w/${encodeURIComponent(ws)}/c/room-plan`);
