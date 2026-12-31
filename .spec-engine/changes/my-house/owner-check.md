@@ -2,30 +2,30 @@
 
 Read by: https://claude.ai/code/session_01RVYcUvWLBGLEXAyAdPmNQ2
 
-Read on 31 December 2026 against 01_SRS.md at eebffbe. The reader wrote no part of the specification and changed nothing in it.
+First read on 31 December 2026 against 01_SRS.md at eebffbe, and points O-1 to O-16 read again the same day at b8241c8, with every other point whose requirements had changed. The reader wrote no part of the specification and changed nothing in it.
 
 Quoted are the owner's own messages, typing included, and for an answered card the words of the option the owner tapped. Each tap is recorded in the project under the owner's own account, so owner-sources.md is wrong where it says that taps cannot be seen. Posts marked [Muse] stand under the same account and were not counted as the owner's words.
 
-Result: 16 points are not met, so the step stays open. Each one can be closed by the author: do what the owner said, or, where Claude wants something else than the owner chose, bring it to the owner. All twelve cards that 01_SRS.md names as a source say what they are named for, and nothing credited to the owner there was found to be invented.
+Result: at the first reading 16 of the 88 points were not met. The author corrected all 16, and at the second reading every point is met or left out with a reason that holds. All words and cards that 01_SRS.md names as the owner's say what they are named for, and nothing credited to the owner there was found to be invented.
 
-## Not met: what the specification has to correct
+## Not met at the first reading, met now
 
-- O-1 | "One Exterior design item" | https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaXmgLdGR6PSBfcsiqYT2rKy#cmsg_01S86adQzN7gmme4HyAwyGTaDDHjyWs5BETubCy6snyAWf | not met: LD-001 to LD-003 make two items, Plot and Exterior design. The owner did not only suggest one item: on 15 December a card offered both, recommended two and named the drawback of one, and the owner chose one. Q-40 calls it a proposal and does not mention the card. A general permission to decide does not reverse a specific answer
-- O-2 | "the neighbourhood plan can be as a separate module in the tool" | https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaPYL7AaHXrK47AEazyU98Rs#cmsg_01S86adQzN7gmme4HyAwyGTaPYL7AaHXrK47AEazyU98Rs | not met: the module has no function. Section 1.4 says it is left out until someone asks for it, but the owner asked for it here
-- O-3 | "Drawing first" | https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaN2vfeGekVw9hQRgPWTaemj#cmsg_01S86adQzN7gmme4HyAwyGTaN2vfeGekVw9hQRgPWTaemj | not met: the card behind this answer lists the neighbourhood in the fifth release and says that nothing is dropped, only ordered. NB-001 and NB-002 are dropped, while section 1.8 still says that nothing is dropped. The order of the releases itself belongs to the backlog
-- O-4 | "Approve all" | https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaEJBLxBUE1xDjXAF73y3qXy#cmsg_01S86adQzN7gmme4HyAwyGTaEJBLxBUE1xDjXAF73y3qXy | not met: the card says of the same thing changed by two people that the first stays and the second chooses. WS-049 says that the last value counts. Q-17 gives a reason, but does not say that the owner had approved the other rule
-- O-5 | "Approve all" | https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTa2HZr3QTFTPZdzu6Q8JUFWg#cmsg_01S86adQzN7gmme4HyAwyGTa2HZr3QTFTPZdzu6Q8JUFWg | not met: the card says that the design stage is renamed "Project phase". WS-025 and WS-028 call it "Progress", and Q-24 does not mention the approved name
-- O-6 | "Ask when the first storey is done" | https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTa79vMhQYX6zrs9oikDY3LQw#cmsg_01S86adQzN7gmme4HyAwyGTaPyqYA5vGwsawUjc2A88XB1 | not met: BL-100 only says that there is no roof until the person picks one. That was another option on the same card. The question that offers flat, gable, hip or not now is missing
-- O-7 | "When you leave wall drawing" | https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTa1nSKuh5EtiMS5bw6Q3kQqv#cmsg_01S86adQzN7gmme4HyAwyGTaCjoGuzV5YMRaSVEXedfDJe | not met: BL-100 does not say when the roof question appears, namely when the outline is closed and the person puts the wall tool down
-- O-8 | "Follow until changed" | https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTa1nSKuh5EtiMS5bw6Q3kQqv#cmsg_01S86adQzN7gmme4HyAwyGTaAAne3Z5wPHncY9Bq3mQZK6 | not met: BL-058 copies the walls to the storey above only as a start. It does not say that they follow the walls below until changed
-- O-9 | "Only moving or reshaping it" | https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTa1nSKuh5EtiMS5bw6Q3kQqv#cmsg_01S86adQzN7gmme4HyAwyGTaAfeoLi4QFBozWacPWqwuBm | not met: BL-058 does not say which edit stops a copied wall from following
-- O-10 | "Keep it, unlinked" | https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTa1nSKuh5EtiMS5bw6Q3kQqv#cmsg_01S86adQzN7gmme4HyAwyGTaQBHgiyVC9NHwy23NrH7b72 | not met: BL-058 does not say that the copy upstairs stays when the wall below is deleted
-- O-11 | "Keep 0.9 and 1.1" | https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTa1nSKuh5EtiMS5bw6Q3kQqv#cmsg_01S86adQzN7gmme4HyAwyGTa3p3LCoYimiJ2oupbNL4aa9 | not met: BL-107 names neither default height, 0.9 m on stairs and 1.1 m for railings that are drawn
-- O-12 | "Below 0.9 warn, below 1.1 advise" | https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTa1nSKuh5EtiMS5bw6Q3kQqv#cmsg_01S86adQzN7gmme4HyAwyGTaG82cewjozEJ3HcMncdBgQw | not met: BL-153 has the warning below 0.9 m, the advice below 1.1 m is missing
-- O-13 | "Pinned products go to Products" | https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaVJtTgE9KCLPFJPDKh1ZfVQ#cmsg_01S86adQzN7gmme4HyAwyGTaTLFgiH1ikbgRJv9FVpoXAW | not met: ID-017 collects products on the mood board, but does not say that they land in the products of the project
-- O-14 | "Cloudflare" | https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV#cmsg_01S86adQzN7gmme4HyAwyGTaVUTjFvZaqHYAcANwKcM4C8 | not met: section 1.7 says that no hosting is chosen. The owner chose it on 29 December
-- O-15 | "Paddle" | https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV#cmsg_01S86adQzN7gmme4HyAwyGTaKXtBAGHKT5FhbPvWc4M3wq | not met: section 1.7 says that no payment provider is chosen. The owner chose it on 29 December
-- O-16 | "I could also start with predefined 3d model" | https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTa5gw2cxmLP5B1SRsd4BCCzT#cmsg_01S86adQzN7gmme4HyAwyGTa5gw2cxmLP5B1SRsd4BCCzT | not met: no requirement lets a person start a house from a ready 3D model, and nothing says that this is left out or why
+- O-1 | "One Exterior design item" | https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaXmgLdGR6PSBfcsiqYT2rKy#cmsg_01S86adQzN7gmme4HyAwyGTaDDHjyWs5BETubCy6snyAWf | LD-001, LD-002, LD-003, LD-066, LD-073
+- O-2 | "the neighbourhood plan can be as a separate module in the tool" | https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaPYL7AaHXrK47AEazyU98Rs#cmsg_01S86adQzN7gmme4HyAwyGTaPYL7AaHXrK47AEazyU98Rs | NB-001, NB-002
+- O-3 | "Drawing first" | https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaN2vfeGekVw9hQRgPWTaemj#cmsg_01S86adQzN7gmme4HyAwyGTaN2vfeGekVw9hQRgPWTaemj | NB-001, NB-002
+- O-4 | "Approve all" | https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaEJBLxBUE1xDjXAF73y3qXy#cmsg_01S86adQzN7gmme4HyAwyGTaEJBLxBUE1xDjXAF73y3qXy | WS-049
+- O-5 | "Approve all" | https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTa2HZr3QTFTPZdzu6Q8JUFWg#cmsg_01S86adQzN7gmme4HyAwyGTa2HZr3QTFTPZdzu6Q8JUFWg | WS-025, WS-028, WS-007
+- O-6 | "Ask when the first storey is done" | https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTa79vMhQYX6zrs9oikDY3LQw#cmsg_01S86adQzN7gmme4HyAwyGTaPyqYA5vGwsawUjc2A88XB1 | BL-100
+- O-7 | "When you leave wall drawing" | https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTa1nSKuh5EtiMS5bw6Q3kQqv#cmsg_01S86adQzN7gmme4HyAwyGTaCjoGuzV5YMRaSVEXedfDJe | BL-100
+- O-8 | "Follow until changed" | https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTa1nSKuh5EtiMS5bw6Q3kQqv#cmsg_01S86adQzN7gmme4HyAwyGTaAAne3Z5wPHncY9Bq3mQZK6 | BL-058
+- O-9 | "Only moving or reshaping it" | https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTa1nSKuh5EtiMS5bw6Q3kQqv#cmsg_01S86adQzN7gmme4HyAwyGTaAfeoLi4QFBozWacPWqwuBm | BL-058
+- O-10 | "Keep it, unlinked" | https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTa1nSKuh5EtiMS5bw6Q3kQqv#cmsg_01S86adQzN7gmme4HyAwyGTaQBHgiyVC9NHwy23NrH7b72 | BL-058
+- O-11 | "Keep 0.9 and 1.1" | https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTa1nSKuh5EtiMS5bw6Q3kQqv#cmsg_01S86adQzN7gmme4HyAwyGTa3p3LCoYimiJ2oupbNL4aa9 | BL-107
+- O-12 | "Below 0.9 warn, below 1.1 advise" | https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTa1nSKuh5EtiMS5bw6Q3kQqv#cmsg_01S86adQzN7gmme4HyAwyGTaG82cewjozEJ3HcMncdBgQw | BL-153
+- O-13 | "Pinned products go to Products" | https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaVJtTgE9KCLPFJPDKh1ZfVQ#cmsg_01S86adQzN7gmme4HyAwyGTaTLFgiH1ikbgRJv9FVpoXAW | ID-017, PR-025
+- O-14 | "Cloudflare" | https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV#cmsg_01S86adQzN7gmme4HyAwyGTaVUTjFvZaqHYAcANwKcM4C8 | WS-014
+- O-15 | "Paddle" | https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV#cmsg_01S86adQzN7gmme4HyAwyGTaKXtBAGHKT5FhbPvWc4M3wq | PF-053
+- O-16 | "I could also start with predefined 3d model" | https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTa5gw2cxmLP5B1SRsd4BCCzT#cmsg_01S86adQzN7gmme4HyAwyGTa5gw2cxmLP5B1SRsd4BCCzT | BL-157
 
 ## Left out, with a reason that holds
 
@@ -128,15 +128,19 @@ Result: 16 points are not met, so the step stays open. Each one can be closed by
 
 ## Judged with care
 
-**The names "Catalog" and "Project products" (Q-56).** Met. The owner asked for two things and gave the names loosely ("we can call it shop, store etc"). Both things are there, and section 5 says openly that the names differ.
+**One item for the outside (O-1).** Met. LD-001 is one item with one card. The drawback named on the card, that a boundary fix would have to be made in every variant, is avoided because the given facts are stored once.
 
-**The plot and the exterior design (Q-40).** Not met. Claude's reason is sound, but the owner had read the same reason on the card and chose the other way.
+**The Neighbourhood plan (O-2, O-3).** Met. It is a module of its own, hidden until switched on, and nothing needs it, as the owner put it. Section 1.8 no longer says that nothing was dropped, and section 5 names what was.
 
-**The Neighbourhood plan (Q-48).** Not met, though the owner called it optional. It need not come soon or be large. It has to stay on the list, or the owner has to agree to drop it.
+**The same thing changed by two people (O-4).** Met. The first change stays and the second person chooses.
 
-## Smaller remarks, no reason to keep the step open
+**Railings (O-11).** Met. The owner chose the default heights, and the card said that each railing can still be changed. The program fixes the height on a stair today, so "change" is the right status.
 
-WS-033 does not say that the one banner shows the newest decision, as the approved card did. SH-047 no longer says in plain words that a palm does not draw while a pen is used. IR-007, PR-023, PR-024 and SH-019 are dropped too, with reasons, so section 1.8 is not true for them either. The owner's December answers on cards are missing from the sources in 01_SRS.md, which is probably why several of them were lost.
+**A ready 3D model (O-16).** Met, on a reading. The owner named it in a list of places to start from and did not say more. A ready example house that opens as walls that can be changed fits "predefined". A 3D file brought by the person would be another reading; section 5 says that it is not promised.
+
+**The names "Catalog" and "Project products" (Q-56).** Met. The owner asked for two things and gave the names loosely ("we can call it shop, store etc"). Both things are there, and section 5 says that the names differ.
+
+**Four decisions in questions.md.** Q-17, Q-24, Q-40 and Q-48 went against answers the owner had given before them: O-4, O-5, O-1, and O-2 with O-3. The specification is right not to follow them.
 
 ## Not checked
 
