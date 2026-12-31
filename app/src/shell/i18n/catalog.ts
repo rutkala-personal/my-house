@@ -125,6 +125,8 @@ export const CATALOG = {
   'cat.f.sourceHint': 'Shop page, quote or invoice.',
   'cat.f.sourceErr': 'Say where the price comes from.',
   'cat.f.amountErr': 'Enter the price as a number, e.g. 89.90.',
+  'cat.f.amountWhich': 'Did you mean {a} or {b}? Type it that way.',
+  'cat.f.amountDecimals': 'A price has at most two decimals. Type it again, e.g. 89.90.',
   'cat.save': 'Save',
   'cat.cancel': 'Cancel',
   'cat.added': '{name} added to the catalog',

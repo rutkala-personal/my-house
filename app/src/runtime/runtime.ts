@@ -33,7 +33,7 @@ import { loadCommandBodies } from '../sdk/define';
 import {
   changedElements, elementDiff, formatCommitMessage, parseCommitMessage, summarizeImpact, type CommitMeta, type ElementChange, type ImpactSummary,
 } from './history';
-import { checkRedo, checkUndo, clearRedoFor, owns, partsOf, redoOn, undoAt, type StepCheck, type StepTarget } from './partUndo';
+import { checkRedo, checkUndo, clearRedoFor, owns, partsOf, redoOn, undoAt, undoUnder, type StepCheck, type StepTarget } from './partUndo';
 export type { StepCheck, StepTarget } from './partUndo';
 
 /**
@@ -644,11 +644,12 @@ export function createRuntime(deps: RuntimeDeps): Runtime {
     const o = open;
     if (!o) return { ok: false, code: 'empty' };
     const c = checkUndo(o.undo, t);
-    if (!c.ok) return c;
-    const r = undoAt(o.state, o.undo, c.index, bus, o.savedAt);
+    const under = !!t.separate && c.code === 'blocked';
+    if (!c.ok && !under) return c;
+    const r = (under ? undoUnder : undoAt)(o.state, o.undo, c.index, bus, o.savedAt);
     if (!('state' in r)) return r;
     const a = o.undo[c.index];
-    o.state = r.state; o.undo = r.undo; o.redo = [...o.redo, a];
+    o.state = r.state; o.undo = r.undo; o.redo = under ? clearRedoFor(o.redo, a) : [...o.redo, a];
     if (c.index < o.savedAt) { o.savedAt -= 1; o.mid = r.mid ?? o.state; }   // undo past a saved version: draft revert
     changed();
     return r.check;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseLength, parseNumber } from './length';
+import { parseLength, parseNumber, readPrice } from './length';
 import { SnapEngine } from './snaps';
 import { boxModeOf, boxSelect, clickSelect, escapeStep, PickCycler } from './selection';
 import { SpatialIndex } from './spatial';
@@ -43,6 +43,16 @@ describe('parseLength (Kernel.parseLength grammar)', () => {
     expect(parseLength('').ok).toBe(false);
     expect(parseLength('1++2').ok).toBe(false);
     expect(parseLength('2/0').ok).toBe(false);
+  });
+  it('readPrice stores a price as meant and asks when it can mean two prices (AL7)', () => {
+    const value = (t: string) => { const r = readPrice(t); return r.kind === 'value' ? r.value : r.kind; };
+    expect(['1,200.00', '1,20', '1200,5', '1200.50', '1 200,50', '12,345,678.90', '89.9', '0,5', '0', '1200,'].map(value))
+      .toEqual([1200, 1.2, 1200.5, 1200.5, 1200.5, 12345678.9, 89.9, 0.5, 0, 1200]);
+    expect(readPrice('1,200')).toEqual({ kind: 'unclear', options: ['1200', '1.20'] });
+    expect(readPrice('12.345')).toEqual({ kind: 'unclear', options: ['12345', '12.35'] });
+    for (const t of ['0,035', '1200,500', '12.3456']) expect(readPrice(t)).toEqual({ kind: 'unclear' });
+    expect(['', '  '].map(value)).toEqual(['empty', 'empty']);
+    expect(['abc', '-5', '1.200,00', '1,2,3', ',', '1e3'].map(value)).toEqual(Array(6).fill('invalid'));
   });
   it('parseNumber for angles', () => {
     expect(parseNumber('90')).toBe(90);

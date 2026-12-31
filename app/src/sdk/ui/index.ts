@@ -24,7 +24,7 @@ export { SpatialIndex, type PickHit } from './spatial';
 export * from './selection';
 export * from './snaps';
 export * from './tools';
-export { parseLength as parseLengthExpr, parseNumber, type ParseLengthResult } from './length';
+export { parseLength as parseLengthExpr, parseNumber, priceQuestion, readPrice, type ParseLengthResult, type PriceEntry } from './length';
 export * from './keyboard';
 export { CanvasView, type CanvasViewApi, type CanvasViewProps, type CanvasPointer } from './CanvasView';
 export { FloatingValueBox, type FloatingValueBoxProps } from './FloatingValueBox';
