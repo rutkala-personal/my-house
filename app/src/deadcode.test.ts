@@ -32,6 +32,11 @@ const KEPT: Record<string, string> = {
   'migrate/synthetic.ts': 'synthetic workspaces for the nightly validation and CI benchmarks (via tests)',
   'shell/sources/index.ts': 'mount barrel of the data-sources page, used by its test (main.tsx imports the modules directly)',
 };
+/** Files of a task whose first user is a later task of the backlog; the assembly line may bring them one by one. Take an
+ *  entry out when both are finished. */
+const FIRST_USED_LATER: Record<string, string> = {
+  'store/copyBeside.ts': 'PLAT-061 makes it, PLAT-062 (store/bringProjects.js) is the first to use it',
+};
 const isTest = (f: string) => /\.test\.tsx?$/.test(f);
 const isTestHelper = (rel: string) => /(^|\/)__tests__\//.test(rel) || /^(fixtures?([-.][\w-]+)?|test-helpers|test-utils|test-setup|testkit|fuzz)\.tsx?$/.test(basename(rel)) || /(^|\/)fixtures\//.test(rel);
 
@@ -131,7 +136,7 @@ describe('dead code (S7 guard)', () => {
     const live = reach(entries);
     const dead = all.filter(f => !isTest(f) && !live.has(f)).map(rel).sort();
     if (process.env.DEADCODE_DEBUG) console.log(dead.join('\n'));
-    expect(dead.filter(f => !(f in KEPT) && !isTestHelper(f)), 'modules no app entry reaches – delete them (or keep one in KEPT with a reason)').toEqual([]);
+    expect(dead.filter(f => !(f in KEPT) && !(f in FIRST_USED_LATER) && !isTestHelper(f)), 'modules no app entry reaches – delete them (or keep one in KEPT with a reason)').toEqual([]);
     expect(Object.keys(KEPT).filter(f => !dead.includes(f)), 'KEPT entries that are used again or gone – drop them from the list').toEqual([]);
   });
 
@@ -146,7 +151,7 @@ describe('dead code (S7 guard)', () => {
       if (!code.includes(`'${k}'`) && !code.includes(`"${k}"`) && !code.includes('`' + k + '`') && !prefixes.some(p => k.startsWith(p))) unused.push(`${rel(f)}: ${k}`);
     }
     expect(unused, 'string keys nothing uses – delete them').toEqual([]);
-  });
+  }, 30_000);   // reads every source file: about 5 s on a slow machine, no measure of speed
 
   describe('import parser', () => {
     const specs = (src: string) => importSpecs(src).map(s => (s.glob ? `glob:${s.spec}` : s.spec));
