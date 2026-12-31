@@ -55,4 +55,7 @@ jobs:
           (cd "$line" && npm ci --ignore-scripts --no-audit --no-fund && npm run build)
           gh api --paginate "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=100" \
             --jq '.[] | select(.pull_request | not) | .number' > "$RUNNER_TEMP/open.txt"
-          node "$line/dist/src/gates/main.js" check --repo . --change "$CHANGE" --issues "$RUNNER_TEMP/open.txt" --base "$BASE"
+          # A built issue is closed as completed. Without this list its new files would count as faults of the backlog.
+          gh api --paginate "repos/$GITHUB_REPOSITORY/issues?state=closed&per_page=100" \
+            --jq '.[] | select(.user.login == "rutkala-personal-line[bot]" and .state_reason == "completed") | .title | capture("^(?<id>[A-Z]+-[0-9]+):").id' > "$RUNNER_TEMP/finished.txt"
+          node "$line/dist/src/gates/main.js" check --repo . --change "$CHANGE" --issues "$RUNNER_TEMP/open.txt" --finished "$RUNNER_TEMP/finished.txt" --base "$BASE"
