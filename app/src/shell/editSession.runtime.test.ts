@@ -108,3 +108,77 @@ describe('Undo after Discard changes', () => {
     expect(notes()).toEqual(['saved', 'one']);
   });
 });
+
+describe("Don't save takes back only the open item's own changes (S3)", () => {
+  async function two() {
+    const x = await setup(), { rt } = x, { workspace, components } = rt.getSnapshot().current!;
+    const a = Object.keys(components)[0], ws = workspace.id;
+    editMode.end();
+    const b = rt.createComponent({ type: 'test.source', name: 'Kitchen' });
+    await rt.idle(); await rt.save('created'); x.begin();
+    const note = (id: string, text: string) => ({ type: 'source.addNote', target: `${ws}/${id}`, payload: { text } });
+    const value = (id: string, key: string, v: number) => ({ type: 'source.setValue', target: `${ws}/${id}`, payload: { key, value: v } });
+    const make = (label: string, ...cmds: unknown[]) => { rt.transact(label, cmds as never); };
+    const text = (id: string) => JSON.stringify(rt.component(id)!.parts);
+    const nameOf = (id: string) => rt.component(id)!.component.name;
+    return { ...x, a, b, note, value, make, text, nameOf };
+  }
+
+  it('a change made in another item stays, also after saving and reopening', async () => {
+    const { rt, a, b, add, notes, make, value, text, nameOf, reopened } = await two();
+    const before = text(a);
+    add('wall'); rt.renameComponent(b, 'Our kitchen'); make('Worktop', value(b, 'worktop', 900)); add('second wall');
+    const kept = revertSession(rt);
+    expect(text(a)).toBe(before);
+    expect(notes()).toEqual([]);
+    expect(nameOf(b)).toBe('Our kitchen');
+    expect(text(b)).toContain('900');
+    await rt.save();
+    expect(await reopened()).toEqual([]);
+    expect(text(b)).toContain('900');
+    expect(kept).toEqual([]);
+  });
+
+  it('a step that changed both items goes back in both; a separate later change stays', async () => {
+    const { rt, a, b, make, note, text, nameOf } = await two();
+    const was = [text(a), text(b)];
+    make('Both', note(a, 'both'), note(b, 'both'));
+    rt.renameComponent(b, 'Our kitchen');
+    const kept = revertSession(rt);
+    expect([text(a), text(b)]).toEqual(was);
+    expect(nameOf(b)).toBe('Our kitchen');
+    expect(kept).toEqual([]);
+  });
+
+  it('a step with a later kept change on it stays with that change and is reported; other steps go back', async () => {
+    const { rt, a, b, make, note, add, notes, text } = await two();
+    make('Both', note(a, 'both'), note(b, 'both'));
+    make('On top', note(b, 'on top'));
+    add('later');
+    const kept = revertSession(rt);
+    expect(kept.map(k => [k.step?.label, k.part])).toEqual([['Both', b]]);
+    expect(notes()).toEqual(['both']);
+    expect(text(b)).toContain('on top');
+    expect(text(a)).not.toContain('later');
+  });
+
+  it("brings back the open item's saved change that was undone and then overwritten, and keeps the other item's work", async () => {
+    const { rt, b, add, notes, begin, make, value, text } = await two();
+    add('saved'); await saveSession(rt, () => rt.save()); editMode.end(); begin();
+    rt.undo(); add('instead'); make('Worktop', value(b, 'worktop', 900));
+    const kept = revertSession(rt);
+    expect(notes()).toEqual(['saved']);
+    expect(text(b)).toContain('900');
+    expect(kept).toEqual([]);
+  });
+
+  it("does not bring back what was undone in the other item", async () => {
+    const { rt, b, begin, make, value, add, notes, text } = await two();
+    make('Worktop', value(b, 'worktop', 900)); await rt.save(); editMode.end(); begin();
+    rt.undoStep({ part: b }); make('Worktop', value(b, 'worktop', 850)); add('wall');
+    const kept = revertSession(rt);
+    expect(notes()).toEqual([]);
+    expect(text(b)).toContain('850');
+    expect(kept).toEqual([]);
+  });
+});

@@ -16,7 +16,7 @@
 //   New edits   clear the redo entries that share a part with them (or were made from the same editor), and – since
 //               they were later in history – every redo entry that depends on a cleared one. Other parts keep redo.
 import type { Changeset, ComponentId, ProjectState } from '../core/model';
-import { applyChangeset, type Applied, type BusContext } from '../commands/bus';
+import { applyChangeset, undoApplied, type Applied, type BusContext } from '../commands/bus';
 import { applyPatches, diff } from '../commands/patch';
 
 /** Part key of workspace-level changes (project settings, folders). */
@@ -27,6 +27,9 @@ export interface StepTarget {
   part?: ComponentId;
   /** Undo / redo exactly this changeset (a status-bar report, History, "Undo this change everywhere"). */
   changeset?: string;
+  /** undoStep only: take the step out from under later changes in a part they share (undoUnder), for "Don't save" of
+   *  one item. Still refused when a later change stands on it. */
+  separate?: boolean;
 }
 export interface StepCheck {
   ok: boolean;
@@ -139,6 +142,27 @@ export function undoAt(state: ProjectState, undo: Applied[], i: number, ctx: Bus
     if (i < savedAt && savedAt - (i + 1) < later.length) mid = pre[savedAt - (i + 1)];
   }
   return { state: without, undo: [...undo.slice(0, i), ...later], ...(mid ? { mid } : {}), check: { ok: true, changeset: x.changeset } };
+}
+
+/** The time stamp every change leaves on its part says nothing about what the change did. */
+const isStamp = (path: (string | number)[]) => path[0] === 'components' && path[2] === 'component' && path[3] === 'lifecycle' && path[4] === 'modified';
+const effectOf = (a: Applied) => JSON.stringify(a.forward.filter(p => !isCache(p.path) && !isStamp(p.path)));
+
+/** Undo `undo[i]` although later changes share a part with it: go back to before it and make the later changes again.
+ *  Refused when one of them then does something else than it did (it stands on what is taken back). */
+export function undoUnder(state: ProjectState, undo: Applied[], i: number, ctx: BusContext, savedAt: number): UndoResult | StepCheck {
+  const x = undo[i], xParts = partsOf(x), later: Applied[] = [];
+  let s = undo.slice(i).reduceRight((st, a) => undoApplied(st, a), state), mid = s;
+  for (const [k, a] of undo.slice(i + 1).entries()) {
+    const refuse = (reason: string): StepCheck => ({ ok: false, code: 'invalid', changeset: x.changeset, reason: `“${a.changeset.label}” depends on it: ${reason}`,
+      blockedBy: { changeset: a.changeset, part: [...partsOf(a)].find(p => xParts.has(p)) ?? [...partsOf(a)][0] ?? PROJECT_PART } });
+    let r: ReturnType<typeof applyChangeset>;
+    try { r = applyChangeset(s, a.changeset, ctx); } catch (e) { return refuse((e as Error).message); }
+    if (effectOf(r.applied) !== effectOf(a)) return refuse('it would give another result');
+    s = r.state; later.push({ ...r.applied, ...(a.group ? { group: a.group } : {}) });
+    if (i + 1 + k < savedAt) mid = s;
+  }
+  return { state: s, undo: [...undo.slice(0, i), ...later], ...(i < savedAt ? { mid } : {}), check: { ok: true, changeset: x.changeset } };
 }
 
 export interface RedoResult { state: ProjectState; applied: Applied; check: StepCheck }

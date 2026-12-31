@@ -56,6 +56,8 @@
 //   view-edit      (owner 2026-12-12) an empty item opens in Edit; View asks Save / Don't save / Cancel; Don't save
 //                  reverts; View has no editing tabs; Ctrl S saves; leaving asks, Save then navigates; a drawn item
 //                  opens in View; Don't save keeps a named version; Undo after Discard changes; Ctrl Z does nothing in View. Every other flow runs with myhouse.itemMode = 'edit'.
+//   dont-save-one  the plan and a cost estimate side by side: a wall drawn, then a price changed; "Don't save" on the plan
+//                  takes back the wall only, also after a reload.
 //   per-part-undo  (owner decision m-c) walls on the floor plan → roof + pitch 45° in the 3D model → back on the plan
 //                  Undo is enabled and removes the plan's last wall; the roof keeps 45°; Ctrl Shift Z on the plan
 //                  brings the wall back.
@@ -2416,6 +2418,46 @@ FLOWS['same-name'] = async (page, base, vp) => {
   return { ws, mine: mine.length, theirs: theirs.length };
 };
 
+// "Don't save" on one item leaves what was changed in another item meanwhile (split view: the plan left, a cost estimate right)
+FLOWS['dont-save-one'] = async (page, base, vp) => {
+  if (vp === 'phone') return { skipped: 'the phone views items only (S6p): no Edit mode there' };
+  const ws = await startTemplate(page, base, 'new-house'), at = `${base}#/w/${encodeURIComponent(ws)}/c/`;
+  const plan = await page.evaluate(() => decodeURIComponent((location.hash.split('/c/')[1] ?? '').split('?')[0]));
+  await page.goto(`${base}#/create?ws=${encodeURIComponent(ws)}`, { waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('[data-testid="type-myhouse.costs"]', { timeout: 15000 });
+  await page.evaluate(() => document.querySelector('[data-testid="type-myhouse.costs"]')?.click()); await sleep(800);
+  await page.evaluate(() => { const b = [...document.querySelectorAll('[data-testid="new-create-open"]')].filter(x => !x.disabled); b.at(-1)?.click(); });
+  await page.waitForSelector('.co', { timeout: 15000 }); await sleep(800);
+  const costs = await page.evaluate(() => decodeURIComponent((location.hash.split('/c/')[1] ?? '').split('?')[0]));
+  if (!(await page.$('[data-testid="mode-save"]'))) { await page.click('[data-testid="mode-edit"]'); await sleep(500); }
+  await openPane(page, 'props');
+  const field = async label => { const id = await page.evaluate(l => [...document.querySelectorAll('label')].find(x => x.textContent === l)?.htmlFor, label); return `[id="${id}"]`; };
+  await page.type(await field('What'), 'Labour'); await page.type(await field('Unit price (net PLN)'), '100'); await page.keyboard.press('Enter'); await sleep(500);
+  await page.click('[data-testid="mode-save"]'); await sleep(1200);
+  // both side by side; the plan is the item being edited
+  await page.goto(`${at}${encodeURIComponent(plan)}?split=${encodeURIComponent(costs)}`, { waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('[data-testid="fp-count-walls"]', { timeout: 20000 }); await page.waitForSelector('.co-price', { timeout: 10000 }); await sleep(800);
+  if (!(await page.$('[data-testid="mode-save"]'))) { await page.click('[data-testid="mode-edit"]'); await sleep(500); }
+  const walls = () => countOf(page, 'fp-count-walls'), before = await walls();
+  const draw = async () => {
+    await page.focus('[data-canvas-focus]'); await page.keyboard.press('w'); await sleep(200); await page.keyboard.press('Enter'); await sleep(200);
+    await page.keyboard.type('4000'); await page.keyboard.press('Enter'); await sleep(250); await page.keyboard.press('Escape'); await sleep(900);
+  };
+  await draw();
+  const drawn = await walls();
+  if (drawn <= before) throw new Error('no wall was drawn');
+  await page.click('.co-price', { clickCount: 3 }); await page.keyboard.type('250'); await page.keyboard.press('Enter'); await sleep(700);
+  const total = () => page.$eval('.co-card strong', e => e.textContent);
+  if (await total() !== '250.00 PLN') throw new Error(`the price in the second pane was not changed: ${await total()}`);
+  await page.click('[data-testid="mode-view"]'); await page.waitForSelector('[data-testid="unsaved-discard"]', { timeout: 5000 });
+  await page.click('[data-testid="unsaved-discard"]'); await sleep(1500);
+  if ((await walls()) !== before) throw new Error(`Don't save left ${await walls()} walls on the plan (expected ${before})`);
+  if (await total() !== '250.00 PLN') throw new Error(`Don't save on the plan took back the price in the cost estimate: ${await total()}`);
+  await page.reload({ waitUntil: 'domcontentloaded' }); await page.waitForSelector('.co-price', { timeout: 20000 }); await sleep(800);
+  if (await total() !== '250.00 PLN' || (await walls()) !== before) throw new Error(`after a reload: ${await total()}, ${await walls()} walls`);
+  return { ws, plan, costs };
+};
+
 const puppeteer = await loadPuppeteer();
 const srv = await serve(dist);
 const browser = await puppeteer.launch({ executablePath: chromePath(), args: CHROME_ARGS, headless: 'new' });
@@ -2427,7 +2469,7 @@ try {
     const page = await ctx.newPage();
     await setLocale(page, LOCALE);                            // explicit UI locale (E2E_LOCALE, default 'en')
     // items open in Edit and autosave as before View / Edit modes (shell/editMode.ts); 'view-edit' runs without it
-    if (name !== 'view-edit' && name !== 'deps-current' && name !== 'use-in-new' && name !== 'land-add-discard') await page.evaluateOnNewDocument(() => { try { localStorage.setItem('myhouse.itemMode', 'edit'); } catch { /* storage blocked */ } });
+    if (name !== 'view-edit' && name !== 'deps-current' && name !== 'use-in-new' && name !== 'land-add-discard' && name !== 'dont-save-one') await page.evaluateOnNewDocument(() => { try { localStorage.setItem('myhouse.itemMode', 'edit'); } catch { /* storage blocked */ } });
     const errors = [];
     page.on('pageerror', e => errors.push(String(e.message ?? e)));
     if (process.env.E2E_DEBUG) { page.on("console", m => { if (m.type() === "error" || m.type() === "warning") console.log("console:", m.text().slice(0, 300)); }); page.on("pageerror", e => console.log("pageerror:", String(e.message ?? e).slice(0, 300))); }

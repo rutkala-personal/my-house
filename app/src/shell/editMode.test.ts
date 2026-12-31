@@ -35,7 +35,7 @@ describe('edit sessions (View / Edit mode)', () => {
     editMode.begin('ws', 'plan', rt.ids);
     rt.edit('c'); rt.edit('d');
     expect(hasUnsaved(rt as never)).toBe(true);
-    expect(revertSession(rt as never)).toBe(true);
+    expect(revertSession(rt as never)).toEqual([]);
     expect(rt.ids).toEqual(['a', 'b']);
     expect(rt.discarded).toBe(false);
   });
@@ -44,7 +44,7 @@ describe('edit sessions (View / Edit mode)', () => {
     const rt = fakeRuntime(['a', 'b']);
     editMode.begin('ws', 'plan', rt.ids);
     rt.undo();             // b undone in the session, nothing new
-    expect(revertSession(rt as never)).toBe(true);
+    expect(revertSession(rt as never)).toEqual([]);
     expect(rt.ids).toEqual(['a', 'b']);
   });
 
@@ -53,7 +53,7 @@ describe('edit sessions (View / Edit mode)', () => {
     editMode.begin('ws', 'plan', rt.ids);
     rt.undo();             // b undone…
     rt.edit('c');          // …and a new change clears redo: b cannot be redone step by step
-    expect(revertSession(rt as never)).toBe(false);
+    expect(revertSession(rt as never)).toEqual([]);
     expect(rt.discarded).toBe(true);
     expect(rt.ids).toEqual(['a', 'b']);
   });
@@ -62,7 +62,7 @@ describe('edit sessions (View / Edit mode)', () => {
     const rt = fakeRuntime(['a'], true);
     editMode.begin('ws', 'plan', rt.ids);
     rt.edit('x');
-    expect(revertSession(rt as never)).toBe(false);
+    expect(revertSession(rt as never)).toEqual([]);
     expect(rt.discarded).toBe(true);
     expect(rt.ids).toEqual(['a']);
   });
