@@ -5,7 +5,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { hostExtras } from '../../../sdk';
 import { Banner, Button, Dialog, Disclosure, Input, NumberField, Select, Tabs, TextArea } from '../../../sdk/ui/kit';
+import { freshId } from '../../../sdk/ids';
 import { CATEGORIES, Product, type LibraryPart } from '../model';
+import { newProductId } from '../commands';
 import { categoryLabel } from './ProductProps';
 import { drawnProduct, GENERIC_SHAPES, genericProduct, missingGeneric, type GenericShape } from '../sources/generic';
 import { CHANNEL_LABEL, licenceLine } from '../sources/licence';
@@ -36,7 +38,9 @@ export default function AddFrom(props: AddFromProps) {
   const [tab, setTab] = useState<Tab>(props.initial ?? 'generic');
   const [draft, setDraft] = useState<GenericShape | undefined>();
   const taken = props.lib.products.map(p => p.id);
-  const save = (p: Product, label: string) => {
+  const save = (from: Product, label: string) => {
+    // a generic shape keeps its fixed identity, which always means the same shape; everything else gets a new one
+    const p = from.source?.channel === 'generic' ? from : { ...from, id: newProductId(props.lib, from.name) };
     const ok = Product.safeParse(p);
     if (!ok.success) { props.notify(`${p.name} could not be added: ${ok.error.issues.slice(0, 2).map(i => `${i.path.join('.')} ${i.message}`).join('; ')}`, 'danger'); return; }
     props.put(ok.data, label);
@@ -421,7 +425,7 @@ function TileBatch({ files, taken, host, importMany, notify, onDone }: { files: 
         if (!ok.success) throw new Error(`${r.name}: ${ok.error.issues[0]?.message ?? 'invalid'}`);
         ids.push(ok.data.id); ps.push(ok.data);
       }
-      importMany(ps, `Add ${ps.length} tiles`);
+      importMany(ps.map(p => ({ ...p, id: freshId(p.id, taken) })), `Add ${ps.length} tiles`);
       notify(`${ps.length} tiles added to the catalog. Pick them in a tile layout with "Tile from catalog".`, 'success');
       onDone();
     } catch (e) { setErr(`The tiles could not be added. ${(e as Error).message}`); } finally { setBusy(false); }

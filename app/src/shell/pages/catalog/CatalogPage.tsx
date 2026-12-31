@@ -14,7 +14,7 @@ import { notify } from '../../notify/notify';
 import { R } from '../../router';
 import { contractsCompatible } from '../../canvas/graph';
 import { connectOneStep } from '../../connect';
-import { GROUPS, LOCAL_CATEGORIES, consumersOf, createCatalogCommands, entriesOf, facets, filterEntries, newId, thickness, usesOf, type Consumer, type Entry, type Filter, type Group, type PriceFilter, type SourceKind, type Use, type Category } from './model';
+import { GROUPS, LOCAL_CATEGORIES, consumersOf, createCatalogCommands, entriesOf, facets, filterEntries, newId, newProductId, thickness, usesOf, type Consumer, type Entry, type Filter, type Group, type PriceFilter, type SourceKind, type Use, type Category } from './model';
 import './catalog.css';
 
 export const LIBRARY_TYPE = 'myhouse.library';
@@ -284,7 +284,7 @@ function ProductDialog({ wsId, libId, libName, edit, taken, onClose, onSaved }: 
         notify({ kind: 'result', text: t('cat.saved', { name: fields.name }), undo: bindUndo(runtime, t) });
         onSaved(edit.id);
       } else {
-        const id = newId(fields.name, taken);
+        const id = newProductId(fields.name, taken);
         runtime.dispatch({ type: 'library.putProduct', target, label: t('cat.added', { name: fields.name }),
           payload: { id, ...fields, prices: entry ? [entry] : [], assets: [], tags: [], status: 'project' } } as never);
         notify({ kind: 'result', text: t('cat.added', { name: fields.name }), undo: bindUndo(runtime, t) });
