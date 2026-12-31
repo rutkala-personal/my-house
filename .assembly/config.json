@@ -1,0 +1,60 @@
+{
+  "kind": "web",
+  "spec": ".spec-engine/changes/my-house",
+  "commands": {
+    "install": "npm ci --ignore-scripts --no-audit --no-fund --prefix app && npm install --prefix /tmp/pt --ignore-scripts --no-save --no-audit --no-fund puppeteer-core@23",
+    "test": "npm test --prefix app",
+    "typecheck": "npm run typecheck --prefix app",
+    "build": "npm run build --prefix app",
+    "preview": "npm run preview --prefix app",
+    "e2e": "npm run build --prefix app && PUPPETEER_CORE=/tmp/pt/node_modules/puppeteer-core CHROME=/usr/bin/google-chrome node docs/dev/e2e/run.mjs app/dist /tmp/e2e-report.json"
+  },
+  "dataPaths": [
+    "app/src/store/**",
+    "app/src/migrate/**",
+    "worker/api/migrations/**"
+  ],
+  "releaseFiles": [
+    ".github/**",
+    "app/package.json",
+    "app/package-lock.json",
+    "app/vite.config.ts",
+    "worker/**"
+  ],
+  "testPaths": [
+    "app/src/**/*.test.ts",
+    "app/src/**/*.test.tsx",
+    "app/src/**/__snapshots__/**",
+    "docs/dev/e2e/**",
+    "docs/dev/a11y/**"
+  ],
+  "auditedAreas": [],
+  "lineEnabledAt": "2026-12-29",
+  "oneRun": true,
+  "pullRequest": {
+    "labels": [],
+    "checks": [
+      "build",
+      "e2e",
+      "bench",
+      "safety",
+      "gates"
+    ],
+    "workflows": [
+      "Build, test and publish the app"
+    ]
+  },
+  "live": {
+    "paths": [
+      "app/",
+      "worker/"
+    ],
+    "deploy": "deploy",
+    "pages": [
+      {
+        "url": "https://rutkala-personal.github.io/my-house/",
+        "text": "my-house"
+      }
+    ]
+  }
+}
