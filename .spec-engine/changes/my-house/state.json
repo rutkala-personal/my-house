@@ -28,6 +28,15 @@
         "link": "https://github.com/rutkala-personal/my-house/blob/main/.spec-engine/changes/my-house/research-check.md",
         "date": "2026-12-31"
       }
+    },
+    "questions": {
+      "seal": "3040c90cad6b3fd40a102c3957666160088af275aa0875acb8246b31a5020da3",
+      "decision": {
+        "what": "Every question the input and the research leave open is settled: 12 by the owner's own answers, 52 by Claude's decisions with their reasons, 5 stay unknown and out.",
+        "why": "Claude's decision under the owner's standing rule that Claude takes every decision it can recommend. It is not the owner's approval, and none of the 52 is recorded as the owner's answer. The smaller scope was taken where the research shows no need.",
+        "link": "https://github.com/rutkala-personal/my-house/blob/main/.spec-engine/changes/my-house/questions.md",
+        "date": "2026-12-31"
+      }
     }
   },
   "sets": [
