@@ -25,10 +25,35 @@ Also: architects, interior designers and others who deliver real projects with i
 Polish building law: two rule sets, the regulation in force since 1 December 2026 and the 2002 rules, which the investor may still choose until about 20 March 2028 (R-177). Personal data law (GDPR) once the service holds other people's data. Browser storage can be removed by the browser. AI and servers cost money for every user. Map and product data belong to their providers.
 
 ### 1.7 Assumptions and dependencies
-The owner's twelve answers (Q-1 to Q-12) and Claude's 52 decisions (Q-13 to Q-64) are in [questions.md](questions.md); four of the 52 are not followed, see section 5. Five facts only the owner knows stay unknown and are not guessed (Q-65 to Q-69): sign-up for others stays closed until the first is given, and nothing is sold until the second is. Needed from outside: map and parcel services, product pages, an AI service, a payment provider and hosting. The owner chose Cloudflare for hosting and Paddle for payments (29 December). The AI service is not chosen; the design does that. Whether Paddle accepts the owner as a seller is not checked (Q-66).
+The owner's twelve answers (Q-1 to Q-12) and Claude's 85 decisions (Q-13 to Q-64 and Q-70 to Q-102) are in [questions.md](questions.md); four of them are not followed, see section 5. Five facts only the owner knows stay unknown and are not guessed (Q-65 to Q-69): sign-up for others stays closed until the first is given, and nothing is sold until the second is. Needed from outside: map and parcel services, product pages, an AI service, a payment provider and hosting. The owner chose Cloudflare for hosting and Paddle for payments (29 December). The AI service is not chosen; the design does that. Whether Paddle accepts the owner as a seller is not checked (Q-66).
 
 ### 1.8 Apportioning of requirements
 Releases are set with the backlog (step 7), in the order the owner chose: drawing, working together, AI, permit drawings, the rest; the neighbourhood plan is in the last one. Everything here is ordered, not dropped. What was left out of the text of 29 December, with the reason for each, is in section 5 and in [specification-changes.md](specification-changes.md).
+
+**The wish of 31 December** (section 13 of [input.md](input.md)): the owner wants the best features of Homestyler, Planner 5D, SketchUp and CAD Decor in the present core. 25 of its 26 jobs are taken over. Which ones, how, and when is Claude's decision, not the owner's. The rule: the owner's order of releases stays; a job comes in the first release that has what it needs; and of those, only what a couple uses in the first evenings comes before working together. The numbers are those of `releases.json`: 1 drawing, 2 the rest of Building, 3 accounts and sharing, 4 AI, 5 permit drawings and analysis, 6 the rest. The backlog step puts them there; until then nothing in the backlog changes. Release 1 is not touched.
+
+| Release | Job | Requirements | Why then | Where a couple meets it |
+| :--- | :--- | :--- | :--- | :--- |
+| 2 | V7 furniture moved in 3D | IR-071 | The first minutes with a rival consist of this | at once, in 3D |
+| 2 | V8 free distances | IR-072 | Belongs to moving; useless apart from it | at once, while moving |
+| 2 | V9 measuring, helper lines | SH-053, SH-054 | Needed for every drawing | measuring at once, helper lines one step in |
+| 2 | V11 own shapes | BL-158, AN-049, PR-019 | Boxing (BL-117) is in this release and would otherwise be built twice | one step in |
+| 4 | V19 a plan becomes walls | FL-016, FL-017 | Both ways share one screen for correcting; the paid one needs payments | when a plan is uploaded |
+| 4 | V23 part of an AI picture | PF-066 | Needs AI pictures and payments | at an AI picture |
+| 5 | V1 replace a finish, V3 joints, V4 pick up a material | IR-073, IR-074, IR-077, IR-078 | The preview is worth something only with the one count (AN-044) | at the surface chosen |
+| 5 | V13 scenes | BL-121, DC-049 | Needs links (3) and variants (2) | one step in |
+| 5 | V14 sun in the rooms | LD-077, LD-069 | Comes with the hours of sun (LD-075) | at once, in 3D |
+| 5 | V15 evening light | DC-044, PR-033, IN-021 | Needs the installations | in a room with lamps |
+| 5 | V16 realistic picture | DC-045 | The riskiest part; the trial in the design comes first | at a view |
+| 6 | V21 proposed kitchen or wardrobe | IR-079 | Interior, first part of the release | at the kitchen or wardrobe tool |
+| 6 | V2 decors and layouts, V5 photo as finish, V6 colour and collection, V10 equal copies | IR-075, IR-076, PR-030, PR-003, PR-031, PR-032 | Interior, first part of the release | one step in; colour at once in the Catalog |
+| 6 | V25 drawings of a room, V22 parts list | DC-050, AN-050 | Need the room sheets, second part | when drawings are made |
+| 6 | V20 proposed plans | ID-019, ID-020 | Needs the Brief (6) and the checks (5) | in the Brief |
+| 6 | V17 all around and film, V18 hand-drawn look | DC-046, DC-047, DC-048 | Pleasant, not needed to build | one step in |
+| 6 | V12 arcs, curved and spiral stairs | BL-159, BL-160, BL-161 | Rare in a home, and touches every tool that meets a wall | one step in |
+| 6 | V26 seen through the camera | DC-051 | Last: one thing at a time, and it depends on the phone | at a thing, on a phone or tablet |
+
+These existing requirements have to come earlier than planned, because a job above needs them: IR-013, IR-015 and IR-025 in release 2; FL-010 and BL-087 in 4; IR-047, IR-050, IR-051, IR-056, IR-058, IR-059 and LD-069 in 5. V24, a 3D model from a photo, is left out (Q-70). Two more hold for all jobs: SH-055 (tools stay out of the way) and QU-005 (when a job is done).
 
 ### 1.9 Definitions
 Item: one piece of work with its own tools, such as a floor plan or a kitchen. Workspace: the set of items of one house or flat. Built: it exists today. Change: it exists in part or with a fault; the text says how it must be, and "To change" names what is missing; without it the whole text is what must hold after the change. New: not built. Fault names such as AL1 are in section 12 of [input.md](input.md). Law: a rule of a regulation. Advice: a recommendation with its source, never shown as law. Variant: one of several solutions for a part of the house. Bin: where deleted things stay for 30 days. Purchase: one product in one colour, bought in whole packs.
@@ -101,7 +126,7 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: new
   Source: issue #640, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV#cmsg_01S86adQzN7gmme4HyAwyGTa1GiiWPboCgdq4vAvUsNhVJ, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV#cmsg_01S86adQzN7gmme4HyAwyGTa6GX97k2b7foshR6SjV5PqV, R-107, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV#cmsg_01S86adQzN7gmme4HyAwyGTaVUTjFvZaqHYAcANwKcM4C8
 
-- WS-015 A view-only link opens a project without an invitation or an account; whoever opens it can only look. The link follows later changes of the project. It ends after 90 days unless the owner sets another date; the owner sees all links of a project in one list and can switch each one off at once. It shows drawings only; files and comments only when the owner switches them on. Until accounts exist, the share dialog says that today's link is a copy that cannot be taken back.
+- WS-015 A view-only link opens a project without an invitation or an account; whoever opens it can only look. The link follows later changes of the project. It ends after 90 days unless the owner sets another date; the owner sees all links of a project in one list and can switch each one off at once. It shows drawings only; files, comments, scenes and kept pictures only when the owner switches them on. Until accounts exist, the share dialog says that today's link is a copy that cannot be taken back.
   Status: change
   Source: issue #665, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV#cmsg_01S86adQzN7gmme4HyAwyGTa7q2sxoUCF8sDsqyZupi1zf, R-410, R-411, R-412, proposal
 
@@ -423,6 +448,18 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: new
   Source: proposal
 
+- SH-053 A person measures between two points in the plan, in wall views and in 3D, also in View and in a view-only link. The points catch on corners, edges and faces. The number goes away with the tool and nothing is stored, unless the person chooses "keep as a dimension", which makes an ordinary dimension in a drawing; that choice is offered only to someone who may edit.
+  Status: new
+  Source: R-504, R-505, R-534, R-535, proposal
+
+- SH-054 Helper lines are drawn in the plan and in wall views, at a typed distance if wanted. Drawing and moving snap to them. They belong to their item, so the partner sees them, are hidden or deleted all at once, and are in no print, no export and no quantity.
+  Status: new
+  Source: R-504, R-532, R-533, proposal
+
+- SH-055 The tools for tiles, joints, furniture in 3D, own shapes, scenes, light and pictures show when the surface, thing or view they work on is selected, and are found by typing their name (SH-046). They add no kind of item to the gallery, no mode and nothing to the start page.
+  Status: new
+  Source: R-454, R-455, proposal
+
 #### Core: Platform
 
 ##### Feature: Storage
@@ -529,7 +566,7 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 ##### Feature: Paid extras
 
-- PF-025 Drawing, checks, permit drawings, sharing and working together are free. Paid are AI (the assistant beyond the trial, and pictures) and storage above a free amount. Prices are set in the design from measured cost, so that no paid use costs the operator money.
+- PF-025 Drawing, checks, permit drawings, sharing and working together are free. Paid are AI (the assistant beyond the trial, AI pictures and changes to them, and what AI proposes from a scan or a brief) and storage above a free amount. Everything the device of the person makes itself is free, realistic pictures included; a picture that is kept counts as storage. Prices are set in the design from measured cost, so that no paid use costs the operator money.
   Status: new
   Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV#cmsg_01S86adQzN7gmme4HyAwyGTaTj63KeK8MEdp6SaCEkkVe5, proposal
 
@@ -566,6 +603,10 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 - PF-031 AI keys that a person stored earlier in their browser are deleted from it, and no field asks for one.
   Status: new
   Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV#cmsg_01S86adQzN7gmme4HyAwyGTaWwQ47y2CAznbKaWNhA9xBm, proposal
+
+- PF-066 A person marks a part of an AI picture and says what should be there; only that part is made anew. The price is shown before, inside the limits of PF-030. The earlier picture stays, the new one is marked as made by AI, and the house does not change.
+  Status: new
+  Source: R-483, R-518, R-519, R-586, proposal
 
 ##### Feature: Privacy and personal data
 
@@ -768,6 +809,14 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 - ID-018 Each partner marks wishes alone; then both see where they agree and where they differ, before a budget is set.
   Status: new
   Source: R-420, R-422, proposal
+
+- ID-019 From the rooms, areas and storeys of the Brief, and the plot if there is one, the product proposes up to three plans. Before a plan is shown it is checked against the building rules and against the usual shape of rooms, which is advice. A plan that breaks a rule of law is never shown; one with "could not be judged" names the missing fact. When none passes, the app says which wish or rule stops it. Each is called a draft and not a design by an architect. If AI makes them they are paid use (PF-025); whether rules or AI make them is settled in the design.
+  Status: new
+  Source: R-506, R-578, R-579, proposal
+
+- ID-020 A proposed plan arrives as an ordinary variant with walls, openings and rooms that can be changed, and stays until the person deletes it. The present plan is not touched.
+  Status: new
+  Source: R-498, R-579, proposal
 
 ##### Feature: Mood board
 
@@ -1047,13 +1096,17 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 ##### Feature: Sun and shadow
 
-- LD-069 The sun study computes the height and direction of the sun for a chosen date and local Polish time. To change: a plot without a place gets no answer instead of a guessed one.
+- LD-069 The sun study computes the height and direction of the sun for a chosen date and local Polish time. To change: a plot without a place gets no answer instead of a guessed one. Without a plot the app asks once for the town and for where north is; the home keeps both. With a plot both come from the plot. Until they are known there is no sun picture, and the app says which of them is missing.
   Status: change
-  Source: existing app/src/types/site/site.test.ts, issue #337, R-193
+  Source: existing app/src/types/site/site.test.ts, issue #337, R-193, R-512
 
 - LD-070 The Shadow switch draws the shadows of the house and the neighbours at the chosen time. To change: the roof casts a shadow too (fault LA11).
   Status: change
   Source: existing app/src/types/site/site.test.ts, issue #338, R-192
+
+- LD-077 The 3D view of the house and of each room shows sunlight through the windows and the shadows it makes, for a day and an hour the person chooses. The longest day, the shortest day and 21 March are one tap away. Place and north follow LD-069. It says that it is a picture; whether a room gets the required hours is said by LD-075.
+  Status: new
+  Source: R-512, R-513, R-556, R-557, proposal
 
 ##### Feature: Land file exchange
 
@@ -1150,6 +1203,14 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 - BL-019 Existing, new and demolish status on walls and openings. Walls and openings carry a status: existing, new or demolish, so renovation can be modelled.
   Status: new
   Source: issue #800
+
+- BL-159 A wall is straight or one arc of a circle: it is drawn straight, then its middle is pulled or its radius typed. Length, area and volume follow the arc. IFC writes it as an arc, and so does DXF.
+  Status: new
+  Source: R-502, R-545, R-547, R-550, proposal
+
+- BL-160 Every tool that meets a wall in an arc either works or refuses with the reason, and a script tries each of them before arcs are offered. Windows and doors sit flat in the arc and keep their width. Tiles are counted on the unrolled surface, with a note that large ones do not bend. Kitchen runs and built-ins refuse an arc. A roof that cannot follow it says so.
+  Status: new
+  Source: R-548, R-549, proposal
 
 ##### Feature: Wall types and layers
 
@@ -1517,6 +1578,10 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: new
   Source: issue #438, proposal
 
+- BL-161 Besides straight and winder stairs (BL-102, BL-105) a person makes curved and spiral stairs. The tread width is checked by the rule of the project where the rule measures it, and "could not be judged" is said where a fact is missing.
+  Status: new
+  Source: R-134, R-503, R-546, proposal
+
 ##### Feature: Structure and other elements
 
 - BL-107 Free sides of a stair get a railing by themselves, 0.90 m high above the nosing line; a railing drawn along a path (balcony, terrace, gallery) starts at 1.10 m, with bars, glass or panels. The height of each railing can be changed. To change: the height on a stair is fixed today.
@@ -1559,9 +1624,13 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: new
   Source: issue #449, proposal
 
-- BL-117 Plumbing walls and boxing. Pre-wall frames, boxing and access panels in bathrooms.
+- BL-117 Plumbing walls and boxing. Pre-wall frames, boxing and access panels in bathrooms. Boxing is an own shape (BL-158) and not a second tool.
   Status: new
   Source: issue #450, proposal
+
+- BL-158 A person draws an outline and pulls it to a height, or types it, at a height above the floor, with a material for its faces. At the start they say whether it is part of the house (platform, half wall, boxing) or furniture; that decides whether Building or Project products owns it, and it can be changed later without drawing it again. Its volume and faces are counted like others (AN-044). Nothing can be rounded, turned on an axis or cut out of it.
+  Status: new
+  Source: R-551, proposal
 
 ##### Feature: 3D model view
 
@@ -1573,9 +1642,9 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/types/model/scene/tools.test.ts, issue #452
 
-- BL-121 Saved views. Camera views can be saved and deleted as commands.
-  Status: built
-  Source: existing app/src/types/model/r2.test.ts, issue #453
+- BL-121 A saved view is a scene: it keeps the camera, storey, cut, hidden parts, sun and the scenario or variant it shows, and no copy of the house. New walls appear in it, and a hidden part that is gone does no harm. It changes only by "update scene". When its variant was deleted it shows the chosen one and says so. To change: today sun and variant are missing, and views saved today open as scenes.
+  Status: change
+  Source: existing app/src/types/model/r2.test.ts, issue #453, R-501, R-552, R-553, proposal
 
 - BL-122 Edit elements from 3D. Selecting a wall, opening or room in 3D offers its actions; edits route to the owning floor plan.
   Status: built
@@ -1726,6 +1795,10 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 - IN-005 Single-line diagram. The electrical scheme draws a single-line diagram of board and circuits.
   Status: new
   Source: issue #548, proposal
+
+- IN-021 A lamp, switch or socket is moved in 3D in the same way as furniture (IR-071). The change is stored in the installation it belongs to and shows in the plan at once.
+  Status: new
+  Source: R-494, proposal
 
 ##### Feature: Plumbing
 
@@ -1895,6 +1968,14 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: new
   Source: R-317, R-318, R-319
 
+- IR-071 In Edit, furniture is placed, moved along the floor or its wall, set to a height when it hangs, turned about the upright axis, swapped and deleted in the one 3D scene of the house. It is the same change as in the plan, with one undo. Every move also works by tapping the thing and then the place, or by typing. Nothing can be tilted. In View nothing moves.
+  Status: new
+  Source: R-494, R-529, R-530, R-591, proposal
+
+- IR-072 While a thing is placed or moved, in the plan and in 3D, at most four distances on the floor show, each to the nearest wall or thing on that side, and the height for what hangs. They are not hidden by the finger. Typing one puts the thing there. Only its place is stored: when a wall moves later, the thing follows only if it stands against that wall (IR-015).
+  Status: new
+  Source: R-527, R-528, R-531, proposal
+
 ##### Feature: Built-in joinery
 
 - IR-026 Built-in joinery fits the wall. A built-in (wardrobe, bookcase, TV wall, pantry) fills the free run between corners, doors and other items.
@@ -1967,6 +2048,10 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/types/kitchen/corners.test.ts, issue #525
 
+- IR-079 A person draws a line along the walls and gets up to three proposals for a kitchen or a wardrobe, made by rules and without AI. Two proposals differ at least in the place of the sink, the hob or the tall units, or for a wardrobe in its sections. They consist of ordinary units and built-ins that can be changed. The sink goes to the water and the hob to its connection; where these are not known the proposal says so. One that breaks a rule is not shown, and when none fits the app says which rule stopped it. Existing units are replaced only after a yes.
+  Status: new
+  Source: R-309, R-311, R-312, R-495, R-525, R-526, proposal
+
 ##### Feature: Bathroom
 
 - IR-043 The bathroom template creates room sheet, tiles, fixtures, plumbing, lighting, 3D view and order list in one step, shown as one room. To change: it works when furniture is connected already, and a deleted part counts as missing (faults I5, I6).
@@ -1999,7 +2084,7 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: change
   Source: existing app/src/types/cladding/finishes.test.ts, issue #534, R-349, R-350, R-351
 
-- IR-051 One command puts one product on every surface of a room. To change: it skips and names a surface the product is not made for.
+- IR-051 One command puts one product on every surface of a room. To change: it skips and names a surface the product is not made for. On a room that has finishes already, it works as a replacement (IR-073).
   Status: change
   Source: existing app/src/types/cladding/finishes.test.ts, issue #535, proposal
 
@@ -2019,7 +2104,7 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/types/floorplan/editor/floorFinish.test.ts, issue #539
 
-- IR-056 "Copy to similar surfaces" leaves every surface that already has a finish and says how many it left; "replace these too" is a second step.
+- IR-056 "Copy to similar surfaces" leaves every surface that already has a finish and says how many it left; "replace these too" is a second step. That step shows the same preview as IR-073.
   Status: new
   Source: issue #540, proposal
 
@@ -2034,6 +2119,30 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 - IR-059 Finishes show their texture (marble, wood, tile) in 3D instead of a flat colour.
   Status: new
   Source: issue #543, proposal
+
+- IR-073 A tile or other finish is replaced by another on this surface, in this room or in the whole home. Before the person accepts, the app shows how cuts, packs and cost change, with the numbers of AN-044. Start point, direction, pattern and joints stay. A product of another size is laid out anew. A surface the new product is not made for is left as it is and named. One undo takes all back.
+  Status: new
+  Source: R-486, proposal
+
+- IR-074 When the finish to be replaced is ordered or delivered, the app first warns and names the order, and only a whole surface can be replaced. The order keeps its line and its price, and what is now left over is shown as left over.
+  Status: new
+  Source: R-523, proposal
+
+- IR-075 Decor tiles are laid as a strip, a frame, a frame with corner pieces or a checkerboard. A strip or frame keeps the size of its own product, and the tiles beside it are cut and counted. Without a corner piece one strip runs through and the other stops at it. A checkerboard asks for two products of the same size.
+  Status: new
+  Source: R-487, R-524, proposal
+
+- IR-076 A layout is saved under a name and used on other walls. It keeps rules, not cut tiles: start point, direction, pattern, joints, strips by their height above the floor, frames by their distance from the edges. Each wall is laid out anew, and what does not fit is left out and named. Walls that share a layout change together until one is made different. Another house gets a copy.
+  Status: new
+  Source: R-488, proposal
+
+- IR-077 Width and colour of joints are changed for one surface, a room or the whole home, with the preview of IR-073. The colour comes from a grout product, or is a plain colour until one is chosen. The amount of grout is worked out from the joints and stands once in the order list.
+  Status: new
+  Source: R-489, proposal
+
+- IR-078 A person picks up the finish of one surface or thing and puts it on another surface, or on a part of furniture that takes a material. It takes the product or paint with its joints along, not the start point and not a colour read from the picture. A thing that takes no material refuses and says why.
+  Status: new
+  Source: R-493, proposal
 
 ##### Feature: Interior design
 
@@ -2065,9 +2174,9 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/types/library/library.test.ts, issue #558
 
-- PR-003 Catalog page with search and filters. The Catalog page lists products, wall types and opening types grouped, filtered by words, group, size, supplier and price presence.
-  Status: built
-  Source: existing app/src/shell/pages/catalog/model.test.ts, issue #559
+- PR-003 The Catalog page lists products, wall types and opening types grouped, with search by words and filters by group, size, supplier and price presence. To change: filters by colour (PR-031) and by collection, which is a field of its own.
+  Status: change
+  Source: existing app/src/shell/pages/catalog/model.test.ts, issue #559, R-491, proposal
 
 - PR-004 Where a product is used. Each entry shows the items that use it, directly or through another item.
   Status: built
@@ -2092,6 +2201,14 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 - PR-009 Own products show a name, not an internal link. Products created by the user show their name everywhere, never "renovation/catalog#new-product".
   Status: built
   Source: existing issue-566, issue #566
+
+- PR-031 Products are found by thirteen named colours, each shown as a chip with its word: white, black, grey, beige, brown, red, orange, yellow, green, blue, violet, pink and multicoloured. The device works the colour out from the picture of the product. One near a border stands in both groups. A person can correct it, and the correction stays. The maker's own word for the colour is searched too.
+  Status: new
+  Source: R-491, R-538, R-539, R-540, proposal
+
+- PR-033 A lamp keeps its lumen, kelvin and beam angle, typed from the box or the data sheet, and a light file of the maker (IES) can be added. Where a number is missing, pictures use 2700 K and an amount worked out from the watts, and say that these are assumed.
+  Status: new
+  Source: R-543, R-544, R-559, R-560, proposal
 
 ##### Feature: Prices
 
@@ -2125,13 +2242,17 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: change
   Source: existing app/src/types/library/sources/sources.test.ts, issue #575, R-333
 
-- PR-019 Draw your own product. Own sizes on a generic shape, options clamped where the shape has them.
-  Status: built
-  Source: existing app/src/types/library/sources/sources.test.ts, issue #576
+- PR-019 Draw your own product. Own sizes on a generic shape, options clamped where the shape has them. To change: a shape can also be an outline the person draws and pulls to a height (BL-158).
+  Status: change
+  Source: existing app/src/types/library/sources/sources.test.ts, issue #576, proposal
 
 - PR-020 Full workspace export drops non-shareable files. The .myhouse.json export leaves out files whose licence forbids sharing, like the catalogue export does.
   Status: built
   Source: existing issue-577, issue #577
+
+- PR-030 An own photo becomes a finish: the person marks the even part and types its real size. The device joins the edges, without AI, and shows the surface with several repeats before it is saved in Project products. For glazed or shiny things the app says that the maker's picture will look better. The photo goes into no shared catalogue.
+  Status: new
+  Source: R-492, R-536, R-537, proposal
 
 ##### Feature: External connectors
 
@@ -2160,6 +2281,10 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 - PR-029 Two products are the same when maker and maker's number agree, or the barcode number; never by name alone or by a number the app made up. When only the names agree, the app asks and the person decides.
   Status: new
   Source: R-325, R-326, R-327, R-328
+
+- PR-032 Equal copies of a built-in or an own shape share everything but their place and the way they face, as bought products do already. Before a change is accepted the app says how many copies it changes. "Make this one different" gives that copy a definition of its own, and it no longer follows the others.
+  Status: new
+  Source: R-499, R-500, R-541, R-542, proposal
 
 ##### Feature: Catalog
 
@@ -2321,6 +2446,10 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: change
   Source: existing app/src/types/schedule/schedule.test.ts, issue #614, proposal
 
+- AN-050 Each built-in has a parts list for a joiner: name, number, finished size, board and thickness, which edges are banded, and the direction of the grain, with a note to measure on site first. It holds no saw cut, no waste and no cutting plan. It comes from the built-in and cannot be typed over.
+  Status: new
+  Source: R-497, R-575, R-576, R-577, proposal
+
 ##### Feature: Shopping and order lists
 
 - AN-030 The order list shows everything chosen, per room or for the whole home, with supplier, link, quantity, price and total. It is a view of the project products and no item of its own. To change: quantities and prices come from AN-044 and AN-045 only (faults AL1, AL2, I18).
@@ -2411,7 +2540,7 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: new
   Source: R-66, R-145
 
-- LD-075 The program shows whether a living room gets the required 3 hours of sun and whether a neighbouring building shades its daylight.
+- LD-075 The program shows whether a living room gets the required 3 hours of sun and whether a neighbouring building shades its daylight. It uses the same place and north as the sun study (LD-069).
   Status: new
   Source: R-68, R-120
 
@@ -2450,6 +2579,10 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 - IR-070 The program checks that the side of a gas cooker is at least 0.5 m from a window.
   Status: new
   Source: R-309
+
+- AN-049 An own shape (BL-158) stands in the way in checks like a wall or a thing, and the height of a room is measured above a platform. Where a rule on areas does not speak of such a shape, the check says "could not be judged".
+  Status: new
+  Source: R-353, R-354, proposal
 
 ##### Feature: One count and one price
 
@@ -2579,6 +2712,10 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: new
   Source: proposal
 
+- DC-048 A view template gives 3D views, plans and wall views a hand-drawn look with clean, slightly uneven lines. It is drawn from the model and not laid over a picture. Written sizes stay exact and readable. It cannot be chosen for the permit set.
+  Status: new
+  Source: R-515, R-570, R-571, proposal
+
 ##### Feature: Renders and images
 
 - DC-024 A render item keeps camera shots and gives an image. To change: the image is marked as old when the house changed, not only the camera (fault DO14).
@@ -2592,6 +2729,30 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 - DC-026 Depth control for AI renders. The AI render uses a depth map as well as edges.
   Status: new
   Source: issue #628, proposal
+
+- DC-044 A room is shown in the evening, lit by its planned lamps with the colour and amount of their light (PR-033). Lamps are switched on and off by circuit. The picture is marked as a mood: whether a room is bright enough is said only by the estimate in lux beside it, which the lighting item makes today.
+  Status: new
+  Source: R-511, existing app/src/types/lighting/compute.ts, R-558, R-560, R-561, proposal
+
+- DC-045 A realistic picture is made of exactly this design, by day or in the evening, on the person's own computer, tablet or phone, free and without a server. It grows better while it runs; the person can stop at any moment and keep it as it is. A device that is too weak says so before it starts and gives the ordinary picture. A kept picture shows on every device. It is marked as made from the model and not by AI, and as old when the house changed. On which devices it is good enough, and in what time, is measured by the trial in the design.
+  Status: new
+  Source: R-510, R-562, R-563, R-564, R-565, R-566, proposal
+
+- DC-046 A picture all around is made like the realistic one, is looked at in the app and in a view-only link, and is saved in the common form (equirectangular) with its data.
+  Status: new
+  Source: R-514, R-567, R-568, proposal
+
+- DC-047 A film runs along the scenes in their order in the ordinary 3D view and is saved as a video where the browser can do that. Elsewhere the scenes are played instead (DC-049), and the app says so. No realistic film is offered.
+  Status: new
+  Source: R-514, R-569, proposal
+
+- DC-049 Scenes (BL-121) play in the order the person gives them, by a tap for the next one or by themselves with seconds that can be set, always with a pause; with reduced motion the camera jumps. They play in the app and in a view-only link when the owner adds them (WS-015), and show the house as it is now.
+  Status: new
+  Source: R-554, R-555, proposal
+
+- DC-051 One piece of furniture, built-in or own shape is seen in its real size at its place through the camera of a phone or tablet. A whole furnished room is refused with the reason. When the device needs the file at a public address, the app says so first and puts it there only after a yes, for at most one hour. A device that cannot do it says so.
+  Status: new
+  Source: R-573, R-574, proposal
 
 ##### Feature: Exports
 
@@ -2671,6 +2832,10 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: change
   Source: existing app/src/types/room/room.test.ts, issue #556, proposal
 
+- DC-050 One command makes the drawings of a room as pages in the Drawing set, chosen by who gets them: tiler (DC-017), electrician, kitchen maker, or everything with title page and contents. Only pages that have content are made, and the app names those it left out and why. A second run adds what is missing, never a second copy, and leaves what the person arranged.
+  Status: new
+  Source: R-516, R-572, proposal
+
 #### Module: Files
 
 ##### Feature: Documents and photos
@@ -2739,6 +2904,14 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: new
   Source: issue #682, proposal
 
+- FL-016 From a PDF with lines the device proposes walls, doors, windows and rooms, free and without AI. The person picks the page and the storey, types one known length, sees the proposal over the plan, corrects it and accepts it in one step, which one undo takes back. What was not recognised stays visible in the plan below. Nothing read from a plan counts as measured.
+  Status: new
+  Source: R-508, R-580, R-582, R-583, R-584, proposal
+
+- FL-017 A scan or photo of a plan is traced by hand after its scale is set (FL-010). A proposal made by AI is paid use, goes through the same steps as FL-016, and opens only when a trial has shown that correcting it is quicker than tracing. No recognition model of our own is trained.
+  Status: new
+  Source: R-507, R-580, R-581, R-585, proposal
+
 #### Module: Neighbourhood plan
 
 ##### Feature: Neighbourhood plan
@@ -2763,6 +2936,10 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 - QU-003 A first-time user creates a room with a door and a window without outside help within 5 minutes.
   Status: new
   Source: proposal
+
+- QU-005 Each job taken over from the rivals (table in 1.8) counts as done when a test user who does not know the product finishes it in the live product without help, on a computer and on a phone, and the result is right in the plan, in 3D and in the quantities, where the job shows there. Neither the product nor its pages claim to be better than a named rival.
+  Status: new
+  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaKrruN45WphuUZ7sbqLf1FD#cmsg_01S86adQzN7gmme4HyAwyGTaKrruN45WphuUZ7sbqLf1FD, proposal
 
 - QU-004 Faults reported in the open issues of the existing product are corrected.
   Status: new
@@ -2848,7 +3025,7 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Source: proposal
 
 ### 3.5 Logical database requirements
-Kept: accounts, roles, invitations, links with their end date, projects with their items and history, comments, products with dated prices, purchases, uploaded files, AI use and payment state (no card numbers). A project is readable by the people invited to it and by whoever holds a link that is switched on. Personal data has a purpose and a deletion time.
+Kept: accounts, roles, invitations, links with their end date, projects with their items and history, comments, products with dated prices, purchases, uploaded files, scenes, saved tile layouts, own shapes, helper lines, kept pictures, AI use and payment state (no card numbers). A project is readable by the people invited to it and by whoever holds a link that is switched on. Personal data has a purpose and a deletion time.
 Each thing has a hidden identity that never changes; names and numbers are labels. Each fact is stored once: wall and opening types in the project, products in Project products, the count and the cost of a purchase in one place (AN-044, AN-045). Stored data takes a new form only by PF-063.
 
 ### 3.6 Design constraints
@@ -2885,10 +3062,10 @@ The service is watched, backed up and costed with a limit (see Platform). Buildi
   Source: proposal
 
 ## 4. Verification
-Built requirements: the existing tests. Changed ones: a scripted test that fails on today's code for each "To change" and each fault named. New ones: scripted tests written before the code (step 11), measurement for speed and availability, tester agents for use by a first-time user. The count and the cost of purchases have a test of their own over all lists and drawings (AN-046), and stored data has one for the way back (PF-063). Drawing functions are tested on a common computer, tablet and phone. The owner judges the live product.
+Built requirements: the existing tests. Changed ones: a scripted test that fails on today's code for each "To change" and each fault named. New ones: scripted tests written before the code (step 11), measurement for speed and availability, tester agents for use by a first-time user. The count and the cost of purchases have a test of their own over all lists and drawings (AN-046), and stored data has one for the way back (PF-063). Drawing functions are tested on a common computer, tablet and phone. The jobs taken over from the rivals are tried by test users as QU-005 says. The owner judges the live product.
 
 ## 5. Supporting information
-Counts: 646 requirements: 216 built, 150 to change, 280 new. 50 name words or an answer of the owner, 167 a finding of the research, 262 a proposal of Claude.
+Counts: 684 requirements: 213 built, 153 to change, 318 new. 51 name words or an answer of the owner, 206 a finding of the research, 303 a proposal of Claude.
 
 Weak points:
 - Most requirements still rest on an issue. Issues were written by Claude under the owner's account; some quote a wish of the owner without a link. Where nobody but Claude stands behind a new or changed requirement, it says "proposal". A requirement counts as the owner's only where it links to a message or an answered card; further December answers are matched in owner-check.md; many of these combine the answer with a proposal.
@@ -2898,8 +3075,12 @@ Weak points:
 - The product deletes for good: things in the bin after 30 days, an account on request or 24 months after the last sign-in with a warning first, copies after 35 days, and AI keys stored in the browser.
 - Four decisions in questions.md are not followed, because the owner had already answered: Q-17 (now the first change stays and the second person chooses, WS-049), Q-24 (now "Project phase", WS-028), Q-40 (now one Exterior design item, LD-001) and Q-48 (the neighbourhood plan stays as an option, NB-001). An owner's answer comes before a decision of Claude. Claude still sees a cost in two of them: a question at a clash interrupts the second person, and one item for the outside is larger than two; WS-049 and LD-001 are written to keep both small.
 - The names are "Catalog" and "Project products", not "Shop" and "basket", which the owner had offered as loose examples (Q-56).
+- The wish of 31 December is one general sentence. Its requirements rest on what makers say about themselves, on findings and on proposals of Claude; only QU-005 names the owner's words, because no single feature was chosen by the owner. No rival was tried by hand.
+- Taking 25 of 26 jobs is much for a product that is to stay plain. SH-055 and the late releases are the answer to it; if test users get lost, V2, V10, V12, V17, V18 and V26 are the first to be questioned again.
+- Not known yet, for the trial in the design: how long a realistic picture takes and on which devices (DC-045), whether proposals from a scan are quicker than tracing (FL-017), whether plans made by rules are ones a couple would keep (ID-019), and whether the camera view needs a public file (DC-051). One hour for that file is a proposal.
+- Made public by a job of this wish: scenes and pictures that the owner adds to a link (WS-015), and one model file for the camera view, only after a yes (DC-051).
 - "A ready 3D model" (BL-157) is read as a ready example house that can be changed. Starting from any 3D file is not promised.
 
-Left out, each by a decision of Claude unless said otherwise: redo after a reload (Q-27), a room from a photo (Q-53), BIMobject and Sekocenbud (Q-57), the house as built, people's own AI keys (the owner's answer, Q-10), third-party add-ons. Replaced by newer issues before: #273, #480, #486, #487, #494, #530, #549, #550, #633, #643, #721, #738, #740.
+Left out, each by a decision of Claude unless said otherwise: redo after a reload (Q-27), a room from a photo (Q-53), BIMobject and Sekocenbud (Q-57), the house as built, people's own AI keys (the owner's answer, Q-10), third-party add-ons, a 3D model from a photo (Q-70), and of the rivals' features saw programs and cutting plans, team administration, an interface for other programs, contests and a public gallery, hiring designers, fog, AI films, artistic filters, free modelling and an add-on shop (Q-71). Replaced by newer issues before: #273, #480, #486, #487, #494, #530, #549, #550, #633, #643, #721, #738, #740.
 
 Found in the review and no matter of the product's behaviour: the table of item types in a README is out of date (NM2), and no unit test sees what happens before the command code has loaded (NM3). Both go to the backlog. The standard lists for every product and for design tools are compared in [elements.md](elements.md).

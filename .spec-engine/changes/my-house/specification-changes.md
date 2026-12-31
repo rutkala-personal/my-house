@@ -368,3 +368,56 @@ Nearly all of these got the word "proposal", because no source but an issue of C
 ## Not built, without a task or a release
 
 AN-001, AN-002, AN-004, AN-005, AN-006, AN-007, AN-013, AN-019, AN-021, AN-022, AN-029, AN-030, AN-036, AN-037, AN-038, AN-042, AN-043, AN-044, AN-045, AN-046, AN-047, AN-048, BL-010, BL-013, BL-014, BL-020, BL-024, BL-029, BL-034, BL-036, BL-055, BL-056, BL-087, BL-102, BL-104, BL-107, BL-119, BL-156, BL-157, DC-001, DC-002, DC-009, DC-010, DC-013, DC-014, DC-016, DC-017, DC-019, DC-021, DC-024, DC-038, DC-039, DC-040, DC-041, DC-042, DC-043, FL-001, FL-002, FL-004, FL-006, FL-007, FL-008, FL-010, FL-015, ID-018, IN-001, IN-003, IN-019, IN-020, IR-004, IR-006, IR-013, IR-015, IR-016, IR-017, IR-019, IR-028, IR-029, IR-032, IR-035, IR-037, IR-043, IR-044, IR-045, IR-047, IR-050, IR-051, IR-060, IR-061, IR-062, IR-063, IR-069, IR-070, LD-001, LD-002, LD-007, LD-012, LD-017, LD-022, LD-026, LD-029, LD-030, LD-032, LD-037, LD-044, LD-045, LD-050, LD-064, LD-066, LD-069, LD-070, LD-071, LD-072, LD-076, PF-009, PF-011, PF-015, PF-018, PF-060, PF-061, PF-062, PF-063, PF-064, PF-065, PR-001, PR-005, PR-007, PR-011, PR-013, PR-018, PR-029, SH-004, SH-005, SH-013, SH-017, SH-018, SH-021, SH-022, SH-027, SH-044, SH-051, SH-052, WS-007, WS-021, WS-022, WS-025, WS-026, WS-027, WS-043, WS-044, WS-053.
+
+## Later on 31 December: the wish to be better than four rivals
+
+Compared with the text above, which stays as it was. 646 requirements before, 684 now: 38 added, none dropped, 10 changed. The release of each job, with the reason, is in section 1.8 of the specification.
+
+### Where each settled question went
+
+Q-70 (PF-025, section 5), Q-71 (section 5), Q-72 (QU-005), Q-73 (SH-055), Q-74 (IR-071, IN-021), Q-75 (IR-072), Q-76 (SH-053, SH-054), Q-77 (IR-073, IR-051, IR-056), Q-78 (IR-074), Q-79 (IR-075), Q-80 (IR-076), Q-81 (IR-077), Q-82 (IR-078), Q-83 (PR-030), Q-84 (PR-003, PR-031), Q-85 (PR-032), Q-86 (BL-158, AN-049, BL-117, PR-019), Q-87 (BL-159, BL-160, BL-161), Q-88 (BL-121), Q-89 (DC-049, WS-015), Q-90 (LD-069, LD-075, LD-077), Q-91 (DC-044), Q-92 (PR-033), Q-93 (DC-045), Q-94 (DC-046, DC-047), Q-95 (DC-048), Q-96 (DC-050), Q-97 (DC-051), Q-98 (IR-079), Q-99 (FL-016, FL-017), Q-100 (ID-019, ID-020), Q-101 (PF-066), Q-102 (AN-050).
+
+### Added
+
+SH-053, SH-054, SH-055, PF-066, ID-019, ID-020, LD-077, BL-159, BL-160, BL-161, BL-158, IN-021, IR-071, IR-072, IR-079, IR-073, IR-074, IR-075, IR-076, IR-077, IR-078, PR-031, PR-033, PR-030, PR-032, AN-050, AN-049, DC-048, DC-044, DC-045, DC-046, DC-047, DC-049, DC-051, DC-050, FL-016, FL-017, QU-005.
+
+### Changed
+
+| Requirement | Status before | Status now | Tasks that name it |
+| :--- | :--- | :--- | :--- |
+| WS-015 | change | change | none |
+| PF-025 | new | new | none |
+| LD-069 | change | change | none |
+| BL-117 | new | new | none |
+| BL-121 | built | change | none |
+| IR-051 | change | change | none |
+| IR-056 | new | new | none |
+| PR-003 | built | change | none |
+| PR-019 | built | change | none |
+| LD-075 | new | new | none |
+
+### For the backlog step
+
+The release that `releases.json` holds today, and the one that section 1.8 asks for. The file is not changed in this step.
+
+| Requirement | Today | Asked for | Tasks that name it |
+| :--- | :--- | :--- | :--- |
+| IR-013 | 6 | 2 | none |
+| IR-015 | 6 | 2 | none |
+| IR-025 | 6 | 2 | none |
+| PR-019 | none | 2 | none |
+| BL-121 | none | 5 | none |
+| PR-003 | none | 6 | none |
+| FL-010 | 6 | 4 | none |
+| BL-087 | 6 | 4 | none |
+| IR-047 | 6 | 5 | none |
+| IR-050 | 6 | 5 | INT-015 |
+| IR-051 | 6 | 5 | none |
+| IR-056 | 6 | 5 | none |
+| IR-058 | 6 | 5 | none |
+| IR-059 | 6 | 5 | none |
+| LD-069 | 6 | 5 | none |
+
+### Looked at and left as it is
+
+BL-077 (copy properties between walls) works on types and sizes, IR-078 on finishes. BL-085 (tracing a PDF by hand) stays beside FL-016. BL-105 (winder stairs) stays in release 2, the curved and spiral ones are BL-161 in release 6. BL-122 (walls, openings and rooms chosen in 3D) stays, furniture is IR-071. DC-017 and DC-024 stay and are used by DC-050 and DC-045. IR-033 stays, its units are what IR-079 proposes. PR-018 (reading the name of a photo) stays, making a finish from it is PR-030.
