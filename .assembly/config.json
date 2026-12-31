@@ -31,6 +31,10 @@
   "auditedAreas": [],
   "lineEnabledAt": "2026-12-29",
   "oneRun": true,
+  "coder": {
+    "model": "claude-haiku-5-5",
+    "dollars": 2
+  },
   "pullRequest": {
     "labels": [],
     "checks": [
