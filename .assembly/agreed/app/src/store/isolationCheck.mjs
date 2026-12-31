@@ -3,7 +3,7 @@
 // node app/src/store/isolationCheck.mjs <folder>     started in the main folder of the product
 // The folder is a finished site: the present version at /, the new one under /next/ with next/bring.html.
 // It takes its words from two files of the product, imported as '../../../docs/dev/e2e/...': docs/dev/e2e/browser.mjs
-// (withBrowser: give it the files of the folder, "/" means index.html, read as bytes and never outside the folder; fresh)
+// (withBrowser with filesOf(folder); fresh)
 // and docs/dev/e2e/flows.mjs (person, makeProject, openProject, bringProjects, everything). It writes nothing.
 //
 // Two browsers that nobody has used, at the same time:

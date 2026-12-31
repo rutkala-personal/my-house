@@ -49,16 +49,17 @@ The rule is LIFECYCLE.md, step 2, **"What works stays online"**: "Until the prod
 - The step check now gets the list of finished tasks. Without it a new file of a repair counted as a fault of the backlog (tried with LAND-014: F-06).
 
 ## Settings
-`.assembly/config.json` and `.assembly/context.md` are in the repository; the line's own reader accepts them. Three settings are left out on purpose, and no workflow of the line exists, so nothing can start:
+`.assembly/config.json` and `.assembly/context.md` are in the repository; the line's own reader accepts them. Two settings are left out on purpose, and no workflow of the line exists, so nothing can start:
 
 | Left out | Until |
 | :--- | :--- |
 | `coder` | the owner has set a limit. Never write `build.yml` without it: the line would then turn to the free models |
 | `undoTried` | the undo was tried once on the live site: one harmless pull request in, out again, with the link to the run |
-| `stored` | the workflow below exists |
 
-**Found here, and it blocks the first part: 18 tasks touch folders with stored data, and the line would not write them.** They are PLAT-041, 043 to 048 and 050 to 060 (without 049). Without `stored` a round holds each one back ("it touches stored data, and the product cannot compare its tables yet"). PLAT-059 is among them, and 81 tasks wait for it.
-- **Decision:** the architect writes a workflow `stored-projects.yml` with the actions `save`, `check`, `restore` and `end`. `save` makes invented projects of every earlier form with the live program in a browser and keeps them; `check` opens them with the new program and compares every record; `restore` proves that the program before the change still opens them.
+**The 18 tasks that touch folders with stored data** (PLAT-041, 043 to 048 and 050 to 060 without 049; 81 tasks wait for PLAT-059) are held back by a round unless the setting `stored` names a workflow. It does now: `.github/workflows/stored-projects.yml`, with `docs/dev/stored/`.
+- **What it does:** `save` makes invented projects in a browser with the program of main (a saved room, a PDF file with Polish letters in its name, a room with unsaved changes) and keeps them with that program; `check` opens them with the changed program and compares every stored record; `restore` opens what is left with the program from before; `end` deletes what was kept. There is nothing to build.
+- **Decision: the same three steps also run on every pull request, as the check `stored`.** The line checks stored data only after a change is live, and what a program did to the projects in somebody's browser cannot be taken back then. Today there is one stored form; a change that brings a new one adds the projects of the form before it.
+- **When `restore` fails the line stops.** That is right here: something was removed that no undo of the code brings back.
 - **What it cannot do:** the projects of real people are in their own browsers, and no workflow reaches them. They are protected by the new version having a database of its own (PF-061) and by the full copy before each new form (PF-063).
 - Moving the files to another folder would also get past the lock. Not done: it would go around the rule instead of meeting it.
 

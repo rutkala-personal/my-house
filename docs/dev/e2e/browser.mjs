@@ -3,9 +3,9 @@ Shared by the checks of stored projects: a real browser on pages served from mem
 Nothing is written into the product. Chrome comes from the runner, puppeteer-core from commands.install.
 */
 import { createServer } from 'node:http';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { resolve } from 'node:path';
+import { join, resolve, sep } from 'node:path';
 
 const first = (...paths) => paths.find((p) => p && existsSync(p));
 export const PUPPETEER = first(process.env.PUPPETEER_CORE, `${process.env.HOME}/pt/node_modules/puppeteer-core`, '/tmp/pt/node_modules/puppeteer-core');
@@ -18,8 +18,10 @@ export async function bundle(contents, folder, globalName) {
   return out.outputFiles[0].text;
 }
 
-/** `files` is { '/path': text } or a function path → text | undefined. Every `fresh()` is a browser nobody has used. */
-export async function withBrowser(files, steps) {
+/** `files` is { '/path': text } or a function path → text | undefined. Every `fresh()` is a browser nobody has used.
+ *  With `folder` there is one browser instead that keeps what it stores in that folder; `port` must then stay the same,
+ *  because a browser keeps the data of each address apart. */
+export async function withBrowser(files, steps, { folder, port = 0 } = {}) {
   const get = typeof files === 'function' ? files : (p) => files[p];
   const types = { js: 'text/javascript', css: 'text/css', svg: 'image/svg+xml', json: 'application/json' };
   const server = createServer((req, res) => {
@@ -27,16 +29,23 @@ export async function withBrowser(files, steps) {
     res.writeHead(body === undefined ? 404 : 200, { 'content-type': types[path.split('.').pop()] ?? 'text/html; charset=utf-8' });
     res.end(body ?? 'not found');
   });
-  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  await new Promise((r, no) => { server.on('error', no); server.listen(port, '127.0.0.1', r); });
   const base = `http://127.0.0.1:${server.address().port}`;
-  const browser = await createRequire(import.meta.url)(PUPPETEER).launch({ executablePath: CHROME, args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+  const browser = await createRequire(import.meta.url)(PUPPETEER).launch({ executablePath: CHROME, env: { ...process.env, LC_ALL: 'C.UTF-8' }, // else files with Polish letters cannot be chosen
+    ...(folder ? { userDataDir: folder } : {}), args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   try {
-    return await steps({ base, fresh: () => browser.createBrowserContext() });
+    return await steps({ base, fresh: () => (folder ? browser.defaultBrowserContext() : browser.createBrowserContext()) });
   } finally {
     await browser.close();
     server.close();
   }
 }
+
+/** The files of a built folder for withBrowser; "/" means index.html, nothing outside the folder is given. */
+export const filesOf = (folder) => (path) => {
+  const root = resolve(folder), at = join(root, path.endsWith('/') ? `${path}index.html` : path);
+  return at.startsWith(root + sep) && existsSync(at) && statSync(at).isFile() ? readFileSync(at) : undefined;
+};
 
 /** A database as { version, tables: { table: { key: value as text } } }, or null when there is none (it is not created). */
 export const dump = (page, name) => page.evaluate(async (db) => {
