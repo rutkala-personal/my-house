@@ -1,7 +1,7 @@
 // Copies the projects of "myhouse-store" into "myhouse-next". It reads the old database only and never creates it.
 import { parseYaml, toCanonicalYaml, yamlReady } from './yaml';
 import { sha256Hex } from './bytes';
-import { copyBeside, newIds } from './copyBeside';
+import { copyBeside, newIds, renamer } from './copyBeside';
 
 const OLD = 'myhouse-store';
 const NEW = 'myhouse-next';
@@ -149,6 +149,24 @@ function nameFrom(yamlText, id) {
   return id;
 }
 
+// The command targets of a draft ("ws/item") that name a renamed workspace get its new id; the renamer leaves some out.
+function retarget(s, renamed) {
+  const i = s.indexOf('/');
+  if (i < 0) return s;
+  const to = renamed.get(s.slice(0, i));
+  return to === undefined ? s : to + s.slice(i);
+}
+function retargetAll(v, renamed) {
+  if (Array.isArray(v)) return v.map((x) => retargetAll(x, renamed));
+  if (v && typeof v === 'object') {
+    return Object.fromEntries(Object.entries(v).map(([k, x]) => [
+      k,
+      k === 'target' && typeof x === 'string' ? retarget(x, renamed) : retargetAll(x, renamed),
+    ]));
+  }
+  return v;
+}
+
 function randomHex(bytes) {
   return [...crypto.getRandomValues(new Uint8Array(bytes))].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
@@ -226,6 +244,7 @@ async function join(old, now) {
   const objects = new Map(old.objects.filter(([k]) => !haveObj.has(k)));
   // The different projects, copied under new ids: their folders and versions file go into the joined version.
   const renamed = new Map();
+  const copies = new Map();
   if (renamedIds.length > 0) {
     const bundle = {};
     for (const path of Object.keys(oldTree)) {
@@ -240,13 +259,22 @@ async function join(old, now) {
     for (const id of renamedIds) {
       const to = ids.get(id);
       renamed.set(id, to);
+      const texts = new Map();
       for (const [path, text] of Object.entries(copy.files)) {
         if (path.startsWith(`workspaces/${to}/`) || path === `versions/${to}.yaml`) {
           const oid = 'sha256:' + (await sha256Hex(text));
           objects.set(oid, { text });
           files[path] = oid;
+          texts.set(path, text);
         }
       }
+      copies.set(id, { texts, drafts: new Map() });
+    }
+    // The drafts of a renamed project under their new keys, with the addresses of their changes rewritten.
+    const walk = renamer(bundle, renamed);
+    for (const [key, v] of old.drafts) {
+      const id = key.split('@')[0];
+      if (renamed.has(id)) copies.get(id).drafts.set(renamed.get(id) + key.slice(id.length), retargetAll(walk(v), renamed));
     }
   }
   if (manifest !== null) {
@@ -268,7 +296,7 @@ async function join(old, now) {
     items.push({ attrs: { 'data-file': path, 'data-state': 'left-out' }, text: path });
   }
 
-  if (Object.keys(files).length === 0) return { moved: false, items, added, renamed };
+  if (Object.keys(files).length === 0) return { moved: false, items, added, renamed, copies };
 
   const joinedId = 'v' + randomHex(10);
   const haveBlob = new Set(now.blobs.map(([k]) => k));
@@ -297,7 +325,12 @@ async function join(old, now) {
       writes.drafts.push([k, { ...v, baseVersion: joinedId }]);
     }
   }
-  return { moved: true, writes, items, added, renamed };
+  for (const { drafts } of copies.values()) {
+    for (const [k, v] of drafts) {
+      if (!haveDraft.has(k)) writes.drafts.push([k, { ...v, baseVersion: joinedId }]);
+    }
+  }
+  return { moved: true, writes, items, added, renamed, copies };
 }
 
 function writeAll(db, names, rows) {
@@ -434,12 +467,15 @@ function indexOf(rows) {
   };
 }
 
-// The records of one added project that differ between the old database and the new one, named.
-async function differencesOf(id, old, oldMaps, backMaps, oldManifest, backManifest) {
+// The records of one project that differ between the old database and the new one, named. For a renamed project (copy
+// given) its folder texts and drafts are compared under their new names; its drafts under the old names are not.
+async function differencesOf(id, old, back, oldMaps, backMaps, oldManifest, backManifest, copy) {
   const diffs = [];
   const owned = ownedBy(id, old);
   for (const [table, keys] of Object.entries(owned.keys)) {
+    if (copy && table === 'drafts') continue;
     for (const key of keys) {
+      if (copy && table === 'objects' && oldMaps.objects.get(key)?.text !== undefined) continue;
       const label = `${table}/${key}`;
       const was = oldMaps[table].get(key);
       const now = backMaps[table].get(key);
@@ -454,6 +490,18 @@ async function differencesOf(id, old, oldMaps, backMaps, oldManifest, backManife
       if ((await digest(withoutBase(table, was))) !== (await digest(withoutBase(table, now)))) diffs.push(label);
     }
   }
+  if (copy) {
+    for (const [path, text] of copy.texts) {
+      const oid = 'sha256:' + (await sha256Hex(text));
+      if (textOfMain(back, path) !== text) diffs.push(`objects/${oid}`);
+    }
+    for (const [key, value] of copy.drafts) {
+      const now = backMaps.drafts.get(key);
+      if (now === undefined || (await digest(withoutBase('drafts', value))) !== (await digest(withoutBase('drafts', now)))) {
+        diffs.push(`drafts/${key}`);
+      }
+    }
+  }
   for (const path of owned.paths) {
     const was = oldManifest.get(path);
     if (was === undefined) continue;
@@ -466,7 +514,7 @@ async function differencesOf(id, old, oldMaps, backMaps, oldManifest, backManife
 }
 
 // Reads the projects back and sets, per project, "copied" or "differs" with the records that differ; the file items stay.
-async function check(old, back, added, renamed, items) {
+async function check(old, back, added, renamed, copies, items) {
   await yamlReady();
   const oldMaps = indexOf(old);
   const backMaps = indexOf(back);
@@ -478,14 +526,19 @@ async function check(old, back, added, renamed, items) {
     const name = nameFrom(textOfMain(back, wsPath) ?? textOfMain(old, wsPath), id);
     if (renamed.has(id)) {
       const to = renamed.get(id);
-      out.push({ attrs: { 'data-project': id, 'data-state': 'added' }, text: nameFrom(textOfMain(back, `workspaces/${to}/workspace.yaml`), to) });
+      const diffs = await differencesOf(id, old, back, oldMaps, backMaps, oldManifest, backManifest, copies.get(id));
+      const label = nameFrom(textOfMain(back, `workspaces/${to}/workspace.yaml`), to);
+      out.push({
+        attrs: { 'data-project': id, 'data-state': diffs.length === 0 ? 'copied' : 'differs' },
+        text: diffs.length === 0 ? `${label}: copied` : `${label}: differs: ${diffs.join(', ')}`,
+      });
       continue;
     }
     if (!added.has(id)) {
       out.push({ attrs: { 'data-project': id, 'data-state': 'left-out' }, text: name });
       continue;
     }
-    const diffs = await differencesOf(id, old, oldMaps, backMaps, oldManifest, backManifest);
+    const diffs = await differencesOf(id, old, back, oldMaps, backMaps, oldManifest, backManifest, null);
     out.push({
       attrs: { 'data-project': id, 'data-state': diffs.length === 0 ? 'copied' : 'differs' },
       text: diffs.length === 0 ? `${name}: copied` : `${name}: differs: ${diffs.join(', ')}`,
@@ -517,7 +570,7 @@ async function bring() {
       await writeAll(next, FIRST, old);
       await writeAll(next, LAST, old);
       const back = await readAll(next);
-      const items = await check(old, back, projectsIn(old), new Map(), []);
+      const items = await check(old, back, projectsIn(old), new Map(), new Map(), []);
       next.close();
       setResult('done', TEXT.copied, items);
       return;
@@ -529,7 +582,7 @@ async function bring() {
       await writeAll(next, LAST, joined.writes);
     }
     const back = await readAll(next);
-    const items = await check(old, back, joined.added, joined.renamed, joined.items);
+    const items = await check(old, back, joined.added, joined.renamed, joined.copies, joined.items);
     next.close();
     setResult('done', joined.moved ? TEXT.added : TEXT.have, items);
   } catch (e) {
