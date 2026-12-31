@@ -1,6 +1,7 @@
 // Copies the projects of "myhouse-store" into "myhouse-next". It reads the old database only and never creates it.
 import { parseYaml, toCanonicalYaml, yamlReady } from './yaml';
 import { sha256Hex } from './bytes';
+import { copyBeside, newIds } from './copyBeside';
 
 const OLD = 'myhouse-store';
 const NEW = 'myhouse-next';
@@ -152,6 +153,38 @@ function randomHex(bytes) {
   return [...crypto.getRandomValues(new Uint8Array(bytes))].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
+// The folder of one project in a version, as text; null when the version does not hold it.
+function folderOf(tree, id) {
+  const prefix = `workspaces/${id}/`;
+  const out = {};
+  for (const p of Object.keys(tree ?? {}).sort()) {
+    if (p.startsWith(prefix)) out[p] = tree[p];
+  }
+  return Object.keys(out).length === 0 ? null : JSON.stringify(out);
+}
+
+// Whether an old project was brought before: the ref "brought/<id>" is in "myhouse-next", or the oldest version on
+// "main" of the old database that holds its folder has exactly the folder that some version of "myhouse-next" holds.
+function broughtBefore(id, old, now) {
+  if (new Map(now.refs).has(`brought/${id}`)) return true;
+  const oldCommits = new Map(old.commits);
+  const nowFolders = new Set();
+  for (const [, c] of now.commits) {
+    const f = folderOf(c?.tree, id);
+    if (f !== null) nowFolders.add(f);
+  }
+  let first = null;
+  const seen = new Set();
+  let v = oldCommits.get(new Map(old.refs).get('main'));
+  while (v !== undefined && !seen.has(v)) {
+    seen.add(v);
+    const f = folderOf(v.tree, id);
+    if (f !== null) first = f;
+    v = oldCommits.get(v.parent);
+  }
+  return first !== null && nowFolders.has(first);
+}
+
 // Plans the one new version on "main" that adds what "myhouse-next" does not hold; nothing is replaced.
 async function join(old, now) {
   const oldCommits = new Map(old.commits);
@@ -171,6 +204,8 @@ async function join(old, now) {
   const held = projectsIn(now);
   const oldNames = [...projectsIn(old)].sort();
   const added = new Set(oldNames.filter((id) => !held.has(id)));
+  // Held in both and not brought before: a different project, copied beside the one that is there.
+  const renamedIds = oldNames.filter((id) => held.has(id) && !broughtBefore(id, old, now));
 
   // Files of added projects, other files the new version does not hold, and files it holds differently.
   const files = {};
@@ -189,6 +224,31 @@ async function join(old, now) {
   const manifest = mergeBlobManifest(textAt(oldTree, MANIFEST), textAt(newTree, MANIFEST));
   const haveObj = new Set(now.objects.map(([k]) => k));
   const objects = new Map(old.objects.filter(([k]) => !haveObj.has(k)));
+  // The different projects, copied under new ids: their folders and versions file go into the joined version.
+  const renamed = new Map();
+  if (renamedIds.length > 0) {
+    const bundle = {};
+    for (const path of Object.keys(oldTree)) {
+      if (/^workspaces\/[^/]+\//.test(path) || /^versions\/[^/]+\.yaml$/.test(path)) {
+        const text = textAt(oldTree, path);
+        if (text !== undefined) bundle[path] = text;
+      }
+    }
+    const here = [...held].map((id) => ({ id, name: nameFrom(textAt(newTree, `workspaces/${id}/workspace.yaml`), id) }));
+    const copy = await copyBeside({ files: bundle }, here, renamedIds);
+    const ids = newIds(here, oldNames, renamedIds);
+    for (const id of renamedIds) {
+      const to = ids.get(id);
+      renamed.set(id, to);
+      for (const [path, text] of Object.entries(copy.files)) {
+        if (path.startsWith(`workspaces/${to}/`) || path === `versions/${to}.yaml`) {
+          const oid = 'sha256:' + (await sha256Hex(text));
+          objects.set(oid, { text });
+          files[path] = oid;
+        }
+      }
+    }
+  }
   if (manifest !== null) {
     const id = 'sha256:' + (await sha256Hex(manifest));
     if (!haveObj.has(id)) objects.set(id, { text: manifest });
@@ -208,7 +268,7 @@ async function join(old, now) {
     items.push({ attrs: { 'data-file': path, 'data-state': 'left-out' }, text: path });
   }
 
-  if (Object.keys(files).length === 0) return { moved: false, items, added };
+  if (Object.keys(files).length === 0) return { moved: false, items, added, renamed };
 
   const joinedId = 'v' + randomHex(10);
   const haveBlob = new Set(now.blobs.map(([k]) => k));
@@ -230,13 +290,14 @@ async function join(old, now) {
     changed: Object.keys(files).sort(),
   }]);
   writes.refs.push(['main', joinedId]);
+  for (const [id, to] of renamed) writes.refs.push([`brought/${id}`, to]);
   if (!newRefs.has('present')) writes.refs.push(['present', oldMain]);
   for (const [k, v] of old.drafts) {
     if (!haveDraft.has(k) && added.has(k.split('@')[0])) {
       writes.drafts.push([k, { ...v, baseVersion: joinedId }]);
     }
   }
-  return { moved: true, writes, items, added };
+  return { moved: true, writes, items, added, renamed };
 }
 
 function writeAll(db, names, rows) {
@@ -405,7 +466,7 @@ async function differencesOf(id, old, oldMaps, backMaps, oldManifest, backManife
 }
 
 // Reads the projects back and sets, per project, "copied" or "differs" with the records that differ; the file items stay.
-async function check(old, back, added, items) {
+async function check(old, back, added, renamed, items) {
   await yamlReady();
   const oldMaps = indexOf(old);
   const backMaps = indexOf(back);
@@ -415,6 +476,11 @@ async function check(old, back, added, items) {
   for (const id of [...projectsIn(old)].sort()) {
     const wsPath = `workspaces/${id}/workspace.yaml`;
     const name = nameFrom(textOfMain(back, wsPath) ?? textOfMain(old, wsPath), id);
+    if (renamed.has(id)) {
+      const to = renamed.get(id);
+      out.push({ attrs: { 'data-project': id, 'data-state': 'added' }, text: nameFrom(textOfMain(back, `workspaces/${to}/workspace.yaml`), to) });
+      continue;
+    }
     if (!added.has(id)) {
       out.push({ attrs: { 'data-project': id, 'data-state': 'left-out' }, text: name });
       continue;
@@ -451,7 +517,7 @@ async function bring() {
       await writeAll(next, FIRST, old);
       await writeAll(next, LAST, old);
       const back = await readAll(next);
-      const items = await check(old, back, projectsIn(old), []);
+      const items = await check(old, back, projectsIn(old), new Map(), []);
       next.close();
       setResult('done', TEXT.copied, items);
       return;
@@ -463,7 +529,7 @@ async function bring() {
       await writeAll(next, LAST, joined.writes);
     }
     const back = await readAll(next);
-    const items = await check(old, back, joined.added, joined.items);
+    const items = await check(old, back, joined.added, joined.renamed, joined.items);
     next.close();
     setResult('done', joined.moved ? TEXT.added : TEXT.have, items);
   } catch (e) {
