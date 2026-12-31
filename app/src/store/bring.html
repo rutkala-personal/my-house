@@ -7,6 +7,7 @@
 <body>
 <h1>Bring my projects / Przenieś moje projekty</h1>
 <p>Copies the projects of the present version into the new one. The present version is not changed. Kopiuje projekty obecnej wersji do nowej. Obecna wersja nie zmienia się.</p>
+<p>After the copy every record is read back and its SHA-256 is compared with the record in the old version. A project is reported as copied only when all its records agree; otherwise the records that differ are named. Projects and files left out are listed. Po kopiowaniu każdy zapis jest odczytywany ponownie i jego SHA-256 porównywany ze zapisem w starej wersji. Projekt jest zgłoszony jako skopiowany tylko wtedy, gdy wszystkie jego zapisy się zgadzają; w przeciwnym razie podawane są zapisy, które się różnią. Pominięte projekty i pliki są wymienione.</p>
 <button type="button" data-testid="bring">Bring my projects / Przenieś moje projekty</button>
 <p data-testid="bring-result" data-state=""></p>
 <script type="module" src="bringProjects.js"></script>
