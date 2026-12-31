@@ -3,7 +3,7 @@
   "spec": ".spec-engine/changes/my-house",
   "commands": {
     "install": "npm ci --ignore-scripts --no-audit --no-fund --prefix app && npm install --prefix /tmp/pt --ignore-scripts --no-save --no-audit --no-fund puppeteer-core@23",
-    "test": "npm test --prefix app",
+    "test": "CI=true npm test --prefix app",
     "typecheck": "npm run typecheck --prefix app",
     "build": "npm run build --prefix app",
     "preview": "npm run preview --prefix app",
