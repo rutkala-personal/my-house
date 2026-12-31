@@ -1,40 +1,41 @@
 # Software requirements specification: my-house
 
-29 December 2026. Step 5 of `LIFECYCLE.md`, reviewed once by a second AI and corrected. Changed after the first approval (design tool checklist and behaviours for accounts, clashes and AI) and approved again by the owner on 29 December on a card listing them. The card did not spell out: supported browsers, the largest project supported, the items recorded as already built, the left-out third-party add-ons, and that shared projects have no "Don't save". Changed again with the release 1a backlog (requirements already built marked, some moved to the whole product, QU-004 added) and approved by the owner on 29 December ("Approve all"). That card did not list the requirement ids: it said that 12 are marked as built and that some now apply to the whole product; the summary with the ids was attached to the message above it.
+First written 29 December 2026, corrected 31 December 2026. Step 5 of `LIFECYCLE.md`. This text rests on the review of all code (input.md), the research of all modules and the settled questions. Everything decided in it beyond the owner's twelve answers is Claude's decision under the owner's standing rule that Claude takes every decision it can recommend. The owner has not read or approved this text. The owner's approvals of 29 December were given for the text as it was then and are not carried over. What was added, changed, moved and dropped, with the tasks it touches: [specification-changes.md](specification-changes.md).
 
 ## 1. Introduction
 
 ### 1.1 Purpose
-A software product in which people design and fit out their own house or flat as structured data, from first ideas to permit drawings, purchases and the house as built. A few authored facts are kept; everything else is derived from them.
+A software product in which people design and fit out their own house or flat as structured data, from first ideas to permit drawings and purchases. A few authored facts are kept; everything else is derived from them.
 
 ### 1.2 Scope
-It covers ideas, land, building, installations, interior, products, analysis, documents and files, for single-family houses and flats, on computer, tablet and phone, alone or together with another person. It does not replace the licensed designer who prepares and signs a permit design, and it does not order or build anything.
+It covers ideas, land, building, installations, interior, products, analysis, documents and files, for single-family houses and flats, on computer, tablet and phone, alone or together with another person. It does not replace the licensed designer who prepares and signs a permit design, and it does not order or build anything. The product ends at purchases: following the building work, a record of the house as built and a logbook are left out (initial-spec.md, decision 1).
 
 ### 1.3 Product perspective
 It extends the existing browser application, which today keeps projects in one person's browser. It adds accounts, a server that carries live work between people, payments and AI services.
 
 ### 1.4 Product functions
 Core: Workspace (items, links, history, working together), Shell (the shared interface), Platform (data, accounts, payments, AI, privacy, running the service).
-Modules: Ideas, Land, Building, Installations, Interior, Products, Analysis, Documents, Files, Neighbourhood plan.
+Modules: Ideas, Land, Building, Installations, Interior, Products, Analysis, Documents, Files.
+The module "Neighbourhood plan" of the initial specification has no functions: it is left out until someone asks for it (Q-48). What may be built on the plot and what stands next door belongs to Land.
 
 ### 1.5 User characteristics
 First: creative people and couples designing their own home, with no drawing training. They get plain screens with professional depth behind them.
 Also: architects, interior designers and others who deliver real projects with it. Roles in a project: owner, editor, viewer; invited viewers can comment. A visitor with a view-only link only looks.
 
 ### 1.6 Limitations
-Polish building law: two rule sets, the regulation in force since 1 December 2026 and the 2002 rules for earlier proceedings. Personal data law (GDPR) once the service holds other people's data. Browser storage can be removed by the browser. AI and servers cost money for every user. Map and product data belong to their providers.
+Polish building law: two rule sets, the regulation in force since 1 December 2026 and the 2002 rules, which the investor may still choose until about 20 March 2028 (R-177). Personal data law (GDPR) once the service holds other people's data. Browser storage can be removed by the browser. AI and servers cost money for every user. Map and product data belong to their providers.
 
 ### 1.7 Assumptions and dependencies
-Confirmed by the owner: the twelve answers in [questions.md](questions.md). Needed from outside: map and parcel services, product pages, an AI service, a payment provider, hosting. None of the last three is chosen.
+The owner's twelve answers (Q-1 to Q-12) and Claude's 52 decisions (Q-13 to Q-64) are in [questions.md](questions.md). Five facts only the owner knows stay unknown and are not guessed (Q-65 to Q-69): sign-up for others stays closed until the first is given, and nothing is sold until the second is. Needed from outside: map and parcel services, product pages, an AI service, a payment provider, hosting. None of the last three is chosen.
 
 ### 1.8 Apportioning of requirements
 Releases are set with the backlog (step 7). Nothing is dropped, only ordered.
 
 ### 1.9 Definitions
-Item: one piece of work with its own tools, such as a floor plan or a kitchen. Workspace: the set of items of one house or flat. Built: it exists today, as recorded in a closed issue. Change: partly built. New: not built.
+Item: one piece of work with its own tools, such as a floor plan or a kitchen. Workspace: the set of items of one house or flat. Built: it exists today. Change: it exists in part or with a fault; the text says how it must be, and "To change" names what is missing; without it the whole text is what must hold after the change. New: not built. Fault names such as AL1 are in section 12 of [input.md](input.md). Law: a rule of a regulation. Advice: a recommendation with its source, never shown as law. Variant: one of several solutions for a part of the house. Bin: where deleted things stay for 30 days. Purchase: one product in one colour, bought in whole packs.
 
 ## 2. References
-[input.md](input.md), [initial-spec.md](initial-spec.md), [research.md](research.md) (findings R-…, with their limits and gaps), [questions.md](questions.md), the GitHub issues of this repository, `docs/design/` and `docs/product/`.
+[input.md](input.md), [initial-spec.md](initial-spec.md), [research.md](research.md) (findings R-…, with their limits and gaps), [research-notes.md](research-notes.md), [questions.md](questions.md), the GitHub issues of this repository, `docs/design/` and `docs/product/`.
 
 ## 3. Specified requirements
 
@@ -57,24 +58,23 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 - WS-003 Search across workspaces. Search finds items and elements in every workspace, not only the open one.
   Status: new
-  Source: issue #635
+  Source: issue #635, proposal
 
-- WS-004 Folders in a workspace. Items can be grouped in folders.
-  Status: change
-  Source: issue #636
-
-- WS-005 Asking for one item does not silently create many. When an item needs helper items, the user is told what will be created before or as it happens. Some details wait for an owner decision, recorded in the issue.
-  Status: change
-  Source: issue #637
-
-
-- WS-007 Workspace facts on the workspace page. The workspace page shows Net area, Rooms, Estimated cost, To fix, the stage strip and the Next step.
-  Status: built
-  Source: existing app/src/shell/pages/dependencies.test.ts, issue #639
-
-- WS-008 Roles are enforced by the server for a shared workspace and each of its items.
+- WS-004 A person groups items of a workspace in folders. Moving an item into a folder changes no link and no content.
   Status: new
-  Source: issue #641
+  Source: issue #636, proposal
+
+- WS-005 When an item needs helper items, they are created with an announcement that names each of them, and one undo removes them all. No question is asked before.
+  Status: change
+  Source: issue #637, R-414, proposal
+
+- WS-007 The workspace page shows Net area, Rooms, Estimated cost, To fix, the Progress strip and the Next step. To change: the estimated cost is the total of the cost estimate (AN-044), and a workspace description can be emptied (fault S4).
+  Status: change
+  Source: existing app/src/shell/pages/dependencies.test.ts, issue #639, proposal
+
+- WS-008 The server checks the role of a person for a shared workspace and each of its items on every read and write, also when the interface hides the command.
+  Status: new
+  Source: issue #641, proposal
 
 - WS-009 First open of a dependent item offers: use existing, start blank, build new. Any item that needs another item as input (for example Interior design or an installation, which target a Space) can always be created. On first open it offers three choices: use an existing room or space, start blank, or build new.
   Status: built
@@ -94,33 +94,37 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 - WS-013 A person duplicates a whole workspace, with its items and their links.
   Status: new
-  Source: issue #860
+  Source: issue #860, proposal
 
 ##### Feature: Sharing and collaboration
 
-- WS-014 Accounts and sync. Work stays on the device first and syncs with the person's account; anyone can sign up.
+- WS-014 Work stays on the device first and syncs with the person's account; anyone can sign up.
   Status: new
-  Source: issue #640, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV
+  Source: issue #640, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV#cmsg_01S86adQzN7gmme4HyAwyGTa1GiiWPboCgdq4vAvUsNhVJ, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV#cmsg_01S86adQzN7gmme4HyAwyGTa6GX97k2b7foshR6SjV5PqV, R-107
 
-- WS-015 A view-only link opens a project without an invitation or an account; whoever opens it can only look, and the owner can switch the link off at any time. The link shows drawings only; files and comments only when the owner switches them on.
+- WS-015 A view-only link opens a project without an invitation or an account; whoever opens it can only look. The link follows later changes of the project. It ends after 90 days unless the owner sets another date; the owner sees all links of a project in one list and can switch each one off at once. It shows drawings only; files and comments only when the owner switches them on. Until accounts exist, the share dialog says that today's link is a copy that cannot be taken back.
   Status: change
-  Source: issue #665, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV, proposal
+  Source: issue #665, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV#cmsg_01S86adQzN7gmme4HyAwyGTa7q2sxoUCF8sDsqyZupi1zf, R-410, R-411, R-412, proposal
 
-- WS-016 Owner's house link. The owner's house opens from a private link once per version; the link is taken out of the address bar. To be retired in the public product: it serves one person.
+- WS-016 The private link that opens one existing house keeps working, once per version, and is taken out of the address bar. It is not removed until the owner has said whether it is still used (Q-69). To change: the script that makes the link uses the present address (fault NM1).
   Status: change
   Source: existing app/src/shell/owner/house.test.ts, issue #666, proposal
 
 - WS-017 A view-only link can be given as a short code instead of a long address.
   Status: change
-  Source: issue #667, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV
+  Source: issue #667, proposal
 
-- WS-018 Comments with a new-comment box. Comments can be read and written on items and elements.
+- WS-018 A person who may comment writes, reads, answers and closes comments on items and elements, on a phone by a long press.
   Status: change
-  Source: issue #668
+  Source: issue #668, R-407, R-408
 
 - WS-019 Comments pinned to elements or to items. A comment is pinned either to an element or spot inside an item (a wall, an opening, a connection point) or to the item as a whole. Each item lists its comments, and the workspace shows all open ones.
   Status: new
   Source: issue #822
+
+- WS-053 When the item or element of a comment is deleted, the comment stays in the list, marked "the item was deleted", and returns to its place when the item comes back.
+  Status: new
+  Source: proposal
 
 ##### Feature: Templates and workflows
 
@@ -128,13 +132,13 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/shell/templates.test.ts, issue #642
 
-- WS-021 Next step. The Next step goes to the top "To fix" remark, then an empty part of the first unfinished stage, then a stale part.
-  Status: built
-  Source: existing app/src/flows/stages.test.ts, issue #644
+- WS-021 The Next step goes to the top "To fix" remark, then an empty part of the first unfinished step of Progress, then a stale part. To change: errors in the Land items count too (fault W6).
+  Status: change
+  Source: existing app/src/flows/stages.test.ts, issue #644, proposal
 
-- WS-022 Custom workflows. A workflow of tasks can be defined, imported/exported as YAML, and items are auto-assigned to tasks.
-  Status: built
-  Source: existing app/src/flows/flows.test.ts, issue #645
+- WS-022 A workflow of tasks can be defined, imported and exported as YAML, and items are assigned to tasks. To change: a workflow is never hidden and never loses an item. With 31 items, 61 tasks, a long name or a deleted task it opens complete, or the edit is refused with the reason; an item created on a saved canvas keeps its task (faults W2, W3, W4, W5).
+  Status: change
+  Source: existing app/src/flows/flows.test.ts, issue #645, R-451
 
 - WS-023 New workspace opens as an empty sandbox. Creating a workspace opens it straight away, empty. No question about what the user is working on is asked first. The user adds items and decides the structure.
   Status: built
@@ -146,21 +150,21 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 ##### Feature: Stages
 
-- WS-025 Design stages strip. Six stages for a new house, three for a renovation; each stage is Done / remarks / In progress / Not started.
-  Status: built
-  Source: existing app/src/flows/stages.test.ts, issue #646
+- WS-025 A strip called "Progress" shows how far the design is: six steps for a new house, three for a renovation, each Done, remarks, In progress or Not started. It never blocks anything. To change: the name, and errors in the Land items count (fault W6).
+  Status: change
+  Source: existing app/src/flows/stages.test.ts, issue #646, proposal
 
-- WS-026 Construction stages overview. A "Construction stages" tab lists items per stage, quantities by element stage and cost by item stage, and what is missing.
-  Status: built
-  Source: existing app/src/shell/stages/overview.test.ts, issue #647
+- WS-026 A "Construction stages" tab lists items per stage, quantities by element stage and cost by item stage, and what is missing. To change: with two estimates for one house the page shows one chosen estimate and never their sum (fault W8).
+  Status: change
+  Source: existing app/src/shell/stages/overview.test.ts, issue #647, proposal
 
-- WS-027 Construction stage slicer. A top-bar slicer per workspace filters views, quantities and costs by construction stage; the plan fades other stages. Known fault: issue #883.
-  Status: built
-  Source: existing app/src/sdk/stageFilter.ts, issue #648, issue #883
+- WS-027 A slicer in the top bar of a workspace filters views, quantities and costs by construction stage; the plan fades other stages. To change: it filters the floor plan too (issue #883).
+  Status: change
+  Source: existing app/src/sdk/stageFilter.ts, issue #648, issue #883, proposal
 
-- WS-028 One word for design stage vs construction stage. The old design-stage strip and the construction stages do not compete for the word "Stage". Some details wait for an owner decision, recorded in the issue.
-  Status: new
-  Source: issue #649
+- WS-028 "Stage" means a construction stage everywhere in the interface; the strip of the design is called "Progress".
+  Status: change
+  Source: issue #649, proposal
 
 ##### Feature: Dependencies
 
@@ -170,7 +174,7 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 - WS-030 Diagram and table agree. The lineage diagram and the table show the same links; loops are never drawn.
   Status: new
-  Source: issue #651
+  Source: issue #651, proposal
 
 - WS-031 Connections never close a loop. A connection that would close a loop is refused and names the path.
   Status: built
@@ -180,29 +184,27 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/shell/pages/dependencies.test.ts, issue #653
 
-
-- WS-034 Cross-workspace references. An item can read another workspace's output, pinned by default, never written back.
+- WS-034 An item can read another workspace's output, pinned by default, never written back.
   Status: built
   Source: existing app/src/runtime/crossws.test.ts, issue #655
 
-- WS-035 Creating an item never creates links on its own. Items are standalone. Links between items are logical and set by the user (or by the first-open choice in PRJ-WS-010). Creating an item never connects it to other items silently. The dependencies diagram (#650) only shows links; it is not where they are made.
+- WS-035 Items are standalone. Links between items are logical and set by the user, or by the first-open choice (WS-009). Creating an item never connects it to other items silently.
   Status: built
   Source: existing docs/dev/e2e/run.mjs, issue #752
 
 ##### Feature: Options and variants
 
-- WS-036 Options per item. An item can hold options; duplicate, edit, activate; only optioned parts swap.
+- WS-036 An item can hold variants; duplicate, edit and choose one; only the parts with variants change.
   Status: built
-  Source: existing app/src/sdk/options.test.ts, issue #656
+  Source: existing app/src/sdk/options.test.ts, issue #656, R-416
 
 - WS-037 Compare two options or versions. Compare lists added/removed/changed records and measure deltas.
   Status: built
   Source: existing app/src/shell/editor/compare.test.ts, issue #657
 
-
-- WS-039 Scenarios pick one variant per item. Every item has one or more variants (1.. ). A scenario picks exactly one variant per item and can be compared with another. Some details wait for an owner decision, recorded in the issue.
+- WS-039 A scenario is a saved name with one chosen variant for each item that has several. Two scenarios are compared side by side by picture, areas and cost. The variants not chosen stay in history.
   Status: new
-  Source: issue #659
+  Source: issue #659, R-415, R-416, R-417
 
 ##### Feature: History and versions
 
@@ -210,25 +212,25 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/shell/notify/autosave.test.ts, issue #660
 
-- WS-041 Per-item history and past versions. Each item has a history with attribution; a past version opens read-only and can be restored as a new change. With two people in a project, saving, discarding and restoring never take away the other person's changes; how this works is decided in design.
+- WS-041 Each item has a history that says who changed what and when; a past version opens read-only and is restored as a new change, which removes no change of another person. To change: every save can be reached, also beyond the last 200 (fault F5); history belongs to the hidden identity of a workspace or item, so a new workspace with an old name starts with an empty history (fault F4).
   Status: change
-  Source: existing app/src/runtime/versions.test.ts, issue #661, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV
+  Source: existing app/src/runtime/versions.test.ts, R-51, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV#cmsg_01S86adQzN7gmme4HyAwyGTa5ABaYQUu6w1xWdbKz78n2Z, proposal
 
 - WS-042 Named versions. A named version is a labelled marker, also without edits.
   Status: built
   Source: existing app/src/runtime/versions.test.ts, issue #662
 
-- WS-043 Workspace export and import (ZIP / .myhouse.json). A workspace exports as a file named after the project and date, and re-imports identically.
-  Status: built
-  Source: existing app/src/runtime/versions.test.ts, issue #663
-
-- WS-044 Delete and restore items. A deleted item goes to the recycle area and can be restored with its wiring.
-  Status: built
-  Source: existing app/src/store/store.test.ts, issue #664
-
-- WS-045 A shared workspace has the roles owner, editor and viewer (owner, 14 December). Invited viewers can comment. An owner can grant a viewer edit rights on single items; without edit rights an item is read-only.
+- WS-043 A workspace exports as a file named after the project and date and imports identically. A file with the name of a workspace that exists opens as a second one, never in its place. To change: the export names every file it leaves out because of its licence, and carries unsaved drafts or says that they are missing.
   Status: change
-  Source: issue #755, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV
+  Source: existing app/src/runtime/versions.test.ts, issue #663, proposal
+
+- WS-044 A deleted item goes to the bin for 30 days with its end date shown, and comes back with its links, history and comments. To change: the end date, the history and the comments.
+  Status: change
+  Source: existing app/src/store/store.test.ts, issue #664, R-413
+
+- WS-045 A shared workspace has the roles owner, editor and viewer. Invited viewers can comment. An owner can grant a viewer edit rights on single items; without edit rights an item is read-only.
+  Status: new
+  Source: issue #755, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV#cmsg_01S86adQzN7gmme4HyAwyGTa4f9yohzcGE83aZ2LEYaD8w, R-401
 
 - WS-046 Item history plus workspace milestones. Each variant of an item keeps its own history and named versions; restoring one changes only that item. Workspace milestones (for example "Sent to the office") record which version of every item was current at that moment. A version is a point in time; a variant is an alternative.
   Status: new
@@ -238,23 +240,23 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 - WS-047 Two or more invited people edit the same project at the same time and see each other's changes within 2 seconds on a normal connection.
   Status: new
-  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV, proposal
+  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV#cmsg_01S86adQzN7gmme4HyAwyGTa5ABaYQUu6w1xWdbKz78n2Z, R-400, proposal
 
-- WS-048 Each person sees who else is there and where they are working.
+- WS-048 Each person sees who else is there and in which item and place they are working.
   Status: new
-  Source: proposal
+  Source: proposal, R-409
 
-- WS-049 When two changes clash, neither is lost silently: both people see the result and can undo their own change. The first change the server accepts stays; the second person is shown both and chooses. Offline changes that no longer fit are listed for the person and never dropped.
+- WS-049 Changes of two people to different properties never clash. When both are connected and change the same property, the last value counts, and the person whose value was replaced sees it and puts it back with one tap. A change made without a connection never replaces a newer value of another person by itself: it is listed and offered. A change to something another person deleted is listed too. History keeps every value.
   Status: new
-  Source: proposal
+  Source: proposal, R-402, R-403, R-404
 
-- WS-050 Undo takes back the person's own last change, not the other person's.
+- WS-050 Undo takes back the person's own last change, not another person's.
   Status: new
-  Source: proposal
+  Source: proposal, R-405, R-406
 
 - WS-051 The project owner invites people, gives each a role and can remove them.
   Status: new
-  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV, issue #755
+  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV#cmsg_01S86adQzN7gmme4HyAwyGTa5ABaYQUu6w1xWdbKz78n2Z, issue #755
 
 - WS-052 A person removed from a project gets no more updates, and their local copy is deleted when their device next connects.
   Status: new
@@ -276,13 +278,13 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing issue-697, issue #697
 
-- SH-004 Labelled left-rail icons. Every left-rail icon has a visible label in the compact rail.
-  Status: built
-  Source: existing issue-698, issue #698
+- SH-004 Every icon of the left rail has a visible label, also in the compact rail.
+  Status: change
+  Source: existing issue-698, issue #698, proposal
 
-- SH-005 Item tabs. Open items are tabs; past the limit the least recently used tab without unfinished work closes.
-  Status: built
-  Source: existing app/src/shell/tabs.test.ts, issue #699
+- SH-005 Open items are tabs; past the limit the least recently used tab without unfinished work closes. To change: a tab with a comment or a value being typed counts as unfinished work.
+  Status: change
+  Source: existing app/src/shell/tabs.test.ts, issue #699, proposal
 
 - SH-006 Deep links and old links redirect. Every route round-trips as a stable deep link; v1 links redirect to their v2 place.
   Status: built
@@ -314,48 +316,47 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/shell/editor/v2/ribbonLayout.test.ts, issue #706
 
-- SH-013 Each command lives in one place. Issues, Properties, Room schedule and Export each appear once; "More tools" is not a junk drawer.
-  Status: built
-  Source: existing issue-707, issue #707
+- SH-013 Issues, Properties, Room schedule and Export each appear once in the ribbon; "More tools" is not a junk drawer. To change: a script lists every command that appears twice in one item, and the list is empty.
+  Status: change
+  Source: existing issue-707, issue #707, proposal
 
 ##### Feature: View and Edit mode
 
-- SH-014 Items open in View mode, edits only in Edit. Items open read-only (Review/View/Item tabs); Edit enables editing with Save (Ctrl S); new and empty items open in Edit. With two people in a project, saving, discarding and restoring never take away the other person's changes; how this works is decided in design.
-  Status: built
-  Source: existing app/src/shell/editMode.test.ts, issue #708, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV
-
-- SH-015 Save / Don't save / Cancel. Leaving, switching to View or closing with unsaved changes asks Save / Don't save / Cancel; Don't save undoes the session. With two people in a project, saving, discarding and restoring never take away the other person's changes; how this works is decided in design. A shared project has no Don't save: every accepted change is saved and history is the way back.
+- SH-014 An item opens in View; a new or empty item opens in Edit. Edit enables editing with Save (Ctrl S). While the app stays open, going back to an item keeps the mode it was left in. To change: the kept mode, and no "Unsaved changes" right after saving.
   Status: change
-  Source: existing app/src/shell/editMode.test.ts, issue #709, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV, proposal
+  Source: existing app/src/shell/editMode.test.ts, issue #708, proposal
 
-- SH-016 Return to an item in the mode the user left. Coming back to an item the user was editing does not drop them into View each time; "Unsaved changes" never shows right after saving. Some details wait for an owner decision, recorded in the issue.
-  Status: new
-  Source: issue #710
+- SH-015 Leaving an item, switching to View or closing with unsaved changes asks Save, Don't save or Cancel. "Don't save" takes back only what this person changed in this item during this edit, with what the same steps changed elsewhere; versions the person named and all other changes to other items stay (fault S3). A shared project has no "Don't save": every accepted change is saved, and undo of one's own steps and history are the way back.
+  Status: change
+  Source: existing app/src/shell/editMode.test.ts, issue #709, R-405, R-406, R-414, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV#cmsg_01S86adQzN7gmme4HyAwyGTa5ABaYQUu6w1xWdbKz78n2Z, proposal
 
 ##### Feature: Notifications and undo
 
-- SH-017 One notification at a time. Messages show one at a time; repeats merge with a counter; results go to the status bar with Undo.
-  Status: built
-  Source: existing app/src/shell/notify/notify.test.ts, issue #711
+- SH-017 Messages show one at a time; repeats merge with a counter; results go to the status bar with Undo. To change: repeats merge also while an editor is open (fault S10).
+  Status: change
+  Source: existing app/src/shell/notify/notify.test.ts, issue #711, proposal
 
-- SH-018 Undo per item. Inside an editor, undo steps that item's own changes; multi-item changes undo as one; refused undo names what to undo first.
-  Status: built
-  Source: existing app/src/runtime/partUndo.test.ts, issue #712
-
+- SH-018 Inside an editor, undo and redo step that item's own changes; changes across items undo as one step; a refused undo names what to undo first. Undo survives a reload, redo ends with the page.
+  Status: change
+  Source: existing app/src/runtime/partUndo.test.ts, issue #712, R-405, proposal
 
 - SH-020 Status bar after undo shows the right state. After an undo the status bar no longer shows the undone action.
   Status: built
   Source: existing issue-714, issue #714
 
+- SH-052 A command that cannot be done says what is missing in words, on screen; it is never a grey button without a reason or a click without an answer.
+  Status: new
+  Source: R-451, R-452, R-453, issue #867, issue #986
+
 ##### Feature: Issues and comments
 
-- SH-021 Issues pane - To fix and To consider. Remarks are split into To fix (regulation) and To consider (practice), with basis, fix button and Show.
-  Status: built
-  Source: existing app/src/shell/editor/v2/v2.test.tsx, issue #715
+- SH-021 Remarks are split into "To fix" (law) and "To consider" (advice), with the basis, a fix button and Show. To change: a third list holds what could not be judged, with the missing fact (AN-042).
+  Status: change
+  Source: existing app/src/shell/editor/v2/v2.test.tsx, issue #715, R-353, R-354
 
-- SH-022 Remarks in the screen language. Remarks use the localisable text in the screen language, title and body on one line.
-  Status: built
-  Source: existing app/src/shell/problemLine.test.ts, issue #716
+- SH-022 A remark shows in the language of the screen, title and body on one line. To change: every remark has both languages, checked by a script (faults AL13, LA13, PD10).
+  Status: change
+  Source: existing app/src/shell/problemLine.test.ts, issue #716, proposal
 
 ##### Feature: Help and onboarding
 
@@ -365,17 +366,19 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 ##### Feature: Language and units
 
-- SH-024 English-first UI with plain vocabulary. Every string has English and Polish; no data-platform jargon in UI strings. Not every screen has both languages yet (issue #719).
+- SH-024 Every text of the interface and of the drawings exists in English and in Polish, in plain words without data-platform jargon. From now on nothing is added in one language only; a script refuses a text that has one language.
   Status: change
-  Source: existing app/src/shell/i18n.test.ts, issue #718
+  Source: existing app/src/shell/i18n.test.ts, issue #718, R-456, proposal
 
-
+- SH-051 A typed number is read by one rule. In Polish a comma and a point are both a decimal mark and a space parts thousands. In English the point is the decimal mark and a comma parts thousands; a comma that cannot part thousands ("2,5") is a decimal mark. The field shows at once how it read the number, with its unit: "2,650" in English millimetres shows 2 650 mm. A value that makes no sense for the field, such as a price with three decimals, is asked about, never changed or dropped. Fields keep the decimals that were typed (faults AL7, K10, K15).
+  Status: new
+  Source: R-449, R-450, R-451, proposal
 
 ##### Feature: Accessibility and keyboard
 
-- SH-027 WCAG audit with zero violations. The a11y audit runs on every stage with zero violations.
-  Status: built
-  Source: existing docs/dev/a11y/audit.mjs, issue #722
+- SH-027 The accessibility check runs on every main screen and finds nothing. To change: today 56 known faults are let pass.
+  Status: change
+  Source: existing docs/dev/a11y/audit.mjs, issue #722, R-103, R-104
 
 - SH-028 Keyboard tool letters and AutoCAD-like keys. Tools have one-letter keys; chords and sequences are bound; keys never fire while typing.
   Status: built
@@ -385,12 +388,7 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/sdk/ui/kit/form.tsx, issue #724
 
-
-
 ##### Feature: Every screen size
-
-
-
 
 - SH-035 Each tool screen has a help entry that explains that tool, and there is one page saying how to get support.
   Status: new
@@ -402,25 +400,17 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: new
   Source: proposal
 
-
 - SH-038 Every drawing can be moved around and zoomed, and all of it shown in one step (Fit all).
   Status: built
   Source: existing app/src/types/floorplan/editor/Editor.tsx, proposal
 
-
-
-
-
-
-- SH-044 The person can open a list of all keyboard shortcuts.
-  Status: built
+- SH-044 The person can open a list of all keyboard shortcuts. To change: the list is made from the shortcuts that work, so none is missing or wrong.
+  Status: change
   Source: existing app/src/sdk/ui/Overlays.tsx, proposal
-
 
 - SH-046 A command is found by typing its name.
   Status: built
   Source: existing app/src/shell/chrome.tsx, proposal
-
 
 - SH-048 A person can choose a light or a dark screen.
   Status: new
@@ -442,16 +432,15 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/store/store.test.ts, issue #725
 
-
-- PF-003 Reload after a failed save never drops data silently. A reload or rebase after a failed save can silently lose an element (a window), a whole item (Finishes) or a whole workspace's contents, and then show "Saved". Split from #843 (Muse sightings 2026-12-14, feature sweep parts 3, 6 and 9).
+- PF-003 A reload after a failed save keeps every element, item and workspace of the draft, and "Saved" shows only when the save is stored.
   Status: built
   Source: existing issue-910, issue #910
 
-- PF-004 Save never fails with "IndexedDB database connection is closing". Save fails with "Not saved. Failed to execute 'transaction' on 'IDBDatabase': The database connection is closing." and the unsaved units are lost on reload. Split from #843 (Muse sightings 8 and the PR 161 live test).
+- PF-004 A save that meets a closing database connection opens it again and succeeds; until then the draft stays and the status says "Not saved".
   Status: built
   Source: existing issue-911, issue #911
 
-- PF-005 Rebase after reload applies each change once. After a reload and Resolve, a wall-move delta was applied twice (W3 moved +1020 mm instead of the saved +1000 mm) and the room dropped to 0 m². Split from #843 (Muse, PR 161 live test).
+- PF-005 Bringing a draft up to date after a reload applies each change exactly once: a wall moved by 1000 mm stands 1000 mm further.
   Status: built
   Source: existing issue-912, issue #912
 
@@ -465,20 +454,19 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/sdk/fuzz.test.ts, issue #728
 
-
 ##### Feature: Contracts and plugins
 
-- PF-009 Versioned data contracts between types. Types never import each other; they talk through versioned contracts; additive changes bump the minor version.
-  Status: built
-  Source: existing app/src/sdk/boundaries.test.ts, issue #730
+- PF-009 Item types never import each other; they talk through versioned contracts; an added field raises the minor version. To change: a contract that carries placeholder text as a code, or drops a field on the way, is refused by a test (fault K23).
+  Status: change
+  Source: existing app/src/sdk/boundaries.test.ts, issue #730, proposal
 
 - PF-010 Plugin conformance kit. Every type passes the conformance kit (pure compute, valid outputs, migrations, editor limits).
   Status: built
   Source: existing app/src/sdk/conformance.test.ts, issue #731
 
-- PF-011 Element classification (IFC, Uniclass, Uniformat). Each element kind carries default IFC 4.3, Uniclass and Uniformat codes; an authored classification wins.
-  Status: built
-  Source: existing app/src/runtime/classification.test.ts, issue #732
+- PF-011 Each element kind carries default IFC 4.3, Uniclass and Uniformat codes; a code typed by a person wins. To change: today only the floor plan has them, and they reach schedules and exports (faults K23, K24).
+  Status: change
+  Source: existing app/src/runtime/classification.test.ts, issue #732, proposal
 
 ##### Feature: Recompute engine
 
@@ -496,11 +484,11 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing docs/dev/HANDOVER.md, issue #735
 
-- PF-015 Plan redraw and snapping speed. 200 walls rebuild in < 8 ms; snapping over 20,000 underlay segments < 4 ms.
-  Status: built
-  Source: existing app/src/types/floorplan/editor/editor.test.ts, issue #736
+- PF-015 A plan with 200 walls is rebuilt in under 8 ms, and snapping over 20,000 underlay lines takes under 4 ms. To change: the same is measured with a real drawing on a mid-range phone, and no calculation blocks the screen for more than a second: 900 m2 of one paint is counted at once (fault K21).
+  Status: change
+  Source: existing app/src/types/floorplan/editor/editor.test.ts, issue #736, proposal
 
-- PF-016 Trim the boot bundle by 5–10 KB. The boot bundle gets back well under its budget, so item calculations can grow again without each PR having to squeeze bytes. The first candidate is a lazy-compute mechanism in the SDK, so heavy output code (sections, drawings, rule tables) loads after startup. The rest come from the per-file list node docs/dev/perf/boot-cost.mjs app/dist --files.
+- PF-016 The first load stays well under its size limit, because heavy parts (sections, drawings, rule tables) load after the start.
   Status: built
   Source: existing docs/dev/perf/bundle-size.mjs, issue #839
 
@@ -510,29 +498,23 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing docs/dev/e2e/run.mjs, issue #737
 
-- PF-018 No project data in the repo or the site. The build fails if house data (YAML projects, PDFs, photos, bundles) lands in dist.
-  Status: built
-  Source: existing app/scripts/check-dist.mjs, issue #739
-
-##### Feature: AI features
-
-- PF-019 AI assistant writes editable facts. An assistant turns requests into normal commands the user can undo.
-  Status: new
-  Source: issue #741
+- PF-018 The build fails when house data (projects, PDFs, photos, bundles) is in the published files. To change: it looks at the content of files too, not only at their names (fault NM4).
+  Status: change
+  Source: existing app/scripts/check-dist.mjs, issue #739, proposal
 
 ##### Feature: Accounts and sign-in
 
-- PF-020 Anyone can sign up with an e-mail address that is confirmed, and sign in with a password that meets current length rules or with a trusted sign-in provider.
+- PF-020 An adult signs up with an e-mail address that is confirmed, and signs in with a password that meets current length rules or with Google. The terms and the sign-up say that accounts are for adults. A Google account is recognised by its fixed number, not by its e-mail address.
   Status: new
-  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV, proposal
+  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV#cmsg_01S86adQzN7gmme4HyAwyGTa1GiiWPboCgdq4vAvUsNhVJ, R-465, R-485, proposal
 
 - PF-021 Signing out, or removing an account, ends its access at once on every device.
   Status: new
-  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV
+  Source: proposal
 
 - PF-022 Each project and each of its parts is open only to its owner and the people they invite, with the rights of their role, except through a view-only link the owner has switched on; the server checks this on every request.
   Status: new
-  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV, issue #755
+  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV#cmsg_01S86adQzN7gmme4HyAwyGTa5ABaYQUu6w1xWdbKz78n2Z, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV#cmsg_01S86adQzN7gmme4HyAwyGTa7q2sxoUCF8sDsqyZupi1zf, issue #755, proposal
 
 - PF-023 Every input from a person, a file, a link or another service is checked on the server before it is stored or used; the content of a file is checked, not only its declared type.
   Status: new
@@ -540,25 +522,25 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 - PF-024 A person can draw, view and keep projects without an account; sharing, working together and AI need one.
   Status: new
-  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV
+  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV#cmsg_01S86adQzN7gmme4HyAwyGTa6GX97k2b7foshR6SjV5PqV, R-466
 
-- PF-057 When the application's address changes, a person moves the projects stored in their browser to the new address in one step; the old address stays for several months.
+- PF-057 When the application's address changes, a person moves the projects stored in their browser to the new address in one step; the old address stays for several months. Nothing is promised for the address already gone (Q-67).
   Status: new
   Source: proposal
 
 ##### Feature: Paid extras
 
-- PF-025 Drawing, viewing and keeping a project are free. AI use and other costly use are paid. Which features are paid and the prices are an open owner decision before the paid release.
+- PF-025 Drawing, checks, permit drawings, sharing and working together are free. Paid are AI (the assistant beyond the trial, and pictures) and storage above a free amount. Prices are set in the design from measured cost, so that no paid use costs the operator money.
   Status: new
-  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV, proposal
+  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV#cmsg_01S86adQzN7gmme4HyAwyGTaTj63KeK8MEdp6SaCEkkVe5, proposal
 
 - PF-026 A person sees what is free, what is paid and what they have used before they are charged, and can cancel; a failed or cancelled payment never removes their projects.
   Status: new
-  Source: proposal
+  Source: proposal, R-473
 
-- PF-058 A free account gets a small one-time trial of the assistant, without AI pictures, within the owner's monthly AI budget of 5 US dollars.
+- PF-058 A free account gets a small one-time trial of the assistant, without AI pictures, within the monthly AI budget of 5 US dollars for the whole service.
   Status: new
-  Source: proposal
+  Source: proposal, R-481
 
 - PF-059 Paid AI use is bought as credit in packs of at least 5 US dollars.
   Status: new
@@ -566,43 +548,47 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 ##### Feature: AI assistant and images
 
-- PF-027 A person asks the assistant in their own words to draw, change or check something; the result is ordinary items and elements they can edit and undo.
+- PF-027 A person asks the assistant in their own words to draw, change or check something; the result is ordinary items and elements they can edit and undo. The assistant says that it is an AI.
   Status: new
-  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV
+  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV#cmsg_01S86adQzN7gmme4HyAwyGTaPN1c7757Rn9KC6NubbxkBd, issue #741, R-483
 
-- PF-028 The assistant shows what it is going to change and changes nothing until the person accepts.
+- PF-028 The assistant shows what it is going to change and changes nothing until the person accepts; one undo takes it back.
   Status: new
-  Source: proposal
+  Source: proposal, R-482
 
-- PF-029 A person makes pictures of their rooms and house with AI from the current design; each picture is marked as AI-made and does not change the design.
+- PF-029 A person makes pictures of their rooms and house with AI from the current design; each picture is marked as AI-made, also in the file, and does not change the design.
   Status: new
-  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV
+  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV#cmsg_01S86adQzN7gmme4HyAwyGTaPN1c7757Rn9KC6NubbxkBd, R-483, R-484
 
-- PF-030 Each account has limits on AI use and storage, and the whole service has a monthly cost limit (AI, hosting and storage) with a warning before it is reached; reaching it stops paid use and never loses saved work.
+- PF-030 Each account has limits on AI use and storage, and the whole service has a monthly cost limit (AI, hosting and storage) with a warning before it is reached. The cost of an AI call is reserved before the call, and a call is refused when its cost is not known. Reaching the limit stops paid use and never loses saved work.
   Status: new
-  Source: proposal
+  Source: proposal, R-478, R-479
 
-- PF-031 AI keys that a person stored earlier in their browser are deleted from it.
+- PF-031 AI keys that a person stored earlier in their browser are deleted from it, and no field asks for one.
   Status: new
-  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV, proposal
+  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV#cmsg_01S86adQzN7gmme4HyAwyGTaWwQ47y2CAznbKaWNhA9xBm, proposal
 
 ##### Feature: Privacy and personal data
 
-- PF-032 Before signing up a person is told who holds their data, what for, on what legal basis, and which outside services receive it, including AI services.
+- PF-032 Before signing up a person is told who holds their data, what for, on what legal basis, how long, their rights, and which outside services receive it, including AI services.
   Status: new
-  Source: R-117, proposal
+  Source: R-117, proposal, R-468, R-471
 
 - PF-033 Only the personal data needed for a purpose is kept: an account and its projects until the person deletes them or 24 months after the last sign-in (with a warning first), security records 12 months, copies 35 days.
   Status: new
-  Source: R-117
+  Source: R-117, proposal
 
-- PF-034 A person can download all their projects and data and can have the account and its data erased.
+- PF-034 A person can download all their projects and data and can have the account and its data erased. A project shared with others stays with them: the leaver is told before, can take a copy, and shows from then on as "former member". When the owner leaves, the editor they name becomes the owner, or else the one who joined first. Without another editor the project goes with the account.
   Status: new
-  Source: proposal
+  Source: proposal, R-469, R-470
 
 - PF-035 Nothing about visitors is stored on their device beyond what the service strictly needs, unless they agree.
   Status: new
   Source: proposal
+
+- PF-062 An owner who deletes a shared project is told who works in it; the others are told too and have 30 days to take a copy.
+  Status: new
+  Source: R-469, proposal
 
 ##### Feature: Running the service
 
@@ -630,9 +616,9 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: new
   Source: proposal
 
-- PF-042 It is written down who does what after a data leak, so that the authority is told within 72 hours.
+- PF-042 It is written down who does what after a data leak, so that the authority is told within 72 hours, and an alarm shows unusual access.
   Status: new
-  Source: proposal
+  Source: proposal, R-472
 
 - PF-043 A script notices when the service is down or failing and tells the operator within 5 minutes.
   Status: new
@@ -664,13 +650,25 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: new
   Source: R-107, proposal
 
-- PF-050 When saving fails or the browser may remove stored data, the person is told and offered a file copy; the program asks the browser to keep its data.
+- PF-050 At the first save without an account the app says "only on this device", asks the browser to keep the data, and offers a file. The line stays until there is a safe copy. On an iPhone or iPad it also offers the Home Screen, always together with the file, because the app opened from there starts empty. An account joins these offers when accounts exist. When saving fails or storage is full, the person is told and offered the file. Nothing is blocked.
   Status: new
-  Source: R-108, R-111
+  Source: R-108, R-111, R-458, R-459
 
 - PF-051 A broken part shows its own error and leaves the rest working; no fault opens access or loses saved work.
   Status: new
   Source: proposal
+
+- PF-060 Until the new version takes its place, the version people use today stays at its address and gets no new features; a fault that loses people's data is still repaired there. The new version is published beside it under /next/.
+  Status: new
+  Source: proposal
+
+- PF-061 The new version never changes or deletes anything the present version stored in the browser, and stores everything under names of its own.
+  Status: new
+  Source: proposal
+
+- PF-063 Before stored data takes a new form, a copy of the old form is kept until the new one is proven. Going back to the version before opens every project as it was before the change, and a test does this with a project of every earlier form. An older program never writes into newer data; it says that it is too old.
+  Status: new
+  Source: R-460, R-461, R-462
 
 ##### Feature: Public service basics
 
@@ -678,9 +676,9 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: new
   Source: proposal
 
-- PF-053 Terms of service, refunds and invoices are available before the first payment.
+- PF-053 Terms of service, refunds and invoices are available before the first payment. The order button says that it obliges to pay, and the person agrees beforehand to digital content starting at once.
   Status: new
-  Source: proposal
+  Source: proposal, R-473, R-474
 
 - PF-054 Repeated or automated misuse of sign-up, sharing and uploads is limited.
   Status: new
@@ -688,53 +686,61 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 - PF-055 Projects that already exist in a browser can be moved into an account with nothing lost. The browser copy stays as a read-only backup with a delete button.
   Status: new
-  Source: proposal
+  Source: proposal, R-460
 
 - PF-056 A published contact answers support requests.
   Status: new
   Source: proposal
 
+- PF-064 Before the first account of anyone is opened, the site shows who runs the service, with the name and address the owner has given (Q-65, not known yet). Without them sign-up stays closed, and nothing is sold before the owner has settled whether they may sell (Q-66).
+  Status: new
+  Source: R-468, R-477
+
+- PF-065 Anyone can report a shared project that holds illegal content; the reporter gets a confirmation and an answer.
+  Status: new
+  Source: R-418
+
 #### Module: Ideas
 
 ##### Feature: Sketch notebook
 
-- ID-001 Sketch notebook is an item type. New item offers "Sketch notebook"; it creates a sketch item in the workspace that opens a drawing canvas. Some details wait for an owner decision, recorded in the issue.
+- ID-001 New item offers "Sketch notebook", one kind of item; it opens a drawing canvas and has history and undo like every other item.
   Status: new
   Source: issue #683
 
-- ID-002 Paper styles. The canvas background can be blank, squared grid, dot grid, lined, or tracing paper. Some details wait for an owner decision, recorded in the issue.
+- ID-002 The paper of a sketch is blank, squared, dotted, lined or tracing paper, chosen inside the one notebook item.
   Status: new
   Source: issue #684
 
-- ID-003 Freehand pen with pressure. Drawing with a stylus makes a stroke whose width follows pen pressure; mouse and finger draw at a fixed width. Some details wait for an owner decision, recorded in the issue.
+- ID-003 A stylus draws a stroke whose width follows the pressure; mouse and finger draw at a fixed width.
   Status: new
   Source: issue #685
 
-- ID-004 Pen, marker, highlighter and eraser. A tool set with pen, marker, highlighter and eraser, each with colour and width. Some details wait for an owner decision, recorded in the issue.
+- ID-004 The tools are pen, marker, highlighter and eraser, each with colour and width; the eraser removes whole strokes.
   Status: new
   Source: issue #686
 
-- ID-005 Predefined shapes. Line, polyline, rectangle, ellipse, arrow and text box can be drawn as editable shapes. Some details wait for an owner decision, recorded in the issue.
+- ID-005 Line, polyline, rectangle, ellipse, arrow and text are drawn as editable shapes. There are no furniture, door or plant shapes: those exist as real items.
   Status: new
   Source: issue #687
 
-- ID-006 Images on the canvas. Paste or insert an image, then move, scale, rotate and crop it.
+- ID-006 A person pastes or inserts an image, then moves, scales, rotates and crops it. A link open to all leaves out pictures of others.
   Status: new
-  Source: issue #688
+  Source: issue #688, R-427
 
 - ID-007 Tracing paper over another item's view. The sketch can show a live view of another item (floor plan, 3D, section) under translucent paper to draw over it.
   Status: new
-  Source: issue #689
+  Source: issue #689, proposal
 
 - ID-008 Sketch scale. A sketch can carry a scale (for example 1:100) so that lengths on paper map to real lengths.
   Status: new
-  Source: issue #690
+  Source: issue #690, proposal
 
-- ID-009 Promote a sketch to walls. Selected strokes or shapes are turned into floor plan walls, so the drawing feeds the model instead of living beside it. Some details wait for an owner decision, recorded in the issue.
+- ID-009 Strokes or shapes the person selects become proposed walls with the usual wall type of the project; the person sets sizes and confirms. The strokes stay in the sketch, paler and marked as used.
   Status: new
-  Source: issue #691
+  Source: issue #691, R-419, proposal
 
-- ID-010 Infinite canvas with pan and zoom. The canvas pans and zooms without limits. Some details wait for an owner decision, recorded in the issue.
+- ID-010 The sheet has no edge and is panned and zoomed. For printing the person puts an A4 or A3 frame on it.
   Status: new
   Source: issue #692
 
@@ -744,7 +750,7 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 - ID-012 Export a sketch and put it on a sheet. A sketch page exports to PNG/PDF and can be placed on a drawing sheet.
   Status: new
-  Source: issue #694
+  Source: issue #694, proposal
 
 - ID-013 A sketch is an optional input to a Building. The Sketch notebook has an output (Sketch) that a Building can take as an optional input, so promoting a sketch to walls (#691) works through a declared link.
   Status: new
@@ -752,39 +758,39 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 ##### Feature: Brief
 
-- ID-014 Brief is an item type. A Brief item records what the household wants: rooms wanted (type and count), budget, style words and must-haves. It is a reference item with no drawing.
+- ID-014 A Brief item records what the household wants: rooms (type and count), budget, style words and must-haves. It has no drawing.
   Status: new
-  Source: issue #789
+  Source: issue #789, R-58, R-59
 
-- ID-015 Cost compares against the Brief budget. Cost / budget reads the budget from the Brief and shows the estimate against it.
+- ID-015 The cost estimate reads the budget from the Brief and shows the first estimate against it before drawings are made, and every later one.
   Status: new
-  Source: issue #790
+  Source: issue #790, R-423
 
-- ID-016 Checks compare the design with the Brief. Regulation check also lists where the design differs from the Brief, for example "4 bedrooms wanted, 3 drawn". These are notes, not errors.
+- ID-018 Each partner marks wishes alone; then both see where they agree and where they differ, before a budget is set.
   Status: new
-  Source: issue #791
+  Source: R-420, R-422, proposal
 
 ##### Feature: Mood board
 
-- ID-017 Mood board is an item type. A Mood board item collects images, colours and products that set a style.
+- ID-017 A Mood board item collects images, colours and products that set a style.
   Status: new
-  Source: issue #793
+  Source: issue #793, R-61, R-428
 
 #### Module: Land
 
 ##### Feature: Land items family
 
-- LD-001 Land is five separate items that can be added alone. Plot, Map, Terrain, Surroundings and Garden are separate items; any one can be added to a workspace without the others.
-  Status: built
-  Source: existing app/src/types/site/items.ts, issue #269
-
-- LD-002 Older workspaces split their Plot into the new Land items on open. A workspace saved before the split moves terrain, base maps, surroundings and garden from the Plot into their own items in one undoable step.
-  Status: built
-  Source: existing app/src/migrate/landSplit.test.ts, issue #270
-
-- LD-003 All Land items share one map canvas. Opening any Land item shows the plot, map, terrain, surroundings and garden together on one canvas, with tabs per item.
+- LD-001 The outside is two items. "Plot" holds what is given: boundaries, map, terrain, neighbours and local plan. "Exterior design" holds what the couple adds: garden, drive, terraces and fences; it can have variants that share one Plot. Each can be added alone. Projects with the five items of today open with everything kept.
   Status: change
-  Source: issue #271
+  Source: existing app/src/types/site/items.ts, issue #269, proposal
+
+- LD-002 A workspace saved in any earlier form opens with its plot, map, terrain, surroundings and garden in the two items of today's rule (LD-001), in one step that can be undone. To change: the split into five items becomes a split into two.
+  Status: change
+  Source: existing app/src/migrate/landSplit.test.ts, issue #270, proposal
+
+- LD-003 Plot and Exterior design show together on one canvas, whichever of the two is open.
+  Status: change
+  Source: issue #271, proposal
 
 - LD-004 A blank-walls workspace can be connected to Land later. A floor plan drawn without a plot can be connected to a Plot added later; the plot appears under the walls.
   Status: built
@@ -800,9 +806,9 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/types/site/placement.test.ts, issue #274
 
-- LD-007 Default building bearing follows the parcel's long axis. Without a stored bearing, the house's long axis is aligned with the parcel's long axis.
-  Status: built
-  Source: existing app/src/types/site/placement.test.ts, issue #288
+- LD-007 Without a stored bearing, the long axis of the house is aligned with the long axis of the parcel. To change: today the house follows the plan's north arrow instead.
+  Status: change
+  Source: existing app/src/types/site/placement.test.ts, issue #288, proposal
 
 - LD-008 Move and rotate the placed building. With the building selected, the on-object toolbar offers Move, Rotate ±1°, and a typed rotation; rotation pivots on the footprint centre.
   Status: built
@@ -810,7 +816,7 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 - LD-009 Place the building by a typed distance to a boundary. The user types the distance from a chosen wall to a chosen plot side and the building moves to meet it.
   Status: new
-  Source: issue #291
+  Source: issue #291, proposal
 
 - LD-010 One project north shared by floor plan and plot. The floor plan's north arrow is the single project north; the site placement follows it, and turning the building on the plot writes the plan north.
   Status: built
@@ -820,9 +826,9 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/types/floorplan/editor/plot.test.ts, issue #293
 
-- LD-012 Building level on the plot. The placement stores the building's ±0.00 level in the national height system, shown in Properties next to rotation.
-  Status: built
-  Source: existing app/src/types/site/ui/chrome.test.tsx, issue #294
+- LD-012 One stored number says how high the building's 0.00 is above sea level; it is shown beside the rotation. Heights by the local plan and by the building rules start at different points and are shown as two values with their names. To change: a house without a level is placed on the terrain and never at 100 m (fault LA8).
+  Status: change
+  Source: existing app/src/types/site/ui/chrome.test.tsx, issue #294, R-157, R-158, R-188, R-189
 
 ##### Feature: Plot and parcels
 
@@ -838,13 +844,13 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/types/site/search.test.ts, issue #278
 
-- LD-016 Parcel search with several hits lets the user pick the own plot. When a search returns several parcels, each is listed with its id and area and only the chosen one becomes "Our plot". Some details wait for an owner decision, recorded in the issue.
+- LD-016 When a search returns several parcels, each is listed with its id and area; the person picks their own, one or more. The others are not kept unless marked as neighbours. Finding the own plot again never turns it into a neighbour.
   Status: new
-  Source: issue #279
+  Source: issue #279, proposal
 
-- LD-017 Pick a parcel on the map. The "Pick parcel" tool fetches the parcel under a clicked map point from ULDK.
-  Status: built
-  Source: existing app/src/external/external.test.ts, issue #280
+- LD-017 The "Pick parcel" tool fetches the parcel under a clicked point of the map. To change: a parcel of several pieces is taken whole, or the app says which piece it left out (fault K17).
+  Status: change
+  Source: existing app/src/external/external.test.ts, issue #280, R-186
 
 - LD-018 Draw a plot boundary by hand. The "Plot boundary" tool draws a parcel polygon on the canvas.
   Status: built
@@ -862,17 +868,17 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/types/site/commands.ts, issue #284
 
-- LD-022 Mark each plot side as neighbour or road. Every edge of a parcel can be tagged as a neighbouring-plot side or a road side; the boundary check uses the role.
-  Status: built
-  Source: existing app/src/types/site/boundary.test.ts, issue #285
+- LD-022 Every side of a parcel says what lies behind it: a neighbour's plot, a road or public square, or a forest; the checks use it. To change: forest, and buildings behind the side.
+  Status: change
+  Source: existing app/src/types/site/boundary.test.ts, issue #285, R-147, R-148
 
-- LD-023 Replace and remove imported parcels. Re-importing a parcel with the same id replaces it; removing a parcel drops its orphan setbacks.
+- LD-023 A parcel fetched again takes the place of the one with the same official id and keeps its role; two parcels from a file with one name are both kept. Removing a parcel removes the building lines that belong only to it.
   Status: built
   Source: existing app/src/types/site/site.test.ts, issue #286
 
-- LD-024 Plot from PDF, GeoJSON, SHP or DXF. A parcel boundary can come from a file the user has (surveyor GeoJSON/SHP/DXF/GML, or a PDF map extract).
-  Status: change
-  Source: issue #287
+- LD-024 A parcel boundary comes from a file the person has: GeoJSON, SHP, DXF or GML of a surveyor, or a PDF map extract traced to scale.
+  Status: new
+  Source: issue #287, R-186
 
 - LD-025 Plot references and places the workspace's Buildings. Separate buildings (house, garage, shed) stay separate Building items. The Plot references them and places each one; no new item type joins them and walls are never copied.
   Status: new
@@ -880,9 +886,9 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 ##### Feature: Plot rules and checks
 
-- LD-026 Live distance from each wall to each plot boundary. Distances are measured wall by wall to every boundary edge (both ways, including reflex plot corners) and shown live.
-  Status: built
-  Source: existing app/src/types/site/boundary.test.ts, issue #290
+- LD-026 Distances are measured level and shortest from each wall to each side of the plot, both ways, and shown live. To change: holes and notches of a plot count, several own plots that touch are one, and each building on a plot has its own outline (faults LA6, LA9, LA10).
+  Status: change
+  Source: existing app/src/types/site/boundary.test.ts, issue #290, R-144, R-186
 
 - LD-027 Setback (building) lines on selected plot sides. A setback line offsets chosen edges of a parcel by a distance; non-convex parcels keep their notch.
   Status: built
@@ -891,22 +897,6 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 - LD-028 Local plan notes on the plot. The user records local-plan (MPZP) provisions as titled text with attributes, and reads place info from a WMS feature-info click.
   Status: built
   Source: existing app/src/types/site/commands.ts, issue #296
-
-- LD-029 WT boundary-distance rule with windows (4 m) and blank walls (3 m). A wall with windows or doors closer than 4 m to a neighbour side is "To fix"; a blank wall's minimum is 3 m; the worst wall per side is reported.
-  Status: built
-  Source: existing app/src/types/site/boundary.test.ts, issue #297
-
-- LD-030 Boundary-distance exceptions (local plan allowance, narrow plot, 16×16 square). Blank walls may sit at 1.5 m or on the boundary when the local plan allows it, at 1.5 m on plots up to 16 m wide; the unverified "no 16×16 m square" relaxation gives only "To consider".
-  Status: built
-  Source: existing app/src/types/site/boundary.test.ts, issue #298
-
-- LD-031 "Move away" fix for a boundary remark. A boundary remark offers a "Move away" fix only when a simulated move clears the side without creating a new warning.
-  Status: built
-  Source: existing app/src/types/site/boundary.test.ts, issue #299
-
-- LD-032 Plot balance against local plan limits. The plot balance shows built-up, paved and green shares of all own plots and compares them with the local plan maximum built-up and minimum green percentages.
-  Status: built
-  Source: existing app/src/types/site/garden.test.ts, issue #300
 
 - LD-033 Technical plot details hidden in Basic. Properties show plain labels in Basic; CRS, x-axis bearing and height datum appear only in Pro.
   Status: built
@@ -918,7 +908,7 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 - LD-035 Site plan drawing shows levels and a legend. The site plan drawing adds spot levels (terrain and ±0.00) and a legend of surfaces.
   Status: new
-  Source: issue #304
+  Source: issue #304, proposal
 
 ##### Feature: Terrain
 
@@ -926,9 +916,9 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/types/site/plan.test.ts, issue #303
 
-- LD-037 Terrain from a DEM file. GeoTIFF, ASC and XYZ elevation files become the terrain grid, reprojected between Polish grids when needed.
-  Status: built
-  Source: existing app/src/types/site/plan.test.ts, issue #311
+- LD-037 GeoTIFF, ASC and XYZ files become the terrain, moved between Polish grids when needed. A second file is added beside the first; replacing is a choice of its own, and the replaced one can be brought back. To change: the second file, and all three forms of compressed TIFF give right heights or the file is refused with the reason (fault K20).
+  Status: change
+  Source: existing app/src/types/site/plan.test.ts, issue #311, R-187, proposal
 
 - LD-038 Contour lines from the terrain. The plan shows contour lines derived from the terrain grid.
   Status: built
@@ -944,37 +934,37 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 - LD-041 Edit terrain with spot heights and break lines. The user adds, moves and deletes spot heights and draws break lines; the terrain grid is recomputed from them.
   Status: new
-  Source: issue #315
+  Source: issue #315, proposal
 
-- LD-042 Terrain from a surveyor's measured points. Measured height points from a survey (or typed points) produce the terrain grid.
+- LD-042 Height points measured by a surveyor, from a file or typed, give the terrain.
   Status: new
-  Source: issue #316
+  Source: issue #316, proposal
 
-- LD-043 Paths and drives follow the terrain with a slope check. A drawn path or drive takes its heights from the terrain and warns when its slope exceeds a limit. Some details wait for an owner decision, recorded in the issue.
+- LD-043 A drawn path or drive takes its heights from the terrain and shows its slope. No verdict is given until a source for a limit is found.
   Status: new
-  Source: issue #318
+  Source: issue #318, proposal
 
 ##### Feature: Map and base layers
 
-- LD-044 Map item with live base maps. The Map item holds base map layers (OSM, Geoportal orthophoto WMS, Google 3D tiles as live view) with visibility, opacity and title.
-  Status: built
-  Source: existing app/src/types/site/site.test.ts, issue #305
+- LD-044 The Plot holds base map layers (OSM, the orthophoto of Geoportal, Google 3D tiles as a live view) with visibility, opacity, title and the credit of the source. Each map file adds its own objects and images beside the earlier ones. To change: a layer that is refused is named with the reason (fault LA14).
+  Status: change
+  Source: existing app/src/types/site/site.test.ts, issue #305, R-184
 
-- LD-045 Stored map copies only from open data. Map imagery is stored in the project only from open sources (Geoportal, OSM); Google is live view only.
-  Status: built
-  Source: existing app/src/external/external.test.ts, issue #306
+- LD-045 Map images are stored in a project only from open sources (Geoportal, OSM); Google is a live view only. To change: the app says that downloaded maps cannot be the base of the permit drawing.
+  Status: change
+  Source: existing app/src/external/external.test.ts, issue #306, R-161, R-183, R-185
 
 - LD-046 Map georeferences a hand-drawn plot. A plot drawn by hand on a raw canvas can be pinned to the map by matching points, so it gets a real position.
   Status: new
-  Source: issue #307
+  Source: issue #307, proposal
 
 - LD-047 Base map switcher. One control switches the visible base map between the available layers.
   Status: new
-  Source: issue #308
+  Source: issue #308, proposal
 
-- LD-048 Street view live link. From a point on the map, open a live street-level view of that place in a new tab. Some details wait for an owner decision, recorded in the issue.
+- LD-048 From a point on the map a link opens Google Street View at that place in a new tab. Nothing is stored.
   Status: new
-  Source: issue #309
+  Source: issue #309, R-185
 
 - LD-049 Go to my location. "My location" centres the map on the device position.
   Status: built
@@ -982,9 +972,9 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 ##### Feature: Garden
 
-- LD-050 Draw garden surfaces (driveway, path, terrace, lawn, planting bed). The Garden tab draws paved (driveway, path, terrace) and green (lawn, planting bed) polygons.
-  Status: built
-  Source: existing app/src/types/site/garden.test.ts, issue #317
+- LD-050 Paved areas (driveway, path, terrace) and green areas (lawn, planting bed) are drawn as outlines. To change: with two plots an area belongs to the plot it lies on (fault LA12).
+  Status: change
+  Source: existing app/src/types/site/garden.test.ts, issue #317, proposal
 
 - LD-051 Draw fences and trees. Fences are drawn as lines and trees as points in the Garden.
   Status: built
@@ -994,109 +984,93 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/types/site/garden.test.ts, issue #325
 
-- LD-053 Plants from a plant database. Trees, shrubs and hedges are placed from a plant database with light, soil, hardiness zone and season attributes. Some details wait for an owner decision, recorded in the issue.
+- LD-053 Trees, shrubs and hedges are placed from a short list of the app's own with common garden plants: grown size, light and season, each fact with its source.
   Status: new
-  Source: issue #326
+  Source: issue #326, proposal
 
 - LD-054 Plant schedule as a spreadsheet. All plants are listed in an editable table (species, count, size) that edits the garden.
   Status: new
-  Source: issue #327
-
-- LD-055 Tree too close to a boundary or building. A large tree closer than a limit to a boundary or the house raises "To consider". Some details wait for an owner decision, recorded in the issue.
-  Status: new
-  Source: issue #328
+  Source: issue #327, proposal
 
 - LD-056 Paved surfaces with material and edging. Driveways, terraces and paths carry a surface material and an edging, counted in quantities.
   Status: new
-  Source: issue #329
+  Source: issue #329, proposal
 
 - LD-057 Decks and terraces with level, steps and balustrade. A terrace has a level relative to ±0.00, optional steps down to the ground and a balustrade.
   Status: new
-  Source: issue #330
+  Source: issue #330, proposal
 
 - LD-058 Fences and gates with type, height and posts. A fence has a type, height and post spacing, and gates can be inserted into it.
   Status: new
-  Source: issue #331
+  Source: issue #331, proposal
 
 - LD-059 Pools and ponds. Pools and ponds with shape, depth and coping.
   Status: new
-  Source: issue #332
+  Source: issue #332, proposal
 
-- LD-060 Garden structures (pergola, carport, shed, raised beds). Standard garden structures placed as objects with size. Some details wait for an owner decision, recorded in the issue.
+- LD-060 Pergola, carport, shed and raised beds are placed as objects with size. Whether one counts as built area is "could not be judged" (LD-032) until the legal definition has been read.
   Status: new
-  Source: issue #333
+  Source: issue #333, proposal
 
 - LD-061 Outdoor lighting points and circuits. Garden light points and circuits, like the interior lighting item.
   Status: new
-  Source: issue #334
+  Source: issue #334, proposal
 
 - LD-062 Irrigation zones. Irrigation zones with sprinklers and drip lines.
   Status: new
-  Source: issue #335
+  Source: issue #335, proposal
 
 - LD-063 Garden growth preview by season and year. Preview the garden by season and after 1, 5 and 10 years.
   Status: new
-  Source: issue #336
+  Source: issue #336, proposal
 
 ##### Feature: Surroundings
 
-- LD-064 Neighbouring buildings from OpenStreetMap. "Neighbouring buildings" imports OSM buildings around the plot with heights from levels and shows them extruded on the terrain.
-  Status: built
-  Source: existing app/src/external/external.test.ts, issue #319
+- LD-064 "Neighbouring buildings" brings buildings from OpenStreetMap with heights from their storeys and shows them on the terrain. Fetching again keeps heights typed by hand. To change: a building whose outline comes in several pieces gets its true outline (fault K18).
+  Status: change
+  Source: existing app/src/external/external.test.ts, issue #319, proposal
 
-- LD-065 Set the height of a surrounding object. The height of an imported building or tree can be typed or cleared.
+- LD-065 The height of a neighbouring building or tree can be typed or cleared, and stays when neighbours are fetched again.
   Status: built
   Source: existing app/src/types/site/commands.ts, issue #320
 
-- LD-066 Surroundings is one item. Neighbour buildings, trees and utilities live in one Surroundings item for now.
-  Status: built
-  Source: existing app/src/types/site/items.ts, issue #321
+- LD-066 Neighbouring buildings, trees and utility lines are one part of the Plot. To change: today they are an item of their own.
+  Status: change
+  Source: existing app/src/types/site/items.ts, issue #321, proposal
 
-- LD-067 Surroundings sub-layers. Surroundings groups its features into sub-layers (buildings, trees, utilities) that can be shown and hidden separately.
+- LD-067 The surroundings on the Plot have layers (buildings, trees, utility lines) that are shown and hidden one by one.
   Status: new
-  Source: issue #322
+  Source: issue #322, proposal
 
-- LD-068 Utilities from GESUT. Utility lines (water, sewer, gas, power) near the plot are imported from the national utility register (GESUT). Some details wait for an owner decision, recorded in the issue.
+- LD-068 Utility lines (water, sewer, gas, power) near the plot are shown from the national register, where the service can be read from a browser; otherwise the app says so and the person draws them. Which of the two holds is tried in the design.
   Status: new
-  Source: issue #323
+  Source: issue #323, proposal
 
 ##### Feature: Sun and shadow
 
-- LD-069 Sun position for a date and time. The sun study computes sun elevation and azimuth for a chosen date and local Polish time.
-  Status: built
-  Source: existing app/src/types/site/site.test.ts, issue #337
+- LD-069 The sun study computes the height and direction of the sun for a chosen date and local Polish time. To change: a plot without a place gets no answer instead of a guessed one.
+  Status: change
+  Source: existing app/src/types/site/site.test.ts, issue #337, R-193
 
-- LD-070 Shadows of house and neighbours on the plot. The Shadow toggle draws the shadows of the building and neighbours at the study time.
-  Status: built
-  Source: existing app/src/types/site/site.test.ts, issue #338
+- LD-070 The Shadow switch draws the shadows of the house and the neighbours at the chosen time. To change: the roof casts a shadow too (fault LA11).
+  Status: change
+  Source: existing app/src/types/site/site.test.ts, issue #338, R-192
 
 ##### Feature: Land file exchange
 
-- LD-071 Import site data files. "From file" imports KML/KMZ, GeoJSON, GeoTIFF/ASC/XYZ, DXF, GML, SHP (also zipped) into parcels, features and terrain.
-  Status: built
-  Source: existing app/src/types/site/editor.tsx, issue #339
+- LD-071 "From file" imports KML/KMZ, GeoJSON, GeoTIFF/ASC/XYZ, DXF, GML and SHP into parcels, objects and terrain, always beside what is there. To change: a shape that cannot be read is named and not left out silently (faults K17, K19).
+  Status: change
+  Source: existing app/src/types/site/editor.tsx, issue #339, R-186
 
-- LD-072 Export the site to Google Earth (KML/KMZ) and GeoJSON. The site exports as KML/KMZ (parcels, extruded building, neighbours, look-at) and as GeoJSON.
-  Status: built
-  Source: existing app/src/types/site/plan.test.ts, issue #340
+- LD-072 The site exports as KML/KMZ and as GeoJSON. To change: there is no GeoJSON export today.
+  Status: change
+  Source: existing app/src/types/site/plan.test.ts, issue #340, R-186
 
 ##### Feature: Local plan
 
-- LD-073 Local plan is its own item. Local plan (MPZP) or zoning decision (WZ) rules are stored in their own Local plan item, not inside the Plot. The Plot and Regulation check read them.
+- LD-073 The rules of the local plan or of a decision on building conditions are a part of the Plot of their own, with their source and date. The app says which of the two applies to the plot, or that it is not known.
   Status: new
-  Source: issue #794
-
-##### Feature: Distances from the boundary
-
-- LD-074 The program checks 1.5 m from the boundary for eaves, cornices, balconies, terraces and outside stairs facing it, with the exceptions of the paragraph.
-  Status: new
-  Source: R-66
-
-##### Feature: Sunlight
-
-- LD-075 The program shows whether a living room gets the required 3 hours of sun and whether a neighbouring building shades its daylight.
-  Status: new
-  Source: R-68, R-120
+  Source: issue #794, R-155, R-160, R-182
 
 #### Module: Building
 
@@ -1138,9 +1112,9 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/types/floorplan/commands.test.ts, issue #350
 
-- BL-010 Typed edits keep wall joins. Changing a wall length at an L corner or T joint moves and trims neighbours so the outline stays closed.
-  Status: built
-  Source: existing app/src/types/floorplan/joins.test.ts, issue #351
+- BL-010 Changing a wall length at an L corner or T joint moves and trims the neighbours, so the outline stays closed. To change: so does a typed move and a thinner plaster; no room drops to 0 m2 (issue #955), and a move that cannot be done says why (issue #986).
+  Status: change
+  Source: existing app/src/types/floorplan/joins.test.ts, R-196, R-197, issue #955, issue #986
 
 - BL-011 Drag a wall end. Wall end handles move the end along the wall, snapping onto wall faces or the grid; leaving the axis makes a general wall.
   Status: built
@@ -1150,13 +1124,13 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/types/floorplan/editor/editor.test.ts, issue #353
 
-- BL-013 Split a wall. A wall can be split at a point; geometry stays and openings beyond the cut move to the new wall.
-  Status: built
-  Source: existing app/src/types/floorplan/commands.test.ts, issue #354
+- BL-013 A wall can be split at a point. Every opening stays at its place in the building and belongs to the piece that holds it; a cut through an opening is refused with the reason (fault B1).
+  Status: change
+  Source: existing app/src/types/floorplan/commands.test.ts, issue #354, R-200, proposal
 
-- BL-014 Delete walls with their openings. Deleting a wall removes its openings and frees walls attached to it.
-  Status: built
-  Source: existing app/src/types/floorplan/commands.test.ts, issue #355
+- BL-014 Deleting a wall removes its openings and the dimensions tied to it and frees the walls attached to it; the app says how many went, and one undo brings all back (fault B2).
+  Status: change
+  Source: existing app/src/types/floorplan/commands.test.ts, issue #355, R-21, R-199, proposal
 
 - BL-015 Wall numbering stays put. Wall names (S1, S2…) do not change when a door is added to another wall.
   Status: built
@@ -1164,11 +1138,11 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 - BL-016 Interior walls meet the outer walls cleanly. A partition drawn to an exterior wall stops at its inner face, neither short nor through it, so rooms do not merge.
   Status: change
-  Source: issue #357
+  Source: issue #357, proposal
 
 - BL-017 Start a wall at typed X/Y coordinates. The first point of a wall can be typed as X/Y instead of clicked.
   Status: new
-  Source: issue #358
+  Source: issue #358, proposal
 
 - BL-018 Wall heights per wall. A wall's top follows the storey's clear height plus slab until set apart; an explicit top is kept.
   Status: built
@@ -1180,9 +1154,9 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 ##### Feature: Wall types and layers
 
-- BL-020 Draw walls with a Catalog wall type. A wall can be drawn with a type from the Catalog; its definition is copied into the plan on first use.
-  Status: built
-  Source: existing app/src/types/floorplan/walltypes-house.test.ts, issue #360
+- BL-020 A wall is drawn with a wall type of the project or a ready-made one. To change: a ready-made type is taken into the project once on first use, not into each plan.
+  Status: change
+  Source: existing app/src/types/floorplan/walltypes-house.test.ts, issue #360, proposal
 
 - BL-021 Switch a wall to another type. An existing wall switches type; changes to layers the new type does not have are dropped.
   Status: built
@@ -1196,17 +1170,17 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/types/floorplan/editor/PropsPane.tsx, issue #363
 
-- BL-024 Wall types have one owner across storeys. The lowest house floor plan owns the wall types; storeys above read them and edits are routed to the owner. Known fault: issue #894.
-  Status: built
-  Source: existing app/src/runtime/walltypes-shared.test.ts, issue #364, issue #894
+- BL-024 A project keeps each wall type and opening type once, for all storeys; plans refer to it. A change of a type reaches every storey (issue #894), and a type in use cannot be removed without choosing another (fault PD5).
+  Status: change
+  Source: existing app/src/runtime/walltypes-shared.test.ts, issue #364, issue #894, R-5
 
 - BL-025 Insulation grows outward when thickened. Thickening the insulation of an exterior wall moves its outer face, not the room face.
   Status: new
-  Source: issue #365
+  Source: issue #365, proposal
 
 - BL-026 Multi-wall selection edits layers, not only total thickness. With several walls selected, Properties shows the shared layers for editing.
   Status: new
-  Source: issue #366
+  Source: issue #366, proposal
 
 - BL-027 Wall type dropdown stays on screen. The wall type list opens within the window.
   Status: built
@@ -1216,11 +1190,19 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/kernel/__tests__/constraints.test.ts, issue #992
 
+- PR-012 A wall type has layers with material and thickness; its thickness and U-value are computed.
+  Status: built
+  Source: existing app/src/types/library/library.test.ts, issue #569
+
+- PR-013 The app offers common Polish wall, roof and floor build-ups with U-values. To change: today there are two wall types and one slab type without a U-value (fault PD6).
+  Status: change
+  Source: existing app/src/types/library/library.test.ts, issue #570, R-139
+
 ##### Feature: Doors and windows
 
-- BL-029 Place a door or window on a wall. The Door and Window tools place an opening on the hovered wall, centred on the cursor, or at a typed distance from the corner.
-  Status: built
-  Source: existing app/src/types/floorplan/editor/editor.test.ts, issue #368
+- BL-029 The Door and Window tools place an opening on the hovered wall, centred on the cursor, or at a typed distance from the corner. To change: a door and a window on one wall never land on each other (fault S8).
+  Status: change
+  Source: existing app/src/types/floorplan/editor/editor.test.ts, issue #368, proposal
 
 - BL-030 Typed door/window size in the tool. Typing a size in the tool sets the opening size and renames the armed preset to the size.
   Status: built
@@ -1228,7 +1210,7 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 - BL-031 Opening tool fields behave like normal inputs. Size and distance fields replace their content when typed into, select the old value on click, and each value goes to its own field.
   Status: new
-  Source: issue #370
+  Source: issue #370, proposal
 
 - BL-032 Move an opening along its wall. Dragging an opening moves it along its host wall.
   Status: built
@@ -1238,45 +1220,41 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/types/floorplan/commands.test.ts, issue #372
 
-- BL-034 One door symbol definition. Hinged doors draw a leaf at the hinge and a quarter arc; sliding and garage doors have no swing sector.
-  Status: built
-  Source: existing app/src/types/floorplan/doors.test.ts, issue #373
+- BL-034 Hinged doors draw a leaf at the hinge and a quarter arc; sliding and garage doors have no swing. To change: a door is a garage door because it is one, not because it is 2200 mm wide or more (fault B3).
+  Status: change
+  Source: existing app/src/types/floorplan/doors.test.ts, issue #373, proposal
 
 - BL-035 Door width field means the wall opening width. The door width field is labelled "Wall opening width" with a hint; default door is 80.
   Status: built
   Source: existing app/src/types/floorplan/doors.test.ts, issue #374
 
-- BL-036 Door display names follow their size. Library door names and size forms follow the current size; user names stay.
-  Status: built
-  Source: existing app/src/types/floorplan/doors.test.ts, issue #375
+- BL-036 Library names of doors and size forms follow the current size. To change: a name the person typed stays, and the size shown is the real one (fault K8).
+  Status: change
+  Source: existing app/src/types/floorplan/doors.test.ts, issue #375, proposal
 
 - BL-037 Door with sidelight, window sets and corner windows. Compound openings (door + sidelight, window sets, corner windows) are one element.
   Status: new
-  Source: issue #376
+  Source: issue #376, proposal
 
 - BL-038 Per-sash operation with symbols. Each sash has an operation (fixed, turn, tilt-turn, tilt, sliding, HS, PSK, folding) drawn in plan and elevation.
   Status: new
-  Source: issue #377
+  Source: issue #377, proposal
 
 - BL-039 Opening accessories (sills, shutters, blinds, guards). Internal/external sills, roller shutters, external blinds, insect screens and French-balcony guards attach to an opening.
   Status: new
-  Source: issue #378
+  Source: issue #378, proposal
 
 - BL-040 Garage door kinds. Garage doors are sectional, up-and-over, side-sliding or roller.
   Status: new
-  Source: issue #379
+  Source: issue #379, proposal
 
 - BL-041 Door details (threshold, EI rating, undercut). Doors carry threshold, fire rating, undercut/grille for ventilation and hardware side.
   Status: new
-  Source: issue #380
+  Source: issue #380, proposal
 
 - BL-042 Import an ordered window specification. A supplier window list (PDF/CSV) fills opening types with real sizes and U-values.
   Status: new
-  Source: issue #381
-
-- BL-043 Bathroom door is not an entrance door. A 0.90 m door into a bathroom is not checked against entrance-door rules.
-  Status: built
-  Source: existing app/src/engine/rules.test.ts, issue #382
+  Source: issue #381, proposal
 
 ##### Feature: Rooms
 
@@ -1298,7 +1276,7 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 - BL-048 The name typed in the Room tool is used. A name typed while creating a room becomes the room's name.
   Status: new
-  Source: issue #387
+  Source: issue #387, proposal
 
 - BL-049 Rooms numbered per storey. Room numbers start per storey (L1 starts at 101).
   Status: built
@@ -1322,17 +1300,17 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 - BL-054 Room labels on the plan never overlap and wrap long names. Room tags show full when zoomed in, the id only or nothing when zoomed out; long names wrap or shrink. Known fault: issue #847.
   Status: change
-  Source: existing app/src/types/floorplan/editor/editor.test.ts, issue #393, issue #847
+  Source: existing app/src/types/floorplan/editor/editor.test.ts, issue #393, issue #847, proposal
 
-- BL-055 Stable room ids, numbers as labels. Room ids (R07) are stable references; numbers are display labels.
-  Status: built
-  Source: existing app/src/types/floorplan/ux-plan.test.ts, issue #394
+- BL-055 A room has a hidden identity that never changes and is unique in the project; the number is only a label. To change: rooms with the same number on two storeys are never mixed up in any view, list or sheet (faults S6, I10).
+  Status: change
+  Source: existing app/src/types/floorplan/ux-plan.test.ts, issue #394, R-321
 
 ##### Feature: Storeys and heights
 
-- BL-056 Add a storey above. "+ Add a storey above" in the storey switcher creates the next floor plan; it joins existing schedules and 3D models.
-  Status: built
-  Source: existing app/src/sdk/storeys.test.ts, issue #395
+- BL-056 "Add a storey above" creates the next floor plan; it joins existing schedules and 3D models. To change: a second plan made with "Use in a new item" is a storey of its own and not the ground floor again (fault W7).
+  Status: change
+  Source: existing app/src/sdk/storeys.test.ts, issue #395, proposal
 
 - BL-057 Storey name. Each storey has a name field shown in schedules and the switcher.
   Status: built
@@ -1340,31 +1318,31 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 - BL-058 Copy walls to the storey above. The outer walls (or chosen walls) of a storey are copied to the storey above as a start.
   Status: new
-  Source: issue #397
+  Source: issue #397, proposal
 
 - BL-059 Ghost of the storey below. The level below is drawn faint and not pickable.
   Status: built
   Source: existing app/src/types/floorplan/editor/editor.test.ts, issue #398
 
-- BL-060 Room clear height - level default, room override, measured. A room follows the level default height unless overridden; a measured override needs a decision.
+- BL-060 A room follows the height of its storey unless a person sets its own; replacing a measured height asks first.
   Status: built
   Source: existing app/src/types/model/scene/heights.test.ts, issue #399
 
 - BL-061 Levels panel. One panel lists storey heights, slab thicknesses, finished floor levels and ±0.00 vs absolute height; edits propagate.
   Status: new
-  Source: issue #400
+  Source: issue #400, proposal
 
 - BL-062 Heights agree everywhere. Room height, level height and 3D height show the same value.
   Status: new
-  Source: issue #401
+  Source: issue #401, proposal
 
 - BL-063 Bulk edit by selection or type. Set a parameter for all selected elements or all of a type (e.g. all windows sill 0.90 m).
   Status: new
-  Source: issue #402
+  Source: issue #402, proposal
 
 - BL-064 Why this value. Every parameter can explain where its value comes from (default, measured, rule, linked).
   Status: new
-  Source: issue #403
+  Source: issue #403, proposal
 
 - BL-065 Walls have a base level and a top level. Every wall belongs to a base level and has a top level, so a gable wall or a double-height room spans two storeys.
   Status: new
@@ -1390,15 +1368,15 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 - BL-070 Leaders, hatches and symbols on the plan. Leaders, hatch areas and symbols can be added as annotations.
   Status: new
-  Source: issue #408
+  Source: issue #408, proposal
 
 - BL-071 Section line shown on the plan. Section and elevation marks are drawn on the plan and linked to their views.
   Status: new
-  Source: issue #409
+  Source: issue #409, proposal
 
 - BL-072 Drawing layers with show, hide and lock. Plan content is grouped in layers by category that can be hidden or locked.
   Status: new
-  Source: issue #410
+  Source: issue #410, proposal
 
 - BL-073 The plan drawing hatches walls by material, with a legend. Walls on the plan drawing are hatched by their material and the drawing has a legend of the hatches.
   Status: built
@@ -1436,7 +1414,7 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 - BL-081 Contextual ribbon tab on selection. Selecting an element shows a contextual ribbon tab like Office, alongside the floating action buttons.
   Status: new
-  Source: issue #417
+  Source: issue #417, proposal
 
 - BL-082 Typed lengths accept expressions, units, decimal comma and relative values. A typed length can be a contractor expression. A signed value is relative to the current one.
   Status: built
@@ -1460,9 +1438,9 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/types/floorplan/editor/trace.test.ts, issue #419
 
-- BL-087 Correcting the underlay scale rescales traced walls. When the underlay scale is corrected, walls traced before are rescaled so they stay on the drawing.
-  Status: built
-  Source: existing app/src/types/floorplan/editor/rescale.test.ts, issue #420
+- BL-087 When the scale of a picture below is set again, traced walls keep their sizes and the picture moves under them around one fixed point. When walls were traced from it, the app asks once "Scale the walls too?" (fault FI3).
+  Status: change
+  Source: existing app/src/types/floorplan/editor/rescale.test.ts, issue #420, R-431, proposal
 
 - BL-088 Pan while tracing. The view can be panned while tracing without starting a selection box.
   Status: built
@@ -1478,9 +1456,9 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/types/model/r2.test.ts, issue #423
 
-- BL-091 Roof from the real footprint including L and T shapes. A roof is generated per edge of the real footprint, with valleys for L and T shapes.
+- BL-091 A roof is made for each side of the real outline, with valleys for L and T shapes. A courtyard stays open.
   Status: change
-  Source: issue #424
+  Source: issue #424, R-202
 
 - BL-092 Flat roof with build-up and parapet. A flat roof keeps its build-up and parapet; on stepped thick walls the parapet falls back correctly.
   Status: built
@@ -1492,11 +1470,11 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 - BL-094 Sloped ceiling surfaces cut by roof windows. The interior sloped ceiling surface gets the roof window hole too.
   Status: new
-  Source: issue #427
+  Source: issue #427, proposal
 
 - BL-095 Dormers. Gable, shed and hipped dormers cut into a roof plane.
   Status: new
-  Source: issue #428
+  Source: issue #428, proposal
 
 - BL-096 Roof plan drawing. The roof plan draws the edges, slopes with fall arrows and pitches, and walls under the overhang dashed.
   Status: built
@@ -1504,51 +1482,47 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 - BL-097 Roof build-up types. Pitched roof types with full build-up (covering, battens, membrane, rafters, insulation, vapour control, lining).
   Status: new
-  Source: issue #430
+  Source: issue #430, proposal
 
 - BL-098 Gutters, downpipes and roof accessories. Gutters, downpipes and linear accessories (ridge, hip, valley, verge, flashings) are measured from roof geometry.
   Status: new
-  Source: issue #431
+  Source: issue #431, proposal
 
 - BL-099 Roofing covering layout. A roofing item lays out tiles, sheet or standing seam over the roof planes with quantities.
   Status: new
-  Source: issue #432
+  Source: issue #432, proposal
 
-- BL-100 Default roof is not a 38° gable. A new building does not get a 38° gable roof without asking.
+- BL-100 A new building gets no roof until the person picks one; the app never puts a 38° gable by itself.
   Status: new
-  Source: issue #433
+  Source: issue #433, proposal
 
 - BL-101 Canopies and porch roofs. A canopy or porch roof with posts at an entrance.
   Status: new
-  Source: issue #434
+  Source: issue #434, proposal
 
 ##### Feature: Stairs
 
-- BL-102 Straight, L and U stairs. The stair tool makes straight, L and U stairs with landings; risers ≤ 180 mm.
-  Status: built
-  Source: existing app/src/types/model/scene/tools.test.ts, issue #435
+- BL-102 The stair tool makes straight, L and U stairs with risers of at most 180 mm. To change: an L stair has a landing or winders (fault K2).
+  Status: change
+  Source: existing app/src/types/model/scene/tools.test.ts, issue #435, R-133, R-134
 
 - BL-103 Stairs drawn on the floor plan. The floor plan reads stairs from the model and draws treads, the 1.00 m cut, walking line and arrow.
   Status: built
   Source: existing app/src/types/floorplan/stairs.test.ts, issue #436
 
-- BL-104 Stair opening in the slab. The slab above a stair gets a void.
-  Status: built
-  Source: existing app/src/types/model/model.test.ts, issue #437
+- BL-104 The slab above a stair gets an opening. To change: a courtyard or stairwell in the outline is a hole and never filled (fault K9).
+  Status: change
+  Source: existing app/src/types/model/model.test.ts, issue #437, R-202
 
 - BL-105 Winder stairs. Stairs with winders in a turn.
   Status: new
-  Source: issue #438
-
-- BL-106 Stair checks (rise, going, headroom). Stairs are checked against riser, going and headroom rules.
-  Status: new
-  Source: issue #439
+  Source: issue #438, proposal
 
 ##### Feature: Structure and other elements
 
-- BL-107 Railings on stairs and drawn paths. Free stair sides get a railing automatically; a railing can be drawn along a path with bars, glass or panel infill.
-  Status: built
-  Source: existing app/src/types/model/railings.test.ts, issue #440
+- BL-107 Free sides of a stair get a railing by themselves; a railing can be drawn along a path with bars, glass or panels. To change: a railing of 0.9 m is allowed in a single-family house.
+  Status: change
+  Source: existing app/src/types/model/railings.test.ts, issue #440, R-25
 
 - BL-108 Posts and columns. Square or round posts with size and material, up to the wall top or a given height.
   Status: built
@@ -1560,45 +1534,41 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 - BL-110 Beams. Beams with section size and material.
   Status: new
-  Source: issue #443
+  Source: issue #443, proposal
 
 - BL-111 Lintels and ring beams generated. Lintels per opening and ring beams at slab/roof level are generated with a schedule.
   Status: new
-  Source: issue #444
+  Source: issue #444, proposal
 
 - BL-112 Foundations and floor on ground. Strip footings under load-bearing walls and a ground slab with build-up.
   Status: new
-  Source: issue #445
+  Source: issue #445, proposal
 
 - BL-113 Chimneys and flues. Chimneys and flues through all levels and the roof.
   Status: new
-  Source: issue #446
+  Source: issue #446, proposal
 
 - BL-114 Structural slab types. Monolithic, beam-and-block, prefab and timber joist slabs with layers.
   Status: new
-  Source: issue #447
+  Source: issue #447, proposal
 
 - BL-115 Balconies and terraces on slabs. Projecting slabs with thermal break, slope and drainage.
   Status: new
-  Source: issue #448
+  Source: issue #448, proposal
 
 - BL-116 Suspended ceilings and bulkheads. Per-room lowered ceilings with drop height reduce clear height.
   Status: new
-  Source: issue #449
+  Source: issue #449, proposal
 
 - BL-117 Plumbing walls and boxing. Pre-wall frames, boxing and access panels in bathrooms.
   Status: new
-  Source: issue #450
-
-- BL-118 The railing height warning matches single-family house rules. The drawn-railing panel states the minimum height that applies to a single-family house and still explains why the default is higher. Today it says a gallery, landing or balcony railing needs at least 1100 mm.
-  Status: new
-  Source: issue #999
+  Source: issue #450, proposal
 
 ##### Feature: 3D model view
 
-- BL-119 3D model of the building from the floor plans. The model item publishes a 3D scene with walls cut at openings, glass, floors, slabs, roofs and stairs.
-  Status: built
-  Source: existing app/src/types/model/scratch-plan.test.ts, issue #451
+- BL-119 The model shows walls cut at openings, glass, floors, slabs, roofs and stairs. To change: furniture and fittings placed in rooms show there too and can be hidden (issue #887).
+  Status: change
+  Source: existing app/src/types/model/scratch-plan.test.ts, issue #887, proposal
 
 - BL-120 Orbit, pan, zoom and view cube. The 3D camera orbits, pans and zooms; a view cube jumps to 26 directions; reduced motion is instant.
   Status: built
@@ -1614,7 +1584,7 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 - BL-124 Eye-level camera and walk-through. A first-person camera at eye height with walking and collision.
   Status: new
-  Source: issue #456
+  Source: issue #456, proposal
 
 - BL-125 Site context in the building 3D. The building 3D shows terrain (cut under the house), neighbours and a 3D tiles backdrop when Land is connected.
   Status: built
@@ -1640,11 +1610,11 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 - BL-130 Override the stage of slabs, roofs and stairs. Model-owned slabs, roofs and stairs get a stage override in Properties.
   Status: new
-  Source: issue #479
+  Source: issue #479, proposal
 
 ##### Feature: Building and storeys
 
-- BL-131 Many Building items per workspace. A workspace can hold many Building items. Each Building has its own levels, walls, openings and roof.
+- BL-131 A workspace holds many buildings. Each has its own storeys, walls, openings and roof.
   Status: new
   Source: issue #796
 
@@ -1656,12 +1626,15 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: new
   Source: issue #798
 
+- BL-156 A person joins a room made on its own to a house, also from another workspace: the room is placed against the house, doors are kept, walls that meet become one and sizes measured on site stay locked. The room and its things move and are kept once, in the house. The workspace it came from goes to the bin when nothing else is in it, and one undo brings everything back. Joining the same room twice is refused with the reason. Every kind of room can join, also one made from an example (fault S5, issues #891, #893, #896, #897).
+  Status: new
+  Source: R-198, R-211, R-212, issue #897, proposal
 
 ##### Feature: Rooms item
 
-- BL-135 One Rooms item per building. Each Building has exactly one Rooms item holding all its rooms (1 building : N rooms; a room belongs to exactly one building).
+- BL-135 Each building has exactly one Rooms part with all its rooms; it is created and edited inside the Building and has no card of its own (issue #963). A room belongs to exactly one building.
   Status: new
-  Source: issue #802
+  Source: issue #802, issue #963
 
 - BL-136 A room is a point inside plus a level. A room is stored as a seed point and a level. Its boundary is recomputed from walls and room separators, so splitting a wall or an open plan keeps the room's identity.
   Status: new
@@ -1669,9 +1642,9 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 ##### Feature: Spaces
 
-- BL-137 Spaces are named sets of rooms and may overlap. A space is a named set of rooms in one building (for example "Ground floor", "Wet rooms"). A room can be in several spaces. Each element belongs to the item that placed it; when two items place things in the same room through overlapping spaces, a warning shows, not a block.
+- BL-137 A space is a named set of rooms in one building, for example "Ground floor" or "Wet rooms". A room can be in several spaces, also over storeys. Each element belongs to the item that placed it; when two items place things in the same room, a warning shows, not a block.
   Status: new
-  Source: issue #804
+  Source: issue #804, R-203
 
 - BL-138 Whole building and each room are built-in spaces. "Whole building" always exists as a space, and each room is automatically a one-room space. So every installation or interior target is a space, with one exception: utility connections target the Plot (#812).
   Status: new
@@ -1719,52 +1692,29 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 - BL-148 A person designs a single flat: its outline, walls, openings and rooms, without a plot, roof or stairs, and marks which walls are shared or structural and cannot be removed.
   Status: new
-  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV, proposal
-
-- BL-149 Checks for a flat use the rules that apply to a dwelling in a multi-family building, not those for a single-family house.
-  Status: new
-  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV, R-25
-
+  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV#cmsg_01S86adQzN7gmme4HyAwyGTaN9YzucMjC7wG1CFUQvi5Rw, proposal
 
 ##### Feature: Which building rules apply
 
-- BL-151 Each project says which rule set it follows. The 2002 rules apply where before 1 December 2026 a permit or approval was applied for or issued, a notification made or legalisation started, unless the investor asks the authority to apply the new rules.
+- BL-151 Each project holds one choice of rule set for the whole house. A new project starts with the rules in force since 1 December 2026. The rules of 2002 can be chosen while the law allows it (until about 20 March 2028), and only once their whole text as it stood on 19 September 2026 has been compared. Changing the choice runs every check again and shows what changed.
   Status: new
-  Source: R-27, R-48, R-49
-
-- BL-152 Every rule remark names the regulation and paragraph it comes from, with numbers of the rule set of the project.
-  Status: new
-  Source: R-27, R-48
-
-- BL-153 Under the current rules the program checks room height, window area to floor area (at least 1:8), stair step proportion, railing height and window sill height, each with the exceptions of its paragraph.
-  Status: change
-  Source: R-22, R-23, R-24, R-25, R-26, R-47
-
-##### Feature: Checks from the regulation
-
-- BL-154 The program checks that a door leaf and its fittings, and finishes, do not reduce a required clear width.
-  Status: new
-  Source: R-46
-
-- BL-155 The program checks the usable width of stair flights and landings against the value of the regulation for the building type.
-  Status: new
-  Source: R-24, proposal
+  Source: issue #469, R-27, R-48, R-49, R-177, R-178, proposal
 
 #### Module: Installations
 
 ##### Feature: Lighting and electrical
 
-- IN-001 Light points, switches, sockets and circuits. Points are placed from corners and heights; dragging a switch onto a light creates a switching link; circuits sum load.
-  Status: built
-  Source: existing app/src/types/lighting/lighting.test.ts, issue #544
+- IN-001 Points are placed from corners and heights; dragging a switch onto a light makes a switching link; circuits sum their load. To change: replacing a point that cannot be placed leaves the old one where it was (fault K14).
+  Status: change
+  Source: existing app/src/types/lighting/lighting.test.ts, issue #544, proposal
 
 - IN-002 Pendants, tracks and LED strips. Pendants with cord length, tracks with spots, strips with length and W/m; counted in metres and pieces.
   Status: built
   Source: existing app/src/types/lighting/fixtures-lights.test.ts, issue #545
 
-- IN-003 Electrical plan drawing. Symbols, dashed switching arcs, hollow requests and a legend.
-  Status: built
-  Source: existing app/src/types/lighting/lighting.test.ts, issue #546
+- IN-003 The electrical plan has symbols, dashed switching arcs, hollow requests and a legend. To change: wall lamps are not drawn as ceiling lights (fault I21).
+  Status: change
+  Source: existing app/src/types/lighting/lighting.test.ts, issue #546, proposal
 
 - IN-004 Electrical scheme without walls. Board, circuits and points can exist without walls and be placed in a room later.
   Status: built
@@ -1772,7 +1722,7 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 - IN-005 Single-line diagram. The electrical scheme draws a single-line diagram of board and circuits.
   Status: new
-  Source: issue #548
+  Source: issue #548, proposal
 
 ##### Feature: Plumbing
 
@@ -1782,7 +1732,7 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 - IN-007 Plumbing and electrical sheets readable. Sheets for plumbing and electrics are at a readable scale without overlapping labels.
   Status: new
-  Source: issue #552
+  Source: issue #552, proposal
 
 ##### Feature: Electrical
 
@@ -1790,7 +1740,7 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: new
   Source: issue #807
 
-- IN-009 Lighting item type is offered as Electrical. Installations are separate item types: Electrical, Water and sewage, Heating, Ventilation (agreed 2026-12-14). The old Lighting type holds points, switches, sockets and circuits, so it is offered and named as Electrical; light fittings are placed in Interior design on its points.
+- IN-009 The Lighting item of today is offered and named Electrical; its points, switches, sockets and circuits stay. Light fittings are placed in Interior design on its points.
   Status: new
   Source: issue #968
 
@@ -1814,19 +1764,17 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 ##### Feature: All installations
 
-- IN-013 Installations own connection points. Each installation item defines its connection points (sockets, light points, water outlets, drains, radiator and ventilation points). Interior design places fittings on them; the installation never depends on the interior.
+- IN-013 Each installation item owns its connection points (sockets, light points, water outlets, drains, radiators, air points). Interior design places fittings on them; the installation never depends on the interior.
   Status: new
-  Source: issue #811
+  Source: issue #811, R-210
 
 - IN-014 Utility connections are installation items aimed at the Plot. Connections to the grid, water main, sewer and gas are installation items whose target is the Plot, the one exception to "every target is a space".
   Status: new
   Source: issue #812
 
-##### Feature: Heating checks
-
-- IN-015 For a fireplace or a wood-burning room heater the program checks the room volume (4 m3 per kW, at least 30 m3), ventilation and air supply conditions.
+- IN-019 A person plans points, routes and wishes; the app sizes no pipe, cable, protection or air flow and says at that place which licensed designer does. A number of sockets is offered as advice, never as a rule.
   Status: new
-  Source: R-74, R-118
+  Source: R-164, R-173, R-174, R-206
 
 ##### Feature: Designing the installations
 
@@ -1858,25 +1806,21 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/shell/rooms/walltable.test.ts, issue #483
 
-- IR-004 Room sizes in cells and as YAML. Room sizes can be typed in cells or edited as YAML text, read by wall letter.
-  Status: built
-  Source: existing app/src/shell/rooms/rooms.test.ts, issue #484
+- IR-004 Sizes of a room are typed in cells or edited as YAML text, read by wall letter. To change: sizes stay to the millimetre (fault S9).
+  Status: change
+  Source: existing app/src/shell/rooms/rooms.test.ts, issue #484, proposal
 
 - IR-005 Use a room you already have. A room card can point at an existing room; it rewires the tool and bins the empty own floor plan. On a house room it draws no walls of its own.
   Status: built
   Source: existing app/src/shell/rooms/rooms.test.ts, issue #485
 
-- IR-006 Room from a trace or an Apple RoomPlan scan. A polygon trace (scaled by two points) or a RoomPlan JSON scan becomes a room with doors and windows.
-  Status: built
-  Source: existing app/src/shell/rooms/fromsource.test.ts, issue #488
-
-- IR-007 Room from a photo. A photo of a room becomes an editable room via a vision model. Some details wait for an owner decision, recorded in the issue.
-  Status: new
-  Source: issue #489
-
-- IR-008 Describe your room (text brief). A Polish or English text brief is parsed offline into a room draft; "Ask AI" uses the owner's own key. AI runs only through the service's account and limits; a person's own AI keys are not used.
+- IR-006 A traced outline (scaled by two points) or a RoomPlan scan becomes a room with doors and windows. A photo can be pinned to the room; it is not turned into one.
   Status: change
-  Source: existing app/src/shell/rooms/brief.test.ts, issue #490, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV
+  Source: existing app/src/shell/rooms/fromsource.test.ts, issue #488, proposal
+
+- IR-008 A description in Polish or English becomes a room draft on the device. What was refused is not added, words with Polish letters are read, and furniture never stands in front of the door (fault S7). AI runs only through the service's account and limits; a person's own AI keys are not used.
+  Status: change
+  Source: existing app/src/shell/rooms/brief.test.ts, issue #490, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV#cmsg_01S86adQzN7gmme4HyAwyGTaWwQ47y2CAznbKaWNhA9xBm
 
 - IR-009 Inspiration rooms. Locked inspiration rooms can be started from; each has a buildable spec.
   Status: built
@@ -1884,49 +1828,45 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 - IR-010 Save a room as an inspiration. The user saves a finished room as an inspiration to start from later.
   Status: new
-  Source: issue #492
+  Source: issue #492, proposal
 
-- IR-011 Several rooms in a one-room workspace without drawing. More rooms can be added to a room workspace from cards, without drawing walls. Some details wait for an owner decision, recorded in the issue.
+- IR-011 More rooms are added to a one-room workspace from cards, without drawing walls. All its rooms share one floor plan.
   Status: new
-  Source: issue #493
+  Source: issue #493, proposal
 
 - IR-012 A room-only workspace does not suggest the Plot as next step. The next-step hint of a room workspace fits the room, not the house.
   Status: new
-  Source: issue #495
+  Source: issue #495, proposal
 
 ##### Feature: Furniture placement
 
-- IR-013 Place furniture against a wall. A dropped item snaps back-to-wall, edge-to-edge or into a corner and is hosted on the wall.
-  Status: built
-  Source: existing app/src/types/furnishing/kit.test.ts, issue #496
+- IR-013 A dropped item snaps with its back to the wall, edge to edge or into a corner and belongs to that wall. To change: an item turned before is turned to the wall it is dragged to (fault I13).
+  Status: change
+  Source: existing app/src/types/furnishing/kit.test.ts, issue #496, R-324
 
 - IR-014 Furniture stays inside the room. Free placement near a wall is pushed back inside; an item reaching into a wall gets "To consider".
   Status: built
   Source: existing app/src/types/furnishing/inside.test.ts, issue #497
 
-- IR-015 Placements follow their host wall. Wall-hosted items store wall id + offset; they move with the wall.
-  Status: built
-  Source: existing app/src/types/furnishing/furnishing.test.ts, issue #498
+- IR-015 An item on a wall keeps the wall itself and its distance and moves with it. To change: the wall is kept by identity and not by its label, so furniture never jumps to another wall (fault I15).
+  Status: change
+  Source: existing app/src/types/furnishing/furnishing.test.ts, issue #498, proposal
 
-- IR-016 Clearance, clash and door swing checks. Items are checked for door swing, clash, clearance and ceiling height; a basin on a vanity is not a clash.
-  Status: built
-  Source: existing app/src/types/furnishing/furnishing.test.ts, issue #499
-
-- IR-017 Auto-fit stretchable items to the wall. Built-ins, panels, shelves and tall units stretch to the free run of a wall; fixed items say why not.
-  Status: built
-  Source: existing app/src/types/furnishing/autofit.test.ts, issue #500
+- IR-017 Built-ins, panels, shelves and tall units stretch to the free run of a wall; fixed items say why not. To change: after a swap from a product of fixed size to a generic item the generic size is used (fault I14).
+  Status: change
+  Source: existing app/src/types/furnishing/autofit.test.ts, issue #500, R-322
 
 - IR-018 Furnish this room. One command places a standard set by room function on free walls, keeping doors and existing items clear.
   Status: built
   Source: existing app/src/types/furnishing/furnish.test.ts, issue #501
 
-- IR-019 Furniture on the floor plan. The floor plan draws furniture of its own rooms with names.
-  Status: built
-  Source: existing app/src/types/floorplan/furniture.test.ts, issue #502
+- IR-019 The floor plan draws the furniture of its own rooms with names. To change: rooms are matched by identity, so none is missing on a second storey (fault I10).
+  Status: change
+  Source: existing app/src/types/floorplan/furniture.test.ts, issue #502, proposal
 
 - IR-020 Real plan symbols instead of boxes. Furniture and fixtures show recognisable symbols on the plan and in elevations.
   Status: change
-  Source: issue #503
+  Source: issue #503, proposal
 
 - IR-021 Nudge furniture with keys. Arrow nudges move items without pushing them through walls.
   Status: built
@@ -1942,11 +1882,15 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 - IR-024 Real 3D models (GLB) for products. A product with a GLB model shows that model in 3D.
   Status: new
-  Source: issue #507
+  Source: issue #507, proposal
 
 - IR-025 Wall-mounted generic items carry a mount flag. Generic wall items (wall cabinet, TV, picture) are marked as wall-mounted in the library.
   Status: new
-  Source: issue #508
+  Source: issue #508, proposal
+
+- IR-069 When the wall or room of a placed item is gone, the item stays in a visible list "without a place", with "choose a new wall" and "delete". Until then it is not ordered (fault I11).
+  Status: new
+  Source: R-317, R-318, R-319
 
 ##### Feature: Built-in joinery
 
@@ -1958,15 +1902,15 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/types/furnishing/builtin.test.ts, issue #510
 
-- IR-028 Built-in up to the ceiling, plinth, materials. Height to ceiling follows the room's clear height; a plinth and two materials (carcass, fronts) are counted in quantities.
-  Status: built
-  Source: existing app/src/types/furnishing/builtin.test.ts, issue #511
+- IR-028 The height of a built-in to the ceiling follows the room; a plinth and two materials are counted. To change: under a sloped ceiling it follows the slope or says that it does not fit.
+  Status: change
+  Source: existing app/src/types/furnishing/builtin.test.ts, issue #511, proposal
 
 ##### Feature: Space blocks and real products
 
-- IR-029 Space block is the fact, product fills it. An interior object is a space block; a real product is assigned into it with a size check and can be swapped.
-  Status: built
-  Source: existing app/src/types/furnishing/blocks.test.ts, issue #512
+- IR-029 An object is a block of space; a real product is put into it with a size check and can be swapped. To change: replacing a product by a generic item takes off the product and its size (fault I14).
+  Status: change
+  Source: existing app/src/types/furnishing/blocks.test.ts, issue #512, R-322
 
 - IR-030 Look switch - block, shape, product. Each item shows as block, generic shape or product in plan, elevation and 3D.
   Status: built
@@ -1978,9 +1922,9 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/types/furnishing/styles.test.ts, issue #514
 
-- IR-032 Live price total of placed items. The price total sums catalogue prices of placed items by category; items without price are listed, not guessed.
-  Status: built
-  Source: existing app/src/types/furnishing/price.test.ts, issue #515
+- IR-032 The total of placed items lists them by category; items without a price are listed, not guessed. To change: it is the furniture part of the one count and one price (AN-044, AN-045), so it equals the order list (faults I18, I19).
+  Status: change
+  Source: existing app/src/types/furnishing/price.test.ts, issue #515, proposal
 
 ##### Feature: Kitchen
 
@@ -1992,29 +1936,25 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/types/kitchen/kitchen.test.ts, issue #517
 
-- IR-035 Kitchen corners. Legs snap to the corner; a blind corner unit and overlapping legs are reported.
-  Status: built
-  Source: existing app/src/types/kitchen/corners.test.ts, issue #518
+- IR-035 Kitchen legs snap to the corner; a blind corner unit and overlapping legs are reported. To change: overlapping wall units in a corner too (fault I17).
+  Status: change
+  Source: existing app/src/types/kitchen/corners.test.ts, issue #518, proposal
 
 - IR-036 Corner units (blind corner, carousel). The catalogue offers corner units that fill the corner.
   Status: new
-  Source: issue #519
+  Source: issue #519, proposal
 
-- IR-037 Kitchen price and order list. Rates per metre by unit type plus worktop; own rates replace defaults; the order list is priced.
-  Status: built
-  Source: existing app/src/types/kitchen/kitchen.test.ts, issue #520
+- IR-037 A kitchen is priced by units, or by a rate for each metre and unit type plus worktop until products are chosen. To change: a chosen product replaces its rate, and both are never counted together.
+  Status: change
+  Source: existing app/src/types/kitchen/kitchen.test.ts, issue #520, R-359
 
 - IR-038 Kitchen units in 3D. Kitchen units appear in the 3D view as shapes, like other furniture.
   Status: new
-  Source: issue #521
+  Source: issue #521, proposal
 
 - IR-039 Hood over the hob. A hood can be placed above the hob.
   Status: built
   Source: existing app/src/types/kitchen/round10.test.ts, issue #522
-
-- IR-040 The "sink unit blocks window" check fires only for tall items. The window-blocked check ignores base units below the sill.
-  Status: built
-  Source: existing app/src/types/kitchen/round10.test.ts, issue #523
 
 - IR-041 Kitchen order list scoped to the kitchen. The kitchen order list names the kitchen, not "whole house".
   Status: built
@@ -2026,27 +1966,23 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 ##### Feature: Bathroom
 
-- IR-043 Bathroom set. The bathroom template creates room sheet, tiles, fixtures, plumbing, lighting, 3D view and order list, wired in one changeset, shown as one room in the sidebar.
-  Status: built
-  Source: existing app/src/types/bathroom/bathroom.test.ts, issue #526
+- IR-043 The bathroom template creates room sheet, tiles, fixtures, plumbing, lighting, 3D view and order list in one step, shown as one room. To change: it works when furniture is connected already, and a deleted part counts as missing (faults I5, I6).
+  Status: change
+  Source: existing app/src/types/bathroom/bathroom.test.ts, issue #526, proposal
 
-- IR-044 WC and fixture clearances. WC axis distance to neighbours (400 mm) and side walls is checked; door-swing overlap is info.
-  Status: built
-  Source: existing app/src/types/bathroom/clearance.test.ts, issue #527
-
-- IR-045 Bathroom order list. One order list of fixtures, tiles and products per room.
-  Status: built
-  Source: existing docs/dev/e2e/run.mjs, issue #528
+- IR-045 Each room has a list of its fixtures, tiles and products. To change: it is a view of the one order list (AN-030), not a count of its own.
+  Status: change
+  Source: existing docs/dev/e2e/run.mjs, issue #528, proposal
 
 - IR-046 Bathroom catalogue gaps. The catalogue has 120×120 tiles, walk-in screens, linear drains, double basins, rain showers.
   Status: new
-  Source: issue #529
+  Source: issue #529, proposal
 
 ##### Feature: Finishes and tiles
 
-- IR-047 Tile layout per surface. Assigning a tile product to a surface creates a band; pieces, cuts, packs, adhesive and grout are counted.
-  Status: built
-  Source: existing app/src/types/cladding/behaviour.test.ts, issue #531
+- IR-047 A tile product put on a surface creates a band; pieces, cuts, packs, adhesive and grout are counted. To change: bands that overlap are refused or split, so no area counts twice; "tiles below, paint above" orders both, each for its own part (faults I1, I4); a gable wall counts its true shape, openings are left out of a zone with its own outline, and a tile put on a former laminate floor gets a joint (faults K13, I8).
+  Status: change
+  Source: existing app/src/types/cladding/behaviour.test.ts, issue #531, R-320, R-347, R-352, R-361
 
 - IR-048 Optimise the tile start point. One command removes narrow cuts, preferring symmetric edge cuts.
   Status: built
@@ -2056,13 +1992,13 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/types/cladding/behaviour.test.ts, issue #533
 
-- IR-050 Every finish family (paint, wallpaper, slats, boards, ceilings). Paint (litres, coats, primer), wallpaper rolls, slats and battens, laminate packs, ceiling systems and floor build-up are computed.
-  Status: built
-  Source: existing app/src/types/cladding/finishes.test.ts, issue #534
+- IR-050 Paint (litres, coats, primer), wallpaper, slats, boards, laminate, ceilings and floor build-ups are counted. To change: a new kind of finish drops the old product, each colour is a purchase of its own, carpet and wallpaper are counted by strips and rolls with a message when it is too little, skirting of the house is the sum of the rooms, and a new skirting product keeps the height that was typed (faults I2, I3, I7, K5, K22).
+  Status: change
+  Source: existing app/src/types/cladding/finishes.test.ts, issue #534, R-349, R-350, R-351
 
-- IR-051 One product on a whole room. applyToSurfaces puts one product on every surface of a room.
-  Status: built
-  Source: existing app/src/types/cladding/finishes.test.ts, issue #535
+- IR-051 One command puts one product on every surface of a room. To change: it skips and names a surface the product is not made for.
+  Status: change
+  Source: existing app/src/types/cladding/finishes.test.ts, issue #535, proposal
 
 - IR-052 Fixtures drawn on tile sheets and joints near fixtures. Tiler sheets show fixtures against each surface and report fixture edges a few mm from a joint.
   Status: built
@@ -2070,7 +2006,7 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 - IR-053 Floor tiles on the floor plan. Floor tile pieces are drawn on the floor plan of their room. Known fault: issue #879.
   Status: change
-  Source: existing app/src/types/floorplan/finishes.test.ts, issue #537, issue #879
+  Source: existing app/src/types/floorplan/finishes.test.ts, issue #537, issue #879, proposal
 
 - IR-054 Finishes list surfaces by room name. Surfaces are labelled with the room's name, not "Room 1 · Wall S1".
   Status: built
@@ -2080,39 +2016,21 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/types/floorplan/editor/floorFinish.test.ts, issue #539
 
-- IR-056 Copy to similar surfaces skips tiled surfaces. "Copy to similar surfaces" does not overwrite surfaces that already have tiles. Some details wait for an owner decision, recorded in the issue.
+- IR-056 "Copy to similar surfaces" leaves every surface that already has a finish and says how many it left; "replace these too" is a second step.
   Status: new
-  Source: issue #540
+  Source: issue #540, proposal
 
 - IR-057 Tiles listed by name. Tile products are listed by name, not by code.
   Status: new
-  Source: issue #541
+  Source: issue #541, proposal
 
 - IR-058 Tiles visible in 3D. Tile bands render with joints visible in 3D. Known fault: issue #848.
   Status: change
-  Source: existing app/src/types/model/r2.test.ts, issue #542, issue #848
+  Source: existing app/src/types/model/r2.test.ts, issue #542, issue #848, proposal
 
-- IR-059 Client-ready interior materials in 3D. Finishes show textures (marble, wood) in 3D instead of clay colours.
+- IR-059 Finishes show their texture (marble, wood, tile) in 3D instead of a flat colour.
   Status: new
-  Source: issue #543
-
-##### Feature: Room sheet and wall elevations
-
-- IR-060 Room sheet - surfaces, plan and wall unfolding. The room sheet lists surfaces with corners, net areas, finishes, services; plan with cm dimensions; wall unfolding with tiles.
-  Status: built
-  Source: existing app/src/types/room/room.test.ts, issue #553
-
-- IR-061 Wall elevations show what is on the wall. The unfolding draws wall-hosted furniture, built-ins and their mounting heights.
-  Status: built
-  Source: existing app/src/types/room/elevation.test.ts, issue #554
-
-- IR-062 Room sheets for all rooms. One action creates room sheets for every room that has none.
-  Status: built
-  Source: existing app/src/types/room/room.test.ts, issue #555
-
-- IR-063 Finishes schedule and reflected ceiling plan. The room sheet has a finishes schedule (floor/walls/ceiling), a floor finishes plan and a reflected ceiling plan.
-  Status: built
-  Source: existing app/src/types/room/room.test.ts, issue #556
+  Source: issue #543, proposal
 
 ##### Feature: Interior design
 
@@ -2124,27 +2042,21 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: new
   Source: issue #814
 
-- IR-066 Fittings sit on installation connection points. A fitting (socket cover, tap, WC, lamp) is a placement with a product that sits on one connection point of an installation. Interior and installations are not forced to integrate: a fitting without a point shows a warning, and there is no request flow.
+- IR-066 A fitting (socket cover, tap, WC, lamp) is a product that sits on one connection point of an installation. A fitting without a point shows a warning and is not blocked.
   Status: new
   Source: issue #815
 
-- IR-067 One Interior design card; room and room type are picked inside. The gallery has a single "Interior design" card. On first open the item asks which room to design (a room of an existing Building, or a blank floor) and its room type (kitchen, bathroom, bedroom, living, office, kids, hall, garage, other). The tools for that type (kitchen runs, tiles, furniture, finishes, lighting fittings) are inside the item. The item is saved in the workspace under the room's name.
+- IR-067 The gallery has one card "Interior design". On first open the item asks which room to design (a room of a building, or a blank floor) and its type. The tools for that type are inside, and the item is saved under the room's name. When a second design is made for the same room, the app says so and offers the first one (issue #900).
   Status: new
-  Source: issue #961
-
-##### Feature: Bathroom checks
-
-- IR-068 The program checks that a fully enclosed shower cabin is at least 1.5 m2 and that bathroom and toilet doors open outwards.
-  Status: new
-  Source: R-79, R-119
+  Source: issue #961, issue #900
 
 #### Module: Products
 
 ##### Feature: Catalogue and products
 
-- PR-001 The Catalog publishes every product with stable ids. The Catalog item publishes all products (ProductRef) with stable URNs; an empty catalog publishes a valid placeholder.
-  Status: built
-  Source: existing app/src/types/library/library.test.ts, issue #557
+- PR-001 The Catalog publishes every product with an identity that stays. To change: the identity of a removed product is never given to another one (fault PD4), and a product in use cannot vanish: its copy stays in the project (fault PD5).
+  Status: change
+  Source: existing app/src/types/library/library.test.ts, issue #557, proposal
 
 - PR-002 A new Catalog starts with generic finishes of every kind. A new library is seeded with generic finishes (paint, plaster, boards, panels, tiles) with indicative prices.
   Status: built
@@ -2158,21 +2070,21 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/shell/pages/catalog/model.test.ts, issue #560
 
-- PR-005 Product geometry and plan symbol. A product gets size, model asset and plan symbol; uploaded models are converted Z-up → Y-up with the pivot at the floor centre.
-  Status: built
-  Source: existing app/src/types/library/library.test.ts, issue #561
+- PR-005 A product has a size, a 3D model and a plan symbol. A model that stands wrong or has a wrong size can be turned and scaled, and its size is compared with the typed one. To change: today the conversion of models is not used (fault PD7).
+  Status: change
+  Source: existing app/src/types/library/library.test.ts, issue #561, R-339, R-340, R-341
 
 - PR-006 Catalogue hygiene checks. Tiles without actual size and products without a price are flagged.
   Status: built
   Source: existing app/src/types/library/library.test.ts, issue #562
 
-- PR-007 Import a catalogue. Importing a catalogue merges by id; "add" mode suffixes clashing ids.
-  Status: built
-  Source: existing app/src/types/library/library.test.ts, issue #563
+- PR-007 An import lists new products, equal ones and those that differ. Existing products are not overwritten; overwriting is chosen for that import and is off at first. Copies used in a house never change by an import. "Load the basic catalog" keeps changed products, and clearing the catalog asks first.
+  Status: change
+  Source: existing app/src/types/library/library.test.ts, issue #563, R-329
 
 - PR-008 Catalogue gaps reported by testers. The starter catalogue contains HS sliding doors, shower screens, rain showers, kitchen islands, 1000 mm units and side-by-side fridges.
   Status: new
-  Source: issue #565
+  Source: issue #565, proposal
 
 - PR-009 Own products show a name, not an internal link. Products created by the user show their name everywhere, never "renovation/catalog#new-product".
   Status: built
@@ -2180,23 +2092,13 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 ##### Feature: Prices
 
-- PR-010 Dated prices with source. Prices are dated observations with a source; the latest wins; per-m² prices are derived. Known fault: issue #903.
+- PR-010 A price is stored with four facts: the amount, with or without VAT, for how much (piece, m2, pack) and the date, plus its source. The form asks for all four, and a price read from a Polish shop page counts as with VAT. The latest price counts everywhere (faults AL6, PD9, issue #903).
   Status: change
-  Source: existing app/src/types/library/library.test.ts, issue #567, issue #903
+  Source: existing app/src/types/library/library.test.ts, issue #567, issue #903, R-330, R-331, R-332
 
-- PR-011 A price entered in furniture is stored in the Catalog. Setting a furniture price of a Catalog product adds a price to the Catalog.
-  Status: built
-  Source: existing app/src/types/library/commands.ts, issue #568
-
-##### Feature: Wall and opening types
-
-- PR-012 Wall types with custom build-ups. The Catalog holds wall types with layers; thickness and U are computed.
-  Status: built
-  Source: existing app/src/types/library/library.test.ts, issue #569
-
-- PR-013 Real Polish wall types. The Catalog offers common Polish wall build-ups.
-  Status: built
-  Source: existing app/src/types/library/library.test.ts, issue #570
+- PR-011 A price typed in furniture is stored with the product. To change: it is stored with the product in Project products, with its four facts (PR-010), and not in the big catalogue.
+  Status: change
+  Source: existing app/src/types/library/commands.ts, issue #568, proposal
 
 ##### Feature: Adding products
 
@@ -2208,17 +2110,17 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/types/library/sources/sources.test.ts, issue #572
 
-- PR-016 Paste a product link. A shop link is read (JSON-LD, Open Graph, page text) into a product with sizes and kind; shop photos are hotlinked, never copied.
+- PR-016 A shop page the person pastes is read, one page at a time, into a product with sizes and kind, and the person checks it. Shop photos are linked, never copied; no shop is searched through by the program.
   Status: change
-  Source: issue #573
+  Source: issue #573, R-334, R-335, R-342
 
 - PR-017 BIM portal products. Products from BIM portals are recognised; their files are kept in the project but not shared.
   Status: built
   Source: existing app/src/types/library/sources/sources.test.ts, issue #574
 
-- PR-018 Upload a product sheet, IFC, model or tile photo. Uploads read name, maker, code and sizes from a PDF sheet, IFC properties, or a tile size from the name.
-  Status: built
-  Source: existing app/src/types/library/sources/sources.test.ts, issue #575
+- PR-018 Name, maker, code and sizes are read from a PDF sheet, IFC properties or the name of a tile photo. To change: a tile with only a width asks for the height, and new pieces per pack give a new area per pack (fault PD8).
+  Status: change
+  Source: existing app/src/types/library/sources/sources.test.ts, issue #575, R-333
 
 - PR-019 Draw your own product. Own sizes on a generic shape, options clamped where the shape has them.
   Status: built
@@ -2230,27 +2132,19 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 ##### Feature: External connectors
 
-- PR-021 Feed-file connector (CSV/JSON/URL). Shop and manufacturer feeds and the owner's price lists are imported from a file or URL.
+- PR-021 Feeds of shops and makers and the person's own price lists are imported from a file or an address, by the rules of PR-007.
   Status: new
-  Source: issue #578
+  Source: issue #578, proposal
 
-- PR-022 Bimstore public API. Search and add products from the free Bimstore API.
+- PR-022 Products are searched and added from the free interface of Bimstore, if its terms and its products for Poland pass a check in the design.
   Status: new
-  Source: issue #579
-
-- PR-023 BIMobject connector. Search and add BIMobject products. Some details wait for an owner decision, recorded in the issue.
-  Status: new
-  Source: issue #580
-
-- PR-024 Sekocenbud prices. Construction prices from Sekocenbud. Some details wait for an owner decision, recorded in the issue.
-  Status: new
-  Source: issue #581
+  Source: issue #579, R-337
 
 ##### Feature: Products
 
-- PR-025 One Products item holds the workspace's products. A workspace keeps its own products in a Products item that holds many, so a project still works if the source disappears.
+- PR-025 A workspace keeps its products in one item called "Project products", so a project still works when the source disappears. A finish or product made in a room goes there too (issue #902).
   Status: new
-  Source: issue #816
+  Source: issue #816, issue #902
 
 - PR-026 Every product records how it got in. Each product is referenced (live link plus last good snapshot), copied (dated snapshot with source), uploaded (IFC, GLB, sheet, photo) or built (drawn by the user).
   Status: new
@@ -2260,43 +2154,47 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: new
   Source: issue #818
 
+- PR-029 Two products are the same when maker and maker's number agree, or the barcode number; never by name alone or by a number the app made up. When only the names agree, the app asks and the person decides.
+  Status: new
+  Source: R-325, R-326, R-327, R-328
+
 ##### Feature: Catalog
 
-- PR-028 Global catalog of all products, always available without a workspace. The sidebar Catalog opens one big catalog of all products (like a building market: OBI, Castorama), independent of any workspace. It never asks the user to pick a workspace first. From any product the user can add it to a workspace.
+- PR-028 "Catalog" in the sidebar opens the one big catalogue of all products without asking for a workspace. From any product the person adds it to a workspace. It shows no basket and no checkout.
   Status: new
-  Source: issue #965
+  Source: issue #965, proposal
 
 #### Module: Analysis
 
 ##### Feature: Regulation checks
 
-- AN-001 Room use from names. Room uses are read from Polish and English names; an authored use wins.
-  Status: built
-  Source: existing app/src/engine/rules.test.ts, issue #459
+- AN-001 The use of a room is read from Polish and English names; a use set by a person wins. To change: a bedroom whose name also says wardrobe or storage stays a bedroom for the checks (fault K1).
+  Status: change
+  Source: existing app/src/engine/rules.test.ts, issue #459, proposal
 
-- AN-002 Door width rules (WC, rooms, main entrance). Doors to rooms, WC and main entrance are checked against WT minimum widths with a widen quick fix.
-  Status: built
-  Source: existing app/src/engine/rules.test.ts, issue #460
+- AN-002 Doors to rooms, kitchen, toilet and the main entrance are checked against the least clear width and height, with a "widen" fix. To change: the entrance door is the one that leads into the home, not any outer door on any storey (fault K4).
+  Status: change
+  Source: existing app/src/engine/rules.test.ts, issue #460, R-305
 
 - AN-003 Garage gate at least 2.60 × 2.00 m. A garage without a gate, or with a narrow gate, is an error with a widen fix.
   Status: built
   Source: existing app/src/engine/rules.test.ts, issue #461
 
-- AN-004 Ventilation and windows in sanitary rooms and kitchens. Sanitary rooms and kitchens without a window or ventilation marker get a remark; a ventilation property clears it.
-  Status: built
-  Source: existing app/src/engine/rules.test.ts, issue #462
+- AN-004 A bathroom, toilet or kitchen without a window or a ventilation mark gets a remark; setting the ventilation clears it. To change: the remark says that air flows need the designer.
+  Status: change
+  Source: existing app/src/engine/rules.test.ts, issue #462, R-166, R-167
 
-- AN-005 Daylight ratio 1:8. Rooms for people and kitchens with window-to-floor ratio below 1:8 get a remark; halls are exempt.
-  Status: built
-  Source: existing app/src/engine/rules.test.ts, issue #463
+- AN-005 In rooms where people stay long, windows measured inside the frame must be at least 1/8 of the floor. To change: by the rules of 2002 this holds for every room for people, by the present rules only for rooms for permanent stay.
+  Status: change
+  Source: existing app/src/engine/rules.test.ts, issue #463, R-23, R-308
 
-- AN-006 Clear height ≥ 2.50 m for rooms for people. Rooms for people under 2.50 m clear height get a remark; hall and WC exempt.
-  Status: built
-  Source: existing app/src/engine/rules.test.ts, issue #464
+- AN-006 Rooms where people stay need 2.5 m of clear height, a living room in the attic of a single-family house 2.2 m. To change: under a sloped ceiling the height is the average that the rule set of the project defines, with its limit of 1.9 m, and attic areas of any shape are right (fault K3).
+  Status: change
+  Source: existing app/src/engine/rules.test.ts, issue #464, R-22, R-135
 
-- AN-007 Citations and verify labels. Verified law rules cite WT 2026; unverified ones keep a "verify" label; practice rules never carry it.
-  Status: built
-  Source: existing app/src/engine/rules.test.ts, issue #465
+- AN-007 Each remark says whether it is law or advice. A law remark names its paragraph and keeps a "verify" label until the text was compared; advice names its source and never looks like law.
+  Status: change
+  Source: existing app/src/engine/rules.test.ts, issue #465, R-311, R-313, proposal
 
 - AN-008 Door checks in partitions and at junctions. Wide hinged doors in partitions and leaves hitting walls give "To consider"; garage doors across junctions are reported.
   Status: built
@@ -2306,63 +2204,95 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/kernel/rules/pack.ts, issue #467
 
-- AN-010 Rule engine runs the YAML rule packs. The engine loads the rule packs in docs/design/standards/rules and evaluates each rule; each rule id in a pack is one atomic check.
+- AN-010 The checks are read from rule files, one atomic check for each rule id, so a rule set can be changed without changing the program.
   Status: new
-  Source: issue #468
+  Source: issue #468, proposal
 
-- AN-011 Project legal basis WT 2026 or WT 2002 (transitional). The project chooses WT 2026 (default) or the transitional WT 2002 basis.
+- AN-013 The U-value of an outer wall is computed from its layers; above 0.20 is "To fix"; an unknown layer gives "could not be judged", never a guessed value. To change: plasterboard has its own value (fault K7).
+  Status: change
+  Source: existing app/src/types/floorplan/walltypes-house.test.ts, issue #471, R-139
+
+- AN-014 Roofs, floors on the ground, windows and doors get U-values checked against the rule set.
   Status: new
-  Source: issue #469
-
-- AN-012 WT paragraph numbers verified. Every WT 2026 citation is checked against the official text and its "verify" marker removed.
-  Status: new
-  Source: issue #470
-
-- AN-013 U-value of exterior walls. U is computed by ISO 6946 from layer λ; above 0.20 is "To fix"; unknown λ gives one "To consider" per type, never a guessed U.
-  Status: built
-  Source: existing app/src/types/floorplan/walltypes-house.test.ts, issue #471
-
-- AN-014 U-values for every envelope element. Roofs, floors on ground and openings get U-values checked against the legal basis.
-  Status: new
-  Source: issue #472
+  Source: issue #472, R-139
 
 - AN-015 Thermal bridges and airtightness. Linear thermal bridges at junctions and the airtightness layer continuity are marked.
   Status: new
-  Source: issue #473
+  Source: issue #473, proposal
 
-- AN-016 Simplified energy estimate. An EP indicator estimate, marked as not a certificate.
+- AN-016 An energy estimate is shown with the words that it is not a certificate.
   Status: new
-  Source: issue #474
+  Source: issue #474, proposal
 
-- AN-017 Remark counts agree everywhere. The overview "To fix" count, the Issues pane and the item badge show the same numbers.
+- AN-017 The overview, the list of remarks and the badge of an item show the same number of remarks (issue #871).
   Status: new
-  Source: issue #475
+  Source: issue #475, proposal
 
-- AN-018 Fewer remarks while still drawing. Remarks that only make sense for a finished plan are held back while the plan is being traced or drawn. Some details wait for an owner decision, recorded in the issue.
+- AN-018 While the outline of a storey is not closed, remarks that need a finished plan wait, and one line says so. There is no timer and no switch.
   Status: new
-  Source: issue #476
+  Source: issue #476, proposal
+
+- BL-043 Bathroom door is not an entrance door. A 0.90 m door into a bathroom is not checked against entrance-door rules.
+  Status: built
+  Source: existing app/src/engine/rules.test.ts, issue #382
+
+- BL-106 Stairs are checked against the values of the rule set for the building type: riser and tread (2h + s), winders, headroom and steps in one flight; outside stairs have their own.
+  Status: new
+  Source: issue #439, R-24, R-131, R-132, R-134
+
+- BL-149 A flat is checked by the rules for a dwelling in a multi-family building (what it must hold, at least 25 m2, corridor 1.2 m), and a single-family house is never judged by them.
+  Status: new
+  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV#cmsg_01S86adQzN7gmme4HyAwyGTaN9YzucMjC7wG1CFUQvi5Rw, R-138, R-307
+
+- BL-152 Every remark about a rule names the regulation and paragraph it comes from, in the rule set of the project; each number was compared with the official text, and one that was not says so.
+  Status: new
+  Source: issue #470, R-27, R-48
+
+- BL-153 The program checks the height of railings (at least 0.9 m in a single-family house) and of window sills (at least 0.85 m, measured from any platform built under the window), each with the exceptions of its paragraph.
+  Status: change
+  Source: issue #999, R-25, R-26, R-47, R-306
+
+- BL-154 The program checks that a door leaf with its fittings, and finishes, do not reduce a required clear width; sizes are measured with the finishes on.
+  Status: new
+  Source: R-46, R-130
+
+- BL-155 The program checks the usable width of flights and landings, measured between railings or from the finished wall, against the value for the building type.
+  Status: new
+  Source: R-24, proposal, R-133
+
+- AN-042 A check has three answers: passed, a remark, or "could not be judged" with the fact that is missing. The third is listed on its own, is counted on the overview, and never counts as passed.
+  Status: new
+  Source: R-353, R-354
+
+- AN-043 The height of bathrooms and toilets is checked: at least 2.5 m, or 2.2 m with mechanical exhaust. Between the two, with the ventilation not known, the answer is "could not be judged".
+  Status: new
+  Source: R-300
+
+- AN-048 Existing parts that nobody touches are not judged by the rules for new work; the app says how many it left out. For furnishing an existing home without building work the remarks are "for information".
+  Status: new
+  Source: R-140, R-310
 
 ##### Feature: Schedules
 
-- AN-019 Room schedule with PN-ISO 9836 classes. Rooms are grouped by area class (main/auxiliary usable, service, circulation) with totals; levels and room schedules agree.
-  Status: built
-  Source: existing app/src/types/schedule/joinery.test.ts, issue #604
+- AN-019 Rooms are grouped by area class (main and auxiliary usable, service, circulation) with totals. To change: area under a slope counts in full from 2.2 m, half from 1.4 m and not below, and the app claims no Polish Norm that was not read.
+  Status: change
+  Source: existing app/src/types/schedule/joinery.test.ts, issue #604, R-30, R-379
 
 - AN-020 Door and window schedule by type. Openings grouped into types with marks, symbol, size and count; the garage gate is not a door.
   Status: built
   Source: existing app/src/types/schedule/joinery.test.ts, issue #605
 
-- AN-021 Group, sort, filter and calculated columns. Schedules group by Level ▸ Room, sort, filter, and add calculated columns with unit checks.
-  Status: built
-  Source: existing app/src/types/schedule/schedule.test.ts, issue #606
+- AN-021 Schedules group by storey and room, sort, filter, and add calculated columns with a unit check. To change: a total of an average, minimum or maximum is that of all rows, two columns with similar names both stay, and a layout variant can be emptied (faults K6, AL9, AL10).
+  Status: change
+  Source: existing app/src/types/schedule/schedule.test.ts, issue #606, proposal
 
-- AN-022 Export CSV and XLSX. Schedules export CSV for Polish spreadsheets and well-formed XLSX.
-  Status: built
-  Source: existing app/src/types/schedule/schedule.test.ts, issue #607
+- AN-022 Schedules export as XLSX, offered first, and as CSV that opens in a Polish spreadsheet: semicolons, decimal commas, totals and groups. Text that starts with =, +, - or @ is made harmless (fault AL8).
+  Status: change
+  Source: existing app/src/types/schedule/schedule.test.ts, issue #607, R-355, R-356
 
 - AN-023 Import edited schedule values back. Values edited in a spreadsheet are imported back into the model.
   Status: new
-  Source: issue #608
+  Source: issue #608, proposal
 
 - AN-024 Schedules never show raw ids. Kinds in English, level ids as names, room URNs as number and name.
   Status: built
@@ -2370,7 +2300,7 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 - AN-025 Stage slicer on schedules. The construction stage slicer filters schedule rows and recomputes totals. Known fault: issue #884.
   Status: change
-  Source: existing app/src/types/schedule/stage.test.ts, issue #610, issue #884
+  Source: existing app/src/types/schedule/stage.test.ts, issue #610, issue #884, proposal
 
 - AN-026 Roof line in schedules. Schedules can list roofs (area, pitch, build-up).
   Status: built
@@ -2384,25 +2314,25 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing issue-613, issue #613
 
-- AN-029 A schedule is wired to the right sources. A new schedule connects to the workspace's floor plans, never to wrong sources that give 0 rows and "Up to date".
-  Status: built
-  Source: existing app/src/types/schedule/schedule.test.ts, issue #614
+- AN-029 A new schedule connects to the floor plans of the workspace. To change: a schedule of finishes reads all Finishes items, or names those it left out (fault AL11).
+  Status: change
+  Source: existing app/src/types/schedule/schedule.test.ts, issue #614, proposal
 
 ##### Feature: Shopping and order lists
 
-- AN-030 Shopping list per room. A schedule of everything chosen per room (furniture, lights, finish products) with supplier, link, quantity, price and total.
-  Status: built
-  Source: existing app/src/types/schedule/shopping.test.ts, issue #615
+- AN-030 The order list shows everything chosen, per room or for the whole home, with supplier, link, quantity, price and total. It is a view of the project products and no item of its own. To change: quantities and prices come from AN-044 and AN-045 only (faults AL1, AL2, I18).
+  Status: change
+  Source: existing app/src/types/schedule/shopping.test.ts, issue #615, issue #967, proposal
 
-- AN-031 Track spots split per room. Track spots that cover several rooms are listed per room. Some details wait for an owner decision, recorded in the issue.
+- AN-031 A track over two rooms is split by the place of each spot: a spot counts in the room it stands in.
   Status: new
-  Source: issue #616
+  Source: issue #616, proposal
 
 ##### Feature: Cost estimate
 
-- AN-032 Cost estimate item. Priced quantities - your price, then catalogue, then the typical price; own lines; VAT; net/VAT/gross; CSV. Known fault: issue #903.
+- AN-032 The estimate is one item for a home: each line shows its quantity, unit price with the source (own price, else the chosen product, else the typical price) and VAT, with net, VAT and gross totals and CSV. To change: quantities and prices come from AN-044 and AN-045 only, own lines can be changed in every field, and a second line of one product is counted (faults AL3, AL4, AL5, AL12).
   Status: change
-  Source: existing app/src/types/costs/costs.test.ts, issue #617, issue #903
+  Source: existing app/src/types/costs/costs.test.ts, issue #617, issue #903, R-359
 
 - AN-033 Estimated cost on the workspace page. The workspace shows "Estimated cost" (gross) from the estimate.
   Status: built
@@ -2416,43 +2346,133 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/types/costs/costs.test.ts, issue #620
 
-- AN-036 Tiles priced by order quantity. Tiles are priced by packs with waste, adhesive and grout are priced.
-  Status: built
-  Source: existing app/src/types/costs/costs.test.ts, issue #621
+- AN-036 Tiles, adhesive, grout and other packed goods are priced by whole packs with waste. To change: the packs are those of AN-044.
+  Status: change
+  Source: existing app/src/types/costs/costs.test.ts, issue #621, R-347, R-352
 
-- AN-037 VAT rate per line. Each line can have its own VAT rate (8% / 23%).
-  Status: built
-  Source: existing app/src/types/costs/costs.test.ts, issue #622
+- AN-037 Each line can have its own VAT rate; rates are settings with a date. The app says that the lower rate depends on who does the work and on the size of the home, and promises none. To change: also for a line that comes from the model (issue #872).
+  Status: change
+  Source: existing app/src/types/costs/costs.test.ts, R-343, R-344, R-345, issue #872
 
-- AN-038 Duplicate-product note names the lines. "N lines repeat a product" lists which lines.
-  Status: built
-  Source: existing app/src/types/costs/costs.test.ts, issue #623
+- AN-038 A note names lines that repeat a product. To change: one product bought for two places is one purchase with two places, not a repeat.
+  Status: change
+  Source: existing app/src/types/costs/costs.test.ts, issue #623, proposal
 
 - AN-039 Cost per construction stage. The Construction stages page shows cost per stage.
   Status: built
   Source: existing app/src/shell/stages/overview.test.ts, issue #624
 
-- AN-040 Purchase tracking. Each line can be marked ordered/bought with the actual price (house version 4 "purchases"). Some details wait for an owner decision, recorded in the issue.
+- AN-040 Each line has a state (to buy, ordered, delivered), the shop, the date, the price paid and, if wanted, the batch and a photo or file of the receipt. Planned and paid stand side by side. For goods made to size the app says that they cannot simply be returned. There are no orders, payments, invoices or bank links.
   Status: new
-  Source: issue #625
+  Source: issue #625, R-346, R-348, R-357
+
+- AN-047 The estimate is complete before products are chosen: a typical price stands in, and a chosen product takes its place.
+  Status: new
+  Source: R-359
 
 ##### Feature: All analyses
 
-- AN-041 Analysis items read the semantic layer through a scope filter. Schedule, Cost, Regulation check and Shopping list read the automatic semantic layer with a scope filter (items, space, stage, status). They never point at an item directly.
+- AN-041 Schedule, estimate, checks and order list read the derived data of the project through a filter (items, space, stage, status). They never read an item directly.
   Status: new
   Source: issue #819
+
+##### Feature: Checks against the wishes
+
+- ID-016 The checks also list where the design differs from the Brief, for example "4 bedrooms wanted, 3 drawn". These are advice, not law.
+  Status: new
+  Source: issue #791
+
+##### Feature: Checks of the plot
+
+- LD-029 A wall with windows or doors closer than 4 m to a neighbour's side is "To fix"; a wall without them needs 3 m; each window counts on its own; the worst place of each side is reported. No distance is asked towards a road or public square. To change: the check runs with the rule set of the project, because a wall that is not parallel to the boundary is judged differently.
+  Status: change
+  Source: existing app/src/types/site/boundary.test.ts, issue #297, R-66, R-67, R-147, R-179
+
+- LD-030 A wall without openings may stand at 1.5 m or on the boundary when the local plan allows it, or on a small plot: by the present rules when no square of 16 x 16 m fits on it, by the rules of 2002 when it is at most 16 m wide. To change: both versions, each with its rule set.
+  Status: change
+  Source: existing app/src/types/site/boundary.test.ts, issue #298, R-146, R-180
+
+- LD-031 "Move away" fix for a boundary remark. A boundary remark offers a "Move away" fix only when a simulated move clears the side without creating a new warning.
+  Status: built
+  Source: existing app/src/types/site/boundary.test.ts, issue #299
+
+- LD-032 The plot balance shows built, paved and green shares of all own plots and compares them with the limits of the local plan. Each piece of ground counts once; planted roofs count half from 10 m2, pools not; a courtyard is not built area; with a decision on building conditions the share is counted over the area of the decision. A carport or shed stands on a line of its own, "could not be judged", with the result with and without it (fault LA7).
+  Status: change
+  Source: existing app/src/types/site/garden.test.ts, issue #300, R-154, R-155, R-156
+
+- LD-055 A tree whose grown crown reaches the house or crosses the boundary gets a remark. It is advice, not law.
+  Status: new
+  Source: issue #328, proposal
+
+- LD-074 The program checks 1.5 m from the boundary for eaves, cornices, balconies, canopies, terraces, ramps and outside stairs facing it, with the exceptions of the paragraph.
+  Status: new
+  Source: R-66, R-145
+
+- LD-075 The program shows whether a living room gets the required 3 hours of sun and whether a neighbouring building shades its daylight.
+  Status: new
+  Source: R-68, R-120
+
+- LD-076 The program checks distances on the plot that need more than the house: to a neighbour's building and to a forest for fire, parking spaces, a well, a cesspit, and the width and opening side of gates.
+  Status: new
+  Source: R-148, R-149, R-150, R-151, R-153
+
+##### Feature: Checks of installations
+
+- IN-020 The program checks that lighting, sockets, bathroom sockets and kitchen appliance sockets of a dwelling have circuits of their own, and remarks a kitchen or bathroom fan beside a fire that takes its air from the room.
+  Status: new
+  Source: R-163, R-168
+
+- IN-015 For a fireplace or a wood-burning room heater the program checks the room volume (4 m3 per kW, at least 30 m3), ventilation and air supply conditions.
+  Status: new
+  Source: R-74, R-118
+
+##### Feature: Checks of rooms and furnishing
+
+- IR-016 Items are checked for door swing, clash, clearance and ceiling height; a basin on a vanity is not a clash. To change: a doorway stays free whichever way its leaf opens, and things in front of a window, kitchen units in a door swing and a second basin on one vanity get a remark (faults I12, I16, issue #869).
+  Status: change
+  Source: existing app/src/types/furnishing/furnishing.test.ts, R-312, issue #869
+
+- IR-040 The remark about a unit in front of a window leaves out base units below the sill.
+  Status: built
+  Source: existing app/src/types/kitchen/round10.test.ts, issue #523
+
+- IR-044 The program checks the clear distance from a WC to things beside it and to walls, edge to edge, as advice with its source; overlap with a door swing is a remark. To change: today it measures from axis to axis.
+  Status: change
+  Source: existing app/src/types/bathroom/clearance.test.ts, issue #527, R-313, R-314
+
+- IR-068 The program checks that a fully enclosed shower cabin is at least 1.5 m2 and 0.9 m wide, that doors of bathrooms and toilets open outwards, that a separate toilet is at least 0.9 m wide with 0.6 x 0.9 m free before the bowl, and the air opening in the door, each by the rule set of the project.
+  Status: new
+  Source: R-79, R-119, R-302, R-303, R-304
+
+- IR-070 The program checks that the side of a gas cooker is at least 0.5 m from a window.
+  Status: new
+  Source: R-309
+
+##### Feature: One count and one price
+
+- AN-044 What is bought is counted once, in one place, and the estimate, the order list, the schedules, the price total and the drawings show that number. One purchase is one product in one colour for the whole home: net need, then waste, then whole packs. Example: 10 m2 of a tile with 10 % waste in packs of 1.2 m2 is 11 m2 and 10 packs everywhere. Strips, cuts and litres explain the number and are never a second line. A room shows its share of the packs, and the shares add up to the whole (faults AL1, AL2, AL4, I18, W8).
+  Status: new
+  Source: R-347, R-349, R-350, R-351
+
+- AN-045 The cost of a purchase is whole packs times the price of a pack, from the latest dated price, with VAT added only to a price without it. Example: 10 packs at 60 PLN with VAT cost 600 PLN in every list. A product without a price is listed as "no price", and a total with such lines says how many are missing (faults AL3, AL6, I19).
+  Status: new
+  Source: R-330, R-331, R-332
+
+- AN-046 A test makes one home with tiles, wallpaper, two colours of paint, furniture, a kitchen and two estimates, and compares quantity and cost of every product in all lists and drawings: any difference fails.
+  Status: new
+  Source: proposal
 
 #### Module: Documents
 
 ##### Feature: Sections and elevations
 
-- DC-001 Section through the building. A section line cuts walls (hatched), slabs, foundations, terrain and the roof build-up, with level marks and a height chain.
-  Status: built
-  Source: existing app/src/types/section/section.test.ts, issue #582
+- DC-001 A section line cuts walls (hatched), slabs, foundations, terrain and the roof build-up, with level marks and a chain of heights. To change: stairs are drawn, footings under a basement lie at their depth, and a house with partition walls only has a section (faults DO4, DO5, DO12).
+  Status: change
+  Source: existing app/src/types/section/section.test.ts, issue #582, R-372
 
-- DC-002 Façade elevations. Four façade elevations from the model with openings, roof, plinth to terrain and eaves/ridge marks, named by the project north.
-  Status: built
-  Source: existing app/src/types/section/section.test.ts, issue #583
+- DC-002 Four elevations from the model with openings, roof, plinth and marks for eaves and ridge, named by the project north. To change: openings of side walls do not show as strips, and materials and colours are written on them (fault DO3).
+  Status: change
+  Source: existing app/src/types/section/section.test.ts, issue #583, R-373
 
 - DC-003 Section line snapping and flip. The section line snaps horizontal/vertical within 7° (Alt frees it); Flip mirrors the view direction.
   Status: built
@@ -2472,7 +2492,7 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 - DC-007 Stage slicer in sections and sheets. The construction stage slicer also filters sections, sheets and renders.
   Status: new
-  Source: issue #588
+  Source: issue #588, proposal
 
 ##### Feature: Sheets and print
 
@@ -2480,97 +2500,113 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Status: built
   Source: existing app/src/types/sheet/editor/chrome.test.tsx, issue #589
 
-- DC-009 Place all drawings automatically. Arrange places one drawing per sheet or a grid over as few sheets as needed.
-  Status: built
-  Source: existing app/src/types/sheet/layout.test.ts, issue #590
+- DC-009 Arrange places one drawing per sheet or a grid over as few sheets as needed. To change: each sheet has the title of its drawing, and a second copy of a drawing stays (fault DO1).
+  Status: change
+  Source: existing app/src/types/sheet/layout.test.ts, issue #590, proposal
 
-- DC-010 Title block with a form. The title block shows project, stage, title, scales, date, sheet number and author; it opens a form with Address and Client.
-  Status: built
-  Source: existing app/src/types/sheet/layout.test.ts, issue #591
+- DC-010 The title block shows project, stage, title, scale, date, sheet number and author; it opens a form with address and client. To change: it has every field the permit rules ask for, and a title the person typed stays.
+  Status: change
+  Source: existing app/src/types/sheet/layout.test.ts, issue #591, R-369
 
-- DC-011 Title block licence field. The title block has a field for the designer's licence number.
+- DC-011 The title block has a field for the designer's licence number.
   Status: new
-  Source: issue #592
+  Source: issue #592, R-369
 
 - DC-012 True scale and scale captions. Each viewport prints its true scale; elevations of a permit set stay at 1:100.
   Status: built
   Source: existing app/src/types/sheet/layout.test.ts, issue #593
 
-- DC-013 Check before print. Pre-print checks flag views that do not fit and non-standard scales, each with a one-click fix; fit warnings do not contradict.
-  Status: built
-  Source: existing app/src/types/sheet/editor/chrome.test.tsx, issue #594
+- DC-013 Checks before print name views that do not fit and unusual scales, each with a fix. To change: also a drawing over a schedule, a letter the font lacks, and a wrong scale explained in plain words (fault DO8, issue #882).
+  Status: change
+  Source: existing app/src/types/sheet/editor/chrome.test.tsx, R-384, issue #882
 
-- DC-014 Vector PDF export. Sheets export as vector PDF true to scale; empty sheets are skipped.
-  Status: built
-  Source: existing app/src/types/sheet/sheet.test.ts, issue #595
+- DC-014 Sheets export as a PDF of vectors true to scale; empty sheets are left out. To change: every Latin letter and the letters of other alphabets that people type are printed, or the app names the letter before printing (fault K16).
+  Status: change
+  Source: existing app/src/types/sheet/sheet.test.ts, issue #595, R-384
 
 - DC-015 PDF file name from the project. The exported PDF is named after the workspace and revision, not "Sheets-rev-draft.pdf".
   Status: built
   Source: existing issue-596, issue #596
 
-- DC-016 Stale sheet after a change. A change to a placed drawing after issue marks its sheets stale.
-  Status: built
-  Source: existing app/src/types/sheet/sheet.test.ts, issue #597
+- DC-016 A change to a placed drawing after issue marks its sheets. To change: also a change to the sheet itself (fault DO10).
+  Status: change
+  Source: existing app/src/types/sheet/sheet.test.ts, issue #597, R-381
 
-- DC-017 Tiler sheet set. Overview + one page per surface + quantities, with cut numbers and start tile.
-  Status: built
-  Source: existing app/src/types/sheet/sheet.test.ts, issue #598
+- DC-017 The sheets for the tiler are an overview, a page for each surface and the quantities, with cut numbers and the start tile. To change: they use the chosen option and the quantities of AN-044, and nothing is drawn past the sheet (faults DO6, K12).
+  Status: change
+  Source: existing app/src/types/sheet/sheet.test.ts, issue #598, proposal
 
 - DC-018 Interior drawings on sheets. Electrical plan, plumber sheet and kitchen front render as viewports.
   Status: built
   Source: existing app/src/types/sheet/sheet.test.ts, issue #599
 
-- DC-019 Schedules on sheets. Printed schedules never truncate, keep headings and subtotals, and continue across pages.
-  Status: built
-  Source: existing app/src/types/sheet/layout.test.ts, issue #600
+- DC-019 Printed schedules are never cut off, keep headings and subtotals and go on over pages. To change: a schedule on a sheet can be selected, moved and removed (fault DO7).
+  Status: change
+  Source: existing app/src/types/sheet/layout.test.ts, issue #600, proposal
 
 - DC-020 A schedule added to a sheet lands on that sheet. Adding a schedule to the sheet on screen puts it there instead of on a new sheet.
   Status: built
   Source: existing issue-601, issue #601
 
-- DC-021 Printed plans show furniture by the chosen template. New sheet sets use the "working" view template (nothing hidden, 1:100) instead of "permit".
-  Status: built
-  Source: existing app/src/types/sheet/model.ts, issue #602
+- DC-021 A new drawing set starts with the template "Working" (nothing hidden, 1:100). The permit template is chosen on purpose.
+  Status: change
+  Source: existing app/src/types/sheet/model.ts, issue #602, R-363, proposal
 
 - DC-022 Room number on sheets. Room sheets show the room number in the title.
   Status: built
   Source: existing issue-603, issue #603
 
-- DC-023 Room number on tiler sheets. Tiler sheets inside a Sheets item (unfolding, surfaces, quantities, title block room field) name the room by its number and name, "R07 Bathroom", as room sheets do since PR #836. Today they show the room id from the surface URN (R01 for a room renumbered to 7).
+- DC-023 Sheets for the tiler name a room by its number and name, for example "R07 Bathroom", in the title block and on every page.
   Status: built
   Source: existing issue-837, issue #837
 
+- DC-038 There is one item "Drawing set". Sections, elevations, 3D views, room sheets and schedules are pages in it, not cards of their own.
+  Status: new
+  Source: issue #969, R-387, proposal
+
+- DC-039 Every placed drawing or schedule has a status with a word: up to date, changed, source missing, or not known. A missing source is never silent (fault DO9).
+  Status: new
+  Source: R-381, R-382
+
+- DC-040 An issued revision is closed: its PDF is kept as it was issued and can be opened again, and a later change starts a new revision. For a signed set the app says that a change needs a new signature (fault DO11).
+  Status: new
+  Source: R-378, R-383
+
+- DC-042 A picture (photo, render, mood board) can be put on a sheet (fault DO13).
+  Status: new
+  Source: proposal
+
 ##### Feature: Renders and images
 
-- DC-024 Render shots. A render item stores camera shots and publishes an image; a changed camera, size or option drops the stale image.
-  Status: built
-  Source: existing app/src/types/render/render.test.ts, issue #626
-
-- DC-025 AI image of a render. An AI image is made from a render with the style and the user's words, using the owner's own fal.ai key. AI runs only through the service's account and limits; a person's own AI keys are not used.
+- DC-024 A render item keeps camera shots and gives an image. To change: the image is marked as old when the house changed, not only the camera (fault DO14).
   Status: change
-  Source: existing app/src/types/render/ai.test.ts, issue #627, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV
+  Source: existing app/src/types/render/render.test.ts, issue #626, R-381
+
+- DC-025 An AI image is made from a view with the style and the person's words. AI runs only through the service's account and limits; a person's own AI keys are not used.
+  Status: change
+  Source: existing app/src/types/render/ai.test.ts, issue #627, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV#cmsg_01S86adQzN7gmme4HyAwyGTaWwQ47y2CAznbKaWNhA9xBm, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV#cmsg_01S86adQzN7gmme4HyAwyGTaPN1c7757Rn9KC6NubbxkBd
 
 - DC-026 Depth control for AI renders. The AI render uses a depth map as well as edges.
   Status: new
-  Source: issue #628
+  Source: issue #628, proposal
 
 ##### Feature: Exports
 
-- DC-027 DXF/DWG export of sheets and views. Sheets and views export to DXF at 1:1 with layers.
+- DC-027 Sheets and views export to DXF at 1:1 with layers and the unit written into the file. DWG is not promised.
   Status: new
-  Source: issue #629
+  Source: issue #629, R-385
 
-- DC-028 IFC export. The building exports as IFC 4.
+- DC-028 The building exports as IFC 4 with storeys, walls, openings, slabs, spaces and codes.
   Status: new
-  Source: issue #630
+  Source: issue #630, R-31, R-33, R-34
 
 - DC-029 GLB / OBJ export of the 3D model. The 3D model exports as GLB and OBJ.
   Status: new
-  Source: issue #631
+  Source: issue #631, proposal
 
-- DC-030 Blob manifest carries a licence field; files that may not be shared stay out of exports. A workspace export is complete and honest about rights. Every file entry carries the licence field that the share filter reads. Products used in the workspace travel with it. Importing a bundle that holds several workspaces asks which ones to import.
+- DC-030 Every file of an export carries its licence, files that may not be shared stay out and are named, and products used travel with it. Importing a bundle with several workspaces asks which ones to import.
   Status: new
-  Source: issue #916
+  Source: issue #916, proposal
 
 ##### Feature: All documents
 
@@ -2580,69 +2616,99 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 ##### Feature: Export
 
-- DC-032 Workspace export carries placed products with name and price. A workspace export carries the products placed in it, with their name and price, so the costs in the file match the in-app estimate. Today a placed sample product travels only as an id (fill: "sample:sofa-lund-3") and costs.yaml is empty, while the app's estimate shows the line. Split from #857 (Muse, live test of PR #833).
+- DC-032 A workspace export carries the products placed in it with name and price, so the costs in the file match the estimate in the app.
   Status: new
-  Source: issue #922
+  Source: issue #922, proposal
 
 ##### Feature: Permit design set
 
 - DC-033 A person produces the floor plans, sections and elevations of a Polish architectural design at 1:100 or larger.
   Status: new
-  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV, R-28
+  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV#cmsg_01S86adQzN7gmme4HyAwyGTaQaG6BHVXiBPGc3FLUPV3XJ, R-28, R-363
 
-- DC-034 For alteration work the drawings show existing and designed elements so they can be told apart.
+- DC-034 For alteration work the drawings show existing and designed parts so they can be told apart.
   Status: new
-  Source: R-29, R-8
+  Source: R-29, R-8, R-371
 
 - DC-035 Usable areas in the permit set are calculated by the rule of the regulation on the scope of a building design.
   Status: new
   Source: R-30
 
-- DC-036 Every sheet of the set has a title block, and a list shows what is still missing for a complete set. A licensed designer prepares and signs the permit design; the program says so.
+- DC-036 Every sheet of the permit set has the title block and the numbering of the rules, and a list shows what is still missing for a complete set, the written part and the technical design included, with who makes it. A licensed designer prepares and signs the permit design; the program says so.
   Status: new
-  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV, proposal
+  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV#cmsg_01S86adQzN7gmme4HyAwyGTaQaG6BHVXiBPGc3FLUPV3XJ, R-369, R-370, R-374, R-376, R-377
 
-- DC-037 A person produces the plot development plan drawn on a map, at the scale the regulation requires. Its required content and the descriptive part of the design are not yet researched.
+- DC-037 A person produces the plot development plan at the scale the rules ask, on the map of a surveyor that they load, with the points of its list that the project knows and a list of those that are missing.
   Status: new
-  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV, proposal
+  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV#cmsg_01S86adQzN7gmme4HyAwyGTaQaG6BHVXiBPGc3FLUPV3XJ, R-161, R-162, R-368, R-375
+
+- DC-041 The permit set is made as PDF files with vector drawings, each up to 150 MB, with the file names and page numbers the rules ask for, and a script checks the files before they are handed over.
+  Status: new
+  Source: R-363, R-364, R-366, R-376
+
+- DC-043 Drawings use symbols that a legend explains, and no text says that a drawing follows a Polish Norm until that norm has been read.
+  Status: new
+  Source: R-367, R-379
+
+##### Feature: Room sheets and wall views
+
+- IR-060 The room sheet lists surfaces with corners, net areas, finishes and services, with a plan in cm and the walls unfolded. To change: it opens also when a paint has a colour (fault I9).
+  Status: change
+  Source: existing app/src/types/room/room.test.ts, issue #553, proposal
+
+- IR-061 The unfolding draws furniture and built-ins on the walls with their heights. To change: in an L-shaped room no wall view lies over the floor, and dimensions and labels stand at their walls (faults K11, I21).
+  Status: change
+  Source: existing app/src/types/room/elevation.test.ts, issue #554, proposal
+
+- IR-062 One action creates room sheets for every room that has none. To change: never a second one for a room (fault I20).
+  Status: change
+  Source: existing app/src/types/room/room.test.ts, issue #555, proposal
+
+- IR-063 The room sheet has a finishes schedule, a floor finishes plan and a reflected ceiling plan. To change: wall lamps are not on the ceiling plan (fault I21).
+  Status: change
+  Source: existing app/src/types/room/room.test.ts, issue #556, proposal
 
 #### Module: Files
 
 ##### Feature: Documents and photos
 
-- FL-001 Documents with versions, tags and kind. Files are stored with versions (same name stacks), tags and a kind suggested from name and content.
-  Status: built
-  Source: existing app/src/types/documents/documents.test.ts, issue #669
+- FL-001 Files are stored with versions, tags and a kind. A file is a new version because the person says so, not because the name is the same; notes, tags and earlier versions stay. An item that uses a file keeps its version and offers the newer one. To change: today versions go by name, a new one does not reach the items, and a cost quote is connected to an estimate that never reads it (faults FI6, FI7, FI12).
+  Status: change
+  Source: existing app/src/types/documents/documents.test.ts, issue #669, R-429, R-430
 
-- FL-002 Use a PDF as an underlay. A PDF document can become a new underlay connected to just that file.
-  Status: built
-  Source: existing app/src/types/documents/documents.test.ts, issue #670
+- FL-002 A PDF or picture among the files becomes a layer to draw over, connected to just that file. To change: a picture keeps its proportions (fault FI2).
+  Status: change
+  Source: existing app/src/types/documents/documents.test.ts, issue #670, proposal
 
-- FL-003 Uploads stored without camera location. Images are cleaned of GPS/XMP before storing.
+- FL-003 Place data is taken out of images before they are stored.
   Status: built
-  Source: existing app/src/sdk/image-clean.test.ts, issue #671
+  Source: existing app/src/sdk/image-clean.test.ts, issue #671, R-439
 
-- FL-004 Photos with pins and room links. Photos carry EXIF date/orientation, pins, direction and element links; the room under a pin is found.
-  Status: built
-  Source: existing app/src/types/photos/photos.test.ts, issue #672
+- FL-004 Photos carry date, direction, pins and links to elements; the room under a pin is found. To change: a photo keeps its storey, and 201 photos at once are taken in portions, with any refusal said before they are stored (faults FI4, FI9).
+  Status: change
+  Source: existing app/src/types/photos/photos.test.ts, issue #672, proposal
 
-- FL-005 Large files (photos, PDFs) beyond the link size. Photos and PDFs travel with the workspace between devices.
+- FL-005 Large photos and PDFs travel with the workspace between devices; the limit is told before the upload.
   Status: new
-  Source: issue #673
+  Source: issue #673, R-437, R-438
+
+- FL-015 There is one item "Files" for documents, plans to draw over, photos and measurements on site; a photo or plan is stored once, whatever it is used for.
+  Status: new
+  Source: issue #969, proposal
 
 ##### Feature: Measurements
 
-- FL-006 Survey readings with verification. Readings are added as "to verify"; approve makes them measured with method, who and when.
-  Status: built
-  Source: existing app/src/types/survey/survey.test.ts, issue #674
+- FL-006 Readings are added as "to verify"; approving makes them measured, with method, who and when. To change: a field can be emptied, a room name with a space is allowed, and a corrected value replaces the old one, which goes to history (faults FI8, FI11).
+  Status: change
+  Source: existing app/src/types/survey/survey.test.ts, issue #674, proposal
 
-- FL-007 Phone measuring wall by wall. The phone guides wall-by-wall measuring with a keypad, offline drafts and one batch upload.
-  Status: built
-  Source: existing app/src/types/survey/capture/capture.test.ts, issue #675
+- FL-007 The phone guides measuring wall by wall with a keypad, drafts without a connection and one upload. To change: the storey is chosen first, every shape of room works corner by corner, and all storeys can be measured (fault FI10).
+  Status: change
+  Source: existing app/src/types/survey/capture/capture.test.ts, issue #675, R-432, R-434, R-435
 
-- FL-008 Survey checks (diagonals, sums, outliers). Diagonal deviations, segment sums, repeated readings and outliers are checked.
-  Status: built
-  Source: existing app/src/types/survey/survey-r1.test.ts, issue #676
+- FL-008 Diagonals, sums, repeated readings and outliers are checked. To change: a room is judged only when its outline is complete; before that the answer is "could not be judged" (fault FI5).
+  Status: change
+  Source: existing app/src/types/survey/survey-r1.test.ts, issue #676, R-432, R-433
 
 - FL-009 Map readings onto the plan. Readings are matched to plan sides and applied as one changeset with measured claims.
   Status: built
@@ -2650,9 +2716,9 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 ##### Feature: PDF and image underlays
 
-- FL-010 Calibrate a PDF or image page by two points. Two points and a distance set the scale; declared vs measured scale is compared; a check pair reports the residual.
-  Status: built
-  Source: existing app/src/types/underlay/underlay.test.ts, issue #678
+- FL-010 Two points and a distance set the scale of a page; the declared and the measured scale are compared, and a second pair shows the error. To change: setting it again follows BL-087 (fault FI3).
+  Status: change
+  Source: existing app/src/types/underlay/underlay.test.ts, issue #678, R-431
 
 - FL-011 Lock, crop, opacity, rotation. A calibrated page is locked; crop, opacity and rotation can be set.
   Status: built
@@ -2664,46 +2730,32 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 
 - FL-013 Scale readout to check calibration. A readout shows the measured scale and the length of any picked line while tracing.
   Status: new
-  Source: issue #681
+  Source: issue #681, proposal
 
 - FL-014 DXF/DWG as underlay or walls. A DXF/DWG file is used as underlay or converted to walls.
   Status: new
-  Source: issue #682
-
-#### Module: Neighbourhood plan
-
-##### Feature: Neighbourhood plan
-
-- NB-001 Optional neighbourhood / spatial plan module. An optional module, hidden by default, for the area around several plots (spatial plan context). Some details wait for an owner decision, recorded in the issue.
-  Status: new
-  Source: issue #341
-
-##### Feature: Area around the plots
-
-- NB-002 An optional view, hidden until switched on, shows several plots and their buildings together with distances between them.
-  Status: new
-  Source: issue #341, proposal
+  Source: issue #682, proposal
 
 ### 3.3 Usability requirements
-- QU-001 The interface meets WCAG 2.2 level AA and this is checked by script and by hand before a release.
+- QU-001 The interface meets WCAG 2.2 level AA, checked by script and by hand before a release. It is the project's aim; for a very small operator the law may not ask it.
   Status: change
-  Source: R-103, R-104, existing docs/dev/a11y/audit.mjs
+  Source: R-103, R-104, R-442, R-457, existing docs/dev/a11y/audit.mjs
 - QU-002 The whole interface is available in Polish and in English.
   Status: change
-  Source: issue #719, R-105, proposal
+  Source: issue #719, R-105, R-456
 - QU-003 A first-time user creates a room with a door and a window without outside help within 5 minutes.
   Status: new
   Source: proposal
 
 - QU-004 Faults reported in the open issues of the existing product are corrected.
   Status: new
-  Source: issue #841, issue #850, issue #854, issue #855, issue #865, issue #867, issue #869, issue #871, issue #872, issue #876, issue #877, issue #882, issue #886, issue #888, issue #891, issue #893, issue #896, issue #897, issue #898, issue #900, issue #909, issue #920, issue #986
+  Source: issue #841, issue #850, issue #854, issue #855, issue #865, issue #867, issue #869, issue #871, issue #872, issue #876, issue #877, issue #882, issue #886, issue #888, issue #891, issue #893, issue #896, issue #897, issue #898, issue #900, issue #909, issue #920, issue #986, proposal
 - SH-032 Everything that can be done on a computer can be done on a tablet and on a phone, including drawing and editing walls, rooms and fittings.
   Status: new
-  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV
-- SH-033 All drawing works with touch and with a stylus, and every drag has a way without dragging.
+  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV#cmsg_01S86adQzN7gmme4HyAwyGTaJnuBPRw3kDCm8ptZFQB8xP
+- SH-033 All drawing works with touch and with a stylus: a cursor stands beside the finger and a tap sets the point; touch areas are at least 1 cm; the field being typed in stays above the keyboard. Every drag, pinch and swipe has a button that does the same.
   Status: new
-  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV, R-36
+  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV#cmsg_01S86adQzN7gmme4HyAwyGTaJnuBPRw3kDCm8ptZFQB8xP, R-36, R-443, R-444, R-445, R-448
 - SH-039 A grid can be shown on a drawing, and what is drawn can be made to keep to it.
   Status: new
   Source: proposal
@@ -2722,55 +2774,53 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
 - SH-045 A right click or a long press on an object opens the commands that fit it.
   Status: built
   Source: existing app/src/types/floorplan/editor/chrome.test.tsx, proposal
-- SH-047 A palm resting on the screen does not draw while a pen is used.
+- SH-047 While a pen is in use the pen draws and a finger moves the sheet; without a pen the finger draws. What a resting palm drew goes away with one undo.
   Status: new
-  Source: proposal
-- WS-033 Quiet impact banner. The "Important consequences / pinned dependents fall behind" banner appears only when it needs a decision, never stacked three deep. Some details wait for an owner decision, recorded in the issue.
+  Source: proposal, R-424, R-425, R-426
+- WS-033 The banner about consequences appears only when a change touches a value measured on site, a product already ordered or a drawing already issued. Never more than one banner shows; it names what is touched.
   Status: new
-  Source: issue #654
+  Source: issue #654, proposal
 - WS-038 Compare shows names, not code. The compare and duplicate views show element names and plain words.
   Status: new
-  Source: issue #658
-- SH-037 A deleted workspace can be brought back for 30 days.
-  Status: new
-  Source: proposal
-- SH-019 Redo kept across a reload. Redo steps survive a page reload. Some details wait for an owner decision, recorded in the issue.
-  Status: new
-  Source: issue #713
-- PF-002 Drafts survive a reload. Unsaved drafts survive a reload and are rebased when the version moved; conflicts offer keep mine / take theirs. With two people in a project, saving, discarding and restoring never take away the other person's changes; how this works is decided in design. Known fault: issue #924.
+  Source: issue #658, proposal
+- SH-037 A deleted workspace goes to the bin for 30 days with its end date shown, and comes back with its items, history and comments.
   Status: change
-  Source: existing app/src/runtime/runtime.test.ts, issue #726, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV, issue #924
-- PF-008 Conflicts detected per field. Draft rebase conflicts are found per field, not per part. Some details wait for an owner decision, recorded in the issue.
+  Source: proposal, R-413
+
+- PF-002 Unsaved drafts survive a reload and are brought up to date when the saved version has moved on. A clash follows WS-049, and no draft or saved change of another person or another tab is replaced without a word.
+  Status: change
+  Source: existing app/src/runtime/runtime.test.ts, issue #726, owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV#cmsg_01S86adQzN7gmme4HyAwyGTa5ABaYQUu6w1xWdbKz78n2Z, R-404, proposal
+- PF-008 Two versions of a draft are compared property by property, so changes to different properties of one element are both kept.
   Status: new
-  Source: issue #729
+  Source: issue #729, R-402, proposal
 - WS-006 Home "Upload a file" works. The Upload a file card on Home opens a file picker and starts a workspace from the file (PDF → underlay).
   Status: new
-  Source: issue #638
+  Source: issue #638, proposal
 - BL-134 One Building card; 2D and 3D are view modes, not item types. The gallery has a single "Building" card. Plan and 3D are view modes of the same item (#823), not separate item types. The separate "3D model" item type is no longer offered.
   Status: new
   Source: issue #962
 - BL-150 A person starts a flat without creating a plot and sees no stages that apply only to a house.
   Status: new
   Source: proposal
-- SH-025 Complete Polish UI. With Polish chosen, every screen is Polish (one language per screen). Some details wait for an owner decision, recorded in the issue.
+- SH-025 With Polish chosen, every screen, message, drawing text and export is Polish, with one language per screen, from the first official release on.
   Status: change
-  Source: issue #719
-- SH-026 Units setting applies everywhere. The mm/cm/m display setting applies to every field and drawing; number formats are consistent.
+  Source: issue #719, R-456, proposal
+- SH-026 The setting mm, cm or m applies to every field and every drawing; a change of unit converts the numbers and not only the word (fault DO2).
   Status: change
-  Source: issue #720
+  Source: issue #720, proposal
 - SH-030 Each screen first shows what a person designing their own home needs; professional settings and values are one step away and lose nothing.
   Status: new
-  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV, R-43
+  Source: owner https://claude.ai/code/project/chan_01S86adQzN7gmme4HyAwyGTa?thread=cmsg_01S86adQzN7gmme4HyAwyGTaFSnwZypGLiPJetJ3trHLoV#cmsg_01S86adQzN7gmme4HyAwyGTaMy8nRsqor1vH7sd17yWv43, R-43, R-454
 - SH-031 Professional terms have a plain name beside them or an explanation where they appear.
   Status: new
-  Source: proposal
+  Source: proposal, R-454
 - SH-034 Loading, empty and error states each say what happened and what to do next.
   Status: new
   Source: R-45
 
 - BL-123 Section box and cutaway. A section box and cutaway reveal the inside; room 3D views open cut open.
   Status: change
-  Source: issue #455
+  Source: issue #455, proposal
 
 ### 3.4 Performance requirements
 - QP-001 On a mid-range phone and connection the first screen is usable within 2.5 seconds and an input answers within 200 milliseconds (75th percentile).
@@ -2781,18 +2831,19 @@ People use it in a current browser with mouse and keyboard, touch or stylus. It 
   Source: proposal
 
 ### 3.5 Logical database requirements
-Kept: accounts, roles, invitations, projects with their items and history, comments, products with dated prices, uploaded files, AI use and payment state (no card numbers). A project is readable by the people invited to it. Personal data has a purpose and a deletion time.
+Kept: accounts, roles, invitations, links with their end date, projects with their items and history, comments, products with dated prices, purchases, uploaded files, AI use and payment state (no card numbers). A project is readable by the people invited to it and by whoever holds a link that is switched on. Personal data has a purpose and a deletion time.
+Each thing has a hidden identity that never changes; names and numbers are labels. Each fact is stored once: wall and opening types in the project, products in Project products, the count and the cost of a purchase in one place (AN-044, AN-045). Stored data takes a new form only by PF-063.
 
 ### 3.6 Design constraints
-Authored facts and a derived layer, modules that work with missing inputs, and everything also editable as data (owner, 8 December). The application stays installable from a browser without a native app. Public repository: no personal data in it.
+Authored facts and a derived layer, modules that work with missing inputs, and everything also editable as data (input.md). The application stays installable from a browser without a native app. Public repository: no personal data in it.
 
 ### 3.7 Standards compliance
-Polish technical conditions for buildings (Dz.U. 2026 poz. 1579 and, for earlier proceedings, the 2002 rules), the regulation on the scope and form of a building design, the planning act, GDPR, WCAG 2.2 AA; IFC for building-model exchange. Polish Norms have not been read.
+Polish technical conditions for buildings (Dz.U. 2026 poz. 1579 and, for earlier proceedings, the 2002 rules), the regulation on the scope and form of a building design, the building law, the planning act, the consumer rights and price information acts, GDPR, the AI Act (telling people about AI), WCAG 2.2 AA; IFC for building-model exchange. Polish Norms are paid and have not been read; no value from them stands in the product as a rule.
 
 ### 3.8 Software system attributes
 
 #### Compatibility
-Projects made today open in the new product. Exports follow open formats where one exists.
+Projects made today open in the new product, and a change of stored data can be taken back (PF-063). Exports follow open formats where one exists.
 
 #### Reliability
 No saved work is lost by a failed connection, a crash or a clash of two people's changes (see Platform and Workspace).
@@ -2807,7 +2858,7 @@ Every change is tested by script; parts made by others are listed and updated.
 A new item type or rule set is added without changing the others.
 
 #### Safety
-The program gives remarks, not approval. It says that it may be incomplete or wrong and that a licensed designer is responsible for structure, installations and permit documents.
+The program gives remarks, not approval, and says when it could not judge. It says that it may be incomplete or wrong and that a licensed designer is responsible for structure, installations and permit documents.
 
 ### 3.9 Operation, maintenance and retirement
 The service is watched, backed up and costed with a limit (see Platform). Building rules and map and product sources are reviewed every quarter. If the product or a part of it ends, people are told at least 3 months ahead, can download their projects, and their data is then erased.
@@ -2817,15 +2868,19 @@ The service is watched, backed up and costed with a limit (see Platform). Buildi
   Source: proposal
 
 ## 4. Verification
-Built requirements: the existing tests and the closed issues; they were not re-tested for this document. Drawing functions are tested on computer, tablet and phone. New and changed requirements: scripted tests written before the code (step 11), measurement for speed and availability, tester agents and the owner for use by a first-time user.
+Built requirements: the existing tests. Changed ones: a scripted test that fails on today's code for each "To change" and each fault named. New ones: scripted tests written before the code (step 11), measurement for speed and availability, tester agents for use by a first-time user. The count and the cost of purchases have a test of their own over all lists and drawings (AN-046), and stored data has one for the way back (PF-063). Drawing functions are tested on a common computer, tablet and phone. The owner judges the live product.
 
 ## 5. Supporting information
-Counts: 616 requirements in 3.2: 324 built, 33 to change, 259 new. 65 name a proposal of the architect among their sources.
+Counts: 643 requirements: 216 built, 150 to change, 277 new. 25 name an answer of the owner, 168 a finding of the research, 264 a proposal of Claude.
 
-How it was made: requirements with an issue number were taken by script from the atomic backlog items (title and behaviour text), so their wording is the issue's and was not rewritten one by one. "Built" means the issue is closed, not that the behaviour was re-checked. 54 bug issues are open. Those found to contradict a built requirement are named on it; the others were not matched one by one, and step 7 covers each of them.
+Weak points:
+- Most requirements still rest on an issue. Issues were written by Claude under the owner's account; some quote a wish of the owner without a link. Where nobody but Claude stands behind a new or changed requirement, it says "proposal". A requirement counts as the owner's only where it links to an answered card; many of these combine the answer with a proposal.
+- "Built" was checked by reading the code, except: SH-011, SH-029, SH-038, IR-001 to IR-006, IR-009, IR-019, IR-022, IR-023, IR-055, WS-002, WS-034, WS-036, WS-037, WS-040, WS-042, FL-009, DC-018, LD-036, LD-039, LD-049, LD-064, PF-017, PF-046 and PR-020. The built requirements of Building were not judged one by one, and PR-014 to PR-018 were judged without real websites. Where one of these stands as "change" now, the reason is a fault found elsewhere.
+- Not checked: Polish Norms; most of the rules of 2002; the legal meaning of a carport or shed; limits on real iPhones and iPads; whether a browser can read utility lines (LD-068); whether 8 % VAT holds for built-in furniture; how real couples use the product.
+- Numbers without an outside source are proposals: 2 seconds for live work, 90 days for a link, 30 days in the bin, 5 minutes for the first room, 99.5 % availability, 24 months for an unused account.
+- The product deletes for good: things in the bin after 30 days, an account on request or 24 months after the last sign-in with a warning first, copies after 35 days, and AI keys stored in the browser.
+- Two decisions differ from what the owner once suggested: the outside is two items and not one (Q-40), and the names are "Catalog" and "Project products", not "Shop" and "basket" (Q-56).
 
-Left out as replaced by a newer issue: #273, #480, #486, #487, #494, #530, #549, #550, #633, #643, #721 (the phone limit, replaced by the owner's answer) and #738 (file backlog, replaced by GitHub issues).
+Left out: the module Neighbourhood plan (Q-48), a room from a photo (Q-53), BIMobject and Sekocenbud (Q-57), the house as built, people's own AI keys (Q-10), third-party add-ons. Replaced by newer issues before: #273, #480, #486, #487, #494, #530, #549, #550, #633, #643, #721, #738, #740.
 
-Open owner decisions, not written as requirements: one Exterior design item or Plot plus Exterior design (#964); Rooms as its own card or inside Building (#963); names of the catalog and the product list (#966); Shopping list as a view (#967); fewer Documents and Files cards (#969). Left out on the owner's decision: keeping people's own AI keys (#740).
-
-Weak points: many product findings behind the research are vendors' own claims; variants, comments and roles, cost estimating for a private house, phone drawing, Polish Norms and planning law are thinly researched. The standard lists for every product and for browser design tools are both compared, in [elements.md](elements.md). Open owner decisions recorded in issues stay open.
+Found in the review and no matter of the product's behaviour: the table of item types in a README is out of date (NM2), and no unit test sees what happens before the command code has loaded (NM3). Both go to the backlog. The standard lists for every product and for design tools are compared in [elements.md](elements.md).
