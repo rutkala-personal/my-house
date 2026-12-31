@@ -19,6 +19,15 @@
     },
     "questions": {
       "seal": "cf1cc78a3ce1a02d9104046423a7cc23fbf1f2e7bee70b42b91c24d94318b8ce"
+    },
+    "specification": {
+      "seal": "b0d1af31d361b7ef02d3bb3a8962bf7db0775e39360eb348bba75440f0801e8f",
+      "decision": {
+        "what": "The specification takes up the owner's wish to be better than Homestyler, Planner 5D, SketchUp and CAD Decor: 39 requirements added, 10 changed, none dropped, 685 now. 25 of the 26 jobs and accessories by one command are taken over, each with its release in section 1.8; a 3D model from a photo, an own stock of furniture models and the tile collections of makers are not. Release 1 is not touched.",
+        "why": "Claude's decision under the owner's standing rule that Claude takes every decision it can recommend. The wish is the owner's, one general sentence; the choice of features, their releases and their limits are Claude's, and the owner has not read this text. Weak points: 450 of 685 requirements have neither the owner's words nor a source from outside; no rival was tried by hand; whether my-house is better is not tested; how long a realistic picture takes is not known. Made public only by a choice of the person: scenes and pictures added to a link, one model file for the camera view. A second session compared the text with the owner's words, found three points not met, and read them again after the correction.",
+        "link": "https://github.com/rutkala-personal/my-house/pull/1405",
+        "date": "2026-12-31"
+      }
     }
   },
   "sets": [
