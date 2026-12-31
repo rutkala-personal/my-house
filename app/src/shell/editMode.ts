@@ -6,13 +6,15 @@
 // for recovery). Once the user changes something in a session, autosave stops committing versions (overlays.tsx
 // useAutosave asks `hasUnsaved()`), so the draft holds the session's changes:
 //   · Save          = runtime.save() – one version, undo history kept;
-//   · Don't save    = undo the changesets made in the session (the undo entries not present when it began), then
-//                     redo saved entries the session had undone; if that cannot be done step by step, the draft is
-//                     discarded (back to the last saved version);
+//   · Don't save    = undo the open item's own changesets made in the session (each as a whole, also what it changed
+//                     elsewhere), then redo its saved entries the session had undone. Changes made in other items
+//                     stay, and so does a change that a later one of them stands on: it is returned, never forced;
 //   · entering Edit with an unsaved draft (left by an earlier crash or another page) saves it first.
 // Pure module (no React): EditorHost drives it, main.tsx (Ctrl S / Ctrl Z), context.tsx (leave guard), chrome.tsx (save
 // state) and the autosave read it. Tested in editMode.test.ts.
+import type { Changeset, ComponentId } from '../core/model';
 import type { ProjectRuntime } from '../core/runtime';
+import type { Runtime } from '../runtime/runtime';
 
 export interface EditSession {
   ws: string;
@@ -34,7 +36,8 @@ const automation = (() => { try { return typeof localStorage !== 'undefined' && 
 /** Items open in View unless automation asked for Edit (ITEM_MODE_KEY). */
 export const opensInEdit = (): boolean => automation;
 
-type SaveRuntime = Pick<ProjectRuntime, 'getSnapshot' | 'undo' | 'redo' | 'discardDraft'> & { save(message?: string): Promise<unknown> };
+type SaveRuntime = Pick<ProjectRuntime, 'getSnapshot' | 'undo' | 'redo' | 'discardDraft' | 'transact'>
+  & Partial<Pick<Runtime, 'undoStep' | 'redoStep' | 'canUndo' | 'ownsChangeset' | 'discardDraftUndoable'>>;
 
 export const editMode = {
   subscribe(f: () => void) { subs.add(f); return () => { subs.delete(f); }; },
@@ -81,27 +84,54 @@ export async function saveSession<R extends { version: string; changesets?: stri
   return saved;
 }
 
-/** Don't save: put the workspace back where the session began. Returns true when it was done step by step (undo
- *  history kept), false when the draft had to be discarded. The caller saves afterwards to mark the draft clean. */
-export function revertSession(rt: SaveRuntime, s: EditSession | null = session): boolean {
-  if (!s) return true;
+/** A change of the open item that "Don't save" could not take back: `part` was changed on top of it later. */
+export interface KeptStep { step?: Changeset; part?: ComponentId }
+
+/** Don't save: take back what the session changed in the open item and leave every other change alone (SH-015).
+ *  Returns what had to stay. The caller saves afterwards to mark the draft clean. */
+export function revertSession(rt: SaveRuntime, s: EditSession | null = session): KeptStep[] {
+  if (!s) return [];
+  const { undoStep, redoStep, canUndo, ownsChangeset } = rt;
+  if (!undoStep || !redoStep || !canUndo || !ownsChangeset) { revertAll(rt, s); return []; }
+  const kept: KeptStep[] = [], own = (cs: Changeset) => ownsChangeset(cs.id, s.id);
+  // 1. the session's own changesets, newest first
+  for (const step of [...rt.getSnapshot().undo].reverse()) {
+    if (s.entry.has(step.id) || !own(step)) continue;
+    const r = undoStep({ changeset: step.id, separate: true });
+    if (!r.ok) kept.push({ step, part: (r.blockedBy ?? canUndo({ changeset: step.id }).blockedBy)?.part });
+  }
+  // 2. the item's saved changes that the session had undone
+  for (const step of [...rt.getSnapshot().redo].reverse()) if (s.entry.has(step.id) && own(step)) redoStep({ changeset: step.id });
+  // 3. a new change drops undone ones from the redo list (runtime clearRedoFor): then the item comes from the saved
+  //    version, and the changes made in other items are put back on it
+  const now = rt.getSnapshot(), here = new Set([...now.undo, ...now.redo].map(c => c.id));
+  if (kept.length || [...s.entry].every(id => here.has(id))) return kept;
+  const item = () => { const c = rt.getSnapshot().current?.components[s.id]; return JSON.stringify(c && [c.parts, { ...c.component, state: null }]); };
+  const mine = item(), others = now.undo.filter(c => !s.entry.has(c.id)), restore = rt.discardDraftUndoable?.();
+  if (!restore) return kept;
+  if (item() === mine) { restore(); return kept; }   // what was dropped belongs to another item
+  try { for (const c of others) rt.transact(c.label, c.commands.map(({ type, target, payload }) => ({ type, target, payload }))); return kept; }
+  catch { rt.discardDraft(); restore(); return [{}]; }
+}
+
+/** A runtime with one undo stack only (the demo's): back to where the session began, or to the last saved version. */
+function revertAll(rt: SaveRuntime, s: EditSession): void {
   const top = <T,>(xs: readonly T[]) => xs[xs.length - 1];
   let guard = 10000;
   // 1. undo the session's own changesets, newest first
   for (let cs = top(rt.getSnapshot().undo); cs && !s.entry.has(cs.id) && guard-- > 0; cs = top(rt.getSnapshot().undo)) {
     const before = rt.getSnapshot().undo.length;
     rt.undo();
-    if (rt.getSnapshot().undo.length >= before) { rt.discardDraft(); return false; }
+    if (rt.getSnapshot().undo.length >= before) { rt.discardDraft(); return; }
   }
   // 2. redo entries that existed at the start and were undone in the session
   for (let cs = top(rt.getSnapshot().redo); cs && s.entry.has(cs.id) && guard-- > 0; cs = top(rt.getSnapshot().redo)) {
     const before = rt.getSnapshot().redo.length;
     rt.redo();
-    if (rt.getSnapshot().redo.length >= before) { rt.discardDraft(); return false; }
+    if (rt.getSnapshot().redo.length >= before) { rt.discardDraft(); return; }
   }
   // a new change in the session can drop a saved change it had undone from the redo list (runtime clearRedoFor):
   // only an undo list equal to the one at the start is "back where the session began"
   const now = rt.getSnapshot().undo.map(c => c.id);
-  if (guard <= 0 || now.length !== s.entry.size || now.some(id => !s.entry.has(id))) { rt.discardDraft(); return false; }
-  return true;
+  if (guard <= 0 || now.length !== s.entry.size || now.some(id => !s.entry.has(id))) rt.discardDraft();
 }
