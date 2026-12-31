@@ -170,6 +170,7 @@
     "app/src/sdk/roomCode.test.ts",
     "app/src/sdk/roomCode.ts",
     "app/src/sdk/scaffold.test.ts",
+    "app/src/sdk/scene",
     "app/src/sdk/schemaDoc.ts",
     "app/src/sdk/stageFilter.test.ts",
     "app/src/sdk/stageFilter.ts",
@@ -355,6 +356,8 @@
    "vitest",
    "zod",
    "perfect-freehand",
+   "three-gpu-pathtracer",
+   "three-mesh-bvh",
    "web-ifc",
    "@cloudflare/workers-types"
   ],
@@ -391,7 +394,11 @@
    "tif",
    "asc",
    "xyz",
-   "wms"
+   "wms",
+   "ies",
+   "usdz",
+   "webm",
+   "mp4"
   ]
  },
  "storedData": [

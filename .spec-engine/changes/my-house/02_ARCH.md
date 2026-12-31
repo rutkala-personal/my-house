@@ -1,6 +1,6 @@
 # Architecture and design: my-house
 
-31 December 2026. Step 6 of `LIFECYCLE.md`, from [01_SRS.md](01_SRS.md) (646 requirements), [feasibility.md](feasibility.md) and [risk-trial.md](risk-trial.md). It replaces the design of 29 December. Every choice here is Claude's decision under the owner's standing rule; the owner has not read or approved it, except where "owner" stands. What was not tried is listed in section 12.
+31 December 2026. Step 6 of `LIFECYCLE.md`, from [01_SRS.md](01_SRS.md) (685 requirements), [feasibility.md](feasibility.md) and [risk-trial.md](risk-trial.md). It replaces the design of 29 December. Every choice here is Claude's decision under the owner's standing rule; the owner has not read or approved it, except where "owner" stands. What was not tried is listed in section 12.
 
 ## 1. Goals
 The goals are the requirements. Four shape the design: work is never lost, two people work on one house at the same time, everything works on a phone, and each fact is stored once.
@@ -117,10 +117,73 @@ Selection of several objects, copy and paste, groups, alignment, grid, snapping,
 
 Text exists as a pair of English and Polish under one key; the type refuses a key with one language. All typed numbers go through one reader (`sdk/parseLength.ts` becomes the reader for all numbers) with the rule of SH-051.
 
+### 4.10 The jobs taken over from the rivals
+**One 3D scene (IR-071, IN-021, SH-053).** Today furniture has a 3D view of its own (`types/furnishing/View3D.tsx`), and the shared scene code lies twice, byte for byte the same, in `types/render/scene/shared` and `types/model/scene/shared`. It becomes one, `app/src/sdk/scene`, and the furniture view goes. Every part of the scene names the item and element it comes from and what may be done with it: move, turn, height, finish. The scene shows a movement while the finger is down and at the end sends one command, with the end position, to the item that owns the thing. So plan and 3D cannot differ. A thing is picked by a tap; then a tap on a place, a drag or a typed number moves it. The up to four distances (IR-072) come from one function in the kernel for plan and 3D.
+
+**Helper lines, own shapes, equal copies.** Helper lines are a list `guides` in the storey or the wall view; nothing publishes them (SH-054). An own shape is `{outline, height, base, face finishes}`: in `building` when it is part of the house, otherwise a definition in `library` with a place in `interior`. Changing which of the two it is moves it in one change over both items, with one undo (BL-158). Built-ins and own shapes get a definition in `library`; a place holds only the definition's id, position and direction (PR-032). Today a built-in lies whole in its place, so this is a new form of stored data under the rules of 4.1.
+
+**Arcs (BL-159, BL-160).** A wall gets one optional number, `bulge`, the same as in DXF; without it the wall is straight, so stored walls do not change. Length, area and volume use the exact arc; drawings and 3D use short pieces that leave it by at most 1 mm. An older program would draw the wall straight, so the form number goes up. What each tool does:
+
+| Tool | At an arc |
+|---|---|
+| Draw, move, move an end, type a length, split, join, thickness, wall type | Works. Moving an end keeps the `bulge`; a typed length means the length along the wall; a split gives two arcs of one radius |
+| Corner between an arc and another wall | Works to the point where the faces meet; when they never meet, it refuses and names the wall |
+| Room, area, separator, storey outline | Works, exact |
+| Window, door | Sits flat in the arc and keeps its width. Refused when the flat piece would come out of the wall, with the largest width that fits |
+| Dimensions, measuring | Straight distance, radius and length along the wall, each named |
+| Paint, tiles, strips, joints | On the unrolled surface, with the note that large tiles do not bend; checks of fixtures against joints work on it too |
+| Frames and saved layouts | As tiles |
+| Kitchen runs, built-ins, proposed kitchen | Refused: "this wall is curved" |
+| Furniture, lamps, sockets | Stand at the arc, facing the middle; snapping to the nearest point |
+| Wall view | Drawn unrolled, and says so |
+| Section, elevation | Works, cut or seen from the side |
+| Slab | Follows |
+| Roof | A flat roof follows; every other shape is refused with the wall's name |
+| Column, own shape | Works; an own shape has straight sides |
+| Boxing, pre-wall frame | Refused |
+| Checks | Work on the exact outline; the distance to the boundary uses the nearest point |
+| Walls from a PDF | Proposed as straight pieces, named "looks curved" |
+| Export | IFC and DXF write a true arc; GLB, OBJ, USDZ short pieces |
+
+One script puts each command of the item types that meet a wall on an arc, and fails when one neither works nor refuses. The table is the list it reads, so a new tool has to be added to it.
+
+**Stairs (BL-161).** Curved and spiral stairs are two more shapes with radius, angle and direction; the tread is measured where the rule set of the project says, otherwise "could not be judged".
+
+**Replacing finishes (IR-073 to IR-078, IR-051, IR-056).** `cladding.replace` runs the layout on a copy, `types/count` counts before and after, and the preview is the difference. Nothing else computes a number. Surfaces the product is not made for come back by name. An ordered or delivered purchase is asked for first (IR-074). Decors are bands, frames and a checkerboard in the same layout. A saved layout is a list of rules in the project that surfaces point to by id. "Pick up" reads product, paint and joints of a surface and sends the same `replace`.
+
+**Products.** Colour: a small copy of the picture is counted into the thirteen names on the device, white background left out; `colours` holds the names and who set them, picture or person, and a person's word wins (PR-031). Lamp: `light {lumen, kelvin, beam, file}`; a missing number is assumed when drawing and never stored (PR-033). Photo as finish: the marked part is moved by half, the seam blended, and shown several times before it is saved (PR-030).
+
+**Scenes (BL-121, DC-049, DC-047, WS-015).** A saved view becomes a scene: camera, storey, cut, `hidden` ids, sun, variant. Old views open as scenes with the missing parts empty. A film is the ordinary view moving along the scenes, recorded by the browser itself; where it cannot record, "Film" plays the scenes and says so. A link gets two more switches, scenes and kept pictures, both off at first.
+
+**Sun and lamps in the ordinary view (LD-077, DC-044).** One place and north for the home (LD-069), one function for the position of the sun, one light that comes through the real openings; glass throws no shadow. In the evening each circuit switches its lamps. At most the eight lamps nearest to the camera throw shadows, so that a phone keeps up; the others give light only, and the realistic picture uses all. How this runs on a phone is not measured.
+
+**Realistic picture (DC-045, DC-044, DC-046).** Tried on 31 December: [risk-trial.md](risk-trial.md) has the times and pictures. It runs on the device with three-gpu-pathtracer 0.0.23 in `types/render/realistic`, which is loaded only when a picture is asked for. What the trial taught is binding:
+1. **Unpack.** The scene packs equal materials together, which the chosen part reads wrongly. Each packed part becomes a plain mesh in its place; colours get a fourth number; wood grain and joints, which the scene draws in its own shader, are baked once into a picture of the surface, 2,048 points wide. A test compares the outer sizes before and after: 0 mm.
+2. **Light.** A sky picture of our own in half precision (the iPhone engine shows a full-precision one wrongly), the sun, and in each window a light of the window's size that shines inward. The plan counts y downwards: lights use the same function as walls (`toViewer`) to find their place. A test puts one lamp above a table and looks for the bright spot there, because lights in a wrong place still give a picture that looks plausible, only grainy (this happened in the trial).
+3. **Smoothing.** Light is separated from colour, smoothed only along the same surface, and put back together; so tiles, joints and edges stay sharp. With it the same quality needs about an eighth of the rounds; 32 are good to look at. It is about 60 lines of our own; the ready one of the library did not help, and the better known ones need WebGPU. It runs in strips with pauses, so that no single command blocks the device.
+4. **Brightness and white** are set from the picture itself, as a camera does; without that an evening is orange.
+5. **Room.** The camera must be in a closed room. A cut view is refused with "Choose a view inside a room", because the part does not read cuts.
+6. **Test before the start.** Three rounds are measured on this device, smoothed and read out, and the app says the time for 32 of them. If that is above two minutes it takes 960 × 540 in place of 1,280 × 720. If it is still above ten minutes, or a needed graphics function is missing, the device counts as too weak: the ordinary picture and "Try anyway, small". An empty picture means that this browser cannot do it (Safari on the test Mac, for a reason not found); the app then names Chrome as the way out. It is measured, never guessed from the name of the device.
+7. **While it runs.** The smoothed picture shows from 16 rounds on and is renewed at 32, 64 and 128, where it stops by itself; "Stop" and "Keep it now" work at any time. The work is cut into tiles so that the page answers. When the graphics part of the device gives up, the last state is kept and the app says so. When the page is left, it stops.
+8. **Keeping.** The picture goes to Files with the hash of what it was made from, the scene, day or evening, and "made from the model, not by AI". When the hash no longer fits it is marked old. It counts as storage (PF-025).
+9. **All around** uses a camera with a full turn at 2,048 × 1,024 points or more and writes the common data (GPano) into the file.
+
+**Hand-drawn look (DC-048).** Lines get a small unevenness that depends on the id of the element, so they do not jump. Written sizes come from the model. In 3D the edges of the model are drawn that way. The permit template refuses it.
+
+**Walls from a PDF (FL-016).** `types/underlay` reads the lines with their curves, `recognise.ts` runs beside the main thread and gives a proposal: walls, openings, rooms, each with "sure" or "look at this", and what was not understood. Accepting is one command of `building`; every size carries the source "read from a drawing, not measured". A proposal from a scan (FL-017) would use the same form.
+
+**Proposals by rules (IR-079, IR-080, ID-019).** Kitchen and wardrobe: a list of orders of units is fitted to the line, the rules of the checks throw out what breaks one, and the best that differ as IR-079 asks are shown. Plans: at least 20 base layouts of our own, stretched to the wished areas, then the same checks. All three return ordinary commands and a reason when nothing is left. No AI.
+
+**Drawings of a room, parts list (DC-050, AN-050).** A page made by the command remembers room, surface and kind; a second run looks for these and adds only what is missing. The parts list reads the parts from which the built-in is drawn.
+
+**Camera view (DC-051).** The file for one thing is made on the device: USDZ for iPhone and iPad, opened from the page; on Android the camera view of the browser itself (WebXR) shows the thing without a file. Size is fixed. Above 100,000 triangles or 10 MB it is refused. Only where a phone can do neither, the file goes to R2 under a random address after a yes; it holds no name, and the server deletes it after an hour.
+
+**Part of an AI picture (PF-066).** Marked area and words go through the adapter of 4.6. Our code then puts only the marked part into the earlier picture. Closed until AI pictures are tried.
+
 ## 5. Modules
 The modules are those of the specification; folders are in [design.json](design.json). Core: Workspace, Shell, Platform. A module imports only what `mayImport` names, and no module imports another module; they meet in contracts. Places that belong to no module because they join all of them: the entry files, the server entry (`worker/api/index.ts`) and the registry (`sdk/catalog.ts`, `pipeline.ts`, `scaffold.ts`).
 
-New folders: `types/building`, `walltypes`, `interior`, `heating`, `ventilation`, `count`, `checks`, `permit`, `roomsheet`, `brief`, `notebook`, `mood`, `neighbourhood`; `worker/api/*`; `app/src/sync` (outbox, connection, questions). Room sheets belong to Documents (`types/roomsheet`), so their code leaves `types/room`. The checks in `kernel/rules` move to `types/checks`; the kernel keeps geometry.
+New folders: `types/building`, `walltypes`, `interior`, `heating`, `ventilation`, `count`, `checks`, `permit`, `roomsheet`, `brief`, `notebook`, `mood`, `neighbourhood`; `worker/api/*`; `app/src/sync` (outbox, connection, questions). Room sheets belong to Documents (`types/roomsheet`), so their code leaves `types/room`. `app/src/sdk/scene` is the one 3D scene (4.10); `types/render/realistic` holds unpacking, light and the realistic picture. The checks in `kernel/rules` move to `types/checks`; the kernel keeps geometry.
 
 Today's code breaks the borders in a few places, to be cleaned up as issues: `flows` (Workspace) imports `shell/canvas/graph.ts`; Shell imports from the room, furnishing and floor plan types; `migrate/synthetic.ts` imports the runtime, the drafts and a Shell template; `sdk/fuzz.ts` imports the command bus.
 
@@ -161,7 +224,13 @@ Until accounts open: GitHub Pages, the present version at its address and the ne
 7. **The stored names of types that exist stay** (`lighting` is shown as "Electrical"), so that fewer data have to change.
 8. **Utility lines come straight from the state's server to the browser** and are only shown.
 9. **Rules are files**, one for each rule.
-10. **Prices as in 4.7.**
+10. **Prices as in 4.7.** Everything the device makes itself is free, realistic pictures and films included.
+11. **The realistic picture is made with three-gpu-pathtracer 0.0.23, version fixed,** not with the newest one, which needs a newer graphics interface (WebGPU) and calls itself not yet stable. It is looked at again when that one is stable.
+12. **No picture service for realistic pictures.** A server that renders would cost money for each picture and would need the house to leave the device.
+13. **A device is judged by a short test, not by a list of devices** (Q-93). On the Mac of the trial and in the iPhone engine a picture is good after 20 to 40 seconds.
+14. **Plans, kitchens and accessories are proposed by rules, not by AI** (Q-100): free, the same answer each time, and what breaks a rule cannot come out.
+15. **The camera view needs no public file on most phones** (Q-97), so the public address is the exception and always asked for.
+16. **An arc is one number at the wall,** and the table in 4.10 says what each tool does with it (Q-87).
 
 ## 11. Screens
 Pictures are mock-ups with invented data; limits and prices in them are examples. Each shows the same moment on a computer, a tablet and a phone. Built screens that do not change are not listed.
@@ -182,7 +251,16 @@ Pictures are mock-ups with invented data; limits and prices in them are examples
 | New item gallery | Full screen, search on top | No match: nearest word and "Ask for help" | None, on the device | A card that cannot be used says what is missing |
 | Search over all projects | Full screen | "Nothing found", three examples | Results of the open project first | Projects that could not be searched are named |
 | Building: plan ([picture](screens/plan-editor.png)) | Cursor, "Set point", tools below | "Draw the first wall", "Type the room size", example houses | Grey outline of the last picture | "This storey could not be opened", open an earlier version |
-| Building: 3D, dollhouse, walk | Two thumbs or buttons for walking | "Draw walls first", button to the plan | Boxes first, details after | No 3D on this device: the plan opens |
+| Building: 3D, dollhouse, walk; things are moved here in Edit ([picture](screens/move-3d.jpg)) | Two thumbs or buttons for walking; tap the thing, then the place | "Draw walls first", button to the plan | Boxes first, details after | No 3D on this device: the plan opens |
+| Measuring and helper lines (in [this picture](screens/own-shape.png)) | Two taps with the cursor | "Tap the first point" | - | A line that would lie outside the storey says so |
+| Own shape ([picture](screens/own-shape.png)) | Outline with "Set point", height typed | "Draw an outline" | - | Sides cross each other: which ones |
+| Wall as an arc ([picture](screens/arc.png)) | Radius typed, or the middle pulled | - | - | What cannot follow the arc is named before the wall bends |
+| Walls from a PDF ([picture](screens/pdf-walls.png)) | Page, length, proposal, one after the other | "Choose a page"; without lines in it: "This is a scan. Trace it by hand" | "Reading the lines", can be stopped | Nothing found: the plan stays as a picture below, for tracing |
+| Scenes, playing, sun ([picture](screens/scenes.jpg)) | Full screen, tap for the next one | "Keep this view as the first scene" | Picture of the scene until the model is there | The variant of the scene is gone: the chosen one shows. No place or north: which one is missing |
+| Film (in [this picture](screens/scenes.jpg)) | The same | "Two scenes make a film" | "Recording, 12 of 40 seconds", can be stopped | This browser cannot save a film: the scenes play instead |
+| Realistic picture, day ([picture](screens/realistic.jpg)) and evening ([picture](screens/evening.jpg)) | Picture on top, buttons below | "Choose a view inside a room"; evening without lamps: "Place a lamp" | Gets finer while you look, with the time it expects | Too weak or stopped ([picture](screens/weak.jpg)): the ordinary picture, the last state is kept |
+| Picture all around | Turn with the finger or by turning the phone | "Choose a place to stand" | As the realistic picture | As the realistic picture |
+| Hand-drawn look ([picture](screens/sketchlook.png)) | Template in the list of views | - | Preview | Not offered in the permit set, with the reason |
 | Roof question after the first storey | Sheet from below | - | - | A roof that cannot be made says which corner |
 | Example houses | One a page, swipe or arrows | - | Picture, then the model | The house could not be loaded; "Draw your own" |
 | Start a flat | Same as plan | "Draw the outline of the flat" | - | As plan |
@@ -191,18 +269,29 @@ Pictures are mock-ups with invented data; limits and prices in them are examples
 | Parcels found | List above the map | No parcel here | Searching, can be stopped | State service away, plot from a file |
 | Local plan | Form | "Not known yet", what to ask the office | - | A value without source or date is named |
 | Interior design ([picture](screens/interior.png)) | Layers under one button; wall by wall with arrows | Choose a room or a blank floor | Room first, furniture after | A thing without a place is in the list "Without a place" |
+| Replace a finish, joints, pick up ([picture](screens/replace-finish.png)) | Now and after below each other | No finish yet: "Choose one" | "Counting" before the numbers show | Surfaces left out by name; already ordered: which order, and only the whole surface |
+| Decors and saved layouts ([picture](screens/decor.png)) | Wall on top, choices below | "Choose a decor tile" | - | What does not fit on this wall is left out and named |
+| Proposed kitchen or wardrobe ([picture](screens/proposed-kitchen.png)) | One proposal a page, swipe | "Draw a line along the walls" | "Trying", can be stopped | None fits: which rule stopped it |
+| Accessories after "Furnish this room" | One command, one undo | - | - | No free place: nothing is added, and why |
 | Installations | Point first, then its place | "Place the first socket" or "Offer usual points" | - | A point that cannot be placed says why, the old one stays |
 | Sketch notebook ([picture](screens/sketch.png)) | Finger draws, two fingers move | White sheet, "Draw anything" | Grey sheet | The picture below is missing; the strokes stay |
 | Brief | One question a page | First question | - | Not stored: the text stays in the field |
+| Proposed plans ([picture](screens/proposed-plans.png)) | One proposal a page, swipe | "Say which rooms you need" | "Trying", can be stopped | None passes: which wish or rule stops it |
 | Wishes of both partners | One wish a card | "Your partner has not answered yet" | Waiting for the partner | As Brief |
 | Mood board | Two columns | "Add a picture, colour or product" | Grey pictures | Picture not readable, with its name |
 | Project products, Catalog | List with filter sheet | "Choose from the Catalog" | Grey lines | The shop page could not be read: type it in |
+| Catalog by colour and collection ([picture](screens/colours.png)) | Chips above the list | No product in this colour: the nearest ones | Grey lines | A picture that cannot be read: "colour not known", to choose by hand |
+| Own photo as a finish ([picture](screens/photo-finish.png)) | Camera first, then one step a page | "Take a photo of an even part" | "Joining the edges" | Too small, blurred or uneven: said before it is saved |
+| Lamp numbers and light file (in [this picture](screens/evening.jpg)) | Three fields with a keypad | "Assumed", with the numbers used | - | The file is not a light file: which line |
+| Equal copies | "Changes 4 copies" before accepting | - | - | - |
+| Camera view ([picture](screens/camera.png)) | "Open the camera" | On a computer: open the project on a phone | "Preparing the thing" | This device cannot; too much for the camera; a room is refused |
 | Import of products: new, equal, different | One product a card | Nothing new | Counting | Line of the file and the reason; nothing overwritten |
 | Checks ([picture](screens/checks.png)) | Three groups that open | Nothing to fix, with how many were checked | "Checking", old answers stay grey | A check that broke counts as not judged |
 | Cost estimate and order list ([picture](screens/costs.png)) | One purchase a card | "Place something or add a line" | Totals grey until counted | "3 without a price" beside the total |
 | Schedule | One line a card, columns chosen | "Choose what to list" | Grey lines | A column with mixed units is named |
 | Drawing set and permit set: what is missing ([picture](screens/permit.png)) | List first, page on tap | All parts open, with who makes each | Pages one by one | Source missing, letter not printable, does not fit |
 | Issue a revision | The same | - | Making the PDF | Not issued; the reason and the page |
+| Drawings of a room, parts list for a joiner ([picture](screens/room-drawings.png)) | Who gets them, then the list | Nothing to draw in this room yet | Pages one by one | Pages left out and why |
 | Files | Camera is the first button | "Add a photo, plan or document" | Bar for each file | Too large or not readable, said before it is stored |
 | Measuring on site | One wall a page, keypad | Choose the storey | - | Sums do not agree: which wall to measure again |
 | Editor with others present ([picture](screens/live.png)) | Colours of people at the top | Only you | "Joining" | See the next three |
@@ -212,13 +301,13 @@ Pictures are mock-ups with invented data; limits and prices in them are examples
 | Undo refused | Message with "Show" | - | - | Who changed it since, or what stands on it |
 | Access removed | Full screen | - | - | Who to ask; that the copy here was deleted; back to own projects |
 | Old tab | Full screen | - | - | "Load the new version"; unsent changes are safe |
-| Share: people and links ([picture](screens/share.png)) | One list, "Invite" below | Only you | Saving the change | Invitation not sent, with "Try again" |
+| Share: people and links ([picture](screens/share.png)); each link also has the switches files, comments, scenes and kept pictures | One list, "Invite" below | Only you | Saving the change | Invitation not sent, with "Try again" |
 | Project through a link | Drawings first | Nothing to show yet | Grey pages | Link ended, switched off or unknown |
 | Comments | List, long press on a spot | "Tap a spot to ask" | - | Kept here until sent |
 | History, compare, milestones, scenarios | One change a line | "Nothing changed yet" | Older ones on demand | A version that cannot be opened stays in the list |
 | Bin | List with end date | "The bin is empty" | - | What cannot come back and why |
 | Assistant ([picture](screens/assistant.png)) | Half sheet, drawing above | Three examples | "Thinking", can be stopped | Limit reached or service away; nothing changed |
-| Pictures of rooms (closed until tried) | One picture a page | "Choose a view" | In progress, may leave | Not made, not charged |
+| Pictures of rooms, and changing a part of one ([picture](screens/ai-part.jpg)) (closed until tried) | One picture a page | "Choose a view" | In progress, may leave | Not made, not charged |
 | Sign up, sign in, recover ([picture](screens/sign-in.png)) | Full screen | The form | Button busy | What is wrong, without telling whether an address is known; closed until the operator is named |
 | Account: data, download, delete, plan and use ([picture](screens/account.png)) | One group a page | Nothing used yet | Preparing the file | Nothing is deleted on a failure; payment failed, projects untouched |
 | Which building rules | Two cards | Rules since 1 December 2026 chosen | Checks run again | The set of 2002 is not ready and cannot be chosen |
@@ -234,6 +323,12 @@ Pictures are mock-ups with invented data; limits and prices in them are examples
 6. Speed of the largest project in 4.9 is a promise that nothing has measured yet.
 7. Google sign-in, e-mail, Paddle's conditions, the terms of Bimstore, and the legal text of 2002: not checked.
 8. The utility map was tried once, from one place in Poland, and could close itself to browsers; the app then lets the person draw.
+9. **Realistic picture:** no real phone and no Windows computer of the middle class was measured, and Safari on a Mac gave no picture ([risk-trial.md](risk-trial.md)). The test before the start keeps such a device from promising too much. Before the tasks of release 5 it runs on at least one of each, and the cause in Safari is looked for.
+10. **Walls from a PDF:** only our own test drawings. Real drawings of developers can look different; the release needs some whose owners allow it.
+11. **Plans from a brief:** free division gave poor plans; base layouts are not tried. A trial before the tasks of release 6 decides whether the job stays.
+12. **Camera view:** the file is tried, a real phone is not. WebXR on Android and Quick Look on iPhone change with the versions.
+13. **Moving built-ins to definitions and views to scenes** changes stored projects; the rules of 4.1 hold, with a project of every earlier form as test.
+14. **Lamps with shadows in the ordinary view, photos as finishes, arcs:** designed, not tried.
 
 ## 13. Words
 See section 1.9 of the specification.
